@@ -2,11 +2,8 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     "module": "nodenext",
-    "moduleResolution": "nodenext",
     "rootDir": "./src",
-    // For nodejs:
-    "lib": ["esnext"],
-    "types": ["node"],
+    "types": [],
 
     // Other Outputs
     "sourceMap": true,

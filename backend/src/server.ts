@@ -1,4 +1,5 @@
 import express, { type Application, type Request, type Response } from "express";
+import { getUserById } from "./db/queries/select.js";
 
 const app: Application = express();
 const port = 3000; // The port your express server will be running on.
@@ -11,7 +12,9 @@ app.use(express.json());
 
 // Basic route
 app.get('/', (_req: Request, res: Response) => {
-  res.send('Hello, TypeScript + Express!');
+   getUserById(1).then((response) => {
+    res.json(response[0]);
+   });
 });
 
 // Start the server
