@@ -1,5 +1,5 @@
 import express, { type Application, type Request, type Response } from "express";
-import { getUserById } from "./db/queries/select.js";
+import { getUserById } from "./db/queries/select";
 
 const app: Application = express();
 const port = 3000; // The port your express server will be running on.

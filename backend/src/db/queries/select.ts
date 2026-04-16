@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
-import { usersTable, type SelectUser } from '../schema.js';
-import { db } from '../index.js';
+import { usersTable, type SelectUser } from '../schema';
+import { db } from '../index';
 
 
 export async function getUserById(id: SelectUser['id']): Promise<
