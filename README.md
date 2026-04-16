@@ -18,9 +18,9 @@
 #### FRONTEND
 
 - go to frontend folder
-- make npm install
-- create `.env` from `.env.template` and add a PORT Number (e.g. 3001)
+- make `npm install`
+- create `.env` from `.env.template` and add PORT Number
 - make `npm run dev`
-- go to `localhost:<PORT>`, you should see the login page or dashboard
+- go to `localhost:3001`, you should see the login page or dashboard
 
 you are finished :)
