@@ -4,16 +4,19 @@
 
 - clone the repo
 - switch to dev branch
+- create a account in Supabase and join DnW project (need to get inivited, ask @tim)
+- 
 
 #### BACKEND
 
 - go into backend folder
 - make `npm install`
-- create `.env` from `env.template` and add supabase connection string
-- make `npx drizzle-kit generate && npx drizzle-kit migrate`
+- create `.env` from `env.template` and add supabase connection string (replace placeholder)
+- make `npx drizzle-kit generate` and `npx drizzle-kit migrate` (migrate can fail but thats ok)
 - make `npm run dev`
-- got to `localhost:3000`, you should see one User
-- you are finished :)
+- got to `localhost:3000`, you should see Data for one User
+
+you are finished :)
 
 #### FRONTEND
 
