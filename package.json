@@ -1,27 +1,23 @@
 {
   "name": "projekt-root",
   "private": true,
+  "type": "module",
   "scripts": {
-    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "install:fe": "cd frontend && npm install",
+    "install:be": "cd backend && npm install",
+    "install:all": "npm install && npm run install:fe && npm run install:be",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint . --ext .js,.ts,.jsx,.tsx",
     "lint:fix": "eslint . --ext .js,.ts,.jsx,.tsx --fix"
   },
   "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.2",
+    "@typescript-eslint/parser": "^8.58.2",
     "eslint": "^10.2.0",
     "eslint-config-prettier": "^10.1.8",
-    "husky": "^9.0.0",
     "lint-staged": "^15.0.0",
     "prettier": "^3.0.0"
-  },
-  "lint-staged": {
-    "frontend/src/**/*.{js,ts,jsx,tsx,css,json}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "backend/src/**/*.{js,ts,json}": [
-      "eslint --fix",
-      "prettier --write"
-    ]
   }
 }

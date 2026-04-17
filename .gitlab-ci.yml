@@ -1,34 +1,32 @@
-# The image on which the pipeline is running
 image: node:22
 
-# The different stages of the pipeline
 stages:
   - install
   - test
 
-# Step 1: Install all dependencies
 install_dependencies:
   stage: install
   script:
-    - npm run install-all
-  artifacts:
+    - npm run install:all
+  cache:
     paths:
       - node_modules/
       - frontend/node_modules/
       - backend/node_modules/
-    expire_in: 1 hour
-
-# Step 2: Check code quality (Linting & Prettier)
-lint_and_format:
-  stage: test
-  variables:
-    # forces ESLint v10 to accept .eslintrc.json
-    ESLINT_USE_FLAT_CONFIG: 'false'
-  script:
-    - npm run install-all
-    - npx prettier --check .
-    - npx eslint . --ext .js,.ts,.jsx,.tsx
   only:
     - merge_requests
     - dev
     - main
+
+lint_and_format:
+  stage: test
+  script:
+    - npm run format:check
+    - npm run lint
+  cache:
+    paths:
+      - node_modules/
+      - frontend/node_modules/
+      - backend/node_modules/
+  needs:
+    - install_dependencies

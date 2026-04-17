@@ -3,4 +3,10 @@ dist
 build
 .husky
 package-lock.json
+package.json
+tsconfig.json
+tsconfig.*.json
 public
+eslint.config.js
+.eslintrc.json
+backend/supabase
