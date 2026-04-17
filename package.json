@@ -15,7 +15,13 @@
     "prettier": "^3.0.0"
   },
   "lint-staged": {
-    "frontend/src/**/*.{js,ts,jsx,tsx,css,json}": [ "eslint --fix", "prettier --write" ],
-    "backend/src/**/*.{js,ts,json}": [ "eslint --fix", "prettier --write" ]
+    "frontend/src/**/*.{js,ts,jsx,tsx,css,json}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "backend/src/**/*.{js,ts,json}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
   }
 }
