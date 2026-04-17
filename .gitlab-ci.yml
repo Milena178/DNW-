@@ -27,8 +27,7 @@ lint_and_format:
   script:
     - npm run install-all
     - npx prettier --check .
-    # run ESLint and explicitly tell it which configuration to use
-    - npx eslint . --ext .js,.ts,.jsx,.tsx -c .eslintrc.cjs
+    - npx eslint . --ext .js,.ts,.jsx,.tsx
   only:
     - merge_requests
     - dev
