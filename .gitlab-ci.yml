@@ -15,8 +15,6 @@ install_dependencies:
       - backend/node_modules/
   only:
     - merge_requests
-    - dev
-    - main
 
 lint_and_format:
   stage: test
@@ -30,3 +28,5 @@ lint_and_format:
       - backend/node_modules/
   needs:
     - install_dependencies
+  only:
+    - merge_requests
