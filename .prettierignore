@@ -10,3 +10,4 @@ public
 eslint.config.js
 .eslintrc.json
 backend/supabase
+RADME.md
