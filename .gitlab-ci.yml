@@ -1,0 +1,32 @@
+image: node:22
+
+stages:
+  - install
+  - test
+
+install_dependencies:
+  stage: install
+  script:
+    - npm run install:all
+  cache:
+    paths:
+      - node_modules/
+      - frontend/node_modules/
+      - backend/node_modules/
+  only:
+    - merge_requests
+
+lint_and_format:
+  stage: test
+  script:
+    - npm run format:check
+    - npm run lint
+  cache:
+    paths:
+      - node_modules/
+      - frontend/node_modules/
+      - backend/node_modules/
+  needs:
+    - install_dependencies
+  only:
+    - merge_requests
