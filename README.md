@@ -32,16 +32,9 @@ To ensure a consistent codebase and high-quality standards, we use Prettier for 
 
 - install the VS Code Extensions for Prettier and ESLint
 - activate "Enable Editor: Format On Save" in your VS Code settings
-
-When you run git commit, Husky will automatically run Prettier and ESLint on your changed files.
-
-If Prettier finds styling issues, it will fix them automatically before committing.
-
-If ESLint finds logic errors that cannot be fixed automatically, the commit will be blocked so you can fix them.
-
-**Manual Commands (Run from Root):**
-
-- format the entire project according to our rules: `npm run format`
-- run a full check for code quality and logic errors across all folders: `npm run lint`
-
-you are finished :)
+- run `npm run install:all` in root level
+- after installing try the following commands:
+  - `npm run format:check`
+  - `npm run lint`
+  
+  you are ready to code :)
