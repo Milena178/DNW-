@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import tsParser from '@typescript-eslint/parser';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import prettier from 'eslint-config-prettier';
+import globals from 'globals';
 
 export default [
   {
@@ -19,9 +20,8 @@ export default [
         },
       },
       globals: {
-        browser: 'readonly',
-        es2021: 'readonly',
-        node: 'readonly',
+        ...globals.browser,
+        ...globals.node,
       },
     },
     plugins: {
