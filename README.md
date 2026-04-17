@@ -5,7 +5,7 @@
 - clone the repo
 - switch to dev branch
 - create a account in Supabase and join DnW project (need to get inivited, ask @tim)
-- 
+-
 
 #### BACKEND
 
