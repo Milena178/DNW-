@@ -22,6 +22,7 @@ install_dependencies:
 lint_and_format:
   stage: test
   script:
+    - npm run install-all
     - npx prettier --check .
     - npm run lint
   only:
