@@ -21,10 +21,14 @@ install_dependencies:
 # Step 2: Check code quality (Linting & Prettier)
 lint_and_format:
   stage: test
+  variables:
+    # forces ESLint v10 to accept .eslintrc.json
+    ESLINT_USE_FLAT_CONFIG: 'false'
   script:
     - npm run install-all
     - npx prettier --check .
-    - npm run lint
+    # run ESLint and explicitly tell it which configuration to use
+    - npx eslint . --ext .js,ts,jsx,tsx -c .eslintrc.json
   only:
     - merge_requests
     - dev
