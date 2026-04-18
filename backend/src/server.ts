@@ -1,25 +1,18 @@
-import express, { type Application, type Request, type Response } from 'express';
-import { getUserById } from './db/queries/select';
-import { pinoLogger } from './middlewares/logger';
+import express, { type Application } from 'express';
 import pino from 'pino';
+import { httpLogger } from './middlewares/logger';
+import { testRouter } from './routes/testRoutes';
+import { errorHandler } from './middlewares/errorHandler';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(pinoLogger());
+app.use(httpLogger);
 
-app.get('/', (req: Request, res: Response) => {
-  getUserById(1).then(response => {
-    req.log.info(`Fetched user data`);
-    res.json(response[0]);
-  });
-});
+app.use('/api', testRouter);
 
-app.get('/error', (req: Request, res: Response) => {
-  req.log.error('An error occurred');
-  res.status(500).json({ error: 'Internal Server Error' });
-});
+app.use(errorHandler);
 
 export { app, logger };
