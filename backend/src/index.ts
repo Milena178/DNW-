@@ -1,5 +1,5 @@
-import { env } from './env';
 import { app, logger } from './server';
+import { env } from './utils/env';
 
 // Start the server
 app.listen(env.PORT, () => {

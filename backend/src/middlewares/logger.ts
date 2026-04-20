@@ -1,6 +1,6 @@
 import pino from 'pino';
 import { pinoHttp } from 'pino-http';
-import { env } from '../env';
+import { env } from '../utils/env';
 
 const logger = pino({
   level: env.LOG_LEVEL || 'info',
