@@ -8,7 +8,9 @@
     "start": "node dist/index.js",
     "build": "tsc -p .",
     "dev": "tsx watch src/index.ts",
-    "start:db": ""
+    "db:generate": "npx drizzle-kit generate",
+    "db:migrate": "npx drizzle-kit migrate",
+    "db:push": "npx drizzle-kit push"
   },
   "author": "DnW Team",
   "license": "ISC",
