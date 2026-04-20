@@ -1,40 +1,98 @@
-# dnw
 
-## Getting started
+# DnW
 
-- clone the repo
-- switch to dev branch
-- create a account in Supabase and join DnW project (need to get inivited, ask @tim)
-- in the main folder (root): make `npm run install-all`
+This is GitLab Repo for our semester project 
 
-#### BACKEND
 
-- go into backend folder
-- make `npm install`
-- create `.env` from `env.template` and add supabase connection string (replace placeholder)
-- make `npx drizzle-kit generate` and `npx drizzle-kit migrate` (migrate can fail but thats ok)
-- make `npm run dev`
-- got to `localhost:3000`, you should see Data for one User
+## Run Locally
 
-#### FRONTEND
+Clone the project
 
-- go to frontend folder
-- make `npm install`
-- create `.env` from `.env.template` and add PORT Number
-- make `npm run dev`
-- go to `localhost:3001`, you should see the login page or dashboard
+```bash
+  git clone git@gitlab.bht-berlin.de:project_bachelor/ss26/dnw/dnw.git
+```
 
-#### Coding Standards (Prettier & ESLint)
+Go to the project directory
 
-To ensure a consistent codebase and high-quality standards, we use Prettier for styling and ESLint for code logic/quality.
+```bash
+  cd dnw
+```
 
-**How to use it:**
+Install dependencies for all folders
 
-- install the VS Code Extensions for Prettier and ESLint
-- activate "Enable Editor: Format On Save" in your VS Code settings
-- run `npm run install:all` in root level
-- after installing try the following commands:
-  - `npm run format:check`
-  - `npm run lint`
-  
-  you are ready to code :)
+```bash
+  npm install
+  npm run install:all
+```
+
+### Backend
+
+Go into the backend folder and setup the `.env` file. 
+
+[!note]
+You need to add the databaselink for supabase to make the migration
+
+Afterwards make a migration with drizzle-kit
+
+```bash
+  npx drizzle-kit migrate
+```
+
+Now you can start the dev instance
+
+```bash
+  npm run dev
+```
+
+For more infos about the accessible API routes visit the [OpenAPI Docs](http://localhost:3000/docs)
+
+### Frontend
+
+Go into the frontend folder and setup the `.env` file. 
+
+Now you can start the dev instance
+
+```bash
+  npm run dev
+```
+
+The standard adress for the frontend is `http://localhost:3001`
+
+
+## Formatting and Code Rules
+
+We use EsLint and Prettier for a generalized code standard. To check your code you can use the following commands inside root:
+
+```bash
+  npm run format:check
+  npm run lint
+```
+
+If you want to automatically fix errors use the following commands
+
+```bash
+  npm run format
+  npm run lint:fix
+```
+
+
+## Environment Variables
+
+To run this project, you will need to add Environment variables to the backend and frontend. In each folder there is a `env.template`. Please copy this file and rename it to `.env`.
+
+[!WARNING]
+Some variables are set with placeholders `<...>`. You have to replace them with correct values
+
+
+## Authors
+
+- [@Adina](https://gitlab.bht-berlin.de/adme5466)
+- [@Carina](https://gitlab.bht-berlin.de/caja3431)
+- [@Johanna](https://gitlab.bht-berlin.de/jome4362)
+- [@Tim](https://gitlab.bht-berlin.de/tiwe4735)
+- [@Stefanie](https://gitlab.bht-berlin.de/s93192)
+- [@Milena](https://gitlab.bht-berlin.de/mima4784)
+## License
+
+[MIT](https://choosealicense.com/licenses/mit/)
+
