@@ -8,6 +8,20 @@
       "when": 1776712926508,
       "tag": "0000_rare_killmonger",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1776714376874,
+      "tag": "0001_mighty_blazing_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1776714444895,
+      "tag": "0002_unknown_chat",
+      "breakpoints": true
     }
   ]
 }
