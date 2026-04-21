@@ -22,6 +22,20 @@
       "when": 1776714444895,
       "tag": "0002_unknown_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1776776917816,
+      "tag": "0003_plain_cobalt_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1776778055211,
+      "tag": "0004_sweet_pet_avengers",
+      "breakpoints": true
     }
   ]
 }

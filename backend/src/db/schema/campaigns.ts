@@ -1,8 +1,8 @@
 import { integer, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
-import { characters } from './characters';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
+import { charactersToCampaigns } from './charactersToCampaigns';
 
 export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -13,7 +13,7 @@ export const campaigns = pgTable('campaigns', {
 });
 
 export const campaignsRelation = relations(campaigns, ({ many }) => ({
-  characters: many(characters),
+  charactersToCampaigns: many(charactersToCampaigns),
 }));
 
 export const campaignSelectSchema = createSelectSchema(campaigns);
