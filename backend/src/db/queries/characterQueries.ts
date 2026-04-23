@@ -16,22 +16,18 @@ export const selectCharacterById = async (id: number) => {
   return result;
 };
 
-
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
-const result = await db
+  const result = await db
     .select()
     .from(characters)
     .leftJoin(charactersToCampaigns, eq(charactersToCampaigns.campaignId, campaignId))
     .leftJoin(campaigns, eq(charactersToCampaigns.campaignId, campaigns.id));
 
-return result;
+  return result;
 };
 
 export const selectAllCharactersByPlayer = async (player: string) => {
-  const result = await db
-    .select()
-    .from(characters)
-    .where(eq(characters.player, player));
+  const result = await db.select().from(characters).where(eq(characters.player, player));
 
   return result;
 };
