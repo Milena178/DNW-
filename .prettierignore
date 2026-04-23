@@ -9,5 +9,6 @@ tsconfig.*.json
 public
 eslint.config.js
 .eslintrc.json
-backend/supabase
+backend/src/db/migrations
+.vscode
 README.md
