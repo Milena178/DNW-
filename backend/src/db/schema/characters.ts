@@ -34,8 +34,10 @@ export const characterSelectSchema = createSelectSchema(characters);
 export const characterInsertSchema = createInsertSchema(characters, {
   level: schema => schema.positive().int().default(1),
   age: schema => schema.positive().int(),
-});
+}).omit({ createdAt: true, updatedAt: true });
 export const characterUpdateSchema = createUpdateSchema(characters, {
   level: schema => schema.positive().int(),
   age: schema => schema.positive().int(),
-});
+})
+  .omit({ createdAt: true, updatedAt: true })
+  .partial();

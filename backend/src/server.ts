@@ -5,6 +5,8 @@ import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
 import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
+import { characterRouter } from './routes/character/character.router';
+import { campaignRouter } from './routes/campaign/campaign.router';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -14,7 +16,11 @@ app.use(express.json());
 app.use(httpLogger);
 
 app.use('/health-check', healthCheckRouter);
-app.use('/api', testRouter);
+
+const baseApiPath = '/api/v1';
+app.use(`${baseApiPath}/test`, testRouter);
+app.use(`${baseApiPath}/character`, characterRouter);
+app.use(`${baseApiPath}/campaign`, campaignRouter);
 
 app.use('/docs', openApiRouter);
 

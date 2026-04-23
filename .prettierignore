@@ -6,6 +6,7 @@ package-lock.json
 package.json
 tsconfig.json
 tsconfig.*.json
+postcss.config.cjs
 public
 eslint.config.js
 .eslintrc.json
