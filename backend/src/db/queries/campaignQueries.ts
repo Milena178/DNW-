@@ -1,6 +1,6 @@
 import { db } from '..';
 import { campaigns } from '../schema/campaigns';
-import { eq } from "drizzle-orm";
+import { eq } from 'drizzle-orm';
 
 export const selectAllCampaigns = async () => {
   const result = await db.select().from(campaigns);

@@ -9,10 +9,9 @@ export const getAllCampaigns = async (_req: Request, res: Response) => {
 export const getCampaignById = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (!id) {
-    return res.status(400).json({ error: "Missing id" });
+    return res.status(400).json({ error: 'Missing id' });
   }
-  
+
   const data = await selectCampaignById(id);
   res.json(data);
-  
 };
