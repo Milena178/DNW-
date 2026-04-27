@@ -1,5 +1,5 @@
+import { campaigns } from '@shared/db/schema/campaigns';
 import { db } from '..';
-import { campaigns } from '../schema/campaigns';
 import { eq } from 'drizzle-orm';
 
 export const selectAllCampaigns = async () => {
