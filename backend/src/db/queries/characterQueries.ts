@@ -13,7 +13,7 @@ export const selectAllCharacters = async () => {
 export const selectCharacterById = async (id: number) => {
   const result = await db.select().from(characters).where(eq(characters.id, id));
 
-  return result;
+  return result.length !== 1 ? null : result[0];
 };
 
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
