@@ -17,7 +17,7 @@ export const charactersToCampaigns = pgTable(
 );
 
 export const charactersToCampaignsRelation = relations(charactersToCampaigns, ({ one }) => ({
-  character: one(characters, {
+  characters: one(characters, {
     fields: [charactersToCampaigns.characterId],
     references: [characters.id],
   }),
