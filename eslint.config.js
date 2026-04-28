@@ -6,6 +6,7 @@ import globals from 'globals';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import query from '@tanstack/eslint-plugin-query';
 
 export default [
   {
@@ -20,6 +21,7 @@ export default [
       react,
       'react-hooks': reactHooks,
       'jsx-a11y': jsxA11y,
+      '@tanstack/query': query,
     },
     languageOptions: {
         parserOptions: { ecmaFeatures: { jsx: true } },
@@ -48,6 +50,7 @@ export default [
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
+
     },
     rules: {
       ...prettier.rules,
