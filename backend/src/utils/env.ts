@@ -6,7 +6,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['dev', 'prod', 'test']),
   HOST: z.string().min(1).default('localhost'),
   PORT: z.coerce.number().int().positive().default(3000),
-  DATABASE_URL: z.string().startsWith('postgresql://').min(1),
+  DATABASE_URL_PROD: z.string().startsWith('postgresql://').min(1),
+  DATABASE_URL_DEV: z.string().startsWith('postgresql://').min(1),
   LOG_LEVEL: z.enum(['trace', 'debug', 'info', 'warn', 'error', 'fatal']).default('info'),
 });
 
