@@ -12,17 +12,31 @@ export const getAllCharacter = async (_req: Request, res: Response) => {
 };
 
 export const getCharacterById = async (req: Request, res: Response) => {
-  const id = req.params.id;
+  try {
+    const id = req.params.id;
+    const data = await selectCharacterById(Number(id));
+    if (data == null) {
+      res.status(404).json({ error: 'Character not found' });
+      return;
+    }
 
-  const data = await selectCharacterById(Number(id));
-  res.json(data);
+    res.json(data);
+  } catch (err) {
+    req.log.error('Error fetching character by ID: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
 };
 
 export const getAllCharactersInCampaign = async (req: Request, res: Response) => {
-  const campaignId = req.params.campaignId;
+  try {
+    const campaignId = req.params.campaignId;
+    const data = await selectAllCharactersInCampaign(Number(campaignId));
 
-  const data = await selectAllCharactersInCampaign(Number(campaignId));
-  res.json(data);
+    res.json(data);
+  } catch (err) {
+    req.log.error('Error fetching characters in campaign: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
 };
 
 export const getAllCharactersByPlayer = async (req: Request, res: Response) => {

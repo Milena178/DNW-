@@ -16,6 +16,7 @@ export const selectCharacterById = async (id: number) => {
   return result.length !== 1 ? null : result[0];
 };
 
+// !TODO: this query is not working properly, it always return all characters
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
     .select()
