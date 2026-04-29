@@ -16,13 +16,16 @@ export const charactersToCampaigns = pgTable(
   table => [primaryKey({ columns: [table.characterId, table.campaignId] })]
 );
 
-export const charactersToCampaignsRelation = relations(charactersToCampaigns, ({ one }) => ({
-  characters: one(characters, {
-    fields: [charactersToCampaigns.characterId],
-    references: [characters.id],
-  }),
-  campaigns: one(campaigns, {
-    fields: [charactersToCampaigns.campaignId],
-    references: [campaigns.id],
-  }),
-}));
+export const charactersToCampaignsRelation = relations(
+  charactersToCampaigns,
+  ({ one }) => ({
+    characters: one(characters, {
+      fields: [charactersToCampaigns.characterId],
+      references: [characters.id],
+    }),
+    campaigns: one(campaigns, {
+      fields: [charactersToCampaigns.campaignId],
+      references: [campaigns.id],
+    }),
+  })
+);

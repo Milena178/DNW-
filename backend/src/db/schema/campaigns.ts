@@ -17,5 +17,10 @@ export const campaignsRelation = relations(campaigns, ({ many }) => ({
 }));
 
 export const campaignSelectSchema = createSelectSchema(campaigns);
-export const campaignInsertSchema = createInsertSchema(campaigns).omit({ createdAt: true, updatedAt: true });
-export const campaignUpdateSchema = createUpdateSchema(campaigns).omit({ createdAt: true, updatedAt: true }).partial();
+export const campaignInsertSchema = createInsertSchema(campaigns).omit({
+  createdAt: true,
+  updatedAt: true,
+});
+export const campaignUpdateSchema = createUpdateSchema(campaigns)
+  .omit({ createdAt: true, updatedAt: true })
+  .partial();
