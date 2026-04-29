@@ -1,5 +1,6 @@
 import express, { type Application } from 'express';
 import pino from 'pino';
+import cors from 'cors';
 import { httpLogger } from './middlewares/logger';
 import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
@@ -14,7 +15,7 @@ const logger = pino({ name: 'start server logger' });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(httpLogger);
-
+app.use(cors());
 app.use('/health-check', healthCheckRouter);
 
 const baseApiPath = '/api/v1';
