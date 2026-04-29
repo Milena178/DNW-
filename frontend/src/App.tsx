@@ -1,12 +1,14 @@
-import './App.css';
 import '@mantine/core/styles.css';
-import { Chip, MantineProvider } from '@mantine/core';
+import { AppShell, Chip, Title } from '@mantine/core';
 
 function App() {
   return (
-    <MantineProvider>
-      <Chip defaultChecked>Awesome chip</Chip>
-    </MantineProvider>
+    <AppShell>
+      <AppShell.Main>
+        <Chip defaultChecked>Awesome chip</Chip>
+        <Title order={1}>Lorem Ipsum</Title>
+      </AppShell.Main>
+    </AppShell>
   );
 }
 
