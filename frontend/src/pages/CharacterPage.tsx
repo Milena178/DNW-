@@ -1,5 +1,10 @@
-import { CharacterSheet } from '../components/CharacterSheet';
+import { Outlet } from 'react-router';
 
 export const CharacterPage = () => {
-  return <CharacterSheet id={1} />;
+  return (
+    <>
+      <div>CHARACTER OVERVIEW</div>
+      <Outlet />
+    </>
+  );
 };
