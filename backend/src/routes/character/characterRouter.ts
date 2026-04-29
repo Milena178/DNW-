@@ -4,7 +4,7 @@ import {
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
   getCharacterById,
-} from './character.handler';
+} from './characterHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';

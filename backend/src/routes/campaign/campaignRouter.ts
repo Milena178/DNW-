@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getAllCampaigns, getCampaignById } from './campaign.handler';
+import { getAllCampaigns, getCampaignById } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';

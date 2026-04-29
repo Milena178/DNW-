@@ -1,3 +1,4 @@
+/* eslint-disable check-file/filename-naming-convention */
 import { createRoot } from 'react-dom/client';
 import '@mantine/core/styles.css';
 import './index.css';

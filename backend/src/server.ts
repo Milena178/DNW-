@@ -6,8 +6,8 @@ import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
 import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
-import { characterRouter } from './routes/character/character.router';
-import { campaignRouter } from './routes/campaign/campaign.router';
+import { characterRouter } from './routes/character/characterRouter';
+import { campaignRouter } from './routes/campaign/campaignRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
