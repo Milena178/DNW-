@@ -23,7 +23,7 @@ export const getCharacterById = async (req: Request, res: Response) => {
     res.json(data);
   } catch (err) {
     req.log.error('Error fetching character by ID: ' + (err as Error).message);
-    res.status(500).json({ error: 'Internal Server Error' });
+    res.status(500).json({ error: 'Internal Server Error', msg: (err as Error).message });
   }
 };
 

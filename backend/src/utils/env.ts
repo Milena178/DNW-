@@ -13,7 +13,10 @@ const envSchema = z.object({
 
 const parseEnv = envSchema.safeParse(process.env);
 if (!parseEnv.success) {
-  console.error('Environment variable validation failed:', z.treeifyError(parseEnv.error));
+  console.error(
+    'Environment variable validation failed:',
+    z.treeifyError(parseEnv.error)
+  );
   process.exit(1);
 }
 

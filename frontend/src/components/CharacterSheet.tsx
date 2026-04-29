@@ -14,7 +14,8 @@ export function CharacterSheet({ id }: { id: number }) {
   });
 
   if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error instanceof Error ? error.message : 'Unknown error'}</div>;
+  if (error)
+    return <div>Error: {error instanceof Error ? error.message : 'Unknown error'}</div>;
 
   return (
     <>
@@ -44,7 +45,12 @@ export function CharacterSheet({ id }: { id: number }) {
             <img
               src={hero}
               alt='character'
-              style={{ width: '200px', height: '400px', objectFit: 'cover', borderRadius: '8px' }}
+              style={{
+                width: '200px',
+                height: '400px',
+                objectFit: 'cover',
+                borderRadius: '8px',
+              }}
             />
           </Card.Section>
 

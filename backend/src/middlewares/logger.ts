@@ -10,6 +10,7 @@ const logger = pino({
 export const httpLogger = pinoHttp({
   logger,
   genReqId: req => req.headers['x-request-id'] as string,
-  customSuccessMessage: (req, res) => `${req.method} ${req.url} completed with status ${res.statusCode}`,
+  customSuccessMessage: (req, res) =>
+    `${req.method} ${req.url} completed with status ${res.statusCode}`,
   customErrorMessage: (_req, res) => `Request failed with status ${res.statusCode}`,
 });

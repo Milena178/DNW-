@@ -9,6 +9,7 @@ import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
 import { charactersSelectSchema } from '../../db/schema/characters';
+import { StatusCodes } from 'http-status-codes';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -21,12 +22,12 @@ characterRegistry.registerPath({
     {
       schema: z.object({}),
       description: 'Internal Server Error',
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
       schema: z.array(charactersSelectSchema),
       description: 'List of all characters',
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
     },
   ]),
 });
@@ -41,17 +42,17 @@ characterRegistry.registerPath({
     {
       schema: z.object({ error: z.string() }),
       description: 'Character not found',
-      statusCode: 404,
+      statusCode: StatusCodes.NOT_FOUND,
     },
     {
       schema: z.object({ error: z.string() }),
       description: 'Internal Server Error',
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
       schema: charactersSelectSchema,
       description: 'Character data',
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
     },
   ]),
 });
@@ -66,17 +67,17 @@ characterRegistry.registerPath({
     {
       schema: z.object({ error: z.string() }),
       description: 'campaign not found',
-      statusCode: 404,
+      statusCode: StatusCodes.NOT_FOUND,
     },
     {
       schema: z.object({ error: z.string() }),
       description: 'Internal Server Error',
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
       schema: z.array(charactersSelectSchema),
       description: 'Characters in given campaign',
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
     },
   ]),
 });
@@ -91,17 +92,17 @@ characterRegistry.registerPath({
     {
       schema: z.object({ error: z.string() }),
       description: 'Player not found',
-      statusCode: 404,
+      statusCode: StatusCodes.NOT_FOUND,
     },
     {
       schema: z.object({ error: z.string() }),
       description: 'Internal Server Error',
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
       schema: z.array(charactersSelectSchema),
       description: 'Characters for given player',
-      statusCode: 200,
+      statusCode: StatusCodes.OK,
     },
   ]),
 });
