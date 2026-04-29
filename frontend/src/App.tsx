@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MantineProvider } from '@mantine/core';
+import { AppShell, Chip, Title } from '@mantine/core';
 import './App.css';
 import '@mantine/core/styles.css';
 
@@ -11,11 +11,16 @@ const queryClient = new QueryClient();
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <MantineProvider>
-        <CharacterSheet id={1} />
+      <AppShell>
+        <AppShell.Main>
+          <Chip defaultChecked>Awesome chip</Chip>
+          <Title order={1}>Lorem Ipsum</Title>
 
-        <ReactQueryDevtools initialIsOpen={false} />
-      </MantineProvider>
+          <CharacterSheet id={1} />
+        </AppShell.Main>
+      </AppShell>
+
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 }
