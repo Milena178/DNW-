@@ -1,6 +1,17 @@
 import { date, integer, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { timestamps } from './helpers';
-import { languageEnum, occupationEnum, raceEnum, religionEnum, sexEnum } from './enums';
+import {
+  languageEnum,
+  LanguageEnumType,
+  occupationEnum,
+  OccupationEnumType,
+  raceEnum,
+  RaceEnumType,
+  religionEnum,
+  ReligionEnumType,
+  sexEnum,
+  SexEnumType,
+} from './enums';
 import { relations } from 'drizzle-orm';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
@@ -30,11 +41,36 @@ export const relation = relations(characters, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
 }));
 
+type CharacterType = {
+  id: number;
+  name: string;
+  level: number;
+  player: string;
+  sex: SexEnumType;
+  age: number;
+  relativeAge?: number;
+  height?: number;
+  maritalStatus?: string;
+  religion: ReligionEnumType;
+  languages: Array<LanguageEnumType>;
+  birthDate: Date;
+  ageStrength: number;
+  race: RaceEnumType;
+  occupation: OccupationEnumType;
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
+export type CharacterSelectType = CharacterType;
 export const charactersSelectSchema = createSelectSchema(characters);
+
+export type CharacterInsertType = Omit<CharacterType, 'id' | 'createdAt' | 'updatedAt'>;
 export const charactersInsertSchema = createInsertSchema(characters).omit({
   createdAt: true,
   updatedAt: true,
 });
+
+export type CharacterUpdateType = Partial<CharacterInsertType>;
 export const charactersUpdateSchema = createUpdateSchema(characters)
   .omit({ createdAt: true, updatedAt: true })
   .partial();

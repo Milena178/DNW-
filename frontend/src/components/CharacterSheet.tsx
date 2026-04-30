@@ -14,7 +14,7 @@ export function CharacterSheet({ id }: { id: number }) {
   });
 
   if (isLoading) return <div>Loading...</div>;
-  if (error)
+  if (error || !character)
     return <div>Error: {error instanceof Error ? error.message : 'Unknown error'}</div>;
 
   return (
@@ -24,7 +24,7 @@ export function CharacterSheet({ id }: { id: number }) {
         pb='md'
         c='dark'
       >
-        {character?.name}
+        {character.name}
       </Title>
 
       <Flex
@@ -60,8 +60,8 @@ export function CharacterSheet({ id }: { id: number }) {
             direction='column'
             pis='xl'
           >
-            <p>Level: {character?.level}</p>
-            <p>Gespielt von: {character?.player}</p>
+            <p>Level: {character.level}</p>
+            <p>Gespielt von: {character.player}</p>
           </Flex>
         </Card>
       </Flex>

@@ -9,14 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "shared-types": "*",
     "@mantine/core": "^9.1.0",
     "@mantine/hooks": "^9.1.0",
     "@tanstack/react-query": "^5.100.6",
     "@tanstack/react-query-devtools": "^5.100.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router": "^7.14.2"
+    "react-router": "^7.14.2",
+    "shared-types": "*",
+    "zod": "^4.4.1"
   },
   "devDependencies": {
     "@types/node": "^24.12.2",

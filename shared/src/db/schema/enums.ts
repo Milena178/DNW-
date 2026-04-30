@@ -1,9 +1,18 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
 
+export type SexEnumType = 'male' | 'female' | 'agender';
 export const sexEnum = pgEnum('sex', ['male', 'female', 'agender']);
 
+export type ReligionEnumType = 'none';
 export const religionEnum = pgEnum('religion', ['none']);
 
+export type LanguageEnumType =
+  | 'common'
+  | 'elvish'
+  | 'dwarvish'
+  | 'old_dwarvish'
+  | 'orcish'
+  | 'goblin';
 export const languageEnum = pgEnum('language', [
   'common',
   'elvish',
@@ -13,6 +22,22 @@ export const languageEnum = pgEnum('language', [
   'goblin',
 ]);
 
+export type RaceEnumType =
+  | 'orc-goblin'
+  | 'goblin'
+  | 'half-orc'
+  | 'orc'
+  | 'dryad'
+  | 'eulerich'
+  | 'halfling'
+  | 'human'
+  | 'tiefling'
+  | 'dragonborn'
+  | 'dwarf'
+  | 'half-elf'
+  | 'high elf'
+  | 'wood elf'
+  | 'dark elf';
 export const raceEnum = pgEnum('race', [
   'orc-goblin',
   'goblin',
@@ -31,6 +56,14 @@ export const raceEnum = pgEnum('race', [
   'dark elf',
 ]);
 
+export type OccupationEnumType =
+  | 'none'
+  | 'blacksmith'
+  | 'tanner'
+  | 'magician'
+  | 'tailor'
+  | 'alchemist'
+  | 'cook';
 export const occupationEnum = pgEnum('occupation', [
   'none',
   'blacksmith',
