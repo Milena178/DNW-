@@ -1,8 +1,8 @@
+import { characters } from '@shared/db/schema/characters';
 import { db } from '..';
-import { charactersToCampaigns } from '../schema/charactersToCampaigns';
-import { characters } from '../schema/characters';
 import { eq } from 'drizzle-orm';
-import { campaigns } from '../schema/campaigns';
+import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
+import { campaigns } from '@shared/db/schema/campaigns';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
