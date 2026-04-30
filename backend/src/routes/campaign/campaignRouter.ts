@@ -3,8 +3,8 @@ import { getAllCampaigns, getCampaignById } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
-import { campaignSelectSchema } from '../../db/schema/campaigns';
 import { StatusCodes } from 'http-status-codes';
+import { campaignSelectSchema } from '@shared/db/schema/campaigns';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();

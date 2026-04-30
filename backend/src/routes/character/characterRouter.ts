@@ -8,8 +8,8 @@ import {
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
-import { charactersSelectSchema } from '../../db/schema/characters';
 import { StatusCodes } from 'http-status-codes';
+import { charactersSelectSchema } from '@shared/db/schema/characters';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
