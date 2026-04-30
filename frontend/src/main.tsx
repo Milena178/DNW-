@@ -1,10 +1,8 @@
-import { StrictMode } from 'react';
+/* eslint-disable check-file/filename-naming-convention */
 import { createRoot } from 'react-dom/client';
+import '@mantine/core/styles.css';
 import './index.css';
-import App from './App.tsx';
+import { RouterProvider } from 'react-router/dom';
+import router from './routes';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />);

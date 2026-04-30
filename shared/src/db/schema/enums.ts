@@ -4,7 +4,14 @@ export const sexEnum = pgEnum('sex', ['male', 'female', 'agender']);
 
 export const religionEnum = pgEnum('religion', ['none']);
 
-export const languageEnum = pgEnum('language', ['common', 'elvish', 'dwarvish', 'old_dwarvish', 'orcish', 'goblin']);
+export const languageEnum = pgEnum('language', [
+  'common',
+  'elvish',
+  'dwarvish',
+  'old_dwarvish',
+  'orcish',
+  'goblin',
+]);
 
 export const raceEnum = pgEnum('race', [
   'orc-goblin',

@@ -1,12 +1,13 @@
 import express, { type Application } from 'express';
 import pino from 'pino';
+import cors from 'cors';
 import { httpLogger } from './middlewares/logger';
 import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
 import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
-import { characterRouter } from './routes/character/character.router';
-import { campaignRouter } from './routes/campaign/campaign.router';
+import { characterRouter } from './routes/character/characterRouter';
+import { campaignRouter } from './routes/campaign/campaignRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -14,7 +15,7 @@ const logger = pino({ name: 'start server logger' });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(httpLogger);
-
+app.use(cors());
 app.use('/health-check', healthCheckRouter);
 
 const baseApiPath = '/api/v1';

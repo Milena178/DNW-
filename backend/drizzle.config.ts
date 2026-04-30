@@ -8,6 +8,9 @@ export default defineConfig({
   out: './src/db/migrations',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.NODE_ENV === 'dev' ? process.env.DATABASE_URL_DEV! : process.env.DATABASE_URL_PROD!,
+    url:
+      process.env.NODE_ENV === 'dev'
+        ? process.env.DATABASE_URL_DEV!
+        : process.env.DATABASE_URL_PROD!,
   },
 });
