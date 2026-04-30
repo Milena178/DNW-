@@ -7,11 +7,12 @@ export async function fetchCharacter(id: number): Promise<CharacterSelectType | 
   try {
     const apiUrl = import.meta.env.VITE_API_URL_V1 || 'http://localhost:3000/api/v1';
     const response = await fetch(`${apiUrl}/character/${id}`);
-    const data = response.json();
+    const data = await response.json();
 
     const parsedData = charactersSelectSchema.safeParse(data);
     if (!parsedData.success) {
-      throw new Error('Invalid Response');
+      console.log(parsedData.data);
+      throw new Error('Invalid Response: ' + parsedData.error);
     }
 
     return parsedData.data as CharacterSelectType;

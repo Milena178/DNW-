@@ -13,7 +13,7 @@ import {
   SexEnumType,
 } from './enums';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
+import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
 
 export const characters = pgTable('characters', {
@@ -57,9 +57,14 @@ type CharacterType = {
   ageStrength: number;
   race: RaceEnumType;
   occupation: OccupationEnumType;
-  createdAt: Date;
-  updatedAt?: Date;
+  createdAt: string;
+  updatedAt?: string;
 };
+
+const { createSelectSchema, createInsertSchema, createUpdateSchema } =
+  createSchemaFactory({
+    coerce: { date: true },
+  });
 
 export type CharacterSelectType = CharacterType;
 export const charactersSelectSchema = createSelectSchema(characters);
