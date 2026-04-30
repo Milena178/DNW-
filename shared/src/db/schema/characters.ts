@@ -31,7 +31,10 @@ export const relation = relations(characters, ({ many }) => ({
 }));
 
 export const charactersSelectSchema = createSelectSchema(characters);
-export const charactersInsertSchema = createInsertSchema(characters).omit({ createdAt: true, updatedAt: true });
+export const charactersInsertSchema = createInsertSchema(characters).omit({
+  createdAt: true,
+  updatedAt: true,
+});
 export const charactersUpdateSchema = createUpdateSchema(characters)
   .omit({ createdAt: true, updatedAt: true })
   .partial();
