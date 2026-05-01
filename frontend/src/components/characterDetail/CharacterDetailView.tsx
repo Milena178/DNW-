@@ -1,29 +1,17 @@
-import { Title, Container, Flex, Loader, Center, Alert } from '@mantine/core';
-import { CharacterInfoPanel } from './CharacterInfoPanel';
-import { CharacterAttributesTable } from './CharacterAttributesTable';
-
+import { Loader, Alert, Tabs } from '@mantine/core';
+import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacter } from '../../api/character';
+import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
+import { NpcTab } from './Tabs/NpcTab';
 
-// const CHARACTER_MOCK: CharacterSelectType = {
-//   id: 1,
-//   name: 'Generic Character',
-//   level: 1,
-//   player: 'Player Name',
-//   sex: 'male',
-//   age: 25,
-//   relativeAge: 25,
-//   height: 180,
-//   maritalStatus: 'Single',
-//   religion: 'none',
-//   languages: ['common'],
-//   birthDate: new Date(),
-//   ageStrength: 1,
-//   race: 'human',
-//   occupation: 'none',
-//   createdAt: new Date().toISOString(),
-//   updatedAt: new Date().toISOString(),
-// };
+const TabNames = {
+  OVERVIEW: 'overview',
+  NPC: 'npx',
+  CREATURES: 'creatures',
+  MATERIAL: 'material',
+  OCCUPATION: 'occupation',
+} as const;
 
 export function CharacterDetailView({ id }: { id: string | undefined }) {
   const characterId = id ? parseInt(id, 10) : null;
@@ -38,57 +26,84 @@ export function CharacterDetailView({ id }: { id: string | undefined }) {
     enabled: !!characterId,
   });
 
-  if (!characterId) {
-    return (
-      <Alert
-        title='Invalid ID'
-        color='red'
-      >
-        Character ID is missing or invalid.
-      </Alert>
-    );
-  }
-
   if (isLoading) {
     return (
-      <Center py='xl'>
+      <section className={styles['error-loading-wrapper']}>
         <Loader />
-      </Center>
+      </section>
     );
   }
 
   if (error || !character) {
     return (
-      <Alert
-        title='Error'
-        color='red'
-      >
-        {error instanceof Error ? error.message : 'Failed to load character'}
-      </Alert>
+      <section className={styles['error-loading-wrapper']}>
+        <Alert
+          title='Error'
+          color='red'
+        >
+          {error instanceof Error ? error.message : 'Failed to load character'}
+        </Alert>
+      </section>
     );
   }
 
   return (
-    <Container
-      size='xl'
-      py='lg'
-    >
-      <Title
-        order={1}
-        mb='xl'
+    <section className={styles['detail-view-wrapper']}>
+      <Tabs
+        defaultValue={TabNames.OVERVIEW}
+        className={styles['tabs-list']}
       >
-        {character.name}
-      </Title>
+        <Tabs.List>
+          <Tabs.Tab
+            className={styles['single-tab']}
+            value={TabNames.OVERVIEW}
+          >
+            Überblick
+          </Tabs.Tab>
 
-      <Flex
-        gap='lg'
-        justify='flex-start'
-        align='flex-start'
-        wrap='wrap'
-      >
-        <CharacterInfoPanel character={character} />
-        <CharacterAttributesTable character={character} />
-      </Flex>
-    </Container>
+          <Tabs.Tab
+            className={styles['single-tab']}
+            value={TabNames.NPC}
+          >
+            NPCs
+          </Tabs.Tab>
+
+          <Tabs.Tab
+            className={styles['single-tab']}
+            value={TabNames.CREATURES}
+          >
+            Kreaturen
+          </Tabs.Tab>
+
+          <Tabs.Tab
+            className={styles['single-tab']}
+            value={TabNames.MATERIAL}
+          >
+            Material
+          </Tabs.Tab>
+
+          <Tabs.Tab
+            className={styles['single-tab']}
+            value={TabNames.OCCUPATION}
+          >
+            Handwerk
+          </Tabs.Tab>
+        </Tabs.List>
+
+        <Tabs.Panel value={TabNames.OVERVIEW}>
+          <GeneralOverviewTab />
+        </Tabs.Panel>
+
+        <Tabs.Panel value={TabNames.NPC}>
+          <NpcTab />
+        </Tabs.Panel>
+
+        <Tabs.Panel value={TabNames.CREATURES}>EMPTY</Tabs.Panel>
+
+        <Tabs.Panel value={TabNames.MATERIAL}>EMPTY </Tabs.Panel>
+
+        <Tabs.Panel value={TabNames.OCCUPATION}>EMPTY</Tabs.Panel>
+      </Tabs>
+    </section>
   );
 }
