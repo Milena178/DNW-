@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AppShell, MantineProvider, Title } from '@mantine/core';
+import { AppShell, MantineProvider } from '@mantine/core';
 import './App.css';
 import '@mantine/core/styles.css';
 
@@ -17,8 +17,6 @@ function App() {
         <QueryClientProvider client={queryClient}>
           <AppShell>
             <AppShell.Main>
-              <Title order={1}>Lorem Ipsum</Title>
-
               <Outlet />
             </AppShell.Main>
           </AppShell>

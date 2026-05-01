@@ -3,6 +3,7 @@ import App from './App';
 import { StartPage } from './pages/StartPage';
 import { CharacterPage } from './pages/CharacterPage';
 import { SingleCharacterPage } from './pages/SingleCharacterPage';
+import { CampaignLayout } from './layouts/CampaignLayout';
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,11 @@ const router = createBrowserRouter([
         path: 'character',
         Component: CharacterPage,
         children: [{ path: ':id', Component: SingleCharacterPage }],
+      },
+      // ── Kampagnen-Routen ───────────────────────────────────────────
+      {
+        path: 'campaign/:id',
+        Component: CampaignLayout,
       },
     ],
   },
