@@ -1,12 +1,41 @@
+import { useParams, useNavigate, useLocation } from 'react-router';
 import { Tabs } from '@mantine/core';
 
 export function CampaignNavigation() {
+  //Add Tabs here
+  const CAMPAIGN_TABS = [
+    { value: 'overview', label: 'Überblick' },
+    { value: 'character', label: 'Mein Charakter' },
+  ];
+
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const lastSegment = pathname.split('/').pop() ?? '';
+  const validValues = CAMPAIGN_TABS.map(t => t.value);
+  const activeTab = validValues.includes(lastSegment) ? lastSegment : 'overview';
+
+  const handleTabChange = (value: string | null) => {
+    if (!value || !id) return;
+    navigate(`/campaign/${id}/${value}`);
+  };
+
   return (
-    <Tabs defaultValue='first'>
+    <Tabs
+      value={activeTab}
+      onChange={handleTabChange}
+      variant='default'
+    >
       <Tabs.List>
-        <Tabs.Tab value='first'>First tab</Tabs.Tab>
-        <Tabs.Tab value='second'>Second tab</Tabs.Tab>
-        <Tabs.Tab value='third'>Third tab</Tabs.Tab>
+        {CAMPAIGN_TABS.map(tab => (
+          <Tabs.Tab
+            key={tab.value}
+            value={tab.value}
+          >
+            {tab.label}
+          </Tabs.Tab>
+        ))}
       </Tabs.List>
     </Tabs>
   );
