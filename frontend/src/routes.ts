@@ -6,6 +6,10 @@ import { SingleCharacterPage } from './pages/SingleCharacterPage';
 import { CampaignLayout } from './layouts/CampaignLayout';
 import { CampaignOverviewPage } from './pages/campaign/CampaignOverviewPage';
 import { CampaignCharacterPage } from './pages/campaign/CampaignCharacterPage';
+import { CampaignNpcsPage } from './pages/campaign/CampaignNpcsPage';
+import { CampaignCraftingPage } from './pages/campaign/CampaignCraftingPage';
+import { CampaignCreaturesPage } from './pages/campaign/CampaignCreaturesPage';
+import { CampaignMaterialPage } from './pages/campaign/CampaignMaterialPage';
 
 const router = createBrowserRouter([
   {
@@ -28,6 +32,10 @@ const router = createBrowserRouter([
           },
           { path: 'overview', Component: CampaignOverviewPage },
           { path: 'character', Component: CampaignCharacterPage },
+          { path: 'npcs', Component: CampaignNpcsPage },
+          { path: 'creatures', Component: CampaignCreaturesPage },
+          { path: 'material', Component: CampaignMaterialPage },
+          { path: 'crafting', Component: CampaignCraftingPage },
         ],
       },
     ],

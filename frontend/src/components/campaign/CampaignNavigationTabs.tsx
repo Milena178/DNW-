@@ -1,11 +1,15 @@
 import { useParams, useNavigate, useLocation } from 'react-router';
-import { Tabs } from '@mantine/core';
+import { Tabs, Scroller } from '@mantine/core';
 
 export function CampaignNavigation() {
   //Add Tabs here
   const CAMPAIGN_TABS = [
     { value: 'overview', label: 'Überblick' },
     { value: 'character', label: 'Mein Charakter' },
+    { value: 'npcs', label: 'NPCs' },
+    { value: 'creatures', label: 'Kreaturen' },
+    { value: 'material', label: 'Materialien' },
+    { value: 'crafting', label: 'Handwerke' },
   ];
 
   const { id } = useParams();
@@ -22,21 +26,41 @@ export function CampaignNavigation() {
   };
 
   return (
-    <Tabs
-      value={activeTab}
-      onChange={handleTabChange}
-      variant='default'
+    <Scroller
+      styles={{
+        root: {
+          width: '100%',
+        },
+        content: {
+          width: '100%',
+        },
+      }}
     >
-      <Tabs.List>
-        {CAMPAIGN_TABS.map(tab => (
-          <Tabs.Tab
-            key={tab.value}
-            value={tab.value}
-          >
-            {tab.label}
-          </Tabs.Tab>
-        ))}
-      </Tabs.List>
-    </Tabs>
+      <Tabs
+        value={activeTab}
+        onChange={handleTabChange}
+        variant='default'
+        styles={{
+          root: {
+            width: '100%',
+          },
+          list: {
+            flexWrap: 'nowrap',
+            minWidth: '100%',
+          },
+        }}
+      >
+        <Tabs.List grow>
+          {CAMPAIGN_TABS.map(tab => (
+            <Tabs.Tab
+              key={tab.value}
+              value={tab.value}
+            >
+              {tab.label}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+      </Tabs>
+    </Scroller>
   );
 }
