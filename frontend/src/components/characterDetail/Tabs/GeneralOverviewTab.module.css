@@ -63,5 +63,15 @@
     .right-panel {
         height: 100%;
         width: 66%;
+
+        .stats-tabs {
+            height: 100%;
+
+            .character-abilties-panel {
+                height: 90%;
+                overflow-y: scroll;
+                margin-top: 1.5rem;
+            }
+        }
     }
 }

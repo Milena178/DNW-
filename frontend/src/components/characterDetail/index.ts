@@ -1,3 +1,3 @@
 export { CharacterDetailView } from './CharacterDetailView';
 export { CharacterInfoPanel } from './CharacterInfoPanel';
-export { CharacterAttributesTable } from './CharacterAttributesTable';
+export { CharacterAbilitiesTable as CharacterAttributesTable } from './CharacterAttributesTable';

@@ -1,9 +1,18 @@
-import { Text, Card, Container, Divider, Image, Tooltip, Progress } from '@mantine/core';
+import {
+  Text,
+  Card,
+  Container,
+  Divider,
+  Image,
+  Tooltip,
+  Progress,
+  Tabs,
+} from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
-import { CharacterAttributesTable } from '../CharacterAttributesTable';
+import { CharacterAbilitiesTable } from '../CharacterAttributesTable';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -122,7 +131,24 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
       />
 
       <div className={styles['right-panel']}>
-        <CharacterAttributesTable character={character} />
+        <Tabs className={styles['stats-tabs']}>
+          <Tabs.List defaultValue='abilities'>
+            <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
+            <Tabs.Tab value='talents'>Talente</Tabs.Tab>
+            <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
+            <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
+          </Tabs.List>
+
+          <Tabs.Panel
+            className={styles['character-abilties-panel']}
+            value='abilities'
+          >
+            <CharacterAbilitiesTable />
+          </Tabs.Panel>
+          <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='inventory'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='general'>EMPTY</Tabs.Panel>
+        </Tabs>
       </div>
     </section>
   );
