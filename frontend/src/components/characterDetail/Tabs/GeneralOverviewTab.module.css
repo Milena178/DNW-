@@ -1,0 +1,67 @@
+.overview-wrapper {
+    display: flex;
+    height: 100%;
+
+    .left-panel {
+        height: 100%;
+        width: 33%;
+
+        .image-wrapper {
+            position: relative;
+            max-height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+
+            img {
+                height: 450px;
+                width: auto;
+                aspect-ratio: 9 / 16; 
+            }
+
+            .floating-stats {
+                position: absolute;
+                bottom: -1.5rem;
+                left: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                width: 100%;
+
+                .floating-card {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.25rem;
+                    width: 5rem;
+                    height: 5rem;
+                    border: 1px solid black;
+                    padding: 0;
+                    cursor: pointer;
+
+                    > svg {
+                        width: 2rem;
+                        height: 2rem;
+                    }
+                }
+            } 
+        }
+
+        .basic-stats-card {
+            display: grid;
+            grid-template-columns: 3fr 7fr;
+            grid-template-rows: repeat(4, auto);
+            border: 1px solid black;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+
+    .right-panel {
+        height: 100%;
+        width: 66%;
+    }
+}

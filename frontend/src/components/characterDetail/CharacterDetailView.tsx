@@ -7,10 +7,15 @@ import { NpcTab } from './Tabs/NpcTab';
 
 const TabNames = {
   OVERVIEW: 'overview',
-  NPC: 'npx',
+  OVERVIEW_LABEL: 'Überblick',
+  NPC: 'npc',
+  NPC_LABEL: 'NPCs',
   CREATURES: 'creatures',
+  CREATURES_LABEL: 'Kreaturen',
   MATERIAL: 'material',
+  MATERIAL_LABEL: 'Material',
   OCCUPATION: 'occupation',
+  OCCUPATION_LABEL: 'Handwerk',
 } as const;
 
 export function CharacterDetailView({ id }: { id: string | undefined }) {
@@ -51,58 +56,79 @@ export function CharacterDetailView({ id }: { id: string | undefined }) {
     <section className={styles['detail-view-wrapper']}>
       <Tabs
         defaultValue={TabNames.OVERVIEW}
-        className={styles['tabs-list']}
+        className={styles['tab-wrapper']}
       >
-        <Tabs.List>
+        <Tabs.List className={styles['tab-list']}>
           <Tabs.Tab
             className={styles['single-tab']}
             value={TabNames.OVERVIEW}
           >
-            Überblick
+            {TabNames.OVERVIEW_LABEL}
           </Tabs.Tab>
 
           <Tabs.Tab
             className={styles['single-tab']}
             value={TabNames.NPC}
           >
-            NPCs
+            {TabNames.NPC_LABEL}
           </Tabs.Tab>
 
           <Tabs.Tab
             className={styles['single-tab']}
             value={TabNames.CREATURES}
           >
-            Kreaturen
+            {TabNames.CREATURES_LABEL}
           </Tabs.Tab>
 
           <Tabs.Tab
             className={styles['single-tab']}
             value={TabNames.MATERIAL}
           >
-            Material
+            {TabNames.MATERIAL_LABEL}
           </Tabs.Tab>
 
           <Tabs.Tab
             className={styles['single-tab']}
             value={TabNames.OCCUPATION}
           >
-            Handwerk
+            {TabNames.OCCUPATION_LABEL}
           </Tabs.Tab>
         </Tabs.List>
 
-        <Tabs.Panel value={TabNames.OVERVIEW}>
-          <GeneralOverviewTab />
+        <Tabs.Panel
+          className={styles['tab-panel']}
+          value={TabNames.OVERVIEW}
+        >
+          <GeneralOverviewTab character={character} />
         </Tabs.Panel>
 
-        <Tabs.Panel value={TabNames.NPC}>
+        <Tabs.Panel
+          className={styles['tab-panel']}
+          value={TabNames.NPC}
+        >
           <NpcTab />
         </Tabs.Panel>
 
-        <Tabs.Panel value={TabNames.CREATURES}>EMPTY</Tabs.Panel>
+        <Tabs.Panel
+          className={styles['tab-panel']}
+          value={TabNames.CREATURES}
+        >
+          EMPTY
+        </Tabs.Panel>
 
-        <Tabs.Panel value={TabNames.MATERIAL}>EMPTY </Tabs.Panel>
+        <Tabs.Panel
+          className={styles['tab-panel']}
+          value={TabNames.MATERIAL}
+        >
+          EMPTY{' '}
+        </Tabs.Panel>
 
-        <Tabs.Panel value={TabNames.OCCUPATION}>EMPTY</Tabs.Panel>
+        <Tabs.Panel
+          className={styles['tab-panel']}
+          value={TabNames.OCCUPATION}
+        >
+          EMPTY
+        </Tabs.Panel>
       </Tabs>
     </section>
   );

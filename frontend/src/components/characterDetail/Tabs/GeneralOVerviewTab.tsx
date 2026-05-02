@@ -1,3 +1,129 @@
-export const GeneralOverviewTab = () => {
-  return <div>GENERAL OVERVIEW</div>;
+import { Text, Card, Container, Divider, Image, Tooltip, Progress } from '@mantine/core';
+import styles from './GeneralOverviewTab.module.css';
+import hero from '../../../assets/hero-fallback.jpg';
+import type { CharacterSelectType } from '@shared/db/schema/characters';
+import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
+import { CharacterAttributesTable } from '../CharacterAttributesTable';
+
+type GeneralOverviewTabProps = {
+  character: CharacterSelectType;
+};
+
+export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
+  return (
+    <section className={styles['overview-wrapper']}>
+      <div className={styles['left-panel']}>
+        <Container
+          className={styles['image-wrapper']}
+          p='md'
+        >
+          <Image
+            src={hero}
+            alt={character.name}
+            fit='contain'
+          />
+
+          <div className={styles['floating-stats']}>
+            <Tooltip label='CharakterLevel 6'>
+              <Card
+                className={styles['floating-card']}
+                shadow='xl'
+              >
+                <StarIcon />
+                <Text
+                  size='xl'
+                  fw='bold'
+                >
+                  6
+                </Text>
+              </Card>
+            </Tooltip>
+
+            <Tooltip label='Sozialer Status Geachteter (505)'>
+              <Card
+                className={styles['floating-card']}
+                shadow='xl'
+              >
+                <UsersThreeIcon />
+                <Text
+                  size='xl'
+                  fw='bold'
+                >
+                  505
+                </Text>
+              </Card>
+            </Tooltip>
+
+            <Tooltip label='Abenteurerrang A'>
+              <Card
+                className={styles['floating-card']}
+                shadow='xl'
+              >
+                <ShieldChevronIcon />
+                <Text
+                  size='xl'
+                  fw='bold'
+                >
+                  A
+                </Text>
+              </Card>
+            </Tooltip>
+          </div>
+        </Container>
+
+        <Card className={styles['basic-stats-card']}>
+          <Tooltip label='2310 / 2591'>
+            <Text
+              fw='bold'
+              ta='left'
+            >
+              Leben
+            </Text>
+          </Tooltip>
+          <Progress value={(2310 / 2591) * 100} />
+
+          <Tooltip label='142 / 201'>
+            <Text
+              fw='bold'
+              ta='left'
+            >
+              Mana
+            </Text>
+          </Tooltip>
+          <Progress value={(142 / 201) * 100} />
+
+          <Tooltip label='120 / 153'>
+            <Text
+              fw='bold'
+              ta='left'
+            >
+              Fokus
+            </Text>
+          </Tooltip>
+          <Progress value={(120 / 153) * 100} />
+
+          <Tooltip label='12 / 86'>
+            <Text
+              fw='bold'
+              ta='left'
+            >
+              Zorn
+            </Text>
+          </Tooltip>
+          <Progress value={(12 / 86) * 100} />
+        </Card>
+      </div>
+
+      <Divider
+        mx='xl'
+        size='sm'
+        h='100%'
+        orientation='vertical'
+      />
+
+      <div className={styles['right-panel']}>
+        <CharacterAttributesTable character={character} />
+      </div>
+    </section>
+  );
 };

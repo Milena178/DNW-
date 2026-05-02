@@ -1,6 +1,5 @@
-import { Card, Stack, Text, Badge, Group, Image, AspectRatio } from '@mantine/core';
+import { Card, Stack, Text, Badge, Group } from '@mantine/core';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
-import hero from '../../assets/hero-fallback.jpg';
 
 interface CharacterInfoPanelProps {
   character: CharacterSelectType;
@@ -15,20 +14,7 @@ export function CharacterInfoPanel({ character }: CharacterInfoPanelProps) {
       w={{ base: '100%', sm: 300 }}
       flex='0 0 auto'
     >
-      <Card.Section>
-        <AspectRatio
-          ratio={3 / 4}
-          mah={300}
-          p='sm'
-        >
-          <Image
-            src={hero}
-            alt={character.name}
-            fit='contain'
-            bdrs='md'
-          />
-        </AspectRatio>
-      </Card.Section>
+      <Card.Section></Card.Section>
 
       <Stack
         gap='md'

@@ -9,16 +9,25 @@
     display: flex;
     justify-content: center;
     margin-top: 3rem;
+    /* height = 100% - margin-top - header */
+    height: calc(100lvh - 3rem - 5rem);
 
-    .tabs-list {
+    .tab-wrapper {
+        height: 90%;
         width: 90%;
 
-        .single-tab {
-            width: calc(100% / 5)
+        .tab-list {
+            margin: 0 7.5rem 1.5rem 7.5rem;
+
+            .single-tab {
+                width: calc(100% / 5)
+            }
+        }
+
+        .tab-panel {
+            height: 100%; 
         }
     }
-
-
 }
 
 
