@@ -4,35 +4,3 @@
   align-items: center;
   min-height: 50vh;
 }
-
-.detail-view-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 3rem;
-  /* height = 100% - margin-top - header */
-  height: calc(100lvh - 3rem - 5rem);
-
-  .tab-wrapper {
-    height: 100%;
-    width: 90%;
-    display: flex;
-    flex-direction: column;
-
-    .tab-list {
-      margin: 0 7.5rem 1.5rem 7.5rem;
-      flex-shrink: 0;
-
-      .single-tab {
-        width: calc(100% / 5);
-      }
-    }
-
-    .tab-panel {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-  }
-}

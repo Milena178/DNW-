@@ -1,6 +1,7 @@
 .overview-wrapper {
   display: flex;
-  height: 100%;
+  padding: 2rem 3.5rem;
+  height: calc(100vh - 5rem); /* 100% minus header height */
 
   .left-panel {
     height: 100%;
@@ -67,6 +68,15 @@
     .stats-tabs {
       height: 100%;
 
+      .stats-tabs-list {
+        width: 100%;
+
+        > button {
+          width: calc(100% / 4)
+        }
+
+      }
+      
       .character-abilties-panel {
         height: 90%;
         overflow-y: scroll;

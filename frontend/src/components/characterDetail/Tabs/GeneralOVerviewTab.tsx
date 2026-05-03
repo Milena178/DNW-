@@ -131,8 +131,11 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
       />
 
       <div className={styles['right-panel']}>
-        <Tabs className={styles['stats-tabs']}>
-          <Tabs.List defaultValue='abilities'>
+        <Tabs
+          defaultValue='abilities'
+          className={styles['stats-tabs']}
+        >
+          <Tabs.List className={styles['stats-tabs-list']}>
             <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
             <Tabs.Tab value='talents'>Talente</Tabs.Tab>
             <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
