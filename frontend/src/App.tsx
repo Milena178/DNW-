@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AppShell, MantineProvider, Title } from '@mantine/core';
+import { AppShell, MantineProvider } from '@mantine/core';
 import './App.css';
 import '@mantine/core/styles.css';
 
@@ -21,7 +21,6 @@ function App() {
               <Header />
             </AppShell.Header>
             <AppShell.Main>
-
               <Outlet />
             </AppShell.Main>
           </AppShell>

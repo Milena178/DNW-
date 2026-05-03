@@ -4,14 +4,14 @@
   align-items: center;
   height: 100%;
   padding: 2rem 2rem;
-  background-color: #0e40b3; 
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  background-color: #0e40b3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
   font-weight: 700;
-  font-size: 20px; 
-  color: #f0f4ff; 
+  font-size: 20px;
+  color: #f0f4ff;
 }
 
 .userSection {
@@ -29,13 +29,13 @@
 .userName {
   font-weight: 600;
   font-size: 20px;
-  line-height: 1; 
+  line-height: 1;
   color: #f0f4ff;
 }
 
 .logout {
-  font-size: 17px; 
-  color: #f0f4ff; 
+  font-size: 17px;
+  color: #f0f4ff;
   cursor: pointer;
 }
 

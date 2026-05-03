@@ -35,11 +35,11 @@
 
 .highlight {
   font-weight: 700;
-  color: #1a60f5; 
+  color: #1a60f5;
 }
 
 .button {
-  background-color: #1a60f5; 
+  background-color: #1a60f5;
   color: #f0f4ff;
   border: none;
   padding: 0.75rem 1.5rem;
@@ -60,7 +60,7 @@
 
 @media (max-width: 768px) {
   .group {
-    flex-direction: column;  
+    flex-direction: column;
     justify-content: center;
     height: auto;
     padding: 1rem 0;
@@ -71,7 +71,7 @@
     order: -1;
   }
 
-  .title{
+  .title {
     font-size: 30px;
   }
 
@@ -79,5 +79,4 @@
     width: 100%;
     order: 1;
   }
-
 }
