@@ -197,8 +197,14 @@ const seedCharactersToCampaigns = async (
     { characterId: charactersData[0].id, campaignId: campaignsData[0].id },
     { characterId: charactersData[1].id, campaignId: campaignsData[0].id },
     { characterId: charactersData[2].id, campaignId: campaignsData[0].id },
-    { characterId: charactersData[0].id, campaignId: campaignsData[1].id },
-    { characterId: charactersData[1].id, campaignId: campaignsData[2].id },
+    { characterId: charactersData[3].id, campaignId: campaignsData[1].id },
+    { characterId: charactersData[4].id, campaignId: campaignsData[1].id },
+    { characterId: charactersData[5].id, campaignId: campaignsData[1].id },
+    { characterId: charactersData[5].id, campaignId: campaignsData[2].id },
+    { characterId: charactersData[6].id, campaignId: campaignsData[2].id },
+    { characterId: charactersData[7].id, campaignId: campaignsData[3].id },
+    { characterId: charactersData[8].id, campaignId: campaignsData[3].id },
+    { characterId: charactersData[8].id, campaignId: campaignsData[4].id },
   ];
 
   const insertedRelationships = await db
