@@ -140,7 +140,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
           </Tabs.List>
 
           <Tabs.Panel
-            className={styles['character-abilties-panel']}
+            className={styles['character-abilities-panel']}
             value='abilities'
           >
             <CharacterAbilitiesTable />
