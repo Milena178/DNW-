@@ -204,7 +204,7 @@ export function CharacterAbilitiesTable() {
   return (
     <Card className={styles['table-card-wrapper']}>
       <TextInput
-        placeholder='Search abilities...'
+        placeholder='nach Fähigkeiten suchen...'
         value={searchQuery}
         onChange={e => setSearchQuery(e.currentTarget.value)}
       />
