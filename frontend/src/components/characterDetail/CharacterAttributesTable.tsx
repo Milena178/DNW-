@@ -89,7 +89,7 @@ const ABILITIES_MOCK: AbilitiesType = [
     ],
   },
   {
-    name: 'Balistische Fähigkeiten',
+    name: 'Ballistische Fähigkeiten',
     stats: { start: 58, increase: 40, temporary: 3 },
     subAbilities: [
       { name: 'Fernkampf (Kompositbogen)', stats: { start: 121, increase: 50 } },
