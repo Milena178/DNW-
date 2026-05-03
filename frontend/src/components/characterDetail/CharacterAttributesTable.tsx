@@ -89,7 +89,7 @@ const ABILITIES_MOCK: AbilitiesType = [
     ],
   },
   {
-    name: 'Balistische Fähigkeiten',
+    name: 'Ballistische Fähigkeiten',
     stats: { start: 58, increase: 40, temporary: 3 },
     subAbilities: [
       { name: 'Fernkampf (Kompositbogen)', stats: { start: 121, increase: 50 } },
@@ -204,7 +204,7 @@ export function CharacterAbilitiesTable() {
   return (
     <Card className={styles['table-card-wrapper']}>
       <TextInput
-        placeholder='Search abilities...'
+        placeholder='nach Fähigkeiten suchen...'
         value={searchQuery}
         onChange={e => setSearchQuery(e.currentTarget.value)}
       />

@@ -74,10 +74,9 @@
         > button {
           width: calc(100% / 4)
         }
-
       }
       
-      .character-abilties-panel {
+      .character-abilities-panel {
         height: 90%;
         overflow-y: scroll;
         margin-top: 1.5rem;
