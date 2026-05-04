@@ -15,6 +15,7 @@ import {
 import { relations } from 'drizzle-orm';
 import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
+import { characterAbilities } from './characterAbilities';
 
 export const characters = pgTable('characters', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -39,6 +40,7 @@ export const characters = pgTable('characters', {
 
 export const relation = relations(characters, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
+  characterAbilities: many(characterAbilities),
 }));
 
 type CharacterType = {
