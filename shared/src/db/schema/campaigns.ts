@@ -3,6 +3,7 @@ import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
+import { z } from 'zod';
 
 export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -24,3 +25,5 @@ export const campaignInsertSchema = createInsertSchema(campaigns).omit({
 export const campaignUpdateSchema = createUpdateSchema(campaigns)
   .omit({ createdAt: true, updatedAt: true })
   .partial();
+
+export type CampaignSelectType = z.infer<typeof campaignSelectSchema>;
