@@ -12,4 +12,4 @@ eslint.config.js
 .eslintrc.json
 backend/src/db/migrations
 .vscode
-README.md
+*.md
