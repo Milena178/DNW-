@@ -38,10 +38,13 @@ export const insertCharacter = async (character: typeof characters.$inferInsert)
   return result[0];
 };
 
-export const updateCharacterById = async (id: number) => {
+export const updateCharacterById = async (
+  id: number,
+  character: Partial<typeof characters.$inferInsert>
+) => {
   const result = await db
     .update(characters)
-    .set(characters)
+    .set(character)
     .where(eq(characters.id, id))
     .returning();
 

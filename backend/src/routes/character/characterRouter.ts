@@ -12,7 +12,7 @@ import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
-import { charactersSelectSchema } from '@shared/db/schema/characters';
+import { charactersSelectSchema, charactersUpdateSchema, charactersInsertSchema } from '@shared/db/schema/characters';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -114,12 +114,109 @@ characterRouter.get('/player/:player', getAllCharactersByPlayer);
 
 // create character
 
+characterRegistry.registerPath({
+  method: 'post',
+  path: '/',
+  tags: ['Character'],
+  request: {
+    body: {
+      content: {
+        'application/json': { schema: charactersInsertSchema },
+      },
+    },
+  },
+  responses: createApiResponses([
+    {
+      schema: charactersSelectSchema,
+      description: 'Character created',
+      statusCode: StatusCodes.CREATED,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Bad Request',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
 characterRouter.post('/', createCharacter);
 
 // update charater
+characterRegistry.registerPath({
+  method: 'patch',
+  path: '/{id}',
+  tags: ['Character'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+    body: {
+      content: {
+        'application/json': { schema: charactersUpdateSchema },
+      },
+    },
+  },
+  responses: createApiResponses([
+    {
+      schema: charactersSelectSchema,
+      description: 'Character updated',
+      statusCode: StatusCodes.OK,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Character not found',
+      statusCode: StatusCodes.NOT_FOUND,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Method not allowed',
+      statusCode: StatusCodes.METHOD_NOT_ALLOWED,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
 
 characterRouter.put('/:id', updateCharacter);
 
 // delete character
 
+characterRegistry.registerPath({
+  method: 'delete',
+  path: '/{id}',
+  tags: ['Character'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+      player: z.string(),
+    }),
+  },
+  responses: createApiResponses([
+    {
+      schema: z.object({}),
+      description: 'Character deleted',
+      statusCode: StatusCodes.NO_CONTENT,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Character not found',
+      statusCode: StatusCodes.NOT_FOUND,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
 characterRouter.delete('/:id', deleteCharacter);
+

@@ -8,7 +8,8 @@ import {
   insertCharacter,
   updateCharacterById,
 } from '../../db/queries/characterQueries';
-import { charactersInsertSchema } from '@shared/db/schema/characters';
+import { charactersInsertSchema, charactersUpdateSchema } from '@shared/db/schema/characters';
+import { ZodError } from 'zod';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -66,6 +67,12 @@ export const createCharacter = async (req: Request, res: Response) => {
     const result = await insertCharacter(character);
     res.status(201).send(result);
   }catch (err) {
+     if (err instanceof ZodError) {
+       res
+         .status(400)
+         .json({ error: 'Invalid input', details: (err as ZodError).message});
+       return;
+     }
     req.log.error('Error creating character: ' + (err as Error).message);
     res.status(500).json({ error: 'Internal Server Error' });
   }
@@ -80,7 +87,8 @@ export const updateCharacter = async (req: Request, res: Response) => {
         res.sendStatus(405);
         return;
       }
-    const result = await updateCharacterById(Number(id));
+    const body = charactersUpdateSchema.parse(req.body);
+    const result = await updateCharacterById(Number(id), body);
     res.send(result);
   }catch (err) {
     req.log.error('Error updating character: ' + (err as Error).message);
