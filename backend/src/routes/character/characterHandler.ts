@@ -7,8 +7,14 @@ import {
 } from '../../db/queries/characterQueries';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
-  const data = await selectAllCharacters();
-  res.json(data);
+  try {
+    const data = await selectAllCharacters();
+    res.json(data);
+  }catch(err) {
+    _req.log.error('Error fetching all characters: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error', msg: (err as Error).message });
+  }
+  
 };
 
 export const getCharacterById = async (req: Request, res: Response) => {
@@ -40,8 +46,12 @@ export const getAllCharactersInCampaign = async (req: Request, res: Response) =>
 };
 
 export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
-  const player = req.params.player;
-
-  const result = await selectAllCharactersByPlayer(String(player));
-  res.json(result);
+  try {
+    const player = req.params.player;
+    const result = await selectAllCharactersByPlayer(String(player));
+    res.json(result);
+  } catch (err) {
+    req.log.error('Error fetching characters by player: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
 };
