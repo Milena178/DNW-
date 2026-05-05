@@ -41,7 +41,9 @@
 
 /* Tablet */
 @media (max-width: 768px) {
-  .logo, .userName, .logout {
+  .logo,
+  .userName,
+  .logout {
     font-size: 1rem;
   }
 
