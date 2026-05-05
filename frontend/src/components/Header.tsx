@@ -1,23 +1,37 @@
-import { Avatar } from '@mantine/core';
+import { Avatar, Text, Menu, UnstyledButton, Group } from '@mantine/core';
 import profilepicture from '../assets/Profile.jpg';
 import classes from './Header.module.css';
 
 export const Header = () => {
+
   return (
     <div className={classes.header}>
-      <span className={classes.logo}>LOGO</span>
+
+      <Text className={classes.logo}>LOGO</Text>
 
       <div className={classes.userSection}>
-        <div className={classes.userInfo}>
-          <span className={classes.userName}>Sabine Weber</span>
-          <span className={classes.logout}>Abmelden</span>
-        </div>
-        <Avatar
-          src={profilepicture}
-          radius='full'
-          size='lg'
-        />
+        <Menu
+          position="bottom-end" withinPortal
+        >
+          <Menu.Target>
+            <UnstyledButton>
+              <Group gap="sm">
+                <Text className={classes.userName}>Sabine Weber</Text>
+                <Avatar src={profilepicture} radius="full" size="lg" />
+              </Group>
+            </UnstyledButton>
+          </Menu.Target>
+
+          <Menu.Dropdown>
+            <Menu.Item>Mein Profil</Menu.Item>
+            <Menu.Item>Meine Charaktere</Menu.Item>
+            <Menu.Item>Einstellungen</Menu.Item>
+            <Menu.Divider />
+            <Menu.Item color="red">Abmelden</Menu.Item>
+          </Menu.Dropdown>
+        </Menu>
       </div>
+
     </div>
   );
 };
