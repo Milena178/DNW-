@@ -1,29 +1,82 @@
-import { useParams, useNavigate, useLocation } from 'react-router';
-import { Tabs, Scroller } from '@mantine/core';
+import { useParams, useNavigate } from 'react-router';
+import { Tabs, Scroller, Text } from '@mantine/core';
+import { useEffect, useState } from 'react';
+import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
+import { useQuery } from '@tanstack/react-query';
+import { fetchCamapignById } from '../../api/campaigns';
+
+type TabsType =
+  | 'overview'
+  | 'character'
+  | 'npcs'
+  | 'creatures'
+  | 'material'
+  | 'occupation';
+
+const isTabsType = (value: unknown): value is TabsType => {
+  return (
+    typeof value === 'string' &&
+    (value === 'overview' ||
+      value === 'character' ||
+      value === 'npcs' ||
+      value === 'creatures' ||
+      value === 'material' ||
+      value === 'occupation')
+  );
+};
+
+const CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
+  { value: 'overview', label: 'Überblick' },
+  { value: 'character', label: 'Mein Charakter' },
+  { value: 'npcs', label: 'NPCs' },
+  { value: 'creatures', label: 'Kreaturen' },
+  { value: 'material', label: 'Materialien' },
+  { value: 'occupation', label: 'Handwerke' },
+];
 
 export function CampaignNavigation() {
-  //Add Tabs here
-  const CAMPAIGN_TABS = [
-    { value: 'overview', label: 'Überblick' },
-    { value: 'character', label: 'Mein Charakter' },
-    { value: 'npcs', label: 'NPCs' },
-    { value: 'creatures', label: 'Kreaturen' },
-    { value: 'material', label: 'Materialien' },
-    { value: 'crafting', label: 'Handwerke' },
-  ];
-
-  const { id } = useParams();
+  const { id, tab } = useParams();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const [activeTab, setActiveTab] = useState<TabsType>(
+    (tab as TabsType | undefined) ?? 'overview'
+  );
 
-  const lastSegment = pathname.split('/').pop() ?? '';
-  const validValues = CAMPAIGN_TABS.map(t => t.value);
-  const activeTab = validValues.includes(lastSegment) ? lastSegment : 'overview';
+  const { data, isLoading } = useQuery({
+    queryKey: ['campaing-detail', id],
+    queryFn: () => fetchCamapignById(id),
+  });
 
-  const handleTabChange = (value: string | null) => {
-    if (!value || !id) return;
-    navigate(`/campaign/${id}/${value}`);
+  useEffect(() => {
+    if (tab && isTabsType(tab)) {
+      setActiveTab(tab);
+    }
+  }, [tab]);
+
+  const handleTabChange = (value: TabsType) => {
+    setActiveTab(value);
+    navigate(`/campaign/${id}/${value}`, { replace: true });
   };
+
+  const getPanel = (value: TabsType) => {
+    switch (value) {
+      case 'overview':
+        return (
+          <Text
+            my='xl'
+            fw='bolder'
+            size='2rem'
+          >
+            {data?.title}
+          </Text>
+        );
+      case 'character':
+        return <CharacterDetailView id='26' />; // here we need to fetch the character for loggedIn user
+      default:
+        return <div>EMPTY</div>;
+    }
+  };
+
+  if (!isLoading && !data) return <div>ERROR</div>;
 
   return (
     <Scroller
@@ -38,7 +91,9 @@ export function CampaignNavigation() {
     >
       <Tabs
         value={activeTab}
-        onChange={handleTabChange}
+        onChange={value => {
+          if (isTabsType(value)) handleTabChange(value);
+        }}
         variant='default'
         styles={{
           root: {
@@ -53,13 +108,22 @@ export function CampaignNavigation() {
         <Tabs.List grow>
           {CAMPAIGN_TABS.map(tab => (
             <Tabs.Tab
-              key={tab.value}
+              key={`tab-${tab.value}`}
               value={tab.value}
             >
               {tab.label}
             </Tabs.Tab>
           ))}
         </Tabs.List>
+
+        {CAMPAIGN_TABS.map(tab => (
+          <Tabs.Panel
+            key={`panel-${tab.value}`}
+            value={tab.value}
+          >
+            {getPanel(tab.value)}
+          </Tabs.Panel>
+        ))}
       </Tabs>
     </Scroller>
   );

@@ -3,8 +3,8 @@ import App from './App';
 import { StartPage } from './pages/StartPage';
 import { CharacterPage } from './pages/CharacterPage';
 import { SingleCharacterPage } from './pages/SingleCharacterPage';
-import { CampaignLayout } from './layouts/CampaignLayout';
 import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
+import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 
 const router = createBrowserRouter([
   {
@@ -22,7 +22,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'campaign/:id/:tab?',
-        Component: CampaignLayout,
+        Component: CampaignDetailPage,
       },
     ],
   },

@@ -26,13 +26,14 @@ export const CampaignsOverviewPage = () => {
     >
       {data.map(campaign => (
         <Card
+          key={`campaign-card-${campaign.id}`}
           style={{ width: 'calc(50% - 2rem)', cursor: 'pointer' }}
           shadow='sm'
           padding='sm'
           withBorder
           orientation='horizontal'
           component='button'
-          onClick={() => navigate(`campaign/${campaign.id}`)}
+          onClick={() => navigate(`/campaign/${campaign.id}`)}
         >
           <Card.Section>
             <img
