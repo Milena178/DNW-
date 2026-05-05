@@ -1,6 +1,6 @@
 import { characters } from '@shared/db/schema/characters';
 import { db } from '..';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
 import { campaigns } from '@shared/db/schema/campaigns';
 
@@ -33,9 +33,16 @@ export const selectAllCharactersByPlayer = async (player: string) => {
   return result;
 };
 
+export const insertCharacter = async (character: typeof characters.$inferInsert) => {
+  const result = await db.insert(characters).values(character).returning();
+  return result[0];
+};
 
-export const deleteCharacterById = async (id: number) => {
-  const deleted = await db.delete(characters).where(eq(characters.id, id)).returning();
-  
+export const deleteCharacterById = async (id: number, player: string) => {
+  const deleted = await db
+    .delete(characters)
+    .where(and(eq(characters.id, id), eq(characters.player, player)))
+    .returning();
+
   return deleted;
 };

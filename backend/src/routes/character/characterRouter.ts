@@ -4,12 +4,14 @@ import {
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
   getCharacterById,
+  createCharacter,
+  deleteCharacter,
 } from './characterHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
-import { charactersSelectSchema } from '@shared/db/schema/characters';
+import { charactersSelectSchema} from '@shared/db/schema/characters';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -108,3 +110,14 @@ characterRegistry.registerPath({
 });
 
 characterRouter.get('/player/:player', getAllCharactersByPlayer);
+
+// create character
+
+characterRouter.post(
+  '/',
+  createCharacter
+);
+
+// delete character
+
+characterRouter.delete('/:id', deleteCharacter);

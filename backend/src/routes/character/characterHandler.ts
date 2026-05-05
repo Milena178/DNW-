@@ -5,7 +5,9 @@ import {
   selectAllCharactersInCampaign,
   selectCharacterById,
   deleteCharacterById,
+  insertCharacter,
 } from '../../db/queries/characterQueries';
+import { charactersInsertSchema } from '@shared/db/schema/characters';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -57,13 +59,32 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
   }
 };
 
+export const createCharacter = async (req: Request, res: Response) => {
+  try{
+    const character = charactersInsertSchema.parse(req.body);
+    const result = await insertCharacter(character);
+    res.status(201).send(result);
+  }catch (err) {
+    req.log.error('Error creating character: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+  
+}
+
+
+
 export const deleteCharacter = async (req: Request, res: Response) => {
   try {
     const id = req.params.id;
-    const deleted = await deleteCharacterById(Number(id));
+    const player = req.params.player;
+
+    const deleted = await deleteCharacterById(Number(id), String(player));
     if(deleted.length === 0 ){
-    throw new Error("Character was not deleted");
-  }
+     res.status(404).json({ error: 'Character not found' });
+     return;
+    }
+    res.status(204).send();
+    return;
   }catch(err) {
         req.log.error('Error deleting character by id: ' + (err as Error).message);
         res.status(500).json({ error: 'Internal Server Error' });
