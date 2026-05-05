@@ -1,7 +1,7 @@
 import { integer, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
+import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
 
 export const campaigns = pgTable('campaigns', {
@@ -16,11 +16,29 @@ export const campaignsRelation = relations(campaigns, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
 }));
 
+export type CampaignType = {
+  id: number;
+  title: string;
+  description?: string;
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
+const { createSelectSchema, createInsertSchema, createUpdateSchema } =
+  createSchemaFactory({
+    coerce: { date: true },
+  });
+
+export type CampaignSelectType = CampaignType;
 export const campaignSelectSchema = createSelectSchema(campaigns);
+
+export type CampaignInsertType = Omit<CampaignType, 'id' | 'createdAt' | 'updatedAt'>;
 export const campaignInsertSchema = createInsertSchema(campaigns).omit({
   createdAt: true,
   updatedAt: true,
 });
+
+export type CampaignUpdateType = Partial<CampaignInsertType>;
 export const campaignUpdateSchema = createUpdateSchema(campaigns)
   .omit({ createdAt: true, updatedAt: true })
   .partial();

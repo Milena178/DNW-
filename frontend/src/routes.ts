@@ -4,6 +4,7 @@ import { StartPage } from './pages/StartPage';
 import { CharacterPage } from './pages/CharacterPage';
 import { SingleCharacterPage } from './pages/SingleCharacterPage';
 import { CampaignLayout } from './layouts/CampaignLayout';
+import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
 
 const router = createBrowserRouter([
   {
@@ -17,7 +18,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'campaigns',
-        Component: CampaignLayout,
+        Component: CampaignsOverviewPage,
       },
       {
         path: 'campaign/:id/:tab?',
