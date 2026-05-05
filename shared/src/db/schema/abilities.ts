@@ -3,13 +3,14 @@ import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
 import { characterAbilities } from './characterAbilities';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
-import { mainAbilitiesEnum } from './enums';
+import { abilityTypeEnum, mainAbilitiesEnum } from './enums';
 
 export const abilities = pgTable('abilities', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  title: varchar('title').notNull().unique(),
+  name: varchar('name').notNull().unique(),
   description: varchar('description'),
   parentAbility: mainAbilitiesEnum('parentAbility'),
+  abilityType: abilityTypeEnum('ability_type').notNull().default('general'),
 
   ...timestamps,
 });

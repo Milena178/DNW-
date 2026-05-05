@@ -91,3 +91,6 @@ export const mainAbilitiesEnum = pgEnum('mainAbilities', [
   'combat skills',
   'spell casting',
 ]);
+
+export type AbilityTypeEnumType = 'standard' | 'extra' | 'main';
+export const abilityTypeEnum = pgEnum('abilityType', ['standard', 'extra', 'main']);

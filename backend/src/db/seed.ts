@@ -3,7 +3,9 @@ import { campaigns } from '@shared/db/schema/campaigns';
 import { characters } from '@shared/db/schema/characters';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
 import {
+  AbilityTypeEnumType,
   LanguageEnumType,
+  MainAbilitiesEnumType,
   OccupationEnumType,
   RaceEnumType,
   ReligionEnumType,
@@ -215,6 +217,48 @@ const seedCharactersToCampaigns = async (
   console.log(
     `✓ Inserted ${insertedRelationships.length} character-campaign relationships`
   );
+};
+
+const seedAbilities = async () => {
+  console.log('🌱 Seeding abilities...');
+
+  const abilities = [
+    {
+      name: 'Willenskraft',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Ausdauer',
+      description: '...',
+      parentAbility: 'willpower' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Körperbeherrschung',
+      description: '...',
+      parentAbility: 'willpower' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Besonnenheit',
+      description: '...',
+      parentAbility: 'willpower' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Zähmen',
+      description: '...',
+      parentAbility: 'willpower' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Meditieren',
+      description: '...',
+      parentAbility: 'willpower' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+  ];
 };
 
 const clearDatabase = async () => {
