@@ -5,7 +5,8 @@
   "scripts": {
     "install:fe": "cd frontend && npm install",
     "install:be": "cd backend && npm install",
-    "install:all": "npm install && npm run install:fe && npm run install:be",
+    "install:shared": "cd shared && npm install",
+    "install:all": "npm install && npm run install:fe && npm run install:be && npm run install:shared",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --ext .js,.ts,.jsx,.tsx",

@@ -7,6 +7,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { StrictMode } from 'react';
 import { mantineTheme } from './theme';
 import { Outlet } from 'react-router';
+import { Header } from './components/Header';
 
 const queryClient = new QueryClient();
 
@@ -15,7 +16,10 @@ function App() {
     <StrictMode>
       <MantineProvider theme={mantineTheme}>
         <QueryClientProvider client={queryClient}>
-          <AppShell>
+          <AppShell header={{ height: 60 }}>
+            <AppShell.Header>
+              <Header />
+            </AppShell.Header>
             <AppShell.Main>
               <Outlet />
             </AppShell.Main>
