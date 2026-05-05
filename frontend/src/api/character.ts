@@ -11,7 +11,7 @@ export async function fetchCharacter(id: number): Promise<CharacterSelectType | 
 
     const parsedData = charactersSelectSchema.safeParse(data);
     if (!parsedData.success) {
-      console.log(parsedData.data);
+      console.log(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
     }
 
