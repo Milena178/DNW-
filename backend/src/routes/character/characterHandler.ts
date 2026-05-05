@@ -6,6 +6,7 @@ import {
   selectCharacterById,
   deleteCharacterById,
   insertCharacter,
+  updateCharacterById,
 } from '../../db/queries/characterQueries';
 import { charactersInsertSchema } from '@shared/db/schema/characters';
 
@@ -71,7 +72,21 @@ export const createCharacter = async (req: Request, res: Response) => {
   
 }
 
-
+export const updateCharacter = async (req: Request, res: Response) => {
+  try{
+    const id = req.params.id;
+      if (id === "all") {
+        res.set("Allow", "GET")
+        res.sendStatus(405);
+        return;
+      }
+    const result = await updateCharacterById(Number(id));
+    res.send(result);
+  }catch (err) {
+    req.log.error('Error updating character: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+}
 
 export const deleteCharacter = async (req: Request, res: Response) => {
   try {

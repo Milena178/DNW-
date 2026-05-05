@@ -38,6 +38,16 @@ export const insertCharacter = async (character: typeof characters.$inferInsert)
   return result[0];
 };
 
+export const updateCharacterById = async (id: number) => {
+  const result = await db
+    .update(characters)
+    .set(characters)
+    .where(eq(characters.id, id))
+    .returning();
+
+  return result;
+};
+
 export const deleteCharacterById = async (id: number, player: string) => {
   const deleted = await db
     .delete(characters)
