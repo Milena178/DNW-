@@ -16,7 +16,7 @@ export const selectCharacterById = async (id: number) => {
   return result.length !== 1 ? null : result[0];
 };
 
-// !TODO: this query is not working properly, it always return all characters
+// !TODO: this query is not working properly, it always returns all characters
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
     .select()
@@ -31,4 +31,11 @@ export const selectAllCharactersByPlayer = async (player: string) => {
   const result = await db.select().from(characters).where(eq(characters.player, player));
 
   return result;
+};
+
+
+export const deleteCharacterById = async (id: number) => {
+  const deleted = await db.delete(characters).where(eq(characters.id, id)).returning();
+  
+  return deleted;
 };

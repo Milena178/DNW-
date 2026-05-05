@@ -4,6 +4,7 @@ import {
   selectAllCharactersByPlayer,
   selectAllCharactersInCampaign,
   selectCharacterById,
+  deleteCharacterById,
 } from '../../db/queries/characterQueries';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
@@ -55,3 +56,16 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+export const deleteCharacter = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id;
+    const deleted = await deleteCharacterById(Number(id));
+    if(deleted.length === 0 ){
+    throw new Error("Character was not deleted");
+  }
+  }catch(err) {
+        req.log.error('Error deleting character by id: ' + (err as Error).message);
+        res.status(500).json({ error: 'Internal Server Error' });
+  }
+}
