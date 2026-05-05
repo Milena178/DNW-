@@ -23,24 +23,24 @@
 .title {
   font-size: 2rem;
   font-weight: 700;
-  color: #0e40b3;
+  color: var(--mantine-color-brand-9);
 }
 
 .text {
   font-size: 17px;
   font-weight: 400;
-  color: #343a40;
+  color: var(--mantine-color-gray-8);
   line-height: 1.6;
 }
 
 .highlight {
   font-weight: 700;
-  color: #1a60f5;
+  color: var(--mantine-color-brand-6);;
 }
 
 .button {
-  background-color: #1a60f5;
-  color: #f0f4ff;
+  background-color: var(--mantine-color-brand-6);;
+  color: var(--mantine-color-gray-8);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -50,7 +50,7 @@
 }
 
 .button:hover {
-  background-color: #0e40b3;
+  background-color: var(--mantine-color-brand-8);
 }
 
 .image {
