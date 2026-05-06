@@ -1,0 +1,82 @@
+.container {
+  margin-left: 0;
+  margin-right: auto;
+  height: 70vh;
+  padding: 0 2rem;
+}
+
+.group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  flex-wrap: wrap;
+}
+
+.textSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 45%;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--mantine-color-brand-9);
+}
+
+.text {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--mantine-color-gray-8);
+  line-height: 1.6;
+}
+
+.highlight {
+  font-weight: 700;
+  color: var(--mantine-color-brand-6);
+}
+
+.button {
+  background-color: var(--mantine-color-brand-6);
+  color: var(--mantine-color-gray-8);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--mantine-color-brand-8);
+}
+
+.image {
+  width: 45%;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .group {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    padding: 1rem 0;
+  }
+
+  .image {
+    width: 50%;
+    order: -1;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .textSection {
+    width: 100%;
+    order: 1;
+  }
+}

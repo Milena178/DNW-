@@ -11,6 +11,7 @@ import {
   ReligionEnumType,
   SexEnumType,
 } from '@shared/db/schema/enums';
+import { env } from '../utils/env';
 
 const seedCampaigns = async () => {
   console.log('🌱 Seeding campaigns...');
@@ -271,6 +272,8 @@ const clearDatabase = async () => {
 
 const seed = async () => {
   try {
+    if (env.NODE_ENV !== 'dev') throw Error('dont run on prod!');
+
     console.log('🚀 Starting database seed...\n');
 
     await clearDatabase();
