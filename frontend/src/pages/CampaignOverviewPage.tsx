@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDisclosure } from '@mantine/hooks';
-import { Button, Modal } from '@mantine/core';
+import { Button } from '@mantine/core';
 import { fetchCampaigns } from '../api/campaign';
 import { CampaignCarousel } from '../components/CampaignCarousel';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
