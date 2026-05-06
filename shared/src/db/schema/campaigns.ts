@@ -17,7 +17,14 @@ export const campaignsRelation = relations(campaigns, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
 }));
 
-export const campaignSelectSchema = createSelectSchema(campaigns);
+export const campaignSelectSchema = z.object({
+  id: z.number(),
+  title: z.string(),
+  description: z.string().nullable(), 
+  
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date().nullable(),
+});
 export const campaignInsertSchema = createInsertSchema(campaigns).omit({
   createdAt: true,
   updatedAt: true,
