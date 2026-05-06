@@ -3,7 +3,7 @@ import App from './App';
 import { StartPage } from './pages/StartPage';
 import { CharacterPage } from './pages/CharacterPage';
 import { SingleCharacterPage } from './pages/SingleCharacterPage';
-import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
+// import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 
 const router = createBrowserRouter([
@@ -16,10 +16,10 @@ const router = createBrowserRouter([
         Component: CharacterPage,
         children: [{ path: ':id', Component: SingleCharacterPage }],
       },
-      {
-        path: 'campaigns',
-        Component: CampaignsOverviewPage,
-      },
+      // {
+      //   path: 'campaigns',
+      //   Component: CampaignsOverviewPage,
+      // },
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,
@@ -29,6 +29,3 @@ const router = createBrowserRouter([
 ]);
 
 export default router;
-
-
-

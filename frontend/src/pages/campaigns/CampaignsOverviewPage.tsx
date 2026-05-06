@@ -1,8 +1,8 @@
-import { Box, Card, Loader, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import campaignImage from '../../assets/campaign-fallback.jpg';
 import { useNavigate } from 'react-router';
 import { fetchAllCampaigns } from '../../api/campaigns';
+import { Text, Box, Card, Loader } from '@mantine/core';
 
 export const CampaignsOverviewPage = () => {
   const navigate = useNavigate();
