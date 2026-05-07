@@ -4,6 +4,7 @@ import { relations } from 'drizzle-orm';
 import { characterAbilities } from './characterAbilities';
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-zod';
 import { abilityTypeEnum, mainAbilitiesEnum } from './enums';
+import { abilityRequirements } from './abilityrRequirements';
 
 export const abilities = pgTable('abilities', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -11,12 +12,14 @@ export const abilities = pgTable('abilities', {
   description: varchar('description'),
   parentAbility: mainAbilitiesEnum('parentAbility'),
   abilityType: abilityTypeEnum('ability_type').notNull().default('standard'),
+  requirement: integer('requirement').references(() => abilityRequirements.id),
 
   ...timestamps,
 });
 
-export const abilitiesRelation = relations(abilities, ({ many }) => ({
+export const abilitiesRelation = relations(abilities, ({ one, many }) => ({
   characterAbilities: many(characterAbilities),
+  abilityRequirements: one(abilityRequirements),
 }));
 
 export const abilitiesSelectSchema = createSelectSchema(abilities);

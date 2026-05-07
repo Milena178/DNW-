@@ -94,3 +94,10 @@ export const mainAbilitiesEnum = pgEnum('mainAbilities', [
 
 export type AbilityTypeEnumType = 'standard' | 'extra' | 'main';
 export const abilityTypeEnum = pgEnum('abilityType', ['standard', 'extra', 'main']);
+
+export type AbilityConditionTypeEnumType = 'talent' | 'level' | 'abilityScore';
+export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
+  'talent',
+  'level',
+  'abilityScore',
+]);

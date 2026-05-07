@@ -70,7 +70,7 @@ export function CampaignNavigation() {
           </Text>
         );
       case 'character':
-        return <CharacterDetailView id='26' />; // here we need to fetch the character for loggedIn user
+        return <CharacterDetailView id='34' />; // here we need to fetch the character for loggedIn user
       default:
         return <div>EMPTY</div>;
     }

@@ -36,6 +36,13 @@
       "when": 1776778055211,
       "tag": "0004_sweet_pet_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1778152788936,
+      "tag": "0005_illegal_metal_master",
+      "breakpoints": true
     }
   ]
 }
