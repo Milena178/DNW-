@@ -1,0 +1,48 @@
+.center {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mantine-color-brand-9);
+}
+
+.paper {
+  padding: 2rem;
+  box-shadow: var(--mantine-color-gray-5) 0px 2px 8px 0px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--mantine-color-brand-9);
+  margin-bottom: 1rem;
+}
+
+.input {
+  width: 100%;
+  text-align: left;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--mantine-color-brand-5);
+  cursor: pointer;
+}
+
+.button {
+  background-color: var(--mantine-color-brand-7);
+  color: #f0f4ff;
+  border-radius: 9999px;
+}
+
+.button:hover {
+  background-color: var(--mantine-color-brand-9);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .paper {
+    width: 90vw;
+    padding: 1.5rem;
+  }
+}
