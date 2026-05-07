@@ -4,7 +4,7 @@ import { abilities } from './abilities';
 import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
 
-export const abilityRequirements = pgTable('abilityRequirements', {
+export const abilityRequirements = pgTable('ability_requirements', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   conditionType: abilityConditionTypeEnum('condition_type').notNull(),
   minLevel: integer('min_level'),

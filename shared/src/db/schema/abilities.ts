@@ -10,7 +10,7 @@ export const abilities = pgTable('abilities', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: varchar('name').notNull().unique(),
   description: varchar('description'),
-  parentAbility: mainAbilitiesEnum('parentAbility'),
+  parentAbility: mainAbilitiesEnum('parent_ability'),
   abilityType: abilityTypeEnum('ability_type').notNull().default('standard'),
   requirement: integer('requirement').references(() => abilityRequirements.id),
 
