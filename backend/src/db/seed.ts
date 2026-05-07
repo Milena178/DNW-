@@ -1,8 +1,6 @@
 import { db } from './index';
-import { campaigns } from '@shared/db/schema/campaigns';
-import { characters } from '@shared/db/schema/characters';
-import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
 import {
+  AbilityConditionTypeEnumType,
   AbilityTypeEnumType,
   LanguageEnumType,
   MainAbilitiesEnumType,
@@ -12,6 +10,18 @@ import {
   SexEnumType,
 } from '@shared/db/schema/enums';
 import { env } from '../utils/env';
+import {
+  abilities,
+  AbilitiesSelectType,
+  abilityRequirements,
+  AbilityRequirementsSelectType,
+  campaigns,
+  CampaignSelectType,
+  characterAbilities,
+  characters,
+  CharacterSelectType,
+  charactersToCampaigns,
+} from '@shared/index';
 
 const seedCampaigns = async () => {
   console.log('🌱 Seeding campaigns...');
@@ -35,7 +45,7 @@ const seedCampaigns = async () => {
   const insertedCampaigns = await db.insert(campaigns).values(campaignsData).returning();
   console.log(`✓ Inserted ${insertedCampaigns.length} campaigns`);
 
-  return insertedCampaigns;
+  return insertedCampaigns as CampaignSelectType[];
 };
 
 const seedCharacters = async () => {
@@ -187,12 +197,12 @@ const seedCharacters = async () => {
     .returning();
   console.log(`✓ Inserted ${insertedCharacters.length} characters`);
 
-  return insertedCharacters;
+  return insertedCharacters as CharacterSelectType[];
 };
 
 const seedCharactersToCampaigns = async (
-  campaignsData: (typeof campaigns.$inferSelect)[],
-  charactersData: (typeof characters.$inferSelect)[]
+  campaignsData: CampaignSelectType[],
+  charactersData: CharacterSelectType[]
 ) => {
   console.log('🌱 Seeding character-campaign relationships...');
 
@@ -220,10 +230,46 @@ const seedCharactersToCampaigns = async (
   );
 };
 
-const seedAbilities = async () => {
+const seedAbilityRequirements = async () => {
+  console.log('🌱 Seeding abilitiy_requirements...');
+
+  const requirements = [
+    {
+      conditionType: 'level' as AbilityConditionTypeEnumType,
+      minLevel: 5,
+      requiredTalent: null,
+      requiredAbility: null,
+      requiredScore: null,
+    },
+    {
+      conditionType: 'talent' as AbilityConditionTypeEnumType,
+      minLevel: null,
+      requiredTalent: 'Meditation (Mana)',
+      requiredAbility: null,
+      requiredScore: null,
+    },
+    {
+      conditionType: 'abilityScore' as AbilityConditionTypeEnumType,
+      minLevel: null,
+      requiredTalent: null,
+      requiredAbility: 'Verführen',
+      requiredScore: 90,
+    },
+  ] as AbilityRequirementsSelectType[];
+
+  const insertedAbilityRequirements = await db
+    .insert(abilityRequirements)
+    .values(requirements)
+    .returning();
+
+  console.log(`✓ Inserted ${insertedAbilityRequirements.length} ability requirements`);
+  return requirements;
+};
+
+const seedAbilities = async (requirements: AbilityRequirementsSelectType[]) => {
   console.log('🌱 Seeding abilities...');
 
-  const abilities = [
+  const abilitiesData = [
     {
       name: 'Willenskraft',
       description: '...',
@@ -246,6 +292,7 @@ const seedAbilities = async () => {
       description: '...',
       parentAbility: 'willpower' as MainAbilitiesEnumType,
       abilityType: 'standard' as AbilityTypeEnumType,
+      requirements: requirements[0].id,
     },
     {
       name: 'Zähmen',
@@ -259,7 +306,581 @@ const seedAbilities = async () => {
       parentAbility: 'willpower' as MainAbilitiesEnumType,
       abilityType: 'extra' as AbilityTypeEnumType,
     },
-  ];
+    {
+      name: 'Intelligenz',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Sprachkunde',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Wissen (x)',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Naturkunde',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Komponieren',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Nachforschen',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Diplomatie',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Magieabsorption',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Taktik',
+      description: '...',
+      parentAbility: 'intelligence' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Charisma',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Feilschen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Verführen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Singen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Anführen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Täuschen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Unterhalten',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Beten (x)',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Tiere pflegen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Schauspielen',
+      description: '...',
+      parentAbility: 'charisma' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Initiative',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Schätzen',
+      description: '...',
+      parentAbility: 'initiative' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Orientierung',
+      description: '...',
+      parentAbility: 'initiative' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Wahrnehmung',
+      description: '...',
+      parentAbility: 'initiative' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Intiution',
+      description: '...',
+      parentAbility: 'initiative' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Spuren lesen',
+      description: '...',
+      parentAbility: 'initiative' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Geschick',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Kochen',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Kunst',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Schloss knacken',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Stehlen',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Verarzten',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Angeln',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Segeln',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Dressieren',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Musizieren (x)',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Reiten (x)',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Handwerk (x)',
+      description: '...',
+      parentAbility: 'dexterity' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Stärke',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Einschüchtern',
+      description: '...',
+      parentAbility: 'strength' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Foltern',
+      description: '...',
+      parentAbility: 'strength' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Meditieren (Zorn)',
+      description: '...',
+      parentAbility: 'strength' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Widerstand',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Überleben',
+      description: '...',
+      parentAbility: 'resistance' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Zechen',
+      description: '...',
+      parentAbility: 'resistance' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Magieresistenz',
+      description: '...',
+      parentAbility: 'resistance' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Gewandtheit',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Tanzen',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Klettern',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Ausweichen',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Schleichen',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Schwimmen',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Artistik',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Meditieren (Fokus)',
+      description: '...',
+      parentAbility: 'agility' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Ballistische Fähigkeiten',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Werfen',
+      description: '...',
+      parentAbility: 'ballistic skills' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Fernkampf (x)',
+      description: '...',
+      parentAbility: 'ballistic skills' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Werfen (x)',
+      description: '...',
+      parentAbility: 'ballistic skills' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Kampfgeschick',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Freihand',
+      description: '...',
+      parentAbility: 'combat skills' as MainAbilitiesEnumType,
+      abilityType: 'standard' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Kontern',
+      description: '...',
+      parentAbility: 'combat skills' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Nahkampf (x)',
+      description: '...',
+      parentAbility: 'combat skills' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Magie wirken',
+      description: '...',
+      abilityType: 'main' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Magiegespühr',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Counterspell',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Ungeteilte Magie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Erdmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Feuermagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Luftmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Wassermagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Bestienmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Pflanzenmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Fluchmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Psychomagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Dunkelmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Lichtmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Nekromagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Himmelsmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Höllenmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Raummagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Zeitmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Erschaffungsmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Zerstörungsmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+    {
+      name: 'Elementarmagie',
+      description: '...',
+      parentAbility: 'spell casting' as MainAbilitiesEnumType,
+      abilityType: 'extra' as AbilityTypeEnumType,
+    },
+  ] as AbilitiesSelectType[];
+
+  const insertedAbilities = await db.insert(abilities).values(abilitiesData).returning();
+  console.log(`✓ Inserted ${insertedAbilities.length} ability requirements`);
+
+  return insertedAbilities as AbilitiesSelectType[];
+};
+
+const mapMainAbilityLabelToEnum = (value: string): MainAbilitiesEnumType => {
+  switch (value) {
+    case 'Willenskraft':
+      return 'willpower';
+    case 'Intelligenz':
+      return 'intelligence';
+    case 'Charisma':
+      return 'charisma';
+    case 'Initiative':
+      return 'initiative';
+    case 'Geschick':
+      return 'dexterity';
+    case 'Stärke':
+      return 'strength';
+    case 'Widerstand':
+      return 'resistance';
+    case 'Gewandtheit':
+      return 'agility';
+    case 'Ballistische Fähigkeiten':
+      return 'ballistic skills';
+    case 'Kampfgeschick':
+      return 'combat skills';
+    case 'Magie wirken':
+      return 'spell casting';
+    default:
+      throw Error('Invalid Abilities was passed to mapMainAbilityLabelToEnum()');
+  }
+};
+
+const getRandomInt = (min: number, max: number): number => {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+};
+
+const seedCharacterAbilities = async (
+  characters: CharacterSelectType[],
+  abilities: AbilitiesSelectType[]
+) => {
+  console.log('🌱 Seeding character_abilities...');
+  const characterAbilitiesData = [];
+
+  for (const character of characters) {
+    const characterId = character.id;
+    const currentMain: { main: MainAbilitiesEnumType; total: number } = {
+      main: 'willpower',
+      total: 0,
+    };
+
+    for (const ability of abilities) {
+      if (ability.abilityType === 'extra') continue;
+
+      const initial = currentMain.total === 0 ? getRandomInt(20, 60) : currentMain.total;
+      const increment = getRandomInt(0, 30);
+      const tmpIncrement = ability.abilityType === 'main' ? 3 : 0;
+
+      characterAbilitiesData.push({
+        abilityId: ability.id,
+        characterId: characterId,
+        initialValue: initial,
+        increment,
+        temporaryModifier: tmpIncrement,
+        totalValue: initial + increment + tmpIncrement,
+      });
+
+      if (ability.abilityType === 'main') {
+        currentMain.main = mapMainAbilityLabelToEnum(ability.name);
+        currentMain.total = initial + increment + tmpIncrement;
+      }
+    }
+
+    currentMain.total = 0;
+  }
+
+  const insertedCharacterAbilities = await db
+    .insert(characterAbilities)
+    .values(characterAbilitiesData)
+    .returning();
+  console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
 };
 
 const clearDatabase = async () => {
@@ -267,6 +888,8 @@ const clearDatabase = async () => {
   await db.delete(charactersToCampaigns);
   await db.delete(characters);
   await db.delete(campaigns);
+  await db.delete(abilities);
+  await db.delete(abilityRequirements);
   console.log('✓ Database cleared');
 };
 
@@ -280,9 +903,15 @@ const seed = async () => {
 
     const campaignsData = await seedCampaigns();
     const charactersData = await seedCharacters();
+
     await seedCharactersToCampaigns(campaignsData, charactersData);
 
-    console.log('\n✅ Database seeding completed successfully!');
+    const requirementsData = await seedAbilityRequirements();
+    const abilitiesData = await seedAbilities(requirementsData);
+
+    await seedCharacterAbilities(charactersData, abilitiesData);
+
+    await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);
   } catch (error) {
     console.error('❌ Seeding failed:', error);

@@ -43,6 +43,20 @@
       "when": 1778152788936,
       "tag": "0005_illegal_metal_master",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1778175357364,
+      "tag": "0006_medical_falcon",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1778178262405,
+      "tag": "0007_productive_jigsaw",
+      "breakpoints": true
     }
   ]
 }

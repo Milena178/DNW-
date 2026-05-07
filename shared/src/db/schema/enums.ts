@@ -76,17 +76,25 @@ export const occupationEnum = pgEnum('occupation', [
 
 export type MainAbilitiesEnumType =
   | 'willpower'
+  | 'intelligence'
   | 'charisma'
+  | 'initiative'
+  | 'dexterity'
   | 'strength'
   | 'resistance'
+  | 'agility'
   | 'ballistic skills'
   | 'combat skills'
   | 'spell casting';
 export const mainAbilitiesEnum = pgEnum('mainAbilities', [
   'willpower',
+  'intelligence',
   'charisma',
+  'initiative',
+  'dexterity',
   'strength',
   'resistance',
+  'agility',
   'ballistic skills',
   'combat skills',
   'spell casting',

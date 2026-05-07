@@ -1,6 +1,6 @@
 // Export all modules from ./db/schema
 export * from './db/schema/abilities';
-export * from './db/schema/abilityrRequirements';
+export * from './db/schema/abilityRequirements';
 export * from './db/schema/campaigns';
 export * from './db/schema/characterAbilities';
 export * from './db/schema/characters';

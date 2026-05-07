@@ -3,6 +3,7 @@ import { characters } from './characters';
 import { abilities } from './abilities';
 import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
+import { createSchemaFactory } from 'drizzle-zod';
 
 export const characterAbilities = pgTable('character_abilities', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -20,6 +21,18 @@ export const characterAbilities = pgTable('character_abilities', {
   ...timestamps,
 });
 
+type CharacterAbilitiesType = {
+  id: number;
+  characterId: number;
+  abilityId: number;
+  initialValue: number;
+  increment: number;
+  temporaryModifier: number;
+  totalValue: number;
+  createdAt: Date;
+  updatedAt: Date | null;
+};
+
 export const characterAbilitiesRelation = relations(characterAbilities, ({ one }) => ({
   characters: one(characters, {
     fields: [characterAbilities.characterId],
@@ -30,3 +43,23 @@ export const characterAbilitiesRelation = relations(characterAbilities, ({ one }
     references: [abilities.id],
   }),
 }));
+
+const { createSelectSchema, createInsertSchema, createUpdateSchema } =
+  createSchemaFactory({
+    coerce: { date: true },
+  });
+
+export type CharacterAbilitiesSelectType = CharacterAbilitiesType;
+export const characterAbilitiesSelectSchema = createSelectSchema(characterAbilities);
+
+export type CharacterAbilitiesInsertType = Omit<
+  CharacterAbilitiesType,
+  'id' | 'createdAt' | 'updatedAt' | 'totalValue'
+>;
+export const characterAbilitiesInsertSchema = createInsertSchema(characterAbilities);
+
+export type CharacterAbilitiesUpdateType = Pick<
+  CharacterAbilitiesInsertType,
+  'increment' | 'temporaryModifier'
+>;
+export const characterAbilitiesUpdateSchema = createUpdateSchema(characterAbilities);
