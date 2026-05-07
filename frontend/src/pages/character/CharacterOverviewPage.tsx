@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 
-export const CharacterPage = () => {
+export const CharacterOverviewPage = () => {
   return (
     <>
       <div>CHARACTER OVERVIEW</div>
