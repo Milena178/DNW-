@@ -10,7 +10,7 @@ export const abilities = pgTable('abilities', {
   name: varchar('name').notNull().unique(),
   description: varchar('description'),
   parentAbility: mainAbilitiesEnum('parentAbility'),
-  abilityType: abilityTypeEnum('ability_type').notNull().default('general'),
+  abilityType: abilityTypeEnum('ability_type').notNull().default('standard'),
 
   ...timestamps,
 });
