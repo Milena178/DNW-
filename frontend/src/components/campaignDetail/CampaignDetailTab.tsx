@@ -67,6 +67,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           <Text
             size='md'
             lh={1.7}
+            style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
           >
             {campaign.description}
           </Text>

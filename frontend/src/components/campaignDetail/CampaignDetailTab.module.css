@@ -1,5 +1,5 @@
 .overview-wrapper {
-  padding: 1.5rem 0 3rem 0;
+  padding: var(--mantine-spacing-xl) 0 calc(var(--mantine-spacing-xl) * 2) 0;
 }
 
 .hero-section {
@@ -8,7 +8,7 @@
   height: 280px;
   border-radius: var(--mantine-radius-md);
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--mantine-spacing-xl);
 }
 
 .hero-image {
@@ -17,7 +17,6 @@
   object-fit: cover;
 }
 
-/* Gradient overlay so title is always readable */
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -29,7 +28,7 @@
   );
   display: flex;
   align-items: flex-end;
-  padding: 1.5rem;
+  padding: var(--mantine-spacing-xl);
 }
 
 .hero-title {
@@ -38,7 +37,8 @@
 }
 
 .description-card {
-  border: 1px solid var(--mantine-color-gray-2);
+  border: 1px solid var(--mantine-color-gray-3);
+  margin-bottom: var(--mantine-spacing-xl);
 }
 
 .player-card {
@@ -49,5 +49,6 @@
   &:hover {
     transform: translateY(-2px);
     box-shadow: var(--mantine-shadow-md);
+    border-color: var(--mantine-color-brand-4);
   }
 }
