@@ -1,5 +1,5 @@
 import { Avatar, Text, Menu, UnstyledButton, Group } from '@mantine/core';
-import profilepicture from '../assets/Profile.jpg';
+import profilepicture from '../../assets/Profile.jpg';
 import classes from './Header.module.css';
 
 export const Header = () => {
