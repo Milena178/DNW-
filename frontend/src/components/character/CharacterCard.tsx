@@ -14,6 +14,7 @@ import styles from './CharacterCard.module.css';
 
 interface CharacterCardProps {
   character: CharacterSelectType;
+  // eslint-disable-next-line no-unused-vars
   onClick: (character: CharacterSelectType) => void;
 }
 
