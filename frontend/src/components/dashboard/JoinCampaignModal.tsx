@@ -26,16 +26,23 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
   };
 
   return (
-    <Modal opened={opened} onClose={handleClose} title="Kampagne beitreten">
+    <Modal
+      opened={opened}
+      onClose={handleClose}
+      title='Kampagne beitreten'
+    >
       {!foundCampaign ? (
         <>
           <TextInput
-            placeholder="Gib einen Kampagnen-Code ein"
+            placeholder='Gib einen Kampagnen-Code ein'
             value={joinCode}
-            onChange={(e) => setJoinCode(e.currentTarget.value)}
+            onChange={e => setJoinCode(e.currentTarget.value)}
           />
 
-          <Button mt="md" onClick={handleSearch}>
+          <Button
+            mt='md'
+            onClick={handleSearch}
+          >
             Kampagne suchen
           </Button>
         </>
@@ -47,7 +54,12 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
 
           <Button>Beitreten</Button>
 
-          <Button variant="outline" onClick={handleClose}>Abbrechen</Button>
+          <Button
+            variant='outline'
+            onClick={handleClose}
+          >
+            Abbrechen
+          </Button>
         </>
       )}
     </Modal>

@@ -1,10 +1,11 @@
 import { createBrowserRouter } from 'react-router';
 import App from './App';
-import { StartPage } from './pages/StartPage';
-import { CharacterPage } from './pages/CharacterPage';
-import { SingleCharacterPage } from './pages/SingleCharacterPage';
+import { StartPage } from './pages/index/StartPage';
+import { CharacterOverviewPage } from './pages/character/CharacterOverviewPage';
+import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleViewPage';
 // import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
+import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
 
 const router = createBrowserRouter([
   {
@@ -13,13 +14,13 @@ const router = createBrowserRouter([
       { index: true, Component: StartPage },
       {
         path: 'character',
-        Component: CharacterPage,
-        children: [{ path: ':id', Component: SingleCharacterPage }],
+        Component: CharacterOverviewPage,
+        children: [{ path: ':id', Component: CharacterSingleViewPage }],
       },
-      // {
-      //   path: 'campaigns',
-      //   Component: CampaignsOverviewPage,
-      // },
+      {
+        path: 'dashboard',
+        Component: CampaignOverviewPage,
+      },
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,

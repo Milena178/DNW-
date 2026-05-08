@@ -2,7 +2,6 @@ import { characters } from '@shared/db/schema/characters';
 import { db } from '..';
 import { eq } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
-import { campaigns } from '@shared/db/schema/campaigns';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -16,15 +15,16 @@ export const selectCharacterById = async (id: number) => {
   return result.length !== 1 ? null : result[0];
 };
 
-// !TODO: this query is not working properly, it always return all characters
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
-    .select()
+    .select({ character: characters })
     .from(characters)
-    .leftJoin(charactersToCampaigns, eq(charactersToCampaigns.campaignId, campaignId))
-    .leftJoin(campaigns, eq(charactersToCampaigns.campaignId, campaigns.id));
-
-  return result;
+    .innerJoin(
+      charactersToCampaigns,
+      eq(charactersToCampaigns.characterId, characters.id)
+    )
+    .where(eq(charactersToCampaigns.campaignId, campaignId));
+  return result.map(r => r.character);
 };
 
 export const selectAllCharactersByPlayer = async (player: string) => {

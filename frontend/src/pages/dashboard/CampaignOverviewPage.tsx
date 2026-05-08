@@ -1,8 +1,8 @@
 import { useDisclosure } from '@mantine/hooks';
 import { Button } from '@mantine/core';
-import { fetchCampaigns } from '../api/campaign';
-import { CampaignCarousel } from '../components/CampaignCarousel';
-import { JoinCampaignModal } from '../components/JoinCampaignModal';
+import { fetchCampaigns } from '../../api/campaign';
+import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
+import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery } from '@tanstack/react-query';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 

@@ -1,6 +1,6 @@
 import { Button, Text, Title, Image } from '@mantine/core';
 import { useNavigate } from 'react-router';
-import ExamplePicture from '../assets/Startpage-picture.png';
+import ExamplePicture from '../../assets/Startpage-picture.png';
 import classes from './StartPage.module.css';
 
 export const StartPage = () => {

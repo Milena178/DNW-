@@ -1,7 +1,8 @@
 import { useParams, useNavigate } from 'react-router';
-import { Tabs, Scroller, Text } from '@mantine/core';
+import { Tabs, Scroller } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
+import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 
@@ -60,15 +61,7 @@ export function CampaignNavigation() {
   const getPanel = (value: TabsType) => {
     switch (value) {
       case 'overview':
-        return (
-          <Text
-            my='xl'
-            fw='bolder'
-            size='2rem'
-          >
-            {data?.title}
-          </Text>
-        );
+        return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
         return <CharacterDetailView id='34' />; // here we need to fetch the character for loggedIn user
       default:

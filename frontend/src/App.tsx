@@ -7,7 +7,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { StrictMode } from 'react';
 import { mantineTheme } from './theme';
 import { Outlet } from 'react-router';
-import { Header } from './components/Header';
+import { Header } from './components/header/Header';
 
 const queryClient = new QueryClient();
 

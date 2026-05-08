@@ -1,8 +1,8 @@
 import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
-import { fetchCharacter } from '../../api/character';
-import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
+import { fetchCharacterById } from '../../api/character';
+import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
 
 export function CharacterDetailView({ id }: { id: string | undefined }) {
   const characterId = id ? parseInt(id, 10) : null;
@@ -13,7 +13,7 @@ export function CharacterDetailView({ id }: { id: string | undefined }) {
     error,
   } = useQuery({
     queryKey: ['character', characterId],
-    queryFn: () => (characterId ? fetchCharacter(characterId) : null),
+    queryFn: () => (characterId ? fetchCharacterById(characterId) : null),
     enabled: !!characterId,
   });
 
