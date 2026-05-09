@@ -57,8 +57,8 @@ type CharacterType = {
   ageStrength: number;
   race: RaceEnumType;
   occupation: OccupationEnumType;
-  createdAt: string;
-  updatedAt?: string;
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 const { createSelectSchema, createInsertSchema, createUpdateSchema } =

@@ -1,0 +1,21 @@
+.table-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 0;
+}
+
+.tableWrapper {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.parentRow {
+  background-color: var(--mantine-color-gray-1);
+  font-weight: 600;
+}
+
+.parentCell {
+  background-color: var(--mantine-color-gray-1);
+}

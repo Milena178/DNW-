@@ -18,6 +18,7 @@ export const selectCharacterById = async (id: number) => {
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
     .select({ character: characters })
+    .select({ character: characters })
     .from(characters)
     .innerJoin(
       charactersToCampaigns,

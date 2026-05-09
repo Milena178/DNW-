@@ -1,0 +1,53 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 2rem;
+  background-color: var(--mantine-color-brand-8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--mantine-color-brand-0);
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--mantine-color-brand-0);
+}
+
+.logout {
+  font-size: 17px;
+  color: var(--mantine-color-brand-0);
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .logo,
+  .userName,
+  .logout {
+    font-size: 1rem;
+  }
+
+  .userSection {
+    gap: 0.75rem;
+  }
+}
