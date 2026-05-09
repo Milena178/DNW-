@@ -15,7 +15,6 @@ export const selectCharacterById = async (id: number) => {
   return result.length !== 1 ? null : result[0];
 };
 
-
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
     .select()
