@@ -2,7 +2,7 @@ import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterById } from '../../api/character';
-import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
+import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
 
 export function CharacterDetailView({ id }: { id: string | undefined }) {
   const characterId = id ? parseInt(id, 10) : null;

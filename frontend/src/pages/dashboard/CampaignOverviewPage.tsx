@@ -1,6 +1,6 @@
 import { useDisclosure } from '@mantine/hooks';
 import { Button } from '@mantine/core';
-import { fetchCampaigns } from '../../api/campaign';
+import { fetchAllCampaigns } from '../../api/campaigns';
 import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery } from '@tanstack/react-query';
@@ -9,7 +9,7 @@ import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
     queryKey: ['allCampaigns'],
-    queryFn: () => fetchCampaigns(),
+    queryFn: () => fetchAllCampaigns(),
   });
 
   const [opened, { open, close }] = useDisclosure(false);
