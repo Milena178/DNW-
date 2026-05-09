@@ -1,183 +1,33 @@
 import { db } from './index';
-import { campaigns } from '@shared/db/schema/campaigns';
-import { characters } from '@shared/db/schema/characters';
-import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
-import {
-  LanguageEnumType,
-  OccupationEnumType,
-  RaceEnumType,
-  ReligionEnumType,
-  SexEnumType,
-} from '@shared/db/schema/enums';
+import type { MainAbilitiesEnumType } from '@shared/db/schema/enums';
 import { env } from '../utils/env';
+import {
+  abilities,
+  type AbilitiesSelectType,
+  abilityRequirements,
+  campaigns,
+  type CampaignSelectType,
+  characterAbilities,
+  characters,
+  type CharacterSelectType,
+  charactersToCampaigns,
+} from '@shared/index';
+import { campaignsData } from './seedData/campaigns';
+import { charactersData } from './seedData/characters';
+import { abilitiesData } from './seedData/abilities';
+import { requirements } from './seedData/requirements';
 
 const seedCampaigns = async () => {
   console.log('🌱 Seeding campaigns...');
 
-  const campaignsData = [
-    { title: 'The Lost City', description: 'A mysterious city hidden in the jungle' },
-    { title: "Dragon's Lair", description: 'Quest to defeat the ancient dragon' },
-    { title: 'Shadow Realm', description: 'Escape from the realm of shadows' },
-    {
-      title: 'The Shattered Crown',
-      description:
-        'A kingdom’s magical crown has broken into seven pieces scattered across dangerous territories. Each fragment grants temporary power but also corrupts its holder. Players must collect the pieces while resisting the crown’s influence, and deciding whether to restore it or destroy it forever.',
-    },
-    {
-      title: "The God's tournament",
-      description:
-        'Deities from different pantheons select mortal champions for a competition that determines divine hierarchy for the next thousand years. Players represent their chosen god in challenges that test combat, wisdom, and moral character. Alliances form and break. Betrayal lurks everywhere.',
-    },
-  ];
-
   const insertedCampaigns = await db.insert(campaigns).values(campaignsData).returning();
   console.log(`✓ Inserted ${insertedCampaigns.length} campaigns`);
 
-  return insertedCampaigns;
+  return insertedCampaigns as CampaignSelectType[];
 };
 
 const seedCharacters = async () => {
   console.log('🌱 Seeding characters...');
-
-  const charactersData = [
-    {
-      name: 'Aragorn',
-      level: 10,
-      player: 'Alice',
-      sex: 'male' as SexEnumType,
-      age: 35,
-      height: 185,
-      relativeAge: 35,
-      religion: 'none' as ReligionEnumType,
-      languages: ['common'] as LanguageEnumType[],
-      birthDate: new Date('1990-01-01').toISOString(),
-      ageStrength: 1,
-      race: 'human' as RaceEnumType,
-      occupation: 'none' as OccupationEnumType,
-    },
-    {
-      name: 'Legolas',
-      level: 9,
-      player: 'Bob',
-      sex: 'male' as SexEnumType,
-      age: 28,
-      height: 170,
-      maritalStatus: 'unknown',
-      relativeAge: 1000,
-      religion: 'none' as ReligionEnumType,
-      languages: ['common', 'elvish'] as LanguageEnumType[],
-      birthDate: new Date('1995-05-15').toISOString(),
-      ageStrength: 1,
-      race: 'high elf' as RaceEnumType,
-      occupation: 'none' as OccupationEnumType,
-    },
-    {
-      name: 'Gimli',
-      level: 9,
-      player: 'Charlie',
-      sex: 'male' as SexEnumType,
-      age: 142,
-      relativeAge: 50,
-      maritalStatus: 'single',
-      religion: 'none' as ReligionEnumType,
-      languages: ['common', 'dwarvish'] as LanguageEnumType[],
-      birthDate: new Date('1880-03-22').toISOString(),
-      ageStrength: 1,
-      race: 'dwarf' as RaceEnumType,
-      occupation: 'none' as OccupationEnumType,
-    },
-    {
-      name: 'Drannu',
-      level: 12,
-      player: 'Donald',
-      sex: 'female' as SexEnumType,
-      age: 125,
-      height: 85,
-      relativeAge: 32,
-      religion: 'none' as ReligionEnumType,
-      languages: ['common', 'goblin'] as LanguageEnumType[],
-      birthDate: new Date('1720-12-03').toISOString(),
-      ageStrength: 1,
-      race: 'eulerich' as RaceEnumType,
-      occupation: 'cook' as OccupationEnumType,
-    },
-    {
-      name: 'Pozer Soz',
-      level: 1,
-      player: 'Peter',
-      sex: 'male' as SexEnumType,
-      age: 12,
-      height: 203,
-      relativeAge: 40,
-      religion: 'none' as ReligionEnumType,
-      languages: ['common', 'orcish'] as LanguageEnumType[],
-      birthDate: new Date('1633-12-02').toISOString(),
-      ageStrength: 1,
-      race: 'half-orc' as RaceEnumType,
-      occupation: 'alchemist' as OccupationEnumType,
-    },
-    {
-      name: 'Karef Armstrong',
-      level: 4,
-      player: 'Alice',
-      sex: 'male' as SexEnumType,
-      age: 54,
-      height: 115,
-      relativeAge: 25,
-      maritalStatus: 'married',
-      religion: 'none' as ReligionEnumType,
-      languages: ['dwarvish', 'old_dwarvish'] as LanguageEnumType[],
-      birthDate: new Date('1990-01-01').toISOString(),
-      ageStrength: 1,
-      race: 'dwarf' as RaceEnumType,
-      occupation: 'tailor' as OccupationEnumType,
-    },
-    {
-      name: 'Pzarr',
-      level: 12,
-      player: 'Theresa',
-      sex: 'female' as SexEnumType,
-      age: 12,
-      height: 215,
-      relativeAge: 50,
-      religion: 'none' as ReligionEnumType,
-      languages: ['common'] as LanguageEnumType[],
-      birthDate: new Date('1890-12-02').toISOString(),
-      ageStrength: 1,
-      race: 'orc-goblin' as RaceEnumType,
-      occupation: 'none' as OccupationEnumType,
-    },
-    {
-      name: 'Xanwarith',
-      level: 10,
-      player: 'Charlie',
-      sex: 'agender' as SexEnumType,
-      age: 1200,
-      relativeAge: 80,
-      maritalStatus: 'widow',
-      religion: 'none' as ReligionEnumType,
-      languages: ['common', 'elvish'] as LanguageEnumType[],
-      birthDate: new Date('1730-03-12').toISOString(),
-      ageStrength: 1,
-      race: 'half-elf' as RaceEnumType,
-      occupation: 'magician' as OccupationEnumType,
-    },
-    {
-      name: 'Mouse Peep',
-      level: 16,
-      player: 'Zack',
-      sex: 'agender' as SexEnumType,
-      age: 22,
-      relativeAge: 22,
-      maritalStatus: 'unknown',
-      religion: 'none' as ReligionEnumType,
-      languages: ['goblin'] as LanguageEnumType[],
-      birthDate: new Date('1613-03-03').toISOString(),
-      ageStrength: 1,
-      race: 'tiefling' as RaceEnumType,
-      occupation: 'blacksmith' as OccupationEnumType,
-    },
-  ];
 
   const insertedCharacters = await db
     .insert(characters)
@@ -185,12 +35,12 @@ const seedCharacters = async () => {
     .returning();
   console.log(`✓ Inserted ${insertedCharacters.length} characters`);
 
-  return insertedCharacters;
+  return insertedCharacters as CharacterSelectType[];
 };
 
 const seedCharactersToCampaigns = async (
-  campaignsData: (typeof campaigns.$inferSelect)[],
-  charactersData: (typeof characters.$inferSelect)[]
+  campaignsData: CampaignSelectType[],
+  charactersData: CharacterSelectType[]
 ) => {
   console.log('🌱 Seeding character-campaign relationships...');
 
@@ -218,11 +68,115 @@ const seedCharactersToCampaigns = async (
   );
 };
 
+const seedAbilityRequirements = async () => {
+  console.log('🌱 Seeding ability_requirements...');
+
+  const insertedAbilityRequirements = await db
+    .insert(abilityRequirements)
+    .values(requirements)
+    .returning();
+
+  console.log(`✓ Inserted ${insertedAbilityRequirements.length} ability requirements`);
+  return requirements;
+};
+
+const seedAbilities = async () => {
+  console.log('🌱 Seeding abilities...');
+
+  const insertedAbilities = await db.insert(abilities).values(abilitiesData).returning();
+  console.log(`✓ Inserted ${insertedAbilities.length} ability requirements`);
+
+  return insertedAbilities as AbilitiesSelectType[];
+};
+
+const mapMainAbilityLabelToEnum = (value: string): MainAbilitiesEnumType => {
+  switch (value) {
+    case 'Willenskraft':
+      return 'willpower';
+    case 'Intelligenz':
+      return 'intelligence';
+    case 'Charisma':
+      return 'charisma';
+    case 'Initiative':
+      return 'initiative';
+    case 'Geschick':
+      return 'dexterity';
+    case 'Stärke':
+      return 'strength';
+    case 'Widerstand':
+      return 'resistance';
+    case 'Gewandtheit':
+      return 'agility';
+    case 'Ballistische Fähigkeiten':
+      return 'ballistic skills';
+    case 'Kampfgeschick':
+      return 'combat skills';
+    case 'Magie wirken':
+      return 'spell casting';
+    default:
+      throw Error('Invalid Abilities was passed to mapMainAbilityLabelToEnum()');
+  }
+};
+
+const getRandomInt = (min: number, max: number): number => {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+};
+
+const seedCharacterAbilities = async (
+  characters: CharacterSelectType[],
+  abilities: AbilitiesSelectType[]
+) => {
+  console.log('🌱 Seeding character_abilities...');
+  const characterAbilitiesData = [];
+
+  for (const character of characters) {
+    const characterId = character.id;
+    const currentMain: { main: MainAbilitiesEnumType; total: number } = {
+      main: 'willpower',
+      total: 0,
+    };
+
+    for (const ability of abilities) {
+      if (ability.abilityType === 'extra') continue;
+
+      const initial = currentMain.total === 0 ? getRandomInt(20, 60) : currentMain.total;
+      const increment = getRandomInt(0, 30);
+      const tmpIncrement = ability.abilityType === 'main' ? 3 : 0;
+
+      characterAbilitiesData.push({
+        abilityId: ability.id,
+        characterId: characterId,
+        initialValue: initial,
+        increment,
+        temporaryModifier: tmpIncrement,
+        totalValue: initial + increment + tmpIncrement,
+      });
+
+      if (ability.abilityType === 'main') {
+        currentMain.main = mapMainAbilityLabelToEnum(ability.name);
+        currentMain.total = initial + increment + tmpIncrement;
+      }
+    }
+
+    currentMain.total = 0;
+  }
+
+  const insertedCharacterAbilities = await db
+    .insert(characterAbilities)
+    .values(characterAbilitiesData)
+    .returning();
+  console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
+};
+
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
   await db.delete(charactersToCampaigns);
   await db.delete(characters);
   await db.delete(campaigns);
+  await db.delete(abilities);
+  await db.delete(abilityRequirements);
   console.log('✓ Database cleared');
 };
 
@@ -236,9 +190,15 @@ const seed = async () => {
 
     const campaignsData = await seedCampaigns();
     const charactersData = await seedCharacters();
+
     await seedCharactersToCampaigns(campaignsData, charactersData);
 
-    console.log('\n✅ Database seeding completed successfully!');
+    await seedAbilityRequirements();
+    const abilitiesData = await seedAbilities();
+
+    await seedCharacterAbilities(charactersData, abilitiesData);
+
+    await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);
   } catch (error) {
     console.error('❌ Seeding failed:', error);
