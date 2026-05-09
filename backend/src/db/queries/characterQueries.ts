@@ -24,7 +24,7 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
       eq(charactersToCampaigns.characterId, characters.id)
     )
     .where(eq(charactersToCampaigns.campaignId, campaignId));
-  return result;
+  return result.map(r => r.characters);
 };
 
 export const selectAllCharactersByPlayer = async (player: string) => {
@@ -48,7 +48,7 @@ export const updateCharacterById = async (
     .where(eq(characters.id, id))
     .returning();
 
-  return result;
+  return result[0];
 };
 
 export const deleteCharacterById = async (id: number, player: string) => {

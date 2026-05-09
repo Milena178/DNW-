@@ -189,7 +189,7 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.put('/:id', updateCharacter);
+characterRouter.patch('/:id', updateCharacter);
 
 // delete character
 
