@@ -41,7 +41,7 @@ export const insertCharacter = async (character: CharacterInsertType) => {
 
 export const updateCharacterById = async (
   id: number,
-  character: Partial<CharacterUpdateType>
+  character: CharacterUpdateType
 ) => {
   const result = await db
     .update(characters)
