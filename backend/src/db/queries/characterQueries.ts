@@ -26,7 +26,6 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
     )
     .where(eq(charactersToCampaigns.campaignId, campaignId));
   return result.map(r => r.character);
-
 };
 
 export const selectAllCharactersByPlayer = async (player: string) => {
