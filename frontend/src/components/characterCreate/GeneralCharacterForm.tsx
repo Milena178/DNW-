@@ -25,7 +25,6 @@ import {
   RulerIcon,
   UserIcon,
 } from '@phosphor-icons/react';
-import { useState } from 'react';
 import styles from './GeneralCharacterForm.module.css';
 import type {
   OccupationEnumType,
@@ -33,42 +32,17 @@ import type {
   ReligionEnumType,
   SexEnumType,
 } from '@shared/db/schema/enums';
-
-const sexOptions = [
-  { value: 'male', label: 'Male' },
-  { value: 'female', label: 'Female' },
-  { value: 'agender', label: 'Agender' },
-];
-
-const religionOptions = [{ value: 'none', label: 'None' }];
-
-const raceOptions = [
-  { value: 'orc-goblin', label: 'Orc-Goblin' },
-  { value: 'goblin', label: 'Goblin' },
-  { value: 'half-orc', label: 'Half-Orc' },
-  { value: 'orc', label: 'Orc' },
-  { value: 'dryad', label: 'Dryad' },
-  { value: 'eulerich', label: 'Eulerich' },
-  { value: 'halfling', label: 'Halfling' },
-  { value: 'human', label: 'Human' },
-  { value: 'tiefling', label: 'Tiefling' },
-  { value: 'dragonborn', label: 'Dragonborn' },
-  { value: 'dwarf', label: 'Dwarf' },
-  { value: 'half-elf', label: 'Half-Elf' },
-  { value: 'high elf', label: 'High Elf' },
-  { value: 'wood elf', label: 'Wood Elf' },
-  { value: 'dark elf', label: 'Dark Elf' },
-];
-
-const occupationOptions = [
-  { value: 'none', label: 'None' },
-  { value: 'blacksmith', label: 'Blacksmith' },
-  { value: 'tanner', label: 'Tanner' },
-  { value: 'magician', label: 'Magician' },
-  { value: 'tailor', label: 'Tailor' },
-  { value: 'alchemist', label: 'Alchemist' },
-  { value: 'cook', label: 'Cook' },
-];
+import { useForm } from '@mantine/form';
+import {
+  isOccupationEnum,
+  isRaceEnum,
+  isReligionEnum,
+  isSexEnum,
+  occupationEnumLabels,
+  raceEnumLabels,
+  religionEnumLabels,
+  sexEnumLabels,
+} from '../../utils/enumHelper';
 
 type GeneralCharacterFormProps = {
   nextFunc: () => void;
@@ -86,15 +60,35 @@ type CharacterFormType = {
 };
 
 export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) => {
-  const [form, setForm] = useState<Partial<CharacterFormType>>({
-    name: '',
-    sex: undefined,
-    age: 0,
-    height: 0,
-    maritalStatus: '',
-    religion: undefined,
-    race: undefined,
-    occupation: undefined,
+  const form = useForm<Partial<CharacterFormType>>({
+    mode: 'uncontrolled',
+    initialValues: {
+      name: '',
+      sex: undefined,
+      age: 0,
+      height: 0,
+      maritalStatus: '',
+      religion: undefined,
+      race: undefined,
+      occupation: undefined,
+    },
+    validate: {
+      name: value => (!value || value.length === 0 ? 'Bitte gib einen Namen ein!' : null),
+      sex: value => (!isSexEnum(value) ? 'Wähle ein Geschlecht aus!' : null),
+      age: value => {
+        if (typeof value !== 'number') return 'Wähle ein Alter aus!';
+
+        return value <= 0 ? 'Dein Alter muss größer als 0 sein' : null;
+      },
+      height: value => {
+        if (typeof value !== 'number') return 'Wähle eine Größe aus!';
+
+        return value <= 0 ? 'Deine Größe muss größer als 0 sein' : null;
+      },
+      religion: value => (!isReligionEnum(value) ? 'Wähle eine Religion aus!' : null),
+      race: value => (!isRaceEnum(value) ? 'Wähle eine Rasse aus!' : null),
+      occupation: value => (!isOccupationEnum(value) ? 'Wähle ein Handwerk aus!' : null),
+    },
   });
 
   // Placeholder Dropzone component
@@ -152,12 +146,12 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
 
         <TextInput
           className={styles['name-input']}
-          label='Name'
           leftSection={<UserIcon size={18} />}
-          value={form.name}
           placeholder='Character Name ...'
-          onChange={e => setForm(prev => ({ ...prev, name: e.currentTarget.value }))}
+          label='Name'
           required
+          key={form.key('name')}
+          {...form.getInputProps('name')}
         />
 
         <Group
@@ -168,12 +162,12 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
           <Radio.Group
             name='sex'
             label='Dein Geschlecht'
-            onChange={value =>
-              setForm(current => ({ ...current, sex: value as SexEnumType }))
-            }
+            key={form.key('sex')}
+            required
+            {...form.getInputProps('sex')}
           >
             <Group>
-              {sexOptions.map(option => (
+              {sexEnumLabels.map(option => (
                 <Radio
                   value={option.value}
                   label={option.label}
@@ -185,13 +179,11 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
           <Select
             label='Race'
             leftSection={<GlobeIcon size={18} />}
-            data={raceOptions}
-            value={form.race}
-            onChange={value =>
-              setForm(f => ({ ...f, race: value ? (value as RaceEnumType) : undefined }))
-            }
+            data={raceEnumLabels}
             required
             placeholder='Select race'
+            key={form.key('race')}
+            {...form.getInputProps('race')}
           />
         </Group>
 
@@ -203,21 +195,17 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
           <NumberInput
             label='Height (cm)'
             leftSection={<PencilRulerIcon size={18} />}
-            value={form.height}
-            onChange={value =>
-              setForm(f => ({ ...f, height: value === '' ? 0 : Number(value) }))
-            }
             min={0}
+            key={form.key('height')}
+            {...form.getInputProps('height')}
           />
           <NumberInput
             label='Age'
             leftSection={<RulerIcon size={18} />}
-            value={form.age}
-            onChange={value =>
-              setForm(f => ({ ...f, age: value === '' ? 0 : Number(value) }))
-            }
             required
             min={0}
+            key={form.key('age')}
+            {...form.getInputProps('age')}
           />
         </Group>
 
@@ -229,20 +217,18 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
           <TextInput
             label='Marital Status'
             leftSection={<HeartIcon size={18} />}
-            value={form.maritalStatus}
-            onChange={e => setForm(f => ({ ...f, maritalStatus: e.currentTarget.value }))}
             placeholder='Single, Married, etc.'
+            key={form.key('maritalStatus')}
+            {...form.getInputProps('maritalStatus')}
           />
           <Select
             label='Religion'
             leftSection={<ChurchIcon size={18} />}
-            data={religionOptions}
-            value={form.religion}
-            onChange={value =>
-              setForm(f => ({ ...f, religion: value as ReligionEnumType }))
-            }
-            required
+            data={religionEnumLabels}
             placeholder='Select religion'
+            required
+            key={form.key('religion')}
+            {...form.getInputProps('religion')}
           />
         </Group>
 
@@ -253,17 +239,21 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
           <Select
             label='Occupation'
             leftSection={<BriefcaseIcon size={18} />}
-            data={occupationOptions}
-            value={form.occupation}
-            onChange={value =>
-              setForm(f => ({ ...f, occupation: value as OccupationEnumType }))
-            }
-            required
+            data={occupationEnumLabels}
             placeholder='Select occupation'
+            required
+            key={form.key('occupation')}
+            {...form.getInputProps('occupation')}
           />
 
           <ActionIcon
-            onClick={nextFunc}
+            onClick={() => {
+              const result = form.validate();
+              if (!result.hasErrors) {
+                console.log(form.values);
+                // nextFunc();
+              }
+            }}
             size={'input-md'}
             mr={32}
           >
