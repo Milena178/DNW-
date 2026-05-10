@@ -107,7 +107,6 @@ export const deleteCharacter = async (req: Request, res: Response) => {
      return;
     }
     res.status(204).send();
-    return;
   }catch(err) {
         req.log.error('Error deleting character by id: ' + (err as Error).message);
         res.status(500).json({ error: 'Internal Server Error' });
