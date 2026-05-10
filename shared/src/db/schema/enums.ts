@@ -48,7 +48,16 @@ export type RaceEnumType =
   | 'half-elf'
   | 'high elf'
   | 'wood elf'
-  | 'dark elf';
+  | 'dark elf'
+  | 'demon lord'
+  | 'undead'
+  | 'ghost'
+  | 'gnome'
+  | 'devil'
+  | 'fairy'
+  | 'wereanimal'
+  | 'vampire'
+  | 'angel';
 export const raceEnumSchema = z.enum([
   'orc-goblin',
   'goblin',
@@ -65,6 +74,15 @@ export const raceEnumSchema = z.enum([
   'high elf',
   'wood elf',
   'dark elf',
+  'demon lord',
+  'undead',
+  'ghost',
+  'gnome',
+  'devil',
+  'fairy',
+  'wereanimal',
+  'vampire',
+  'angel',
 ]);
 export const raceEnum = pgEnum('race', [
   'orc-goblin',
@@ -82,6 +100,15 @@ export const raceEnum = pgEnum('race', [
   'high elf',
   'wood elf',
   'dark elf',
+  'demon lord',
+  'undead',
+  'ghost',
+  'gnome',
+  'devil',
+  'fairy',
+  'wereanimal',
+  'vampire',
+  'angel',
 ]);
 
 export type OccupationEnumType =

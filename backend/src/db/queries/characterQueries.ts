@@ -1,4 +1,4 @@
-import { characters } from '@shared/db/schema/characters';
+import { CharacterInsertType, characters } from '@shared/db/schema/characters';
 import { db } from '..';
 import { eq } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
@@ -31,4 +31,9 @@ export const selectAllCharactersByPlayer = async (player: string) => {
   const result = await db.select().from(characters).where(eq(characters.player, player));
 
   return result;
+};
+
+export const insertCharacter = async (character: CharacterInsertType) => {
+  const result = await db.insert(characters).values(character).returning();
+  return result[0];
 };

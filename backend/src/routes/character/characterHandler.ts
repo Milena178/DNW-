@@ -45,3 +45,12 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
   const result = await selectAllCharactersByPlayer(String(player));
   res.json(result);
 };
+
+export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
+  try {
+    res.status(201).send({});
+  } catch (err) {
+    req.log.error('Error creating character: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
