@@ -2,6 +2,7 @@ import { characters } from '@shared/db/schema/characters';
 import { db } from '..';
 import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
+import { CharacterInsertType, CharacterUpdateType } from '@shared/db/schema/characters';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -17,7 +18,6 @@ export const selectCharacterById = async (id: number) => {
 
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
-    .select({ character: characters })
     .select({ character: characters })
     .from(characters)
     .innerJoin(
@@ -35,14 +35,14 @@ export const selectAllCharactersByPlayer = async (player: string) => {
   return result;
 };
 
-export const insertCharacter = async (character: typeof characters.$inferInsert) => {
+export const insertCharacter = async (character: CharacterInsertType) => {
   const result = await db.insert(characters).values(character).returning();
   return result[0];
 };
 
 export const updateCharacterById = async (
   id: number,
-  character: Partial<typeof characters.$inferInsert>
+  character: Partial<CharacterUpdateType>
 ) => {
   const result = await db
     .update(characters)

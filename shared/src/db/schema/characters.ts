@@ -30,7 +30,7 @@ export const characters = pgTable('characters', {
   religion: religionEnum('religion').default('none').notNull(),
   languages: languageEnum('languages').array().default(['common']),
   birthDate: date('birth_date').defaultNow(),
-  ageStrength: integer('age_strength').default(1),
+  ageStrength: integer('age_strength').default(1).notNull(),
   race: raceEnum('race').notNull(),
   occupation: occupationEnum('occupation').default('none').notNull(),
 
@@ -44,19 +44,19 @@ export const relation = relations(characters, ({ many }) => ({
 type CharacterType = {
   id: number;
   name: string;
-  level: number;
+  level?: number;
   player: string;
   sex: SexEnumType;
   age: number;
-  relativeAge?: number;
-  height?: number;
-  maritalStatus?: string;
-  religion: ReligionEnumType;
-  languages: Array<LanguageEnumType>;
-  birthDate: Date;
-  ageStrength: number;
+  relativeAge?: number | null;
+  height?: number | null;
+  maritalStatus?: string | null;
+  religion?: ReligionEnumType;
+  languages?: Array<LanguageEnumType> | null;
+  birthDate?: string | null;
+  ageStrength?: number;
   race: RaceEnumType;
-  occupation: OccupationEnumType;
+  occupation?: OccupationEnumType;
   createdAt: Date;
   updatedAt?: Date;
 };
