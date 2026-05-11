@@ -39,10 +39,7 @@ export const insertCharacter = async (character: CharacterInsertType) => {
   return result[0];
 };
 
-export const updateCharacterById = async (
-  id: number,
-  character: CharacterUpdateType
-) => {
+export const updateCharacterById = async (id: number, character: CharacterUpdateType) => {
   const result = await db
     .update(characters)
     .set(character)
