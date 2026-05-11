@@ -5,12 +5,14 @@ import { CharacterOverviewPage } from './pages/character/CharacterOverviewPage';
 import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleViewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
+import { AuthPage } from './pages/auth/AuthPage';
 
 const router = createBrowserRouter([
   {
     Component: App,
     children: [
       { index: true, Component: StartPage },
+      { path: 'login', Component: AuthPage },
       {
         path: 'character',
         Component: CharacterOverviewPage,
