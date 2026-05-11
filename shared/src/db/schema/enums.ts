@@ -73,3 +73,39 @@ export const occupationEnum = pgEnum('occupation', [
   'alchemist',
   'cook',
 ]);
+
+export type MainAbilitiesEnumType =
+  | 'willpower'
+  | 'intelligence'
+  | 'charisma'
+  | 'initiative'
+  | 'dexterity'
+  | 'strength'
+  | 'resistance'
+  | 'agility'
+  | 'ballistic skills'
+  | 'combat skills'
+  | 'spell casting';
+export const mainAbilitiesEnum = pgEnum('mainAbilities', [
+  'willpower',
+  'intelligence',
+  'charisma',
+  'initiative',
+  'dexterity',
+  'strength',
+  'resistance',
+  'agility',
+  'ballistic skills',
+  'combat skills',
+  'spell casting',
+]);
+
+export type AbilityTypeEnumType = 'standard' | 'extra' | 'main';
+export const abilityTypeEnum = pgEnum('abilityType', ['standard', 'extra', 'main']);
+
+export type AbilityConditionTypeEnumType = 'talent' | 'level' | 'abilityScore';
+export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
+  'talent',
+  'level',
+  'abilityScore',
+]);
