@@ -45,13 +45,14 @@ export const getAllCharactersInCampaign = async (req: Request, res: Response) =>
     // converting to number to check for invalid id's
     const campaignId = Number(req.params.campaignId);
 
+    if (isNaN(campaignId)) {
+      res.status(400).json({ error: 'Invalid campaign ID' });
+      return;
+    }
+
     const data = await selectAllCharactersInCampaign(Number(campaignId));
     if (data.length === 0) {
       res.status(404).json({ error: 'No characters found for this campaign' });
-      return;
-    }
-    if (isNaN(campaignId)) {
-      res.status(400).json({ error: 'Invalid campaign ID' });
       return;
     }
 
