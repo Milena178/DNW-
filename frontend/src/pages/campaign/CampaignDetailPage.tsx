@@ -13,7 +13,7 @@ export const CampaignDetailPage = () => {
     >
       <Box>
         <ActionIcon
-          onClick={() => navigate('/campaigns')}
+          onClick={() => navigate('/dashboard')}
           variant='outline'
           style={{
             display: 'flex',
