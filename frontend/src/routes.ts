@@ -3,9 +3,10 @@ import App from './App';
 import { StartPage } from './pages/index/StartPage';
 import { CharacterOverviewPage } from './pages/character/CharacterOverviewPage';
 import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleViewPage';
-// import { CampaignsOverviewPage } from './pages/campaigns/CampaignsOverviewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
+
+import { TestPage } from './pages/testpage/TestPage';
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,
+      },
+      {
+        path: 'testpage',
+        Component: TestPage,
       },
     ],
   },

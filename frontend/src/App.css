@@ -182,3 +182,16 @@
     border-right-color: var(--border);
   }
 }
+
+
+html, body, #root {
+  min-height: 100vh;
+  background-color: var(--mantine-color-navy-9);
+
+  color: var(--mantine-color-gold-3);
+}
+
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+}

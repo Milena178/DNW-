@@ -36,6 +36,45 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       '#212529',
     ],
 
+    darkblue:[
+      "#eff3fa",
+      "#dee4ee",
+      "#b8c6df",
+      "#90a6d1",
+      "#6e8cc5",
+      "#597bbe",
+      "#4e73bc",
+      "#3f61a6",
+      "#365695",
+      "#192d50"
+    ],
+
+    navy:[
+      "#f0f1f9",
+      "#dddfed",
+      "#b8bbdc",
+      "#9195cc",
+      "#7075bf",
+      "#5c60b7",
+      "#5156b4",
+      "#42479e",
+      "#3a3f8e",
+      "#171a3d"
+    ],
+
+    gold: [
+      "#fff7e4",
+      "#f9eed3",
+      "#efdbaa",
+      "#e3c06e",
+      "#deb658",
+      "#d9ab3f",
+      "#d7a531",
+      "#be9023",
+      "#aa801a",
+      "#936e0c"
+    ],
+
     // TODO: Adjust or remove success/status colors
     success: [
       '#ebfbee',
@@ -75,10 +114,8 @@ export const mantineTheme: MantineThemeOverride = createTheme({
     ],
   },
 
-  primaryColor: 'brand',
-
-  // TODO: Which shade index should be the default for light- and darkmode? (0–9)
-  primaryShade: { light: 6, dark: 7 },
+  primaryColor: 'gold',
+  primaryShade: 3 ,
 
   // TODO: Should text color automatically adjust for contrast?
   autoContrast: false,
@@ -121,7 +158,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   // TODO: Customize heading styles (used in Typography and Title components)
   headings: {
     // TODO: Specific display font for headings
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: 'Georgia, serif',
     fontWeight: '700',
     sizes: {
       h1: { fontSize: rem('36px'), lineHeight: '1.2' },
@@ -202,14 +239,34 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   // TODO: Focus ring – 'auto', 'always', 'never'
   focusRing: 'auto',
 
-  // TODO: Default gradient (for variant="gradient" components)
-  defaultGradient: {
-    from: 'brand.4',
-    to: 'brand.7',
-    deg: 135,
-  },
+  components: {
+    Card: {
+      styles: {
+        root: {
 
-  other: {
-    style: 'mantine',
-  },
+          color: "var(--mantine-color-gold-4)",
+
+          // Art-Deco-Rahmen------------------------------------------------------
+          borderRadius: 0,
+          // Unsichtbarer Abstand zwischen den zwei Linien
+          border: "15px solid transparent",
+          // Äußere Linie
+          outline: "1px solid var(--mantine-color-gold-4)",
+          outlineOffset: "-10px",
+          // Innere Linie (die Ecken-Lücken entstehen durch background-size: 200%)
+          background: `
+            linear-gradient(var(--mantine-color-gold-4) 0 0) top,
+            linear-gradient(var(--mantine-color-gold-4) 0 0) bottom,
+            linear-gradient(var(--mantine-color-gold-4) 0 0) left,
+            linear-gradient(var(--mantine-color-gold-4) 0 0) right,
+            var(--mantine-color-navy-9)
+          `,
+          backgroundSize: "200% 1px, 200% 1px, 1px 200%, 1px 200%",
+          backgroundOrigin: "padding-box",
+          backgroundRepeat: "no-repeat",
+        },
+      },
+    },
+
+  }
 });
