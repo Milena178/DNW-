@@ -4,11 +4,24 @@ import {
   selectAllCharactersByPlayer,
   selectAllCharactersInCampaign,
   selectCharacterById,
+  deleteCharacterById,
+  insertCharacter,
+  updateCharacterById,
 } from '../../db/queries/characterQueries';
+import {
+  charactersInsertSchema,
+  charactersUpdateSchema,
+} from '@shared/db/schema/characters';
+import { ZodError } from 'zod';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
-  const data = await selectAllCharacters();
-  res.json(data);
+  try {
+    const data = await selectAllCharacters();
+    res.json(data);
+  } catch (err) {
+    _req.log.error('Error fetching all characters: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error', msg: (err as Error).message });
+  }
 };
 
 export const getCharacterById = async (req: Request, res: Response) => {
@@ -29,8 +42,19 @@ export const getCharacterById = async (req: Request, res: Response) => {
 
 export const getAllCharactersInCampaign = async (req: Request, res: Response) => {
   try {
-    const campaignId = req.params.campaignId;
+    // converting to number to check for invalid id's
+    const campaignId = Number(req.params.campaignId);
+
+    if (isNaN(campaignId)) {
+      res.status(400).json({ error: 'Invalid campaign ID' });
+      return;
+    }
+
     const data = await selectAllCharactersInCampaign(Number(campaignId));
+    if (data.length === 0) {
+      res.status(404).json({ error: 'No characters found for this campaign' });
+      return;
+    }
 
     res.json(data);
   } catch (err) {
@@ -40,8 +64,63 @@ export const getAllCharactersInCampaign = async (req: Request, res: Response) =>
 };
 
 export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
-  const player = req.params.player;
+  try {
+    const player = req.params.player;
+    const result = await selectAllCharactersByPlayer(String(player));
+    res.json(result);
+  } catch (err) {
+    req.log.error('Error fetching characters by player: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
-  const result = await selectAllCharactersByPlayer(String(player));
-  res.json(result);
+export const createCharacter = async (req: Request, res: Response) => {
+  try {
+    const character = charactersInsertSchema.parse(req.body);
+    const result = await insertCharacter(character);
+    res.status(201).send(result);
+  } catch (err) {
+    if (err instanceof ZodError) {
+      res
+        .status(400)
+        .json({ error: 'Invalid input', details: (err as ZodError).message });
+      return;
+    }
+    req.log.error('Error creating character: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+export const updateCharacter = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id;
+    if (id === 'all') {
+      res.set('Allow', 'GET');
+      res.sendStatus(405);
+      return;
+    }
+    const body = charactersUpdateSchema.parse(req.body);
+    const result = await updateCharacterById(Number(id), body);
+    res.send(result);
+  } catch (err) {
+    req.log.error('Error updating character: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+export const deleteCharacter = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id;
+    const player = req.params.player;
+
+    const deleted = await deleteCharacterById(Number(id), String(player));
+    if (deleted.length === 0) {
+      res.status(404).json({ error: 'Character not found' });
+      return;
+    }
+    res.status(204).send();
+  } catch (err) {
+    req.log.error('Error deleting character by id: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
 };
