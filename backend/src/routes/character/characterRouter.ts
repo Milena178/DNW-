@@ -110,4 +110,4 @@ characterRegistry.registerPath({
 
 characterRouter.get('/player/:player', getAllCharactersByPlayer);
 
-characterRouter.post('/create/abilites', getAbilitiesForCharacter);
+characterRouter.post('/create/abilities', getAbilitiesForCharacter);

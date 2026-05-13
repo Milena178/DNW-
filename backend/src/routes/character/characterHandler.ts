@@ -5,6 +5,12 @@ import {
   selectAllCharactersInCampaign,
   selectCharacterById,
 } from '../../db/queries/characterQueries';
+import { getAbilitiesForCharacterRequestSchema } from './types';
+import z from 'zod';
+import { StatusCodes } from 'http-status-codes';
+import { getAllAbilitiesByAbilityType } from '../../db/queries/abilityQueries';
+import { getInitialStatsForRace } from '../../db/queries/characterCreationQueries';
+import { rollD20 } from '../../utils/dice';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   const data = await selectAllCharacters();
@@ -48,9 +54,31 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
-    res.status(201).send({});
+    const { success, data, error } = getAbilitiesForCharacterRequestSchema.safeParse(
+      req.body
+    );
+    if (!success) {
+      req.log.error(
+        `Invalid Arguments for request /character/create/abilities: ${req.body} | ${z.prettifyError(error)}`
+      );
+      res.status(StatusCodes.BAD_REQUEST).send(`Invalid Request Body`);
+      return;
+    }
+
+    const mainAbilites = await getAllAbilitiesByAbilityType('main');
+    const initialStats = await getInitialStatsForRace(data.race);
+
+    const diceRolls = rollD20({ amount: 11 });
+
+    res.status(StatusCodes.OK).send({
+      main: mainAbilites.map(ability => ability.name),
+      init: initialStats,
+      rolls: diceRolls,
+    });
   } catch (err) {
     req.log.error('Error creating character: ' + (err as Error).message);
-    res.status(500).json({ error: 'Internal Server Error' });
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: 'Internal Server Error' });
   }
 };
