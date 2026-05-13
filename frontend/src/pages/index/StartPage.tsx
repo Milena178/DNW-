@@ -26,7 +26,7 @@ export const StartPage = () => {
             volle Kontrolle über jedes Detail deiner Geschichte.
           </Text>
 
-          <Button onClick={() => navigate('/campaigns')}>Deine Kampagnen</Button>
+          <Button onClick={() => navigate('/dashboard')}>Deine Kampagnen</Button>
         </div>
 
         <Image

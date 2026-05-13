@@ -15,6 +15,7 @@ import {
 import { relations } from 'drizzle-orm';
 import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
+import { characterAbilities } from './characterAbilities';
 
 export const characters = pgTable('characters', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -28,9 +29,15 @@ export const characters = pgTable('characters', {
   height: integer('height'),
   maritalStatus: text('marital_status'),
   religion: religionEnum('religion').default('none').notNull(),
+<<<<<<< HEAD
   languages: languageEnum('languages').array().default(['common']),
   birthDate: date('birth_date').defaultNow(),
   ageStrength: integer('age_strength').default(1).notNull(),
+=======
+  languages: languageEnum('languages').notNull().array().default(['common']),
+  birthDate: date('birth_date').notNull().defaultNow(),
+  ageStrength: integer('age_strength').notNull().default(1),
+>>>>>>> origin/dev
   race: raceEnum('race').notNull(),
   occupation: occupationEnum('occupation').default('none').notNull(),
 
@@ -39,6 +46,7 @@ export const characters = pgTable('characters', {
 
 export const relation = relations(characters, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
+  characterAbilities: many(characterAbilities),
 }));
 
 type CharacterType = {
@@ -58,7 +66,7 @@ type CharacterType = {
   race: RaceEnumType;
   occupation?: OccupationEnumType;
   createdAt: Date;
-  updatedAt?: Date;
+  updatedAt: Date | null;
 };
 
 const { createSelectSchema, createInsertSchema, createUpdateSchema } =
