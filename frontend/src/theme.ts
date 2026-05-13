@@ -1,4 +1,4 @@
-import { rem, createTheme } from '@mantine/core';
+import { rem, createTheme, TextInput } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
 
 export const mantineTheme: MantineThemeOverride = createTheme({
@@ -267,6 +267,62 @@ export const mantineTheme: MantineThemeOverride = createTheme({
         },
       },
     },
+    TextInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+    Textarea: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },   
 
   }
 });
