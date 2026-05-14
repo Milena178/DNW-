@@ -11,7 +11,7 @@ import checkFile from 'eslint-plugin-check-file';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', 'build/', '.husky/', 'public/'],
+    ignores: ['node_modules/', 'dist/', 'build/', '.husky/', 'public/', '/tests/'],
   },
 
   js.configs.recommended,
@@ -64,6 +64,7 @@ export default [
   },
   {
       files: ["frontend/src/**/*", "backend/src/**/*"],
+      ignores: ["**/tests/**"],
       plugins: {
         "check-file": checkFile,
       },
