@@ -7,3 +7,4 @@ export * from './db/schema/characters';
 export * from './db/schema/charactersToCampaigns';
 export * from './db/schema/enums';
 export * from './db/schema/helpers';
+export * from './db/schema/auth';
