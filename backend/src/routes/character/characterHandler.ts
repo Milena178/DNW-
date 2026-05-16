@@ -132,6 +132,8 @@ export const deleteCharacter = async (req: Request, res: Response) => {
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
+    console.log('BODY_________________', req.body);
+
     const { success, data, error } = getAbilitiesForCharacterRequestSchema.safeParse(
       req.body
     );

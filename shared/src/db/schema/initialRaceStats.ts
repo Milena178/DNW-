@@ -1,6 +1,7 @@
 import { boolean, integer, pgTable } from 'drizzle-orm/pg-core';
-import { raceEnum } from './enums';
+import { raceEnum, RaceEnumType } from './enums';
 import { timestamps } from './helpers';
+import { createSchemaFactory } from 'drizzle-zod';
 
 export const initialRaceStats = pgTable('initial_race_stats', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -19,3 +20,28 @@ export const initialRaceStats = pgTable('initial_race_stats', {
 
   ...timestamps,
 });
+
+type InitialRaceStatsType = {
+  id: number;
+  race: RaceEnumType;
+  isPlayable: boolean;
+  socialStatus: number;
+  movement: number;
+  height: number;
+  hasMaxAge: boolean;
+  maxAge: number | null;
+  rerolls: number;
+  destinyPoints: number;
+  toughnessPoints: number;
+  pointsForMainAbilities: number | null;
+  pointsForSubAbilities: number | null;
+  createdAt: Date;
+  updatedAt: Date | null;
+};
+
+const { createSelectSchema } = createSchemaFactory({
+  coerce: { date: true },
+});
+
+export type InitialRaceStatsSelectType = InitialRaceStatsType;
+export const initialRaceStatsSelectSchema = createSelectSchema(initialRaceStats);

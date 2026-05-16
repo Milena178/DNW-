@@ -12,7 +12,7 @@ export const getAbilitiesForCharacterRequestSchema = z.object({
   race: raceEnumSchema,
   height: z.number().gt(0),
   age: z.number().gt(0),
-  marital_status: z.string().nonempty(),
+  maritalStatus: z.string().nonempty(),
   religion: religionEnumSchema,
   occupation: occupationEnumSchema,
 });
