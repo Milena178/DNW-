@@ -109,3 +109,6 @@ export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
   'level',
   'abilityScore',
 ]);
+
+export type campaignRoleEnumType = 'player' | 'dm';
+export const campaignRoleEnum = pgEnum('campaignRole', ['player', 'dm']);

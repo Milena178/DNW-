@@ -64,6 +64,13 @@
       "when": 1778928595979,
       "tag": "0008_lovely_mentor",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1778938081755,
+      "tag": "0009_faithful_secret_warriors",
+      "breakpoints": true
     }
   ]
 }

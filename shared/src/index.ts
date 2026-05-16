@@ -8,3 +8,4 @@ export * from './db/schema/charactersToCampaigns';
 export * from './db/schema/enums';
 export * from './db/schema/helpers';
 export * from './db/schema/auth';
+export * from './db/schema/usersCampaigns';
