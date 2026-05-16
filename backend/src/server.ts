@@ -2,7 +2,7 @@ import express, { type Application } from 'express';
 import pino from 'pino';
 import cors from 'cors';
 import { toNodeHandler } from 'better-auth/node';
-import { auth } from './db/auth';
+import { auth } from './auth';
 import { httpLogger } from './middlewares/logger';
 import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
