@@ -1,0 +1,14 @@
+export const usersData = [
+  {
+    email: 'admin@test.de',
+    password: 'Test1234!',
+    name: 'Admin User',
+    role: 'admin' as const,
+  },
+  {
+    email: 'spieler@test.de',
+    password: 'Test1234!',
+    name: 'Max Mustermann',
+    role: 'user' as const,
+  },
+];

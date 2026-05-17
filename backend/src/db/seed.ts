@@ -1,6 +1,9 @@
 import { db } from './index';
+import { user, account, session, verification } from '@shared/db/schema/auth';
 import type { MainAbilitiesEnumType } from '@shared/db/schema/enums';
 import { env } from '../utils/env';
+import { auth } from '../auth';
+import { eq, inArray } from 'drizzle-orm';
 import {
   abilities,
   type AbilitiesSelectType,
@@ -11,11 +14,70 @@ import {
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
+  usersCampaigns,
 } from '@shared/index';
 import { campaignsData } from './seedData/campaigns';
 import { charactersData } from './seedData/characters';
 import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
+import { usersData } from './seedData/testUsers';
+
+const seedUsers = async () => {
+  console.log('🌱 Seeding users...');
+
+  for (const userData of usersData) {
+    await auth.api.signUpEmail({
+      body: {
+        email: userData.email,
+        password: userData.password,
+        name: userData.name,
+      },
+    });
+
+    if (userData.role === 'admin') {
+      const insertedUser = await db.query.user.findFirst({
+        where: (u, { eq }) => eq(u.email, userData.email),
+      });
+
+      if (!insertedUser)
+        throw new Error(`User ${userData.email} nicht gefunden nach Insert`);
+
+      await db.update(user).set({ role: 'admin' }).where(eq(user.email, userData.email));
+    }
+  }
+
+  const insertedUsers = await db
+    .select()
+    .from(user)
+    .where(
+      inArray(
+        user.email,
+        usersData.map(u => u.email)
+      )
+    );
+
+  console.log(`✓ Inserted ${insertedUsers.length} users`);
+  return insertedUsers;
+};
+
+const seedUsersCampaigns = async (
+  insertedUsers: Awaited<ReturnType<typeof seedUsers>>,
+  campaignsData: CampaignSelectType[]
+) => {
+  console.log('🌱 Seeding users-campaigns relationships...');
+
+  const player = insertedUsers.find(u => u.role !== 'admin');
+  if (!player) throw new Error('No user found');
+
+  const relationships = [
+    { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
+    { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
+    { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const },
+  ];
+
+  const inserted = await db.insert(usersCampaigns).values(relationships).returning();
+  console.log(`✓ Inserted ${inserted.length} user-campaign relationships`);
+};
 
 const seedCampaigns = async () => {
   console.log('🌱 Seeding campaigns...');
@@ -172,11 +234,17 @@ const seedCharacterAbilities = async (
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
+  await db.delete(usersCampaigns);
+  await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
   await db.delete(abilityRequirements);
+  await db.delete(session);
+  await db.delete(verification);
+  await db.delete(account);
+  await db.delete(user);
   console.log('✓ Database cleared');
 };
 
@@ -187,11 +255,13 @@ const seed = async () => {
     console.log('🚀 Starting database seed...\n');
 
     await clearDatabase();
+    const insertedUsers = await seedUsers();
 
     const campaignsData = await seedCampaigns();
     const charactersData = await seedCharacters();
 
     await seedCharactersToCampaigns(campaignsData, charactersData);
+    await seedUsersCampaigns(insertedUsers, campaignsData);
 
     await seedAbilityRequirements();
     const abilitiesData = await seedAbilities();
