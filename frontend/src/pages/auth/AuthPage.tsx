@@ -1,6 +1,5 @@
 import {
   Anchor,
-  Button,
   Checkbox,
   Divider,
   Group,
@@ -11,7 +10,7 @@ import {
   TextInput,
   Center,
 } from '@mantine/core';
-import { upperFirst, useToggle } from '@mantine/hooks';
+import { useToggle } from '@mantine/hooks';
 import { LoginForm } from '../../components/auth/LoginForm';
 import classes from './AuthPage.module.css';
 
@@ -40,19 +39,6 @@ export const AuthPage = () => {
           {type === 'login' ? (
             //login
             <>
-              {/*
-              <TextInput
-                className={classes.input}
-                label='Email'
-                placeholder='deine@email.de'
-                radius='md'
-              />
-              <PasswordInput
-                className={classes.input}
-                label='Passwort'
-                placeholder='passwort'
-                radius='md'
-              />*/}
               <LoginForm />
             </>
           ) : (
@@ -94,12 +80,6 @@ export const AuthPage = () => {
               ? 'Bereits ein Profil? Einloggen'
               : 'Noch kein Profil? Registrieren'}
           </Anchor>
-          <Button
-            className={classes.button}
-            radius='xl'
-          >
-            {upperFirst(type)}
-          </Button>
         </Group>
       </Paper>
     </Center>

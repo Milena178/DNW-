@@ -2,9 +2,19 @@ import { Button, Text, Title, Image } from '@mantine/core';
 import { useNavigate } from 'react-router';
 import ExamplePicture from '../../assets/Startpage-picture.png';
 import classes from './StartPage.module.css';
+import { authClient } from '../../api/authClient';
 
 export const StartPage = () => {
   const navigate = useNavigate();
+  const { data: session, isPending } = authClient.useSession();
+
+  const handleStartButtonClick = () => {
+    if (session) {
+      navigate('/dashboard');
+    } else {
+      navigate('/login');
+    }
+  };
 
   return (
     <div className={classes.container}>
@@ -26,7 +36,12 @@ export const StartPage = () => {
             volle Kontrolle über jedes Detail deiner Geschichte.
           </Text>
 
-          <Button onClick={() => navigate('/dashboard')}>Deine Kampagnen</Button>
+          <Button
+            onClick={handleStartButtonClick}
+            loading={isPending}
+          >
+            {session ? 'Deine Kampagnen' : 'Jetzt Einloggen & Starten'}
+          </Button>
         </div>
 
         <Image
