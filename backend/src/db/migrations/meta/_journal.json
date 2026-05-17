@@ -57,6 +57,34 @@
       "when": 1778178262405,
       "tag": "0007_productive_jigsaw",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1778878373938,
+      "tag": "0008_huge_wilson_fisk",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1779030519802,
+      "tag": "0009_mean_brother_voodoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1779030755144,
+      "tag": "0010_harsh_rafael_vega",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1779031391247,
+      "tag": "0011_boring_valeria_richards",
+      "breakpoints": true
     }
   ]
 }
