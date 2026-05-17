@@ -5,6 +5,7 @@ import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
 import { campaignSelectSchema } from '@shared/db/schema/campaigns';
+import { requireAuth } from '../../middlewares/requireAuth';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
@@ -27,7 +28,7 @@ campaignRegistry.registerPath({
   ]),
 });
 
-campaignRouter.get('/all', getAllCampaigns);
+campaignRouter.get('/all', requireAuth, getAllCampaigns);
 
 campaignRegistry.registerPath({
   method: 'get',
