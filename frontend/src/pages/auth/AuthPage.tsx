@@ -12,6 +12,7 @@ import {
   Center,
 } from '@mantine/core';
 import { upperFirst, useToggle } from '@mantine/hooks';
+import { LoginForm } from '../../components/auth/LoginForm';
 import classes from './AuthPage.module.css';
 
 export const AuthPage = () => {
@@ -39,6 +40,7 @@ export const AuthPage = () => {
           {type === 'login' ? (
             //login
             <>
+              {/*
               <TextInput
                 className={classes.input}
                 label='Email'
@@ -50,7 +52,8 @@ export const AuthPage = () => {
                 label='Passwort'
                 placeholder='passwort'
                 radius='md'
-              />
+              />*/}
+              <LoginForm />
             </>
           ) : (
             //register
