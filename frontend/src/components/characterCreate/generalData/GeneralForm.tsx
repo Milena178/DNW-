@@ -84,6 +84,7 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
           <Group>
             {sexEnumLabels.map(option => (
               <Radio
+                key={`Radio-${option.value}`}
                 value={option.value}
                 label={option.label}
               />

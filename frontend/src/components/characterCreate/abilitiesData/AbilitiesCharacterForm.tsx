@@ -1,4 +1,4 @@
-import { Card, Paper, Text, Button, Title, Modal, Group } from '@mantine/core';
+import { Card, Paper, Text, Button, Title, Modal, Group, Select } from '@mantine/core';
 import { useState } from 'react';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateContext';
 import styles from './AbilitiesCharacterForm.module.css';
@@ -17,6 +17,14 @@ const MAIN_ABILITIES = [
   'spell casting',
 ];
 
+type AbilityAssignment = {
+  id: string;
+  ability: string | null;
+  rollIdx: number | null;
+  modifier: number;
+  total: number | null;
+};
+
 export const AbilitiesCharacterForm = () => {
   const form = useCharacterCreateFormContext();
   const rolls = form.values.abilitiesData?.rolls || [];
@@ -24,13 +32,26 @@ export const AbilitiesCharacterForm = () => {
   const totalRerolls = form.values.abilitiesData?.init[0].rerolls ?? 0;
   const [amountRerolls, setAmountRerolls] = useState<number>(totalRerolls);
 
+  const modifiers = form.values.abilitiesData?.init[0].modifier;
+  const modifierArray = Object.entries(modifiers || {}).flatMap(([key, value]) =>
+    value != null ? Array(value).fill(Number(key)) : []
+  );
+
   // Each roll is { idx, value }
   const [rollStates, setRollStates] = useState<{ idx: number; value: number }[]>(
     rolls.map((value, idx) => ({ idx, value }))
   );
-  // assignments: array of roll idx or null
-  const [assignments, setAssignments] = useState<(number | null)[]>(
-    Array(MAIN_ABILITIES.length).fill(null)
+  // assignments: array of { ability, rollIdx }
+  const [assignments, setAssignments] = useState<AbilityAssignment[]>(
+    Array(MAIN_ABILITIES.length)
+      .fill(null)
+      .map((_, idx) => ({
+        id: `assignment-${idx}`,
+        ability: null,
+        rollIdx: null,
+        modifier: modifierArray[idx] || 0,
+        total: modifierArray[idx] || 0,
+      }))
   );
   // unassigned: array of roll idx
   const [unassigned, setUnassigned] = useState<number[]>(rollStates.map(r => r.idx));
@@ -44,12 +65,20 @@ export const AbilitiesCharacterForm = () => {
 
   const getRollByIdx = (idx: number) => rollStates.find(r => r.idx === idx)?.value;
 
-  // Reset assignments
-  const handleReset = () => {
-    setAssignments(Array(MAIN_ABILITIES.length).fill(null));
-    setUnassigned(rollStates.map(r => r.idx));
-    setDraggedRoll(null);
-    setDragOverIdx(null);
+  const getSelectedAbilities = () => {
+    return assignments
+      .map(a => a.ability)
+      .filter((ability): ability is string => ability !== null);
+  };
+
+  // Get available abilities for a slot (excluding already selected ones)
+  const getAvailableAbilities = (currentSlotIdx: number) => {
+    const selectedAbilities = getSelectedAbilities();
+    const currentAbility = assignments[currentSlotIdx].ability;
+
+    return MAIN_ABILITIES.filter(
+      ability => !selectedAbilities.includes(ability) || ability === currentAbility
+    );
   };
 
   // Drag handlers
@@ -60,28 +89,54 @@ export const AbilitiesCharacterForm = () => {
 
   const onDrop = (idx: number) => {
     if (draggedRoll == null) return;
+
     setUnassigned(prev => prev.filter(ridx => ridx !== draggedRoll));
     setAssignments(prev => {
+      const newArr = [...prev];
       // Remove this roll from any previous assignment
-      const newArr = prev.map(v => (v === draggedRoll ? null : v));
-      newArr[idx] = draggedRoll;
+      newArr.forEach(a => {
+        if (a.rollIdx === draggedRoll) {
+          a.rollIdx = null;
+          a.total = a.modifier;
+        }
+      });
+
+      const { modifier } = newArr[idx];
+      newArr[idx].rollIdx = draggedRoll;
+      newArr[idx].total = modifier + (getRollByIdx(draggedRoll) ?? 0);
+
       return newArr;
     });
+
     setDraggedRoll(null);
     setDragOverIdx(null);
   };
 
   // Allow re-dragging from assigned slot
   const handleAssignedDragStart = (idx: number) => {
-    const rollIdx = assignments[idx];
+    const rollIdx = assignments[idx].rollIdx;
     if (rollIdx == null) return;
+
     setDraggedRoll(rollIdx);
     setAssignments(prev => {
       const newArr = [...prev];
-      newArr[idx] = null;
+      newArr[idx].rollIdx = null;
+      newArr[idx].total = newArr[idx].modifier;
+
       return newArr;
     });
+
     setUnassigned(prev => [...prev, rollIdx]);
+  };
+
+  // Handle ability selection from dropdown
+  const handleAbilityChange = (idx: number, ability: string | null) => {
+    setAssignments(prev => {
+      const newArr = [...prev];
+      newArr[idx].ability = ability;
+
+      return newArr;
+    });
   };
 
   return (
@@ -138,7 +193,6 @@ export const AbilitiesCharacterForm = () => {
           <p>
             verfügbare Rerolls {amountRerolls} / {totalRerolls}
           </p>
-          <Button onClick={handleReset}>Reset</Button>
         </Group>
 
         <div className={styles['rolls-list']}>
@@ -168,9 +222,9 @@ export const AbilitiesCharacterForm = () => {
         </div>
 
         <div className={styles['abilities-grid']}>
-          {MAIN_ABILITIES.map((ability, idx) => (
+          {assignments.map((assignment, idx) => (
             <div
-              key={ability}
+              key={idx}
               className={
                 styles['ability-slot'] +
                 (dragOverIdx === idx ? ' ' + styles['drag-over'] : '')
@@ -182,23 +236,34 @@ export const AbilitiesCharacterForm = () => {
               onDragLeave={onDragLeave}
               onDrop={() => onDrop(idx)}
             >
-              <Text fw={600}>{ability}</Text>
+              <Select
+                label='Main Ability'
+                placeholder='Select an ability'
+                data={getAvailableAbilities(idx).map(ability => ({
+                  value: ability,
+                  label: ability.charAt(0).toUpperCase() + ability.slice(1),
+                }))}
+                value={assignment.ability}
+                onChange={value => handleAbilityChange(idx, value)}
+                searchable
+                clearable
+              />
 
-              {assignments[idx] != null ? (
+              {assignment.rollIdx != null ? (
                 <Paper
                   className={styles['roll-chip']}
                   draggable
                   onDragStart={() => handleAssignedDragStart(idx)}
                   onDragEnd={onDragEnd}
                   tabIndex={0}
-                  aria-label={`Assigned roll value ${getRollByIdx(assignments[idx]!)}`}
+                  aria-label={`Assigned roll value ${getRollByIdx(assignment.rollIdx)}`}
                   onContextMenu={e => {
                     e.preventDefault();
-                    setModalRollIdx(assignments[idx]!);
+                    setModalRollIdx(assignment.rollIdx);
                     setModalOpen(true);
                   }}
                 >
-                  {getRollByIdx(assignments[idx]!)}
+                  {getRollByIdx(assignment.rollIdx)}
                 </Paper>
               ) : (
                 <Text
@@ -208,6 +273,13 @@ export const AbilitiesCharacterForm = () => {
                   Drop roll here
                 </Text>
               )}
+
+              <Text>{`+ ${assignments[idx].modifier}`}</Text>
+
+              <Text
+                fw='bolder'
+                size='xl'
+              >{`${assignments[idx].total}`}</Text>
             </div>
           ))}
         </div>
