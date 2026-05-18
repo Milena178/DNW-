@@ -5,7 +5,15 @@ import {
   type CharacterGeneralDataFormType,
 } from '../../../contexts/CharacterCreateContext';
 import { CharacterImageDropzone } from './CharacterImageDropzone';
-import { ActionIcon, Group, NumberInput, Radio, Select, TextInput } from '@mantine/core';
+import {
+  ActionIcon,
+  Group,
+  NumberInput,
+  Radio,
+  Select,
+  TextInput,
+  Text,
+} from '@mantine/core';
 import {
   ArrowRightIcon,
   BriefcaseIcon,
@@ -39,6 +47,16 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
 
   return (
     <>
+      {form.errors.generalData && (
+        <Text
+          c='red'
+          size='sm'
+          mt='sm'
+        >
+          {form.errors.generalData}
+        </Text>
+      )}
+
       <CharacterImageDropzone />
 
       <TextInput
@@ -146,6 +164,14 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
 
         <ActionIcon
           onClick={async () => {
+            if (!form.isDirty()) {
+              form.setFieldError(
+                'generalData',
+                'Bitte ändere mindestens ein Feld, bevor du fortfährst!'
+              );
+              return;
+            }
+
             const result = form.validate();
             if (!result.hasErrors) {
               const data = await mutation.mutateAsync(form.values.generalData);

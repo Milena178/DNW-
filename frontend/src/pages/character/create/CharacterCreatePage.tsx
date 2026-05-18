@@ -12,6 +12,7 @@ import { AbilitiesCharacterForm } from '../../../components/characterCreate/abil
 import { TalentsCharacterForm } from '../../../components/characterCreate/TalentsCharacterForm';
 import {
   CharacterCreateFormProvider,
+  characterCreateFormValidation,
   getInitialCharacterCreateFormData,
   useCharacterCreateForm,
 } from '../../../contexts/CharacterCreateContext';
@@ -22,23 +23,7 @@ export const CharacterCreatePage = () => {
   const form = useCharacterCreateForm({
     mode: 'uncontrolled',
     initialValues: getInitialCharacterCreateFormData(),
-    // validate: {
-    //   name: value => (!value || value.length === 0 ? 'Bitte gib einen Namen ein!' : null),
-    //   sex: value => (!isSexEnum(value) ? 'Wähle ein Geschlecht aus!' : null),
-    //   age: value => {
-    //     if (typeof value !== 'number') return 'Wähle ein Alter aus!';
-
-    //     return value <= 0 ? 'Dein Alter muss größer als 0 sein' : null;
-    //   },
-    //   height: value => {
-    //     if (typeof value !== 'number') return 'Wähle eine Größe aus!';
-
-    //     return value <= 0 ? 'Deine Größe muss größer als 0 sein' : null;
-    //   },
-    //   religion: value => (!isReligionEnum(value) ? 'Wähle eine Religion aus!' : null),
-    //   race: value => (!isRaceEnum(value) ? 'Wähle eine Rasse aus!' : null),
-    //   occupation: value => (!isOccupationEnum(value) ? 'Wähle ein Handwerk aus!' : null),
-    // },
+    validate: characterCreateFormValidation,
   });
 
   const nextStep = () => setActiveStep(current => (current < 3 ? current + 1 : current));
