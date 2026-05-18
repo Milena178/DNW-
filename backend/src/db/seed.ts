@@ -11,11 +11,14 @@ import {
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
+  initialRaceStats,
+  InitialRaceStatsSelectType,
 } from '@shared/index';
 import { campaignsData } from './seedData/campaigns';
 import { charactersData } from './seedData/characters';
 import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
+import { initialRaceStatsData } from './seedData/initialRaceStats';
 
 const seedCampaigns = async () => {
   console.log('🌱 Seeding campaigns...');
@@ -170,13 +173,27 @@ const seedCharacterAbilities = async (
   console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
 };
 
+const seedInitialRaceStats = async () => {
+  console.log('🌱 Seeding initial race stats...');
+
+  const insertedInitialRaceStats = await db
+    .insert(initialRaceStats)
+    .values(initialRaceStatsData)
+    .returning();
+  console.log(`✓ Inserted ${insertedInitialRaceStats.length} initial race stats`);
+
+  return insertedInitialRaceStats as InitialRaceStatsSelectType[];
+};
+
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
   await db.delete(charactersToCampaigns);
+  await db.delete(characterAbilities);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
   await db.delete(abilityRequirements);
+  await db.delete(initialRaceStats);
   console.log('✓ Database cleared');
 };
 
@@ -197,6 +214,7 @@ const seed = async () => {
     const abilitiesData = await seedAbilities();
 
     await seedCharacterAbilities(charactersData, abilitiesData);
+    await seedInitialRaceStats();
 
     await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);
