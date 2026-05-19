@@ -1,9 +1,13 @@
 import z from 'zod';
 import {
   occupationEnumSchema,
+  OccupationEnumType,
   raceEnumSchema,
+  RaceEnumType,
   religionEnumSchema,
+  ReligionEnumType,
   sexEnumSchema,
+  SexEnumType,
 } from '../../db/schema/enums';
 
 export const generalDataValidationRequestSchema = z.object({
@@ -16,14 +20,22 @@ export const generalDataValidationRequestSchema = z.object({
   religion: religionEnumSchema,
   occupation: occupationEnumSchema,
 });
-export type GeneralDataValidationRequest = z.infer<
-  typeof generalDataValidationRequestSchema
->;
+export type GeneralDataValidationRequest = {
+  name: string;
+  sex: SexEnumType;
+  race: RaceEnumType;
+  height: number;
+  age: number;
+  maritalStatus: string;
+  religion: ReligionEnumType;
+  occupation: OccupationEnumType;
+};
 
 export const generalDataValidationResponseSchema = z.object({
   valid: z.boolean(),
   message: z.string().optional(),
 });
-export type GeneralDataValidationResponse = z.infer<
-  typeof generalDataValidationResponseSchema
->;
+export type GeneralDataValidationResponse = {
+  valid: boolean;
+  message?: string;
+};

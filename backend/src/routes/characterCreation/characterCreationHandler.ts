@@ -5,9 +5,11 @@ import { getAllAbilitiesByAbilityType } from '../../db/queries/abilityQueries';
 import { getInitialStatsForRace } from '../../db/queries/characterCreationQueries';
 import { rollD20 } from '../../utils/dice';
 import {
+  generalDataValidationRequestSchema,
   mainAbilitiesCharacterRequestSchema,
   MainAbilitiesCharacterResponse,
 } from '@shared/index';
+import { isGeneralCharacterDataValid } from './characterCreationService';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
@@ -16,7 +18,7 @@ export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
     );
     if (!success) {
       req.log.error(
-        `Invalid Arguments for request /character/create/abilities: ${req.body} | ${z.prettifyError(error)}`
+        `Invalid Arguments for request /character-create/abilities: ${req.body} | ${z.prettifyError(error)}`
       );
       res.status(StatusCodes.BAD_REQUEST).send(`Invalid Request Body`);
       return;
@@ -44,7 +46,22 @@ export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
 
 export const validateGeneralCharacterData = async (req: Request, res: Response) => {
   try {
-    res.status(StatusCodes.OK).json({ valid: true });
+    const { success, data, error } = generalDataValidationRequestSchema.safeParse(
+      req.body
+    );
+    if (!success) {
+      req.log.error(
+        `Invalid Arguments for request /character-create/general-data: ${req.body} | ${z.prettifyError(error)}`
+      );
+      res.status(StatusCodes.BAD_REQUEST).send(`Invalid Request Body`);
+      return;
+    }
+
+    const initialStats = await getInitialStatsForRace(data.race);
+    if (initialStats == null)
+      throw new Error(`No initial stats found for race ${data.race}`);
+
+    res.status(StatusCodes.OK).json(isGeneralCharacterDataValid(data, initialStats));
   } catch (err) {
     req.log.error('Error validating general character data: ' + (err as Error).message);
     res

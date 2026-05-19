@@ -1,6 +1,7 @@
 import { buildUrl } from './helper';
 import type { CharacterGeneralDataFormType } from '../contexts/CharacterCreateContext';
 import type {
+  GeneralDataValidationResponse,
   MainAbilitiesCharacterRequest,
   MainAbilitiesCharacterResponse,
 } from '@shared/index';
@@ -30,7 +31,7 @@ export const getInitialAbilitiesForCharacter = async (
 
 export const validateGeneralCharacterData = async (
   formData: CharacterGeneralDataFormType | null
-) => {
+): Promise<GeneralDataValidationResponse> => {
   if (formData == null) {
     return {
       valid: false,
@@ -50,7 +51,7 @@ export const validateGeneralCharacterData = async (
     });
     const data = await response.json();
 
-    return data as { valid: boolean; message?: string };
+    return data as GeneralDataValidationResponse;
   } catch (err) {
     console.error(err);
     return {
