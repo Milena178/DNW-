@@ -1,10 +1,30 @@
 import type { Response, Request } from 'express';
-import { selectAllCampaigns, selectCampaignById } from '../../db/queries/campaignQueries';
+import {
+  selectAllCampaigns,
+  selectCampaignById,
+  selectCampaignsByUserId,
+} from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
 
-export const getAllCampaigns = async (_req: Request, res: Response) => {
-  const data = await selectAllCampaigns();
-  res.json(data);
+export const getAllCampaigns = async (req: Request, res: Response) => {
+  try {
+    const user = req.user;
+
+    if (!user) {
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'not authenticated' });
+      return;
+    }
+
+    const data =
+      user.role === 'admin'
+        ? await selectAllCampaigns()
+        : await selectCampaignsByUserId(user.id);
+
+    res.json(data);
+  } catch (err) {
+    req.log.error('Error fetching campaigns: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal server Error', msg: (err as Error).message });
+  }
 };
 
 export const getCampaignById = async (req: Request, res: Response) => {
