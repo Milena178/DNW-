@@ -10,3 +10,5 @@ export * from './db/schema/helpers';
 export * from './db/schema/initialRaceStats';
 export * from './db/schema/initialRaceTalents';
 export * from './db/schema/raceEvolutions';
+export * from './requests/characterCreation/formValidation';
+export * from './requests/characterCreation/abilities';

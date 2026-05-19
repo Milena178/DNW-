@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import {
-  getAbilitiesForCharacter,
   getAllCharacter,
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
@@ -116,8 +115,6 @@ characterRegistry.registerPath({
 });
 
 characterRouter.get('/player/:player', getAllCharactersByPlayer);
-
-characterRouter.post('/create/abilities', getAbilitiesForCharacter);
 
 // create character
 

@@ -8,16 +8,11 @@ import {
   deleteCharacterById,
   updateCharacterById,
 } from '../../db/queries/characterQueries';
-import { getAbilitiesForCharacterRequestSchema } from './types';
-import { StatusCodes } from 'http-status-codes';
-import { getAllAbilitiesByAbilityType } from '../../db/queries/abilityQueries';
-import { getInitialStatsForRace } from '../../db/queries/characterCreationQueries';
-import { rollD20 } from '../../utils/dice';
 import {
   charactersInsertSchema,
   charactersUpdateSchema,
 } from '@shared/db/schema/characters';
-import z, { ZodError } from 'zod';
+import { ZodError } from 'zod';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -127,38 +122,5 @@ export const deleteCharacter = async (req: Request, res: Response) => {
   } catch (err) {
     req.log.error('Error deleting character by id: ' + (err as Error).message);
     res.status(500).json({ error: 'Internal Server Error' });
-  }
-};
-
-export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
-  try {
-    console.log('BODY_________________', req.body);
-
-    const { success, data, error } = getAbilitiesForCharacterRequestSchema.safeParse(
-      req.body
-    );
-    if (!success) {
-      req.log.error(
-        `Invalid Arguments for request /character/create/abilities: ${req.body} | ${z.prettifyError(error)}`
-      );
-      res.status(StatusCodes.BAD_REQUEST).send(`Invalid Request Body`);
-      return;
-    }
-
-    const mainAbilites = await getAllAbilitiesByAbilityType('main');
-    const initialStats = await getInitialStatsForRace(data.race);
-
-    const diceRolls = rollD20({ amount: 11 });
-
-    res.status(StatusCodes.OK).send({
-      main: mainAbilites.map(ability => ability.name),
-      init: initialStats,
-      rolls: diceRolls,
-    });
-  } catch (err) {
-    req.log.error('Error creating character: ' + (err as Error).message);
-    res
-      .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: 'Internal Server Error' });
   }
 };

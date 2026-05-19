@@ -32,7 +32,7 @@ export type CharacterGeneralDataFormType = {
 
 export type CharacterAbilitiesDataFormType = {
   main: string[];
-  init: Array<InitialRaceStatsSelectType>;
+  init: InitialRaceStatsSelectType;
   rolls: number[];
 };
 

@@ -9,7 +9,7 @@ import { useState } from 'react';
 import styles from './CharacterCreatePage.module.css';
 import { GeneralCharacterForm } from '../../../components/characterCreate/generalData/GeneralCharacterForm';
 import { AbilitiesCharacterForm } from '../../../components/characterCreate/abilitiesData/AbilitiesCharacterForm';
-import { TalentsCharacterForm } from '../../../components/characterCreate/TalentsCharacterForm';
+import { TalentsCharacterForm } from '../../../components/characterCreate/talentsData/TalentsCharacterForm';
 import {
   CharacterCreateFormProvider,
   characterCreateFormValidation,
@@ -57,7 +57,7 @@ export const CharacterCreatePage = () => {
             label='Talente'
             icon={<HexagonIcon size={32} />}
           >
-            <TalentsCharacterForm />
+            <TalentsCharacterForm nextFunc={nextStep} />
           </Stepper.Step>
         </Stepper>
       </section>

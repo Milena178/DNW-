@@ -1,9 +1,5 @@
 import type { UseMutationResult } from '@tanstack/react-query';
-import {
-  useCharacterCreateFormContext,
-  type CharacterAbilitiesDataFormType,
-  type CharacterGeneralDataFormType,
-} from '../../../contexts/CharacterCreateContext';
+import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateContext';
 import { CharacterImageDropzone } from './CharacterImageDropzone';
 import {
   ActionIcon,
@@ -31,12 +27,17 @@ import {
   religionEnumLabels,
   sexEnumLabels,
 } from '../../../utils/enumHelper';
+import { validateGeneralCharacterData } from '../../../api/characterCreation';
+import type {
+  MainAbilitiesCharacterRequest,
+  MainAbilitiesCharacterResponse,
+} from '@shared/index';
 
 type GeneralFormProps = {
   mutation: UseMutationResult<
-    CharacterAbilitiesDataFormType | null,
+    MainAbilitiesCharacterResponse | null,
     Error,
-    CharacterGeneralDataFormType | null,
+    MainAbilitiesCharacterRequest | null,
     unknown
   >;
   nextFunc: () => void;
@@ -175,7 +176,18 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
 
             const result = form.validate();
             if (!result.hasErrors) {
-              const data = await mutation.mutateAsync(form.values.generalData);
+              const isDataValid = await validateGeneralCharacterData(
+                form.values.generalData
+              );
+              if (!isDataValid.valid) {
+                form.setFieldError('generalData', isDataValid.message);
+                return;
+              }
+
+              // we already validated the data, so we can ignore the type error here
+              const data = await mutation.mutateAsync({
+                race: form.values.generalData!.race!,
+              });
               form.setValues({ ...form.values, abilitiesData: data ?? null });
               nextFunc();
             }
@@ -183,7 +195,7 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
           size={'input-md'}
           mr={32}
         >
-          <ArrowRightIcon size={32} />
+          <ArrowRightIcon size={32} />!
         </ActionIcon>
       </Group>
     </>

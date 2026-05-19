@@ -1,12 +1,10 @@
 import { Card, Stack, Title, Divider, Loader } from '@mantine/core';
 import styles from './GeneralCharacterForm.module.css';
-import { getInitialAbilitiesForCharacter } from '../../../api/abilities';
-import {
-  useCharacterCreateFormContext,
-  type CharacterGeneralDataFormType,
-} from '../../../contexts/CharacterCreateContext';
+import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateContext';
 import { useMutation } from '@tanstack/react-query';
 import { GeneralForm } from './GeneralForm';
+import { getInitialAbilitiesForCharacter } from '../../../api/characterCreation';
+import type { MainAbilitiesCharacterRequest } from '@shared/index';
 
 type GeneralCharacterFormProps = {
   nextFunc: () => void;
@@ -16,7 +14,7 @@ export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) =>
   const form = useCharacterCreateFormContext();
   const mutation = useMutation({
     mutationKey: ['initialStats', form.values.generalData?.race],
-    mutationFn: async (value: CharacterGeneralDataFormType | null) =>
+    mutationFn: async (value: MainAbilitiesCharacterRequest | null) =>
       await getInitialAbilitiesForCharacter(value),
   });
 
