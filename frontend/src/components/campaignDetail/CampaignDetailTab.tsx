@@ -8,6 +8,7 @@ import {
   Image,
   Loader,
   Stack,
+  Spoiler,
   Text,
   Title,
 } from '@mantine/core';
@@ -79,13 +80,19 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           >
             Beschreibung
           </Text>
-          <Text
-            size='md'
-            lh={1.7}
-            className={styles['description-text']}
+          <Spoiler
+            maxHeight={80}
+            showLabel='Mehr anzeigen'
+            hideLabel='Weniger anzeigen'
           >
-            {campaign.description}
-          </Text>
+            <Text
+              size='md'
+              lh={1.7}
+              className={styles['description-text']}
+            >
+              {campaign.description}
+            </Text>
+          </Spoiler>
         </Card>
       )}
 
