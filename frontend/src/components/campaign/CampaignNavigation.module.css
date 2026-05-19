@@ -1,0 +1,39 @@
+.scroller {
+  width: 100%;
+}
+
+.scrollerContent {
+  width: 100%;
+}
+
+.tabsRoot {
+  width: 100%;
+}
+
+.tabsList {
+  flex-wrap: nowrap;
+  min-width: 100%;
+  border-bottom: none !important;
+  align-items: flex-end;
+  --tabs-list-border-size: 0px;
+  --tab-border-color: transparent;
+}
+
+.tab {
+  color: var(--mantine-color-gold-4);
+  border-radius: 0;
+  border: 1px solid transparent;
+  margin-bottom: 0 !important;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tab:hover {
+  background-color: var(--mantine-color-navy-9);
+  border-color: var(--mantine-color-gold-4);
+}
+
+.tab[data-active] {
+  background-color: var(--mantine-color-darkblue-9);
+  border-color: var(--mantine-color-gold-4);
+  color: var(--mantine-color-gold-4);
+}

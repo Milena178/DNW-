@@ -5,6 +5,7 @@ import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
 import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
+import styles from './CampaignNavigation.module.css';
 
 type TabsType =
   | 'overview'
@@ -73,13 +74,9 @@ export function CampaignNavigation() {
 
   return (
     <Scroller
-      styles={{
-        root: {
-          width: '100%',
-        },
-        content: {
-          width: '100%',
-        },
+      classNames={{
+        root: styles.scroller,
+        content: styles.scrollerContent,
       }}
     >
       <Tabs
@@ -88,14 +85,10 @@ export function CampaignNavigation() {
           if (isTabsType(value)) handleTabChange(value);
         }}
         variant='default'
-        styles={{
-          root: {
-            width: '100%',
-          },
-          list: {
-            flexWrap: 'nowrap',
-            minWidth: '100%',
-          },
+        classNames={{
+          root: styles.tabsRoot,
+          list: styles.tabsList,
+          tab: styles.tab,
         }}
       >
         <Tabs.List grow>

@@ -1,8 +1,8 @@
-import { Title, Text, Card, Textarea, TextInput, Tabs, Scroller } from "@mantine/core";
+import { Title, Text, Card, Textarea, TextInput } from "@mantine/core";
 import { Button } from "../../components/global/button/Button";
 import { useState } from "react";
 import { StyledModal } from "../../components/global/styledModal/StyledModal";
-import classes from '../../components/global/tabs/tabs.module.css';
+import { StyledDivider, StyledDividerWithLabel } from "../../components/global/styledDivider/StyledDivider";
 
 export const TestPage = () =>{
 
@@ -10,40 +10,6 @@ export const TestPage = () =>{
 
     return (
         <>
-            <Scroller 
-                styles={{
-                root: {
-                  width: '100%',
-                },
-                content: {
-                  width: '100%',
-                },
-              }}
-            >
-              <Tabs defaultValue="ueberblick" classNames={{ tab: classes.tab, list: classes.tabsList }}>
-                <Tabs.List>
-                    <Tabs.Tab value="ueberblick">
-                        Überblick
-                    </Tabs.Tab>
-                    <Tabs.Tab value="meinCharakter">
-                        Mein Charakter
-                    </Tabs.Tab>
-                    <Tabs.Tab value="npcs">
-                        NPCs
-                    </Tabs.Tab>
-                    <Tabs.Tab value="kreaturen">
-                        Kreaturen
-                    </Tabs.Tab>
-                    <Tabs.Tab value="materialien">
-                        Materialien
-                    </Tabs.Tab>
-                    <Tabs.Tab value="handwerke">
-                        Handwerke
-                    </Tabs.Tab>
-                </Tabs.List>
-              </Tabs>
-            </Scroller>
-
 
             <Title>TESTSEITE</Title>
             <Text>
@@ -67,7 +33,12 @@ export const TestPage = () =>{
             <Textarea label="Großes Eingabefeld" description="Hier kannst du etwas eingeben..." placeholder="Gib hier deinen Text ein" />
             <TextInput label="Eingabefeld" description="Hier kannst du etwas eingeben..." placeholder="Gib hier deinen Text ein" />
 
-            {/* TODO: Slider, Input, Caroussel, Divider, Header, NavigationTab, SimpleCard, Tabelle */}
+            <br />
+            <StyledDivider />
+            <br />
+            <StyledDividerWithLabel label="Divider-Label" />
+
+            {/* TODO: Slider, Input, Caroussel, Header, SimpleCard, Tabelle */}
         </>
     );
 }

@@ -158,7 +158,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   // TODO: Customize heading styles (used in Typography and Title components)
   headings: {
     // TODO: Specific display font for headings
-    fontFamily: 'Georgia, serif',
+    fontFamily: "'Cormorant Garamond', Georgia, serif !important",
     fontWeight: '700',
     sizes: {
       h1: { fontSize: rem('36px'), lineHeight: '1.2' },
@@ -241,6 +241,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
 
   components: {
     Card: {
+      // https://codepen.io/angelagiese/pen/mdMBYaM
       styles: {
         root: {
 
