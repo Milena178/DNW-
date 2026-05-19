@@ -24,7 +24,9 @@
   border-radius: 0;
   border: 1px solid transparent;
   margin-bottom: 0 !important;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .tab:hover {

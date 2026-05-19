@@ -8,8 +8,8 @@ export const Header = () => {
     <div className={classes.header}>
       <Image
         h={30}
-        w="auto"
-        fit="contain"
+        w='auto'
+        fit='contain'
         src={dicelogo}
       />
 
@@ -21,7 +21,12 @@ export const Header = () => {
           <Menu.Target>
             <UnstyledButton>
               <Group gap='sm'>
-                <Title order={4} className={classes.userName}>Sabine Weber</Title>
+                <Title
+                  order={4}
+                  className={classes.userName}
+                >
+                  Sabine Weber
+                </Title>
                 <Avatar
                   src={profilepicture}
                   radius='full'

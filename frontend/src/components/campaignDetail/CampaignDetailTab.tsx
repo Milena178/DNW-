@@ -154,7 +154,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                       c='dimmed'
                       fw={500}
                       tt='uppercase'
-                      className={styles['meta-label']}  
+                      className={styles['meta-label']}
                     >
                       Spieler
                     </Text>

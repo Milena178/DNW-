@@ -1,3 +1,4 @@
+import React from 'react';
 import { Modal, ActionIcon, Title } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import styles from './StyledModal.module.css';
@@ -17,7 +18,7 @@ export function StyledModal({ opened, onClose, title, children }: StyledModalPro
       withCloseButton={false}
       centered
       padding={0}
-      size="sm"
+      size='sm'
       radius={0}
       lockScroll={false}
       classNames={{
@@ -35,9 +36,14 @@ export function StyledModal({ opened, onClose, title, children }: StyledModalPro
 
         {/* Header mit Titel + Close */}
         <div className={styles.header}>
-          <Title order={2} className={styles.title}>{title}</Title>
+          <Title
+            order={2}
+            className={styles.title}
+          >
+            {title}
+          </Title>
           <ActionIcon
-            variant="transparent"
+            variant='transparent'
             onClick={onClose}
             className={styles.closeButton}
           >

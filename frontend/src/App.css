@@ -183,7 +183,9 @@
   }
 }
 
-html, body, #root {
+html,
+body,
+#root {
   overflow-y: scroll;
 
   min-height: 100vh;
@@ -217,4 +219,3 @@ body {
   color: var(--mantine-color-gold-4);
   opacity: 0.6;
 }
-

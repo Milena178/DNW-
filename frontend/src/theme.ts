@@ -1,4 +1,4 @@
-import { rem, createTheme, TextInput } from '@mantine/core';
+import { rem, createTheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
 
 export const mantineTheme: MantineThemeOverride = createTheme({
@@ -36,43 +36,43 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       '#212529',
     ],
 
-    darkblue:[
-      "#eff3fa",
-      "#dee4ee",
-      "#b8c6df",
-      "#90a6d1",
-      "#6e8cc5",
-      "#597bbe",
-      "#4e73bc",
-      "#3f61a6",
-      "#365695",
-      "#192d50"
+    darkblue: [
+      '#eff3fa',
+      '#dee4ee',
+      '#b8c6df',
+      '#90a6d1',
+      '#6e8cc5',
+      '#597bbe',
+      '#4e73bc',
+      '#3f61a6',
+      '#365695',
+      '#192d50',
     ],
 
-    navy:[
-      "#f0f1f9",
-      "#dddfed",
-      "#b8bbdc",
-      "#9195cc",
-      "#7075bf",
-      "#5c60b7",
-      "#5156b4",
-      "#42479e",
-      "#3a3f8e",
-      "#171a3d"
+    navy: [
+      '#f0f1f9',
+      '#dddfed',
+      '#b8bbdc',
+      '#9195cc',
+      '#7075bf',
+      '#5c60b7',
+      '#5156b4',
+      '#42479e',
+      '#3a3f8e',
+      '#171a3d',
     ],
 
     gold: [
-      "#fff7e4",
-      "#f9eed3",
-      "#efdbaa",
-      "#e3c06e",
-      "#deb658",
-      "#d9ab3f",
-      "#d7a531",
-      "#be9023",
-      "#aa801a",
-      "#936e0c"
+      '#fff7e4',
+      '#f9eed3',
+      '#efdbaa',
+      '#e3c06e',
+      '#deb658',
+      '#d9ab3f',
+      '#d7a531',
+      '#be9023',
+      '#aa801a',
+      '#936e0c',
     ],
 
     // TODO: Adjust or remove success/status colors
@@ -115,7 +115,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   },
 
   primaryColor: 'gold',
-  primaryShade: 3 ,
+  primaryShade: 3,
 
   // TODO: Should text color automatically adjust for contrast?
   autoContrast: false,
@@ -244,16 +244,15 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       // https://codepen.io/angelagiese/pen/mdMBYaM
       styles: {
         root: {
-
-          color: "var(--mantine-color-gold-4)",
+          color: 'var(--mantine-color-gold-4)',
 
           // Art-Deco-Rahmen------------------------------------------------------
           borderRadius: 0,
           // Unsichtbarer Abstand zwischen den zwei Linien
-          border: "15px solid transparent",
+          border: '15px solid transparent',
           // Äußere Linie
-          outline: "1px solid var(--mantine-color-gold-4)",
-          outlineOffset: "-10px",
+          outline: '1px solid var(--mantine-color-gold-4)',
+          outlineOffset: '-10px',
           // Innere Linie (die Ecken-Lücken entstehen durch background-size: 200%)
           background: `
             linear-gradient(var(--mantine-color-gold-4) 0 0) top,
@@ -262,9 +261,9 @@ export const mantineTheme: MantineThemeOverride = createTheme({
             linear-gradient(var(--mantine-color-gold-4) 0 0) right,
             var(--mantine-color-navy-9)
           `,
-          backgroundSize: "200% 1px, 200% 1px, 1px 200%, 1px 200%",
-          backgroundOrigin: "padding-box",
-          backgroundRepeat: "no-repeat",
+          backgroundSize: '200% 1px, 200% 1px, 1px 200%, 1px 200%',
+          backgroundOrigin: 'padding-box',
+          backgroundRepeat: 'no-repeat',
         },
       },
     },
@@ -323,7 +322,6 @@ export const mantineTheme: MantineThemeOverride = createTheme({
           textAlign: 'left',
         },
       },
-    },   
-
-  }
+    },
+  },
 });

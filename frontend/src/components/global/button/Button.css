@@ -30,7 +30,7 @@
   border-left: 1px solid var(--mantine-color-gold-4);
   transition: background 200ms ease-in-out;
   top: 50%;
-  margin-top: -0.725rem; 
+  margin-top: -0.725rem;
 }
 
 .btn__corner--left {
@@ -62,7 +62,6 @@
   top: calc(1rem - 1px);
   left: calc(0rem - 1px);
 }
-
 
 .btn--filled {
   background: var(--mantine-color-gold-4);

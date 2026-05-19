@@ -8,7 +8,7 @@
   box-shadow: none !important;
   border-radius: 0 !important;
   padding: 0.75rem !important;
-  overflow: visible !important; 
+  overflow: visible !important;
 }
 
 .card {
@@ -32,7 +32,7 @@
 
 .title {
   color: var(--mantine-color-gold-4);
-  
+
   margin: 0;
 }
 
@@ -64,23 +64,73 @@
   display: block;
 }
 
-.corner::after  { width: 2rem; height: calc(1rem - 1px); }
-.corner::before { width: calc(1rem - 1px); height: 2rem; }
+.corner::after {
+  width: 2rem;
+  height: calc(1rem - 1px);
+}
+.corner::before {
+  width: calc(1rem - 1px);
+  height: 2rem;
+}
 
-.topLeft    { top: -0.5rem; left: -0.5rem; }
-.bottomLeft { bottom: -0.5rem; left: -0.5rem; }
-.topRight   { top: -0.5rem; right: -0.5rem; }
-.bottomRight{ bottom: -0.5rem; right: -0.5rem; }
+.topLeft {
+  top: -0.5rem;
+  left: -0.5rem;
+}
+.bottomLeft {
+  bottom: -0.5rem;
+  left: -0.5rem;
+}
+.topRight {
+  top: -0.5rem;
+  right: -0.5rem;
+}
+.bottomRight {
+  bottom: -0.5rem;
+  right: -0.5rem;
+}
 
-.topLeft::after,    .bottomLeft::after  { left: calc(-2px + 1rem); border-left:  1px solid var(--mantine-color-gold-4); }
-.topLeft::before,   .bottomLeft::before { left: -1px;               border-left:  1px solid var(--mantine-color-gold-4); }
-.topRight::after,   .bottomRight::after { right: calc(-2px + 1rem); border-right: 1px solid var(--mantine-color-gold-4); }
-.topRight::before,  .bottomRight::before{ right: -1px;              border-right: 1px solid var(--mantine-color-gold-4); }
+.topLeft::after,
+.bottomLeft::after {
+  left: calc(-2px + 1rem);
+  border-left: 1px solid var(--mantine-color-gold-4);
+}
+.topLeft::before,
+.bottomLeft::before {
+  left: -1px;
+  border-left: 1px solid var(--mantine-color-gold-4);
+}
+.topRight::after,
+.bottomRight::after {
+  right: calc(-2px + 1rem);
+  border-right: 1px solid var(--mantine-color-gold-4);
+}
+.topRight::before,
+.bottomRight::before {
+  right: -1px;
+  border-right: 1px solid var(--mantine-color-gold-4);
+}
 
-.topLeft::after,    .topRight::after    { top: -1px;                 border-top:    1px solid var(--mantine-color-gold-4); }
-.topLeft::before,   .topRight::before   { top: calc(-2px + 1rem);    border-top:    1px solid var(--mantine-color-gold-4); }
-.bottomLeft::after, .bottomRight::after { bottom: -1px;              border-bottom: 1px solid var(--mantine-color-gold-4); }
-.bottomLeft::before,.bottomRight::before{ bottom: calc(-2px + 1rem); border-bottom: 1px solid var(--mantine-color-gold-4); }
+.topLeft::after,
+.topRight::after {
+  top: -1px;
+  border-top: 1px solid var(--mantine-color-gold-4);
+}
+.topLeft::before,
+.topRight::before {
+  top: calc(-2px + 1rem);
+  border-top: 1px solid var(--mantine-color-gold-4);
+}
+.bottomLeft::after,
+.bottomRight::after {
+  bottom: -1px;
+  border-bottom: 1px solid var(--mantine-color-gold-4);
+}
+.bottomLeft::before,
+.bottomRight::before {
+  bottom: calc(-2px + 1rem);
+  border-bottom: 1px solid var(--mantine-color-gold-4);
+}
 
 .inner {
   padding: 0 !important;
