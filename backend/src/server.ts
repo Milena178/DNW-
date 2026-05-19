@@ -1,6 +1,8 @@
 import express, { type Application } from 'express';
 import pino from 'pino';
 import cors from 'cors';
+import { toNodeHandler } from 'better-auth/node';
+import { auth } from './auth';
 import { httpLogger } from './middlewares/logger';
 import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
@@ -11,14 +13,21 @@ import { campaignRouter } from './routes/campaign/campaignRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
+const baseApiPath = '/api/v1';
 
+app.use(
+  cors({
+    origin: 'http://localhost:3001',
+    credentials: true,
+  })
+);
+
+app.all(`${baseApiPath}/auth/*splat`, toNodeHandler(auth));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(httpLogger);
-app.use(cors());
 app.use('/health-check', healthCheckRouter);
 
-const baseApiPath = '/api/v1';
 app.use(`${baseApiPath}/test`, testRouter);
 app.use(`${baseApiPath}/character`, characterRouter);
 app.use(`${baseApiPath}/campaign`, campaignRouter);

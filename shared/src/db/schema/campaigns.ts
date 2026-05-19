@@ -3,6 +3,7 @@ import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
 import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
+import { usersCampaigns } from './usersCampaigns';
 
 export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -14,6 +15,7 @@ export const campaigns = pgTable('campaigns', {
 
 export const campaignsRelation = relations(campaigns, ({ many }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
+  usersCampaigns: many(usersCampaigns),
 }));
 
 export type CampaignType = {

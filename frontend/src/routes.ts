@@ -7,6 +7,8 @@ import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
 import { AuthPage } from './pages/auth/AuthPage';
 
+import { TestPage } from './pages/testpage/TestPage';
+
 const router = createBrowserRouter([
   {
     Component: App,
@@ -25,6 +27,10 @@ const router = createBrowserRouter([
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,
+      },
+      {
+        path: 'testpage',
+        Component: TestPage,
       },
     ],
   },

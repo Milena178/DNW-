@@ -6,7 +6,9 @@ import { buildUrl } from './helper';
 
 export const fetchAllCampaigns = async (): Promise<CampaignSelectType[] | null> => {
   try {
-    const response = await fetch(buildUrl('/campaign/all'));
+    const response = await fetch(buildUrl('/campaign/all'), {
+      credentials: 'include',
+    });
     const data = await response.json();
 
     const parsedData = campaignSelectSchema.array().safeParse(data);

@@ -1,0 +1,90 @@
+/* https://codepen.io/thewildmage/pen/ayewQw */
+
+/* ─── Ohne Label: Grid-Trick ─── */
+.tdd {
+  display: grid;
+  grid-template-columns:
+    [ls] 1fr
+    [s1s] 8px
+    [lgs] 2px
+    [s1e] 12px
+    [s2s] 2px
+    [lge] 8px
+    [s2e] 1fr
+    [le];
+  grid-template-rows:
+    [lgt] 3px
+    [smt] 5px
+    [mid] 5px
+    [smb] 3px
+    [lgb];
+  align-items: stretch;
+}
+.tdd__ll {
+  grid-column: ls / s1e;
+  grid-row: mid / lgb;
+  border-top: 1px solid var(--mantine-color-gold-4);
+}
+.tdd__rl {
+  grid-column: s2s / le;
+  grid-row: mid / lgb;
+  border-top: 1px solid var(--mantine-color-gold-4);
+}
+.tdd__sd-l {
+  grid-column: s1s / s1e;
+  grid-row: smt / smb;
+  transform: rotate(45deg);
+  border: 1px solid var(--mantine-color-gold-4);
+}
+.tdd__sd-r {
+  grid-column: s2s / s2e;
+  grid-row: smt / smb;
+  transform: rotate(45deg);
+  border: 1px solid var(--mantine-color-gold-4);
+}
+.tdd__ld {
+  grid-column: lgs / lge;
+  grid-row: lgt / lgb;
+  transform: rotate(45deg);
+  border: 1px solid var(--mantine-color-gold-4);
+}
+
+/* ─── Mit Label: Flexbox, Linie durch Raute ─── */
+.tdd-labeled {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.tdd-labeled__line {
+  flex: 1;
+  height: 1px;
+  background: var(--mantine-color-gold-4);
+}
+
+/* Raute liegt über der Linie, Hintergrund deckt die Linie in der Mitte ab */
+.tdd-labeled__diamond {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.tdd-labeled__diamond::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  border: 1px solid var(--mantine-color-gold-4);
+  background: var(--mantine-color-navy-9), var(--mantine-color-navy-9);
+}
+
+.tdd-labeled__text {
+  font-size: 12px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mantine-color-gold-4) !important;
+  white-space: nowrap;
+  padding: 0 14px;
+  line-height: 1;
+}
