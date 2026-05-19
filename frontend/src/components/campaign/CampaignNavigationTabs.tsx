@@ -6,6 +6,7 @@ import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
+import { NpcOverview } from '../npc/NpcOverviewTemp';
 
 type TabsType =
   | 'overview'
@@ -65,6 +66,8 @@ export function CampaignNavigation() {
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
         return <CharacterDetailView id='78' />; // here we need to fetch the character for loggedIn user
+      case 'npcs':
+        return <NpcOverview />;
       default:
         return <div>EMPTY</div>;
     }
