@@ -1,11 +1,6 @@
 {
-<<<<<<< HEAD
-  "id": "22fe1d82-a470-46db-8a6b-35187a30956b",
-  "prevId": "c8148828-3d30-4bfa-ae5d-67fdb744aca4",
-=======
   "id": "96c47339-af32-4ce8-abc4-eb498bd2a63e",
   "prevId": "ae968afd-65f1-4808-950c-ac752a71f90d",
->>>>>>> origin/dev
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -181,8 +176,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-<<<<<<< HEAD
-=======
     "public.account": {
       "name": "account",
       "schema": "",
@@ -569,7 +562,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
->>>>>>> origin/dev
     "public.campaigns": {
       "name": "campaigns",
       "schema": "",
@@ -603,16 +595,6 @@
           "primaryKey": false,
           "notNull": false
         },
-<<<<<<< HEAD
-        "is_achived": {
-          "name": "is_achived",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-=======
->>>>>>> origin/dev
         "created_at": {
           "name": "created_at",
           "type": "timestamp",
@@ -942,8 +924,6 @@
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
-<<<<<<< HEAD
-=======
     },
     "public.users_campaigns": {
       "name": "users_campaigns",
@@ -1034,7 +1014,6 @@
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
->>>>>>> origin/dev
     }
   },
   "enums": {
@@ -1056,8 +1035,6 @@
         "main"
       ]
     },
-<<<<<<< HEAD
-=======
     "public.campaignRole": {
       "name": "campaignRole",
       "schema": "public",
@@ -1066,7 +1043,6 @@
         "dm"
       ]
     },
->>>>>>> origin/dev
     "public.language": {
       "name": "language",
       "schema": "public",

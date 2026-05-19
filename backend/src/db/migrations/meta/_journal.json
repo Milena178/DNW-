@@ -61,39 +61,15 @@
     {
       "idx": 8,
       "version": "7",
-<<<<<<< HEAD
-      "when": 1778878373938,
-      "tag": "0008_huge_wilson_fisk",
-=======
       "when": 1778928595979,
       "tag": "0008_lovely_mentor",
->>>>>>> origin/dev
       "breakpoints": true
     },
     {
       "idx": 9,
       "version": "7",
-<<<<<<< HEAD
-      "when": 1779030519802,
-      "tag": "0009_mean_brother_voodoo",
-      "breakpoints": true
-    },
-    {
-      "idx": 10,
-      "version": "7",
-      "when": 1779030755144,
-      "tag": "0010_harsh_rafael_vega",
-      "breakpoints": true
-    },
-    {
-      "idx": 11,
-      "version": "7",
-      "when": 1779031391247,
-      "tag": "0011_boring_valeria_richards",
-=======
       "when": 1778938081755,
       "tag": "0009_faithful_secret_warriors",
->>>>>>> origin/dev
       "breakpoints": true
     }
   ]

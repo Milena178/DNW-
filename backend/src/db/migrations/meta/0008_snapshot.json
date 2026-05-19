@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
-  "id": "c8148828-3d30-4bfa-ae5d-67fdb744aca4",
-=======
   "id": "ae968afd-65f1-4808-950c-ac752a71f90d",
->>>>>>> origin/dev
   "prevId": "04b76a53-758f-41d8-bfe0-7239411b40cc",
   "version": "7",
   "dialect": "postgresql",
@@ -180,8 +176,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-<<<<<<< HEAD
-=======
     "public.account": {
       "name": "account",
       "schema": "",
@@ -568,7 +562,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
->>>>>>> origin/dev
     "public.campaigns": {
       "name": "campaigns",
       "schema": "",
