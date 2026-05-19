@@ -14,8 +14,13 @@ import {
 import { UserPlusIcon } from '@phosphor-icons/react';
 import hero from '../../assets/campaign-fallback.jpg';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
+import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
+import { useDisclosure } from '@mantine/hooks';
+import { useState } from 'react';
 import { fetchCharacterByCampaignId } from '../../api/character';
+import { CharacterCard } from '../character/CharacterCard';
+import { CharacterDetailModal } from '../../components/character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 
 type CampaignDetailTabProps = {
@@ -27,6 +32,16 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),
   });
+
+  const [opened, { open, close }] = useDisclosure(false);
+  const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
+    null
+  );
+
+  const handleCardClick = (character: CharacterSelectType) => {
+    setSelectedCharacter(character);
+    open();
+  };
 
   return (
     <div className={styles['overview-wrapper']}>
@@ -177,6 +192,59 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           ))}
         </Grid>
       )}
+
+      <Divider
+        my='xl'
+        label='Charaktere'
+        labelPosition='center'
+      />
+
+      {/* Characters Section */}
+      <Group
+        justify='space-between'
+        align='center'
+        mb='md'
+      >
+        <Text
+          fw={600}
+          size='lg'
+        >
+          {isLoading ? '...' : `${characters.length} Charaktere`}
+        </Text>
+        <Button
+          leftSection={<UserPlusIcon size={16} />}
+          variant='outline'
+          disabled
+        >
+          Charakter hinzufügen
+        </Button>
+      </Group>
+
+      {isLoading ? (
+        <Group justify='center'>
+          <Loader />
+        </Group>
+      ) : (
+        <Grid gap='md'>
+          {characters.map(character => (
+            <Grid.Col
+              key={character.id}
+              span={{ base: 12, sm: 6, lg: 4 }}
+            >
+              <CharacterCard
+                character={character}
+                onClick={handleCardClick}
+              />
+            </Grid.Col>
+          ))}
+        </Grid>
+      )}
+      {/* show detail modal */}
+      <CharacterDetailModal
+        character={selectedCharacter}
+        opened={opened}
+        onClose={close}
+      />
     </div>
   );
 }

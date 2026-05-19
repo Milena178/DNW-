@@ -13,4 +13,9 @@ export default defineConfig({
         ? process.env.DATABASE_URL_DEV!
         : process.env.DATABASE_URL_PROD!,
   },
+  entities: {
+    roles: {
+      provider: 'supabase',
+    },
+  },
 });
