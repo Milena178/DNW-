@@ -2,12 +2,14 @@ import {
   Avatar,
   Text,
   Menu,
+  Image,
   UnstyledButton,
   Group,
   Button,
   Skeleton,
 } from '@mantine/core';
 import profilepicture from '../../assets/Profile.jpg';
+import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 import { authClient } from '../../api/authClient';
 import { useNavigate } from 'react-router';
@@ -23,7 +25,12 @@ export const Header = () => {
 
   return (
     <div className={classes.header}>
-      <Text className={classes.logo}>LOGO</Text>
+      <Image
+        h={30}
+        w='auto'
+        fit='contain'
+        src={dicelogo}
+      />
 
       <div className={classes.userSection}>
         {isPending ? (

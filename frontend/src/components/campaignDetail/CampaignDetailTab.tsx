@@ -75,14 +75,14 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
             c='dimmed'
             mb='xs'
             tt='uppercase'
-            style={{ letterSpacing: '0.05em' }}
+            className={styles['description-label']}
           >
             Beschreibung
           </Text>
           <Text
             size='md'
             lh={1.7}
-            style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
+            className={styles['description-text']}
           >
             {campaign.description}
           </Text>
@@ -146,7 +146,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
                   <Stack
                     gap={4}
-                    style={{ flex: 1, minWidth: 0 }}
+                    className={styles['player-info-stack']}
                   >
                     {/* Player name */}
                     <Text
@@ -154,7 +154,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                       c='dimmed'
                       fw={500}
                       tt='uppercase'
-                      style={{ letterSpacing: '0.04em' }}
+                      className={styles['meta-label']}
                     >
                       Spieler
                     </Text>
