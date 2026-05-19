@@ -1,11 +1,17 @@
-import { Avatar, Text, Menu, UnstyledButton, Group } from '@mantine/core';
+import { Avatar, Title, Menu, UnstyledButton, Group, Image } from '@mantine/core';
 import profilepicture from '../../assets/Profile.jpg';
+import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 
 export const Header = () => {
   return (
     <div className={classes.header}>
-      <Text className={classes.logo}>LOGO</Text>
+      <Image
+        h={30}
+        w="auto"
+        fit="contain"
+        src={dicelogo}
+      />
 
       <div className={classes.userSection}>
         <Menu
@@ -15,11 +21,11 @@ export const Header = () => {
           <Menu.Target>
             <UnstyledButton>
               <Group gap='sm'>
-                <Text className={classes.userName}>Sabine Weber</Text>
+                <Title order={4} className={classes.userName}>Sabine Weber</Title>
                 <Avatar
                   src={profilepicture}
                   radius='full'
-                  size='lg'
+                  size='md'
                 />
               </Group>
             </UnstyledButton>
@@ -30,7 +36,7 @@ export const Header = () => {
             <Menu.Item>Meine Charaktere</Menu.Item>
             <Menu.Item>Einstellungen</Menu.Item>
             <Menu.Divider />
-            <Menu.Item color='red'>Abmelden</Menu.Item>
+            <Menu.Item>Abmelden</Menu.Item>
           </Menu.Dropdown>
         </Menu>
       </div>

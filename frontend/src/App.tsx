@@ -16,11 +16,11 @@ function App() {
     <StrictMode>
       <MantineProvider theme={mantineTheme}>
         <QueryClientProvider client={queryClient}>
-          <AppShell header={{ height: 60 }}>
+          <AppShell header={{ height: 70 }}>
             <AppShell.Header>
               <Header />
             </AppShell.Header>
-            <AppShell.Main>
+            <AppShell.Main pt={`calc(var(--app-shell-header-height) + 1rem)`}>
               <Outlet />
             </AppShell.Main>
           </AppShell>
