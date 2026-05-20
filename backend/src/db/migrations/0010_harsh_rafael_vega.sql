@@ -1,1 +1,0 @@
-ALTER TABLE "campaigns" RENAME COLUMN "is_achived" TO "is_archived";

@@ -3,7 +3,8 @@ import { Button } from '@mantine/core';
 import { fetchAllCampaigns } from '../../api/campaigns';
 import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { patchArchiveStatus } from '../../api/campaigns';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 
 export const CampaignOverviewPage = () => {
@@ -14,11 +15,17 @@ export const CampaignOverviewPage = () => {
 
   const [opened, { open, close }] = useDisclosure(false);
 
+  const queryClient = useQueryClient();
+  const archiveMutation = useMutation({
+    mutationFn: (id: number) => patchArchiveStatus(id, true),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['allCampaigns'] }),
+  });
+
   if (!data || data.length === 0) return <>KEINE KAMPAGNEN GEFUNDEN</>;
 
   // TEMPORÄR - hier muss das Backend später die verschiedenen Rollen geben
-  const dmCampaigns = data as CampaignSelectType[];
-  const playerCampaigns = data as CampaignSelectType[];
+  const dmCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
+  const playerCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
 
   return (
     <>
@@ -27,7 +34,11 @@ export const CampaignOverviewPage = () => {
       {/* Bereich für DM-Kampagnen */}
       <h2>Hier bist du Dungeon-Master</h2>
       <Button>Neue Kampagne erstellen</Button>
-      <CampaignCarousel campaigns={dmCampaigns} isDM={true} />
+      <CampaignCarousel
+        campaigns={dmCampaigns}
+        isDM={true}
+        onArchive={archiveMutation.mutate}
+      />
 
       {/* Bereich für Spieler-Kampagnen */}
       <h2>Hier bist du Spieler</h2>

@@ -45,3 +45,49 @@ export const fetchCamapignById = async (
     return null;
   }
 };
+
+export const fetchArchivedCampaigns = async (): Promise<CampaignSelectType[] | null> => {
+  try {
+    const response = await fetch(buildUrl('/campaign/archived'), {
+      credentials: 'include',
+    });
+    const data = await response.json();
+
+    const parsedData = campaignSelectSchema.array().safeParse(data);
+    if (!parsedData.success) {
+      console.log(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return parsedData.data as CampaignSelectType[];
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+};
+
+export const patchArchiveStatus = async (
+  id: number,
+  isArchived: boolean
+): Promise<CampaignSelectType | null> => {
+  try {
+    const response = await fetch(buildUrl(`/campaign/${id}/archive`), {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isArchived }),
+    });
+    const data = await response.json();
+
+    const parsedData = campaignSelectSchema.safeParse(data);
+    if (!parsedData.success) {
+      console.error(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return parsedData.data as CampaignSelectType;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+};

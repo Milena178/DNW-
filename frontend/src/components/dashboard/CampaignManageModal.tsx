@@ -7,7 +7,7 @@ type Props = {
   onClose: () => void;
   campaign: CampaignSelectType | null;
   isDM: boolean;
-  onArchive: (id: number) => void;
+  onArchive?: (id: number) => void;
   onDelete: (id: number) => void;
 };
 
@@ -26,7 +26,10 @@ export function CampaignManageModal({ opened, onClose, campaign, isDM, onArchive
       <Modal opened={opened} onClose={handleClose} title='Kampagne archivieren' centered>
         <Text mb='md'>Möchtest du <b>{campaign.title}</b> wirklich archivieren?</Text>
         <Stack>
-          <Button color='yellow' fullWidth onClick={() => { onArchive(campaign.id); handleClose(); }}>
+          <Button color='yellow' fullWidth onClick={() => {
+            onArchive?.(campaign.id);
+            handleClose();
+          }}>
             Ja, archivieren
           </Button>
           <Button variant='outline' fullWidth onClick={() => setConfirm(null)}>

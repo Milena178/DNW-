@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getAllCampaigns, getCampaignById } from './campaignHandler';
+import { getAllCampaigns, getCampaignById, getArchivedCampaigns, patchCampaignArchiveStatus } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
@@ -25,6 +25,27 @@ campaignRegistry.registerPath({
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
+  ]),
+});
+
+campaignRegistry.registerPath({
+  method: 'get',
+  path: '/archived',
+  tags: ['Campaign'],
+  responses: createApiResponses([
+    { schema: z.array(campaignSelectSchema), description: 'A list of archived campaigns', statusCode: StatusCodes.OK },
+    { schema: z.object({ error: z.string() }), description: 'Internal server error', statusCode: StatusCodes.INTERNAL_SERVER_ERROR },
+  ]),
+});
+
+campaignRegistry.registerPath({
+  method: 'patch',
+  path: '/:id/archive',
+  tags: ['Campaign'],
+  responses: createApiResponses([
+    { schema: campaignSelectSchema, description: 'Updated campaign', statusCode: StatusCodes.OK },
+    { schema: z.object({ error: z.string() }), description: 'Campaign not found', statusCode: StatusCodes.NOT_FOUND },
+    { schema: z.object({ error: z.string() }), description: 'Internal server error', statusCode: StatusCodes.INTERNAL_SERVER_ERROR },
   ]),
 });
 
@@ -58,4 +79,6 @@ campaignRegistry.registerPath({
   ]),
 });
 
+campaignRouter.get('/archived', requireAuth, getArchivedCampaigns);
+campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.get('/:id', getCampaignById);

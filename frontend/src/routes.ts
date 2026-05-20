@@ -6,6 +6,7 @@ import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleV
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
 import { AuthPage } from './pages/auth/AuthPage';
+import { ArchivedCampaignsPage } from './pages/campaign/ArchivedCampaignsPage';
 
 import { TestPage } from './pages/testpage/TestPage';
 
@@ -24,6 +25,8 @@ const router = createBrowserRouter([
         path: 'dashboard',
         Component: CampaignOverviewPage,
       },
+      { path: 'campaigns/archived',
+        Component: ArchivedCampaignsPage },
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,

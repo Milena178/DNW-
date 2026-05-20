@@ -1,1 +1,0 @@
-ALTER TABLE "campaigns" ADD COLUMN "is_achived" boolean DEFAULT false NOT NULL;
