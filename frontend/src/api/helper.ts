@@ -1,4 +1,8 @@
-export const buildUrl = (slug: string, version: string = 'v1') => {
+export const buildUrl = (
+  slug: string,
+  params?: Record<string, string>,
+  version: string = 'v1'
+) => {
   let apiUrl: string;
   switch (version) {
     case 'v1':
@@ -6,6 +10,11 @@ export const buildUrl = (slug: string, version: string = 'v1') => {
       break;
     default:
       throw Error('invalid API version!');
+  }
+
+  if (params) {
+    const queryString = new URLSearchParams(params).toString();
+    return `${apiUrl}${slug}?${queryString}`;
   }
 
   return `${apiUrl}${slug}`;

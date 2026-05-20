@@ -8,5 +8,5 @@ import {
 export const characterCreateRouter = Router();
 export const characterCreateRegistry = new OpenAPIRegistry();
 
-characterCreateRouter.post('/abilities', getAbilitiesForCharacter);
+characterCreateRouter.get('/abilities', getAbilitiesForCharacter);
 characterCreateRouter.post('/validate/general-data', validateGeneralCharacterData);

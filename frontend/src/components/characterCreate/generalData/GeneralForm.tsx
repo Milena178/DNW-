@@ -1,5 +1,4 @@
-import type { UseMutationResult } from '@tanstack/react-query';
-import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateContext';
+import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 import { CharacterImageDropzone } from './CharacterImageDropzone';
 import {
   ActionIcon,
@@ -28,22 +27,12 @@ import {
   sexEnumLabels,
 } from '../../../utils/enumHelper';
 import { validateGeneralCharacterData } from '../../../api/characterCreation';
-import type {
-  MainAbilitiesCharacterRequest,
-  MainAbilitiesCharacterResponse,
-} from '@shared/index';
 
 type GeneralFormProps = {
-  mutation: UseMutationResult<
-    MainAbilitiesCharacterResponse | null,
-    Error,
-    MainAbilitiesCharacterRequest | null,
-    unknown
-  >;
   nextFunc: () => void;
 };
 
-export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
+export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
   const form = useCharacterCreateFormContext();
 
   return (
@@ -166,6 +155,7 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
 
         <ActionIcon
           onClick={async () => {
+            form.clearFieldError('generalData');
             if (!form.isDirty()) {
               form.setFieldError(
                 'generalData',
@@ -184,18 +174,13 @@ export const GeneralForm = ({ mutation, nextFunc }: GeneralFormProps) => {
                 return;
               }
 
-              // we already validated the data, so we can ignore the type error here
-              const data = await mutation.mutateAsync({
-                race: form.values.generalData!.race!,
-              });
-              form.setValues({ ...form.values, abilitiesData: data ?? null });
               nextFunc();
             }
           }}
           size={'input-md'}
           mr={32}
         >
-          <ArrowRightIcon size={32} />!
+          <ArrowRightIcon size={32} />
         </ActionIcon>
       </Group>
     </>

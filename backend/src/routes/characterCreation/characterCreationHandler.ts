@@ -13,9 +13,10 @@ import { isGeneralCharacterDataValid } from './characterCreationService';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
-    const { success, data, error } = mainAbilitiesCharacterRequestSchema.safeParse(
-      req.body
-    );
+    const selectedRace = req.params.race;
+
+    const { success, data, error } =
+      mainAbilitiesCharacterRequestSchema.safeParse(selectedRace);
     if (!success) {
       req.log.error(
         `Invalid Arguments for request /character-create/abilities: ${req.body} | ${z.prettifyError(error)}`

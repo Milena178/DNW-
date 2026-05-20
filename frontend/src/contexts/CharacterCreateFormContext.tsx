@@ -1,6 +1,5 @@
 import { createFormContext, type UseFormInput } from '@mantine/form';
 import type {
-  InitialRaceStatsSelectType,
   OccupationEnumType,
   RaceEnumType,
   ReligionEnumType,
@@ -15,7 +14,7 @@ import {
 
 export type CharacterCreateFormContextType = {
   generalData: CharacterGeneralDataFormType | null;
-  abilitiesData: CharacterAbilitiesDataFormType | null;
+  abilitiesData: null;
   talentsData: null;
 };
 
@@ -28,12 +27,6 @@ export type CharacterGeneralDataFormType = {
   religion: ReligionEnumType | null;
   race: RaceEnumType | null;
   occupation: OccupationEnumType | null;
-};
-
-export type CharacterAbilitiesDataFormType = {
-  main: string[];
-  init: InitialRaceStatsSelectType;
-  rolls: number[];
 };
 
 const initalGeneralData: CharacterGeneralDataFormType = {

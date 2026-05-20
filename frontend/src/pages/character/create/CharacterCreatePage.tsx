@@ -15,7 +15,7 @@ import {
   characterCreateFormValidation,
   getInitialCharacterCreateFormData,
   useCharacterCreateForm,
-} from '../../../contexts/CharacterCreateContext';
+} from '../../../contexts/CharacterCreateFormContext';
 
 export const CharacterCreatePage = () => {
   const [activeStep, setActiveStep] = useState(0);

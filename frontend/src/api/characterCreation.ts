@@ -1,25 +1,18 @@
 import { buildUrl } from './helper';
-import type { CharacterGeneralDataFormType } from '../contexts/CharacterCreateContext';
+import type { CharacterGeneralDataFormType } from '../contexts/CharacterCreateFormContext';
 import type {
   GeneralDataValidationResponse,
-  MainAbilitiesCharacterRequest,
   MainAbilitiesCharacterResponse,
+  RaceEnumType,
 } from '@shared/index';
 
 export const getInitialAbilitiesForCharacter = async (
-  formData: MainAbilitiesCharacterRequest | null
+  race?: RaceEnumType | null
 ): Promise<MainAbilitiesCharacterResponse | null> => {
-  if (formData == null) return null;
+  if (race == null) return null;
 
   try {
-    const response = await fetch(buildUrl('/character-create/abilities'), {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
+    const response = await fetch(buildUrl('/character-create/abilities', { race }));
     const data = await response.json();
 
     return data as MainAbilitiesCharacterResponse;
