@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
 import { NpcOverview } from '../npc/NpcOverviewTemp';
+import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
 
 type TabsType =
   | 'overview'
@@ -32,7 +33,7 @@ const CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
   { value: 'overview', label: 'Überblick' },
   { value: 'character', label: 'Mein Charakter' },
   { value: 'npcs', label: 'NPCs' },
-  { value: 'creatures', label: 'Kreaturen' },
+  { value: 'creatures', label: 'Meine Kreaturen' },
   { value: 'material', label: 'Materialien' },
   { value: 'occupation', label: 'Handwerke' },
 ];
@@ -65,9 +66,11 @@ export function CampaignNavigation() {
       case 'overview':
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
-        return <CharacterDetailView id='78' />; // here we need to fetch the character for loggedIn user
+        return <CharacterDetailView id='28' />; // here we need to fetch the character for loggedIn user
       case 'npcs':
         return <NpcOverview />;
+      case 'creatures':
+        return <MyCreatureTabTemp />;
       default:
         return <div>EMPTY</div>;
     }
