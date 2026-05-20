@@ -6,6 +6,7 @@ import {
   selectArchivedCampaigns,
   selectArchivedCampaignsByUserId,
   updateCampaignArchiveStatus,
+  deleteCampaignById,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
 
@@ -90,5 +91,31 @@ export const patchCampaignArchiveStatus = async (req: Request, res: Response) =>
   } catch (err) {
     req.log.error('Error updating archive status: ' + (err as Error).message);
     res.status(500).json({ error: 'Internal server Error', msg: (err as Error).message });
+  }
+};
+
+export const deleteCampaign = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!id) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'invalid id' });
+      return;
+    }
+
+    const data = await deleteCampaignById(id);
+
+    if (!data) {
+      res.status(StatusCodes.NOT_FOUND).json({ error: 'Campaign not found' });
+      return;
+    }
+
+    res.json(data);
+  } catch (err) {
+    req.log.error('Error deleting campaign: ' + (err as Error).message);
+    res.status(500).json({
+      error: 'Internal server Error',
+      msg: (err as Error).message,
+    });
   }
 };

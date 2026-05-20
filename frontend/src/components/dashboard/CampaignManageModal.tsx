@@ -8,7 +8,7 @@ type Props = {
   campaign: CampaignSelectType | null;
   isDM: boolean;
   onArchive?: (id: number) => void;
-  onDelete: (id: number) => void;
+  onDelete?: (id: number) => void;
 };
 
 export function CampaignManageModal({ opened, onClose, campaign, isDM, onArchive, onDelete }: Props) {
@@ -45,7 +45,10 @@ export function CampaignManageModal({ opened, onClose, campaign, isDM, onArchive
       <Modal opened={opened} onClose={handleClose} title='Kampagne löschen' centered>
         <Text mb='md'>Möchtest du <b>{campaign.title}</b> wirklich <b>unwiderruflich</b> löschen?</Text>
         <Stack>
-          <Button color='red' fullWidth onClick={() => { onDelete(campaign.id); handleClose(); }}>
+          <Button color='red' fullWidth onClick={() => { 
+            onDelete?.(campaign.id); 
+            handleClose(); 
+          }}>
             Ja, löschen
           </Button>
           <Button variant='outline' fullWidth onClick={() => setConfirm(null)}>

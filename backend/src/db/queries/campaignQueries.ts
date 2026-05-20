@@ -66,3 +66,12 @@ export const updateCampaignArchiveStatus = async (id: number, isArchived: boolea
 
   return result[0] ?? null;
 };
+
+export const deleteCampaignById = async (id: number) => {
+  const result = await db
+    .delete(campaigns)
+    .where(eq(campaigns.id, id))
+    .returning();
+
+  return result[0] ?? null;
+};

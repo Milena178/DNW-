@@ -91,3 +91,12 @@ export const patchArchiveStatus = async (
     return null;
   }
 };
+
+export const deleteCampaign = async (id: number) => {
+  const res = await fetch(buildUrl(`/campaign/${id}`), {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+  if (!res.ok) throw new Error('Delete failed');
+  return res.json();
+};

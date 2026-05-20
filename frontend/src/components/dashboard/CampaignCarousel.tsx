@@ -11,9 +11,10 @@ type Props = {
   campaigns: CampaignSelectType[];
   isDM?: boolean;
   onArchive?: (id: number) => void;
+  onDelete?: (id: number) => void;
 };
 
-export function CampaignCarousel({ campaigns, isDM = false, onArchive }: Props) {
+export function CampaignCarousel({ campaigns, isDM = false, onArchive, onDelete }: Props) {
   const navigate = useNavigate();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedCampaign, setSelectedCampaign] = useState<CampaignSelectType | null>(null);
@@ -60,7 +61,7 @@ export function CampaignCarousel({ campaigns, isDM = false, onArchive }: Props) 
         campaign={selectedCampaign}
         isDM={isDM}
         onArchive={onArchive}
-        onDelete={(id) => console.log('löschen', id)}
+        onDelete={onDelete}
       />
     </>
   );

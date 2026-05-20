@@ -6,6 +6,7 @@ import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
 import { campaignSelectSchema } from '@shared/db/schema/campaigns';
 import { requireAuth } from '../../middlewares/requireAuth';
+import { deleteCampaign } from './campaignHandler';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
@@ -81,4 +82,5 @@ campaignRegistry.registerPath({
 
 campaignRouter.get('/archived', requireAuth, getArchivedCampaigns);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
+campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.get('/:id', getCampaignById);

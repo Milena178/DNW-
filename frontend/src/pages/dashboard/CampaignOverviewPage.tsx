@@ -1,10 +1,9 @@
 import { useDisclosure } from '@mantine/hooks';
 import { Button } from '@mantine/core';
-import { fetchAllCampaigns } from '../../api/campaigns';
+import { fetchAllCampaigns, deleteCampaign, patchArchiveStatus } from '../../api/campaigns';
 import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { patchArchiveStatus } from '../../api/campaigns';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 
 export const CampaignOverviewPage = () => {
@@ -20,6 +19,13 @@ export const CampaignOverviewPage = () => {
     mutationFn: (id: number) => patchArchiveStatus(id, true),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['allCampaigns'] }),
   });
+
+  const deleteMutation = useMutation({
+  mutationFn: (id: number) => deleteCampaign(id),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+  },
+});
 
   if (!data || data.length === 0) return <>KEINE KAMPAGNEN GEFUNDEN</>;
 
@@ -38,6 +44,7 @@ export const CampaignOverviewPage = () => {
         campaigns={dmCampaigns}
         isDM={true}
         onArchive={archiveMutation.mutate}
+        onDelete={deleteMutation.mutate}
       />
 
       {/* Bereich für Spieler-Kampagnen */}
@@ -49,7 +56,11 @@ export const CampaignOverviewPage = () => {
       >
         Einer Kampagne beitreten
       </Button>
-      <CampaignCarousel campaigns={playerCampaigns} />
+      <CampaignCarousel 
+      campaigns={playerCampaigns} 
+      isDM={false}
+      onArchive={archiveMutation.mutate}
+      />
 
       {/* Popup zum Kampagnenbeitritt */}
       <JoinCampaignModal
