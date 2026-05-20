@@ -7,7 +7,9 @@ type Props = {
   onClose: () => void;
   campaign: CampaignSelectType | null;
   isDM: boolean;
+  // eslint-disable-next-line no-unused-vars
   onArchive?: (_id: number) => void;
+  // eslint-disable-next-line no-unused-vars
   onDelete?: (_id: number) => void;
 };
 
