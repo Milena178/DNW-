@@ -22,12 +22,30 @@ export const ArchivedCampaignsPage = () => {
 
   return (
     <>
-      <Title order={1} mb='md'>Archivierte Kampagnen</Title>
+      <Title
+        order={1}
+        mb='md'
+      >
+        Archivierte Kampagnen
+      </Title>
       <SimpleGrid cols={3}>
         {data.map(campaign => (
-          <Card key={campaign.id} shadow='sm' padding='md'>
-            <Text fw={500} mb='md'>{campaign.title}</Text>
-            <Text c='dimmed' size='sm' mb='md'>
+          <Card
+            key={campaign.id}
+            shadow='sm'
+            padding='md'
+          >
+            <Text
+              fw={500}
+              mb='md'
+            >
+              {campaign.title}
+            </Text>
+            <Text
+              c='dimmed'
+              size='sm'
+              mb='md'
+            >
               {campaign.description ?? 'Keine Beschreibung'}
             </Text>
             <Stack gap='xs'>

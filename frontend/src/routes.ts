@@ -25,8 +25,7 @@ const router = createBrowserRouter([
         path: 'dashboard',
         Component: CampaignOverviewPage,
       },
-      { path: 'campaigns/archived',
-        Component: ArchivedCampaignsPage },
+      { path: 'campaigns/archived', Component: ArchivedCampaignsPage },
       {
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,

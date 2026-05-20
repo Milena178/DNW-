@@ -54,7 +54,7 @@ export const selectArchivedCampaignsByUserId = async (userId: string) => {
     .innerJoin(usersCampaigns, eq(usersCampaigns.campaignId, campaigns.id))
     .where(and(eq(usersCampaigns.userId, userId), eq(campaigns.isArchived, true)));
 
-    return result;
+  return result;
 };
 
 export const updateCampaignArchiveStatus = async (id: number, isArchived: boolean) => {
@@ -68,10 +68,7 @@ export const updateCampaignArchiveStatus = async (id: number, isArchived: boolea
 };
 
 export const deleteCampaignById = async (id: number) => {
-  const result = await db
-    .delete(campaigns)
-    .where(eq(campaigns.id, id))
-    .returning();
+  const result = await db.delete(campaigns).where(eq(campaigns.id, id)).returning();
 
   return result[0] ?? null;
 };

@@ -5,19 +5,26 @@ import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { useNavigate } from 'react-router';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
-import { CampaignManageModal } from './CampaignManageModal'; 
+import { CampaignManageModal } from './CampaignManageModal';
 
 type Props = {
   campaigns: CampaignSelectType[];
   isDM?: boolean;
-  onArchive?: (id: number) => void;
-  onDelete?: (id: number) => void;
+  onArchive?: (_id: number) => void;
+  onDelete?: (_id: number) => void;
 };
 
-export function CampaignCarousel({ campaigns, isDM = false, onArchive, onDelete }: Props) {
+export function CampaignCarousel({
+  campaigns,
+  isDM = false,
+  onArchive,
+  onDelete,
+}: Props) {
   const navigate = useNavigate();
   const [opened, { open, close }] = useDisclosure(false);
-  const [selectedCampaign, setSelectedCampaign] = useState<CampaignSelectType | null>(null);
+  const [selectedCampaign, setSelectedCampaign] = useState<CampaignSelectType | null>(
+    null
+  );
 
   const handleVerwalten = (campaign: CampaignSelectType) => {
     setSelectedCampaign(campaign);
@@ -35,10 +42,21 @@ export function CampaignCarousel({ campaigns, isDM = false, onArchive, onDelete 
       >
         {campaigns.map(campaign => (
           <Carousel.Slide key={campaign.id}>
-            <Card shadow='sm' padding='md'>
-              <Text fw={500} mb='sm'>{campaign.title}</Text>
+            <Card
+              shadow='sm'
+              padding='md'
+            >
+              <Text
+                fw={500}
+                mb='sm'
+              >
+                {campaign.title}
+              </Text>
               <Stack gap='xs'>
-                <Button fullWidth onClick={() => navigate(`/campaign/${campaign.id}`)}>
+                <Button
+                  fullWidth
+                  onClick={() => navigate(`/campaign/${campaign.id}`)}
+                >
                   Öffnen
                 </Button>
                 <Button
