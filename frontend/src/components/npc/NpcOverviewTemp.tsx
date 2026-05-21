@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { SimpleGrid, Card, Text, Group, Badge, Modal, Box, Image } from '@mantine/core';
+import { SimpleGrid, Card, Text, Group, Badge, Box, Image } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import npc1 from '../../assets/placeholder/Npc1.png';
 import npc2 from '../../assets/placeholder/Npc2.png';
+import { StyledModal } from '../global/styledModal/StyledModal';
 
 interface Npc {
   id: string;
@@ -99,30 +100,13 @@ export function NpcOverview() {
       </SimpleGrid>
 
       {/* Modal für die Detailansicht */}
-      <Modal
+      <StyledModal
         opened={opened}
         onClose={close}
         title={selectedNpc?.name || 'NPC Details'}
-        centered
-        size='lg'
-        styles={{
-          title: {
-            color: 'var(--mantine-color-gold-4)',
-            fontWeight: 700,
-            fontSize: '1.5rem',
-            fontFamily: 'var(--mantine-font-family-headings)',
-          },
-          content: {
-            backgroundColor: 'var(--mantine-color-navy-9)',
-            border: '1px solid var(--mantine-color-gold-4)',
-            borderRadius: 0,
-          },
-          header: { backgroundColor: 'var(--mantine-color-navy-9)' },
-          close: { color: 'var(--mantine-color-gold-4)' },
-        }}
       >
         {selectedNpc && (
-          <Box pt='md'>
+          <Box pt='xl'>
             <Text
               c='var(--mantine-color-gold-4)'
               mb='xl'
@@ -150,7 +134,7 @@ export function NpcOverview() {
             </Group>
           </Box>
         )}
-      </Modal>
+      </StyledModal>
     </Box>
   );
 }
