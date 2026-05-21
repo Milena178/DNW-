@@ -47,8 +47,8 @@ export const CampaignOverviewPage = () => {
       <CampaignCarousel
         campaigns={dmCampaigns}
         isDM={true}
-        onArchive={archiveMutation.mutate}
-        onDelete={deleteMutation.mutate}
+        onArchive={(id) => archiveMutation.mutate(id)}
+        onDelete={(id) => deleteMutation.mutate(id)}
       />
 
       {/* Bereich für Spieler-Kampagnen */}
@@ -63,7 +63,7 @@ export const CampaignOverviewPage = () => {
       <CampaignCarousel
         campaigns={playerCampaigns}
         isDM={false}
-        onArchive={archiveMutation.mutate}
+        onArchive={(id) => archiveMutation.mutate(id)}
       />
 
       {/* Popup zum Kampagnenbeitritt */}

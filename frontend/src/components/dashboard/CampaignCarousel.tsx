@@ -11,9 +11,9 @@ type Props = {
   campaigns: CampaignSelectType[];
   isDM?: boolean;
   // eslint-disable-next-line no-unused-vars
-  onArchive?: (_id: number) => void;
+  onArchive?: (id: number) => void;
   // eslint-disable-next-line no-unused-vars
-  onDelete?: (_id: number) => void;
+  onDelete?: (id: number) => void;
 };
 
 export function CampaignCarousel({
