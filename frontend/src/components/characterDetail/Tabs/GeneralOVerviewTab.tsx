@@ -13,6 +13,7 @@ import hero from '../../../assets/hero-fallback.jpg';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable } from '../CharacterAttributesTable';
+import { GeneralTabTemp } from './GeneralTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -150,7 +151,9 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
           </Tabs.Panel>
           <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
           <Tabs.Panel value='inventory'>EMPTY</Tabs.Panel>
-          <Tabs.Panel value='general'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='general'>
+            <GeneralTabTemp />
+          </Tabs.Panel>
         </Tabs>
       </div>
     </section>

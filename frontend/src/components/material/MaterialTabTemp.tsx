@@ -15,7 +15,6 @@ import {
 } from '@mantine/core';
 import { MagnifyingGlass, Info } from '@phosphor-icons/react';
 
-// 1. Typisierung für die Dummy-Materialien
 interface Material {
   id: string;
   name: string;
@@ -26,7 +25,6 @@ interface Material {
   space: number;
 }
 
-// 2. Mock-Data für den Playtest
 const MOCK_MATERIALS: Material[] = [
   {
     id: '1',
@@ -103,11 +101,9 @@ const MOCK_MATERIALS: Material[] = [
 ];
 
 export function MaterialTabTemp() {
-  // States für Suche und Kategorie-Filter
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>('Alle');
 
-  // Dynamisches Filtern der Mock-Daten
   const filteredMaterials = MOCK_MATERIALS.filter(mat => {
     const matchesSearch = mat.name.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory =
@@ -115,19 +111,16 @@ export function MaterialTabTemp() {
     return matchesSearch && matchesCategory;
   });
 
-  // Alle einzigartigen Kategorien für das Dropdown aus den Daten extrahieren
   const categories = [
     'Alle',
     ...Array.from(new Set(MOCK_MATERIALS.map(m => m.category))),
   ];
 
-  // Tabellen-Zeilen generieren
   const rows = filteredMaterials.map(material => (
     <Table.Tr key={material.id}>
       <Table.Td fw={500}>{material.name}</Table.Td>
       <Table.Td>{material.category}</Table.Td>
       <Table.Td>
-        {/* Ein kleines Badge für die Seltenheit sieht oft gut aus */}
         <Badge
           variant='light'
           color={
@@ -159,7 +152,6 @@ export function MaterialTabTemp() {
 
   return (
     <Box p='xl'>
-      {/* 1. Titel (Zentriert wie im Wireframe) */}
       <Title
         order={1}
         ta='center'
@@ -169,13 +161,11 @@ export function MaterialTabTemp() {
         Verfügbare Materialien
       </Title>
 
-      {/* 2. Steuerungs-Leiste (Suche, Icons, Dropdown) */}
       <Group
         mb='lg'
         wrap='nowrap'
         align='center'
       >
-        {/* Suchebalken nimmt den restlichen Platz ein (flex: 1) */}
         <TextInput
           placeholder='Suche nach Material...'
           leftSection={<MagnifyingGlass size={16} />}
@@ -184,16 +174,14 @@ export function MaterialTabTemp() {
           style={{ flex: 1 }}
         />
 
-        {/* Das Kategorie-Dropdown */}
         <Select
           data={categories}
           value={selectedCategory}
           onChange={setSelectedCategory}
-          style={{ width: '250px' }} // Feste Breite für das Dropdown
+          style={{ width: '250px' }}
         />
       </Group>
 
-      {/* 3. Die Tabelle */}
       <Card
         p={0}
         withBorder
@@ -203,10 +191,8 @@ export function MaterialTabTemp() {
         }}
       >
         <ScrollArea h='calc(100vh - 280px)'>
-          {/* Mantine Table: striped sorgt für das graue abwechselnde Muster aus dem Wireframe */}
           <Table
             stickyHeader
-            striped
             highlightOnHover
             verticalSpacing='sm'
           >
@@ -218,7 +204,7 @@ export function MaterialTabTemp() {
                 <Table.Th>Magisch</Table.Th>
                 <Table.Th>Preis</Table.Th>
                 <Table.Th>Platz</Table.Th>
-                <Table.Th w={50}></Table.Th> {/* Schmale Spalte für den Info-Button */}
+                <Table.Th w={50}></Table.Th>
               </Table.Tr>
             </Table.Thead>
 
