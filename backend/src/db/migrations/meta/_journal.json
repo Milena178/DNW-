@@ -71,6 +71,13 @@
       "when": 1778938081755,
       "tag": "0009_faithful_secret_warriors",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1779292784843,
+      "tag": "0010_pale_naoko",
+      "breakpoints": true
     }
   ]
 }
