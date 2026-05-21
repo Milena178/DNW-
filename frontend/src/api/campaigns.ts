@@ -48,7 +48,7 @@ export const fetchCamapignById = async (
 
 export const fetchArchivedCampaigns = async (): Promise<CampaignSelectType[] | null> => {
   try {
-    const response = await fetch(buildUrl('/campaign/archived'), {
+    const response = await fetch(buildUrl('/campaign/archive'), {
       credentials: 'include',
     });
     const data = await response.json();
