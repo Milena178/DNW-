@@ -140,6 +140,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
             <Tabs.Tab value='talents'>Talente</Tabs.Tab>
             <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
+            <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
             <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
           </Tabs.List>
 
@@ -151,6 +152,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
           </Tabs.Panel>
           <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
           <Tabs.Panel value='inventory'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='craft'>EMPTY</Tabs.Panel>
           <Tabs.Panel value='general'>
             <GeneralTabTemp />
           </Tabs.Panel>

@@ -25,8 +25,7 @@ const isTabsType = (value: unknown): value is TabsType => {
       value === 'character' ||
       value === 'npcs' ||
       value === 'creatures' ||
-      value === 'material' ||
-      value === 'occupation')
+      value === 'material')
   );
 };
 
@@ -36,7 +35,6 @@ const CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
   { value: 'npcs', label: 'NPCs' },
   { value: 'creatures', label: 'Meine Kreaturen' },
   { value: 'material', label: 'Materialien' },
-  { value: 'occupation', label: 'Handwerke' },
 ];
 
 export function CampaignNavigation() {

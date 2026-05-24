@@ -3,7 +3,7 @@ import {
   Text,
   Group,
   Badge,
-  Grid,
+  SimpleGrid,
   Title,
   Tooltip,
   Divider,
@@ -13,40 +13,38 @@ import {
 import { GenderMale, PencilSimple, Translate } from '@phosphor-icons/react';
 
 const DataField = ({ label, value }: { label: string; value: string | number }) => (
-  <Group
-    wrap='nowrap'
-    gap='xs'
-    mb='sm'
-    align='flex-end'
+  <Box
+    p='sm'
+    style={{
+      borderLeft: '2px solid var(--mantine-color-gold-7)',
+      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+      borderRadius: '0 4px 4px 0',
+    }}
   >
     <Text
+      size='xs'
+      tt='uppercase'
       fw={700}
-      size='md'
-      style={{ whiteSpace: 'nowrap' }}
+      c='dimmed'
+      mb={2}
+      style={{ letterSpacing: '0.5px' }}
     >
       {label}
     </Text>
-    <Box
-      style={{
-        flex: 1,
-        borderBottom: '1px solid var(--mantine-color-gold-7)',
-        marginBottom: '4px',
-        minWidth: '50px',
-      }}
-    />
     <Text
       size='md'
+      fw={600}
       c='var(--mantine-color-gold-4)'
-      ta='right'
     >
       {value}
     </Text>
-  </Group>
+  </Box>
 );
 
 export function GeneralTabTemp() {
   return (
     <Box p='md'>
+      {/* --- HEADER: Geschlecht, Name und Level --- */}
       <Group
         mb='xl'
         align='center'
@@ -57,7 +55,7 @@ export function GeneralTabTemp() {
           size='xl'
         >
           <GenderMale
-            size={32} // Etwas größer gemacht, damit es gut zum Titel passt
+            size={32}
             weight='duotone'
           />
         </ActionIcon>
@@ -89,54 +87,45 @@ export function GeneralTabTemp() {
         </Badge>
       </Group>
 
-      {/* --- HAUPT-DETAILS GRID --- */}
-      <Grid
-        gap='xl'
+      {/* --- HAUPT-DETAILS --- */}
+      <SimpleGrid
+        cols={{ base: 1, sm: 2, md: 3 }}
+        spacing='md'
         mb='xl'
       >
-        {/* Linke Spalte */}
-        <Grid.Col span={{ base: 12, md: 6 }}>
-          <DataField
-            label='Alter'
-            value={29}
-          />
-          <DataField
-            label='Geburtsdatum'
-            value='14.03.1997'
-          />
-          <DataField
-            label='Beruf'
-            value='Magicus'
-          />
-        </Grid.Col>
+        <DataField
+          label='Alter'
+          value={29}
+        />
+        <DataField
+          label='Relatives Alter'
+          value={29}
+        />
+        <DataField
+          label='Geburtsdatum'
+          value='14.03.1997'
+        />
 
-        {/* Rechte Spalte */}
-        <Grid.Col span={{ base: 12, md: 6 }}>
-          <DataField
-            label='Relatives Alter'
-            value={29}
-          />
-          <DataField
-            label='Größe'
-            value='178 cm'
-          />
-          <DataField
-            label='Religion'
-            value='keine'
-          />
-        </Grid.Col>
+        <DataField
+          label='Größe'
+          value='178 cm'
+        />
+        <DataField
+          label='Beruf'
+          value='Magicus'
+        />
+        <DataField
+          label='Religion'
+          value='keine'
+        />
+      </SimpleGrid>
 
-        {/* Volle Breite für längere Werte unten drunter */}
-        <Grid.Col
-          span={12}
-          pt={0}
-        >
-          <DataField
-            label='Familienstatus'
-            value='ledig, zwei Geschwister'
-          />
-        </Grid.Col>
-      </Grid>
+      <Box mb='xl'>
+        <DataField
+          label='Familienstatus'
+          value='ledig, zwei Geschwister'
+        />
+      </Box>
 
       {/* --- SPRACHEN --- */}
       <Box mt='2xl'>
