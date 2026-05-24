@@ -14,6 +14,7 @@ import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable } from '../CharacterAttributesTable';
 import { GeneralTabTemp } from './GeneralTabTemp';
+import { InventoryTabTemp } from './InventoryTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -151,7 +152,9 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <CharacterAbilitiesTable />
           </Tabs.Panel>
           <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
-          <Tabs.Panel value='inventory'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='inventory'>
+            <InventoryTabTemp />
+          </Tabs.Panel>
           <Tabs.Panel value='craft'>EMPTY</Tabs.Panel>
           <Tabs.Panel value='general'>
             <GeneralTabTemp />
