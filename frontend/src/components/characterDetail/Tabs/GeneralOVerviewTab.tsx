@@ -15,6 +15,7 @@ import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/rea
 import { CharacterAbilitiesTable } from '../CharacterAttributesTable';
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
+import { CraftTabTemp } from './CraftTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -155,7 +156,9 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
           <Tabs.Panel value='inventory'>
             <InventoryTabTemp />
           </Tabs.Panel>
-          <Tabs.Panel value='craft'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='craft'>
+            <CraftTabTemp />
+          </Tabs.Panel>
           <Tabs.Panel value='general'>
             <GeneralTabTemp />
           </Tabs.Panel>
