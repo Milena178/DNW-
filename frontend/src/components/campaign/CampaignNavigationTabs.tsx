@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router';
-import { Tabs, Scroller } from '@mantine/core';
+import { Tabs } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
 import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
@@ -74,7 +74,6 @@ export function CampaignNavigation() {
 
 return (
   <>
-    {/* Sticky Tabs-Leiste */}
     <div className={styles.stickyNav}>
       <Tabs
         value={activeTab}
@@ -102,7 +101,6 @@ return (
 
     <div className={styles.stickyNavPlaceholder} />
 
-    {/* Panel-Inhalt */}
     <Tabs value={activeTab}>
       {CAMPAIGN_TABS.map(tab => (
         <Tabs.Panel
