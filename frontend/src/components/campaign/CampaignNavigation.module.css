@@ -39,3 +39,20 @@
   border-color: var(--mantine-color-gold-4);
   color: var(--mantine-color-gold-4);
 }
+
+.stickyNav {
+  position: fixed;
+  top: calc(var(--app-shell-header-height) + 1rem);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--mantine-color-navy-9);
+  max-width: 99%;
+  margin: 0 auto;
+  overflow-x: auto;
+  box-shadow: 0 -6px var(--mantine-color-navy-9);
+}
+
+.stickyNavPlaceholder {
+  height: 36px; /* gleiche Höhe wie die Navbar */
+}
