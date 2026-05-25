@@ -12,20 +12,6 @@ export const CampaignDetailPage = () => {
       mt='xl'
     >
       <Box>
-        <ActionIcon
-          onClick={() => navigate('/dashboard')}
-          variant='outline'
-          style={{
-            display: 'flex',
-            padding: '0.25rem 0.5rem',
-            width: '100px',
-            marginBottom: '1rem',
-          }}
-        >
-          <ArrowUUpLeftIcon style={{ marginRight: '0.75rem' }} />
-          <Text>Back</Text>
-        </ActionIcon>
-
         <CampaignNavigation />
       </Box>
     </Stack>

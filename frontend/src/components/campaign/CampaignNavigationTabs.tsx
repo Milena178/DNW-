@@ -64,7 +64,7 @@ export function CampaignNavigation() {
       case 'overview':
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
-        return <CharacterDetailView id='78' />; // here we need to fetch the character for loggedIn user
+        return <CharacterDetailView id='19' />; // here we need to fetch the character for loggedIn user
       default:
         return <div>EMPTY</div>;
     }
@@ -72,13 +72,10 @@ export function CampaignNavigation() {
 
   if (!isLoading && !data) return <div>ERROR</div>;
 
-  return (
-    <Scroller
-      classNames={{
-        root: styles.scroller,
-        content: styles.scrollerContent,
-      }}
-    >
+return (
+  <>
+    {/* Sticky Tabs-Leiste */}
+    <div className={styles.stickyNav}>
       <Tabs
         value={activeTab}
         onChange={value => {
@@ -86,7 +83,6 @@ export function CampaignNavigation() {
         }}
         variant='default'
         classNames={{
-          root: styles.tabsRoot,
           list: styles.tabsList,
           tab: styles.tab,
         }}
@@ -101,16 +97,22 @@ export function CampaignNavigation() {
             </Tabs.Tab>
           ))}
         </Tabs.List>
-
-        {CAMPAIGN_TABS.map(tab => (
-          <Tabs.Panel
-            key={`panel-${tab.value}`}
-            value={tab.value}
-          >
-            {getPanel(tab.value)}
-          </Tabs.Panel>
-        ))}
       </Tabs>
-    </Scroller>
-  );
+    </div>
+
+    <div className={styles.stickyNavPlaceholder} />
+
+    {/* Panel-Inhalt */}
+    <Tabs value={activeTab}>
+      {CAMPAIGN_TABS.map(tab => (
+        <Tabs.Panel
+          key={`panel-${tab.value}`}
+          value={tab.value}
+        >
+          {getPanel(tab.value)}
+        </Tabs.Panel>
+      ))}
+    </Tabs>
+  </>
+);
 }

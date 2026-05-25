@@ -186,7 +186,7 @@
 html,
 body,
 #root {
-  overflow-y: scroll;
+  /* overflow-y: scroll; */
 
   min-height: 100vh;
 
@@ -201,9 +201,13 @@ body {
 }
 
 .mantine-AppShell-header {
-  background: transparent;
+  /* background: transparent; */
+  background-color: var(--mantine-color-navy-9);
   border: none;
   box-shadow: none;
+}
+.mantine-AppShell-main {
+  background-color: var(--mantine-color-navy-9);
 }
 
 .mantine-Modal-inner {
