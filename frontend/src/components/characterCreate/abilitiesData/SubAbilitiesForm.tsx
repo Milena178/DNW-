@@ -1,6 +1,16 @@
-import { ActionIcon, Group, Tooltip, Paper, Text, Stack } from '@mantine/core';
+import {
+  ActionIcon,
+  Group,
+  Tooltip,
+  Paper,
+  Text,
+  Stack,
+  Overlay,
+  Loader,
+  Flex,
+} from '@mantine/core';
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
-import type { Dispatch, SetStateAction } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import {
   CharacterAbilitiesTable,
@@ -8,6 +18,7 @@ import {
 } from '../../characterDetail/CharacterAttributesTable';
 import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
+import { useNavigate } from 'react-router';
 
 export type AbilityAssignment = {
   id: string;
@@ -36,6 +47,9 @@ export const SubAbilitiesForm = ({
 }: SubAbilitiesFormProps) => {
   const abilitiesData = useAbilitiesSelection();
   const form = useCharacterCreateFormContext();
+
+  const [showOverlay, setShowOverlay] = useState(false);
+  const navigate = useNavigate();
 
   const { pointsForMainAbilities, pointsForSubAbilities } = abilitiesData.init;
 
@@ -209,6 +223,7 @@ export const SubAbilitiesForm = ({
                 return;
               }
 
+              setShowOverlay(true);
               const createResponse = await createCharacter(
                 form.values.generalData,
                 'TestPlayer',
@@ -219,10 +234,12 @@ export const SubAbilitiesForm = ({
 
               if (!createResponse.success) {
                 console.error('Character creation failed:', createResponse.message);
+                setShowOverlay(false);
                 return;
               }
 
               console.log('Character created successfully:', createResponse.data);
+              navigate('/dashboard');
             }}
             size={'input-md'}
             mr={32}
@@ -231,6 +248,20 @@ export const SubAbilitiesForm = ({
           </ActionIcon>
         </Tooltip>
       </Group>
+
+      {showOverlay && (
+        <Overlay
+          color='#000'
+          backgroundOpacity={0.45}
+        >
+          <Flex
+            justify='center'
+            align='center'
+          >
+            <Loader size='xl' />
+          </Flex>
+        </Overlay>
+      )}
     </>
   );
 };
