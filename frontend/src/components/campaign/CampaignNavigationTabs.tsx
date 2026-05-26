@@ -73,45 +73,45 @@ export function CampaignNavigation() {
 
   if (!isLoading && !data) return <div>ERROR</div>;
 
-return (
-  <>
-    <div className={styles.stickyNav}>
-      <Tabs
-        value={activeTab}
-        onChange={value => {
-          if (isTabsType(value)) handleTabChange(value);
-        }}
-        variant='default'
-        classNames={{
-          list: styles.tabsList,
-          tab: styles.tab,
-        }}
-      >
-        <Tabs.List grow>
-          {CAMPAIGN_TABS.map(tab => (
-            <Tabs.Tab
-              key={`tab-${tab.value}`}
-              value={tab.value}
-            >
-              {tab.label}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-      </Tabs>
-    </div>
-
-    <div className={styles.stickyNavPlaceholder} />
-
-    <Tabs value={activeTab}>
-      {CAMPAIGN_TABS.map(tab => (
-        <Tabs.Panel
-          key={`panel-${tab.value}`}
-          value={tab.value}
+  return (
+    <>
+      <div className={styles.stickyNav}>
+        <Tabs
+          value={activeTab}
+          onChange={value => {
+            if (isTabsType(value)) handleTabChange(value);
+          }}
+          variant='default'
+          classNames={{
+            list: styles.tabsList,
+            tab: styles.tab,
+          }}
         >
-          {getPanel(tab.value)}
-        </Tabs.Panel>
-      ))}
-    </Tabs>
-  </>
-);
+          <Tabs.List grow>
+            {CAMPAIGN_TABS.map(tab => (
+              <Tabs.Tab
+                key={`tab-${tab.value}`}
+                value={tab.value}
+              >
+                {tab.label}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs>
+      </div>
+
+      <div className={styles.stickyNavPlaceholder} />
+
+      <Tabs value={activeTab}>
+        {CAMPAIGN_TABS.map(tab => (
+          <Tabs.Panel
+            key={`panel-${tab.value}`}
+            value={tab.value}
+          >
+            {getPanel(tab.value)}
+          </Tabs.Panel>
+        ))}
+      </Tabs>
+    </>
+  );
 }

@@ -28,12 +28,10 @@ export const StartPage = () => {
           </Title>
 
           <Text className={classes.text}>
-            Alle Kampagnen, Welten und
-            Spielerinfos sind sicher verwahrt und sofort einsatzbereit. Verschwende keine
-            Zeit mit Suchen und starte direkt dort wo ihr aufgehört habt oder lege mit
-            wenigen Klicks eine völlig
-            neue Kampagne an. Behalte die
-            volle Kontrolle über jedes Detail deiner Geschichte.
+            Alle Kampagnen, Welten und Spielerinfos sind sicher verwahrt und sofort
+            einsatzbereit. Verschwende keine Zeit mit Suchen und starte direkt dort wo ihr
+            aufgehört habt oder lege mit wenigen Klicks eine völlig neue Kampagne an.
+            Behalte die volle Kontrolle über jedes Detail deiner Geschichte.
           </Text>
 
           <Button
