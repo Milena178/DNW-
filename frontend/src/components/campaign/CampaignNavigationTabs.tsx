@@ -6,9 +6,6 @@ import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
-import { NpcOverview } from '../npc/NpcOverviewTemp';
-import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
-import { MaterialTabTemp } from '../material/MaterialTabTemp';
 
 type TabsType =
   | 'overview'
