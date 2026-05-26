@@ -14,11 +14,13 @@ export type MainAbilitiesCharacterRequest = {
 
 export const mainAbilitiesCharacterResponseSchema = z.object({
   main: z.array(z.string()),
+  sub: z.record(z.string(), z.array(z.string())),
   init: initialRaceStatsSelectSchema,
   rolls: z.array(z.number()),
 });
 export type MainAbilitiesCharacterResponse = {
   main: string[];
+  sub: Record<string, string[]>;
   init: InitialRaceStatsSelectType;
   rolls: number[];
 };

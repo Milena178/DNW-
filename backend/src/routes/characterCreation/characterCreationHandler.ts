@@ -13,10 +13,9 @@ import { isGeneralCharacterDataValid } from './characterCreationService';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
-    const selectedRace = req.params.race;
-
-    const { success, data, error } =
-      mainAbilitiesCharacterRequestSchema.safeParse(selectedRace);
+    const { success, data, error } = mainAbilitiesCharacterRequestSchema.safeParse(
+      req.query
+    );
     if (!success) {
       req.log.error(
         `Invalid Arguments for request /character-create/abilities: ${req.body} | ${z.prettifyError(error)}`
@@ -26,6 +25,24 @@ export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
     }
 
     const mainAbilites = await getAllAbilitiesByAbilityType('main');
+
+    const standardSubAbilities = await getAllAbilitiesByAbilityType('standard');
+    const sortSubAbilities = () => {
+      const sortedSubAbilities: Record<string, string[]> = {};
+
+      for (const subAbility of standardSubAbilities) {
+        const currentParent = subAbility.parentAbility;
+        if (!currentParent) continue;
+
+        if (!sortedSubAbilities[currentParent]) {
+          sortedSubAbilities[currentParent] = [];
+        }
+        sortedSubAbilities[currentParent].push(subAbility.name);
+      }
+
+      return sortedSubAbilities;
+    };
+
     const initialStats = await getInitialStatsForRace(data.race);
     if (initialStats == null)
       throw new Error(`No initial stats found for race ${data.race}`);
@@ -34,6 +51,7 @@ export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
 
     res.status(StatusCodes.OK).send({
       main: mainAbilites.map(ability => ability.name),
+      sub: sortSubAbilities(),
       init: initialStats,
       rolls: diceRolls,
     } satisfies MainAbilitiesCharacterResponse);

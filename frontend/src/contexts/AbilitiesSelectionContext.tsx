@@ -1,34 +1,28 @@
-import type { InitialRaceStatsSelectType } from '@shared/index';
-import { useQuery } from '@tanstack/react-query';
+import type { MainAbilitiesCharacterResponse } from '@shared/index';
 import { createContext, useContext, type ReactNode } from 'react';
-import { getInitialAbilitiesForCharacter } from '../api/characterCreation';
-import { useCharacterCreateFormContext } from './CharacterCreateFormContext';
 
-type AbilitiesSelectionContextType = {
-  main: string[];
-  init: InitialRaceStatsSelectType;
-  rolls: number[];
-};
+type AbilitiesSelectionContextType = MainAbilitiesCharacterResponse;
 
 const AbilitiesSelectionContext = createContext<AbilitiesSelectionContextType | null>(
   null
 );
 
-export const AbilitiesSelectionProvider = ({ children }: { children: ReactNode }) => {
-  const form = useCharacterCreateFormContext();
-  const { data, isLoading } = useQuery({
-    queryKey: ['initialStats', form.values.generalData?.race],
-    queryFn: async () =>
-      await getInitialAbilitiesForCharacter(form.values.generalData?.race),
-  });
+type AbilitiesSelectionProviderProps = {
+  children: ReactNode;
+  initialValue?: AbilitiesSelectionContextType;
+};
 
-  if (!isLoading && data == null)
+export const AbilitiesSelectionProvider = ({
+  children,
+  initialValue,
+}: AbilitiesSelectionProviderProps) => {
+  if (initialValue == null)
     throw new Error(
       'Die initialen Werte für die Fähigkeiten konnten nicht geladen werden!'
     );
 
   return (
-    <AbilitiesSelectionContext.Provider value={data!}>
+    <AbilitiesSelectionContext.Provider value={initialValue}>
       {children}
     </AbilitiesSelectionContext.Provider>
   );

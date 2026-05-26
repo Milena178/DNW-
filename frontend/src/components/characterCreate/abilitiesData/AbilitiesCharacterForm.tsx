@@ -3,23 +3,66 @@ import { MainAbilitiesForm } from './MainAbilitiesForm';
 import styles from './AbilitiesCharacterForm.module.css';
 import { useState } from 'react';
 import { AbilitiesSelectionProvider } from '../../../contexts/AbilitiesSelectionContext';
+import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
+import { getInitialAbilitiesForCharacter } from '../../../api/characterCreation';
+import { useQuery } from '@tanstack/react-query';
+import { SubAbilitiesForm } from './SubAbilitiesForm';
+
+type AbilityAssignment = {
+  id: string;
+  ability: string | null;
+  rollIdx: number | null;
+  modifier: number;
+  total: number | null;
+};
 
 export const AbilitiesCharacterForm = () => {
-  const [formState, setFormState] = useState<'main' | 'sub' | 'loading'>('loading');
+  const [formState, setFormState] = useState<'main' | 'sub'>('main');
+  const form = useCharacterCreateFormContext();
+  const [assignments, setAssignments] = useState<AbilityAssignment[]>([]);
+  const [mainAbilityExtraPoints, setMainAbilityExtraPoints] = useState<
+    Record<string, number>
+  >({});
+  const [subAbilityExtraPoints, setSubAbilityExtraPoints] = useState<
+    Record<string, number>
+  >({});
+
+  const { data, status } = useQuery({
+    queryKey: ['initialStats', form.values.generalData?.race],
+    queryFn: async () =>
+      await getInitialAbilitiesForCharacter(form.values.generalData?.race),
+  });
 
   const getContent = () => {
+    if (status === 'pending') return <Loader />;
+
     switch (formState) {
-      case 'loading':
-        return <Loader />;
       case 'main':
-        return <MainAbilitiesForm changeFormState={setFormState} />;
+        return (
+          <MainAbilitiesForm
+            changeFormState={setFormState}
+            assignments={assignments}
+            setAssignments={setAssignments}
+          />
+        );
       case 'sub':
-        return <div>Sub Abilities Form (TODO)</div>;
+        return (
+          <SubAbilitiesForm
+            changeFormState={setFormState}
+            assignments={assignments}
+            mainAbilityExtraPoints={mainAbilityExtraPoints}
+            setMainAbilityExtraPoints={setMainAbilityExtraPoints}
+            subAbilityExtraPoints={subAbilityExtraPoints}
+            setSubAbilityExtraPoints={setSubAbilityExtraPoints}
+          />
+        );
     }
   };
 
+  if (!data) return <>ERROR !!!!</>;
+
   return (
-    <AbilitiesSelectionProvider>
+    <AbilitiesSelectionProvider initialValue={data}>
       <Card
         withBorder
         shadow='sm'
@@ -32,7 +75,7 @@ export const AbilitiesCharacterForm = () => {
           mb='md'
           ta='center'
         >
-          Hauptfähigkeiten Werte zuweisen
+          Fähigkeiten Werte zuweisen
         </Title>
 
         {getContent()}

@@ -1,5 +1,14 @@
-import { useState, type Dispatch, type SetStateAction } from 'react';
-import { ActionIcon, Button, Group, Modal, Paper, Select, Text } from '@mantine/core';
+import { useState, type Dispatch, type SetStateAction, useEffect } from 'react';
+import {
+  ActionIcon,
+  Button,
+  Group,
+  Modal,
+  Paper,
+  Select,
+  Text,
+  Tooltip,
+} from '@mantine/core';
 import styles from './AbilitiesCharacterForm.module.css';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import { ArrowRightIcon } from '@phosphor-icons/react';
@@ -27,10 +36,16 @@ type AbilityAssignment = {
 };
 
 type MainAbilitiesFormProps = {
-  changeFormState: Dispatch<SetStateAction<'main' | 'sub' | 'loading'>>;
+  changeFormState: Dispatch<SetStateAction<'main' | 'sub'>>;
+  assignments: AbilityAssignment[];
+  setAssignments: Dispatch<SetStateAction<AbilityAssignment[]>>;
 };
 
-export const MainAbilitiesForm = ({ changeFormState }: MainAbilitiesFormProps) => {
+export const MainAbilitiesForm = ({
+  changeFormState,
+  assignments,
+  setAssignments,
+}: MainAbilitiesFormProps) => {
   const abilitiesData = useAbilitiesSelection();
   const { rolls } = abilitiesData;
 
@@ -46,18 +61,25 @@ export const MainAbilitiesForm = ({ changeFormState }: MainAbilitiesFormProps) =
   const [rollStates, setRollStates] = useState<{ idx: number; value: number }[]>(
     rolls.map((value, idx) => ({ idx, value }))
   );
-  // assignments: array of { ability, rollIdx }
-  const [assignments, setAssignments] = useState<AbilityAssignment[]>(
-    Array(MAIN_ABILITIES.length)
-      .fill(null)
-      .map((_, idx) => ({
-        id: `assignment-${idx}`,
-        ability: null,
-        rollIdx: null,
-        modifier: modifierArray[idx] || 0,
-        total: modifierArray[idx] || 0,
-      }))
-  );
+
+  // Initialize assignments on first render if empty
+  useEffect(() => {
+    if (assignments.length === 0) {
+      setAssignments(
+        Array(MAIN_ABILITIES.length)
+          .fill(null)
+          .map((_, idx) => ({
+            id: `assignment-${idx}`,
+            ability: null,
+            rollIdx: null,
+            modifier: modifierArray[idx] || 0,
+            total: modifierArray[idx] || 0,
+          }))
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // unassigned: array of roll idx
   const [unassigned, setUnassigned] = useState<number[]>(rollStates.map(r => r.idx));
   // draggedRoll: roll idx or null
@@ -274,15 +296,20 @@ export const MainAbilitiesForm = ({ changeFormState }: MainAbilitiesFormProps) =
         ))}
       </div>
 
-      <ActionIcon
-        onClick={() => {
-          changeFormState('sub');
-        }}
-        size={'input-md'}
-        mr={32}
+      <Tooltip
+        label='Weiter zu Nebenfähigkeiten'
+        withArrow
       >
-        <ArrowRightIcon size={32} />
-      </ActionIcon>
+        <ActionIcon
+          onClick={() => {
+            changeFormState('sub');
+          }}
+          size={'input-md'}
+          mr={32}
+        >
+          <ArrowRightIcon size={32} />
+        </ActionIcon>
+      </Tooltip>
     </>
   );
 };
