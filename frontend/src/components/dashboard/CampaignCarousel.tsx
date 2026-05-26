@@ -1,8 +1,9 @@
 import { Carousel } from '@mantine/carousel';
-import { Card, Text, Button } from '@mantine/core';
+import { Text, Button } from '@mantine/core';
 import '@mantine/carousel/styles.css';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { useNavigate } from 'react-router';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 type Props = {
   campaigns: CampaignSelectType[];
@@ -21,13 +22,13 @@ export function CampaignCarousel({ campaigns }: Props) {
     >
       {campaigns.map(campaign => (
         <Carousel.Slide key={campaign.id}>
-          <Card
+          <StyledCard
             shadow='sm'
             padding='md'
           >
             <Text fw={500}>{campaign.title}</Text>
             <Button onClick={() => navigate(`/campaign/${campaign.id}`)}>Öffnen</Button>
-          </Card>
+          </StyledCard>
         </Carousel.Slide>
       ))}
     </Carousel>

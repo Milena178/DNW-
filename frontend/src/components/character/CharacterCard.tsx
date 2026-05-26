@@ -2,7 +2,6 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   Divider,
   Group,
   Stack,
@@ -10,7 +9,7 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
-import styles from './CharacterCard.module.css';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 interface CharacterCardProps {
   character: CharacterSelectType;
@@ -24,12 +23,10 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
     h='100%'
     onClick={() => onClick(character)}
   >
-    <Card
+    <StyledCard
       shadow='sm'
       padding='lg'
       radius='md'
-      withBorder
-      className={styles.card}
     >
       {/* Header: Avatar + Name + Race */}
       <Group gap='md'>
@@ -110,6 +107,6 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
           )}
         </Stack>
       </Group>
-    </Card>
+    </StyledCard>
   </UnstyledButton>
 );

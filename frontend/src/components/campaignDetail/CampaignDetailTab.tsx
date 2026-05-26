@@ -23,6 +23,7 @@ import { fetchCharacterByCampaignId } from '../../api/character';
 import { CharacterCard } from '../character/CharacterCard';
 import { CharacterDetailModal } from '../../components/character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -66,10 +67,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
       {/* Description */}
       {campaign.description && (
-        <Card
-          className={styles['description-card']}
-          p='xl'
-        >
+        <StyledCard p='xl'>
           <Text
             fw={600}
             size='sm'
@@ -93,7 +91,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
               {campaign.description}
             </Text>
           </Spoiler>
-        </Card>
+        </StyledCard>
       )}
 
       <Divider
@@ -134,11 +132,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
               key={character.id}
               span={{ base: 12, sm: 6, lg: 4 }}
             >
-              <Card
-                className={styles['player-card']}
-                shadow='sm'
-                withBorder
-              >
+              <StyledCard shadow='sm'>
                 <Group
                   gap='md'
                   wrap='nowrap'
@@ -194,7 +188,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                     </Text>
                   </Stack>
                 </Group>
-              </Card>
+              </StyledCard>
             </Grid.Col>
           ))}
         </Grid>
