@@ -1,10 +1,14 @@
 import { buildUrl } from './helper';
 import type { CharacterGeneralDataFormType } from '../contexts/CharacterCreateFormContext';
-import type {
-  GeneralDataValidationResponse,
-  MainAbilitiesCharacterResponse,
-  RaceEnumType,
+import {
+  createCharacterResponseSchema,
+  type CharacterSelectType,
+  type GeneralDataValidationResponse,
+  type MainAbilitiesCharacterResponse,
+  type RaceEnumType,
 } from '@shared/index';
+import type { AbilityAssignment } from '../components/characterCreate/abilitiesData/SubAbilitiesForm';
+import z from 'zod';
 
 export const getInitialAbilitiesForCharacter = async (
   race?: RaceEnumType | null
@@ -50,6 +54,65 @@ export const validateGeneralCharacterData = async (
     return {
       valid: false,
       message: 'Die Daten konnten nicht validiert werden, bitte versuchen Sie es erneut.',
+    };
+  }
+};
+
+export const createCharacter = async (
+  generalData: CharacterGeneralDataFormType,
+  playerName: string,
+  assignments: AbilityAssignment[],
+  mainAbilityExtraPoints: Record<string, number>,
+  subAbilityExtraPoints: Record<string, number>
+): Promise<{ success: boolean; message?: string; data?: CharacterSelectType }> => {
+  try {
+    const response = await fetch(buildUrl('/character-create/create'), {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        player: playerName,
+        generalData,
+        assignments,
+        mainAbilityExtraPoints,
+        subAbilityExtraPoints,
+      }),
+    });
+
+    const responseData = await response.json();
+    const { success, data, error } =
+      createCharacterResponseSchema.safeParse(responseData);
+    if (!success) {
+      console.error('Invalid response from server:', z.prettifyError(error));
+      return {
+        success: false,
+        message:
+          'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
+      };
+    }
+
+    if (!response.ok) {
+      console.error('Error response from server:', data?.message || 'Unknown error');
+      return {
+        success: false,
+        message:
+          data?.message ||
+          'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
+      };
+    }
+
+    return {
+      success: true,
+      data: data.data,
+    };
+  } catch (err) {
+    console.error(err);
+    return {
+      success: false,
+      message:
+        'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
     };
   }
 };

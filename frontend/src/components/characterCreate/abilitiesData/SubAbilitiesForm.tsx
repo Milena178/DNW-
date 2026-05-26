@@ -3,8 +3,10 @@ import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import { CharacterAbilitiesTable } from '../../characterDetail/CharacterAttributesTable';
+import { createCharacter } from '../../../api/characterCreation';
+import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 
-type AbilityAssignment = {
+export type AbilityAssignment = {
   id: string;
   ability: string | null;
   rollIdx: number | null;
@@ -30,6 +32,8 @@ export const SubAbilitiesForm = ({
   setSubAbilityExtraPoints,
 }: SubAbilitiesFormProps) => {
   const abilitiesData = useAbilitiesSelection();
+  const form = useCharacterCreateFormContext();
+
   const { pointsForMainAbilities, pointsForSubAbilities } = abilitiesData.init;
 
   const getTotalUsedMainExtraPoints = () => {
@@ -197,7 +201,27 @@ export const SubAbilitiesForm = ({
           withArrow
         >
           <ActionIcon
-            onClick={() => console.log('TODO: submit form and go to next step')}
+            onClick={async () => {
+              if (!form.values.generalData) {
+                console.error('General data is missing');
+                return;
+              }
+
+              const createResponse = await createCharacter(
+                form.values.generalData,
+                'TestPlayer',
+                assignments,
+                mainAbilityExtraPoints,
+                subAbilityExtraPoints
+              );
+
+              if (!createResponse.success) {
+                console.error('Character creation failed:', createResponse.message);
+                return;
+              }
+
+              console.log('Character created successfully:', createResponse.data);
+            }}
             size={'input-md'}
             mr={32}
           >
