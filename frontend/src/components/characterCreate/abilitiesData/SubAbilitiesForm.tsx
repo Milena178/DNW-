@@ -2,7 +2,10 @@ import { ActionIcon, Group, Tooltip, Paper, Text, Stack } from '@mantine/core';
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
-import { CharacterAbilitiesTable } from '../../characterDetail/CharacterAttributesTable';
+import {
+  CharacterAbilitiesTable,
+  type AbilitiesType,
+} from '../../characterDetail/CharacterAttributesTable';
 import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 
@@ -69,8 +72,7 @@ export const SubAbilitiesForm = ({
     return (subAbilityExtraPoints[abilityName] ?? 0) > 0;
   };
 
-  const createAbilitiesDataForTable = () => {
-    // cretae Array with the type AbilitiesType from the data in abilitiesData, assignments and subAbilityPoints
+  const createAbilitiesDataForTable = (): AbilitiesType => {
     const abilities = abilitiesData.sub;
 
     const abilitiesDataForTable = Object.entries(abilities).map(([main, sub]) => {
@@ -210,7 +212,7 @@ export const SubAbilitiesForm = ({
               const createResponse = await createCharacter(
                 form.values.generalData,
                 'TestPlayer',
-                assignments,
+                createAbilitiesDataForTable(),
                 mainAbilityExtraPoints,
                 subAbilityExtraPoints
               );

@@ -21,11 +21,24 @@ export const createCharacterRequestSchema = z.object({
   player: z.string().nonempty(),
   assignments: z.array(
     z.object({
-      id: z.string(),
-      ability: z.string(),
-      rollIdx: z.number().nullable(),
-      modifier: z.number(),
-      total: z.number().nullable(),
+      name: z.string().nonempty(),
+      stats: z.object({
+        start: z.number(),
+        increase: z.number().optional(),
+        temporary: z.number().optional(),
+      }),
+      subAbilities: z
+        .array(
+          z.object({
+            name: z.string().nonempty(),
+            stats: z.object({
+              start: z.number(),
+              increase: z.number().optional(),
+              temporary: z.number().optional(),
+            }),
+          })
+        )
+        .optional(),
     })
   ),
   mainAbilityExtraPoints: z.record(z.string(), z.number()),

@@ -27,15 +27,15 @@ export const AbilitiesCharacterForm = () => {
     Record<string, number>
   >({});
 
-  const { data, status } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['initialStats', form.values.generalData?.race],
     queryFn: async () =>
       await getInitialAbilitiesForCharacter(form.values.generalData?.race),
   });
 
-  const getContent = () => {
-    if (status === 'pending') return <Loader />;
+  if (isLoading || (!isLoading && !data)) return <Loader />;
 
+  const getContent = () => {
     switch (formState) {
       case 'main':
         return (
@@ -59,10 +59,8 @@ export const AbilitiesCharacterForm = () => {
     }
   };
 
-  if (!data) return <>ERROR !!!!</>;
-
   return (
-    <AbilitiesSelectionProvider initialValue={data}>
+    <AbilitiesSelectionProvider initialValue={data!}>
       <Card
         withBorder
         shadow='sm'

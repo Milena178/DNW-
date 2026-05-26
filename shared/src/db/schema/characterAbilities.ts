@@ -54,7 +54,7 @@ export const characterAbilitiesSelectSchema = createSelectSchema(characterAbilit
 
 export type CharacterAbilitiesInsertType = Omit<
   CharacterAbilitiesType,
-  'id' | 'createdAt' | 'updatedAt' | 'totalValue'
+  'id' | 'createdAt' | 'updatedAt'
 >;
 export const characterAbilitiesInsertSchema = createInsertSchema(characterAbilities);
 

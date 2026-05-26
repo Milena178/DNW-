@@ -92,35 +92,6 @@ const seedAbilities = async () => {
   return insertedAbilities as AbilitiesSelectType[];
 };
 
-const mapMainAbilityLabelToEnum = (value: string): MainAbilitiesEnumType => {
-  switch (value) {
-    case 'Willenskraft':
-      return 'willpower';
-    case 'Intelligenz':
-      return 'intelligence';
-    case 'Charisma':
-      return 'charisma';
-    case 'Initiative':
-      return 'initiative';
-    case 'Geschick':
-      return 'dexterity';
-    case 'Stärke':
-      return 'strength';
-    case 'Widerstand':
-      return 'resistance';
-    case 'Gewandtheit':
-      return 'agility';
-    case 'Ballistische Fähigkeiten':
-      return 'ballistic skills';
-    case 'Kampfgeschick':
-      return 'combat skills';
-    case 'Magie wirken':
-      return 'spell casting';
-    default:
-      throw Error('Invalid Abilities was passed to mapMainAbilityLabelToEnum()');
-  }
-};
-
 const getRandomInt = (min: number, max: number): number => {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -158,7 +129,7 @@ const seedCharacterAbilities = async (
       });
 
       if (ability.abilityType === 'main') {
-        currentMain.main = mapMainAbilityLabelToEnum(ability.name);
+        currentMain.main = ability.name as MainAbilitiesEnumType;
         currentMain.total = initial + increment + tmpIncrement;
       }
     }

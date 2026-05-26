@@ -117,7 +117,6 @@ export const createCharacter = async (req: Request, res: Response) => {
       return;
     }
 
-    // Create the character object
     const characterData: CharacterInsertType = {
       name: data.generalData.name,
       player,
@@ -131,51 +130,47 @@ export const createCharacter = async (req: Request, res: Response) => {
       level: 1,
     };
 
-    // Insert the character
     const createdCharacter = await insertCharacter(characterData);
-
-    // Process and insert character abilities
     const characterAbilitiesData: CharacterAbilitiesInsertType[] = [];
 
-    for (const assignment of data.assignments) {
-      // Get the ability by name
-      const ability = await getAbilityByName(assignment.ability);
+    const createCharacterAbilityRow = async (
+      name: string,
+      stats: (typeof data.assignments)[number]['stats']
+    ) => {
+      const ability = await getAbilityByName(name);
       if (!ability) {
-        req.log.warn(`Ability not found: ${assignment.ability}`);
-        continue;
+        req.log.warn(`Ability not found: ${name}`);
+        return;
       }
 
-      // Determine the initial value from the roll or extra points
-      let initialValue = 0;
-      if (assignment.rollIdx !== null && assignment.rollIdx >= 0) {
-        // Use the roll result as the initial value
-        initialValue = assignment.total || 0;
-      } else {
-        // For abilities without a roll assignment
-        initialValue = 0;
-      }
+      const { start, increase, temporary } = stats;
 
       const increment =
-        data.mainAbilityExtraPoints[assignment.ability] ||
-        data.subAbilityExtraPoints[assignment.ability] ||
-        0;
-      const temporaryModifier = assignment.modifier || 0;
+        data.mainAbilityExtraPoints[name] || data.subAbilityExtraPoints[name] || 0;
+      const totalIncrement = (increase ?? 0) + increment;
 
       characterAbilitiesData.push({
         characterId: createdCharacter.id,
         abilityId: ability.id,
-        initialValue,
-        increment,
-        temporaryModifier,
+        initialValue: start,
+        increment: totalIncrement,
+        temporaryModifier: temporary ?? 0,
+        totalValue: start + totalIncrement + (temporary ?? 0),
       });
+    };
+
+    for (const assignment of data.assignments) {
+      await createCharacterAbilityRow(assignment.name, assignment.stats);
+
+      for (const sub of assignment.subAbilities ?? []) {
+        await createCharacterAbilityRow(sub.name, sub.stats);
+      }
     }
 
-    // Insert all character abilities
     if (characterAbilitiesData.length > 0) {
       await insertCharacterAbilities(characterAbilitiesData);
     }
 
-    // Return the created character
     res.status(StatusCodes.CREATED).json({
       success: true,
       character: createdCharacter,

@@ -7,8 +7,8 @@ import {
   type MainAbilitiesCharacterResponse,
   type RaceEnumType,
 } from '@shared/index';
-import type { AbilityAssignment } from '../components/characterCreate/abilitiesData/SubAbilitiesForm';
 import z from 'zod';
+import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
 
 export const getInitialAbilitiesForCharacter = async (
   race?: RaceEnumType | null
@@ -61,7 +61,7 @@ export const validateGeneralCharacterData = async (
 export const createCharacter = async (
   generalData: CharacterGeneralDataFormType,
   playerName: string,
-  assignments: AbilityAssignment[],
+  assignments: AbilitiesType,
   mainAbilityExtraPoints: Record<string, number>,
   subAbilityExtraPoints: Record<string, number>
 ): Promise<{ success: boolean; message?: string; data?: CharacterSelectType }> => {

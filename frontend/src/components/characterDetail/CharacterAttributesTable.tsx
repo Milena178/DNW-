@@ -2,6 +2,7 @@ import { Card, Table, Text, TextInput, Badge, Group, ActionIcon } from '@mantine
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
 import { MinusCircleIcon, PlusCircleIcon } from '@phosphor-icons/react';
+import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
 
 export type AbilitiesType = Array<{
   name: string;
@@ -63,6 +64,10 @@ export const CharacterAbilitiesTable = ({
     ability: AbilitiesType[number],
     isSubAbility: boolean = false
   ): ReactNode[] => {
+    const translatedName = isSubAbility
+      ? mapSubAbilitiesToGerman(ability.name)
+      : mapMainAbilitiesToGerman(ability.name);
+
     const rows: ReactNode[] = [
       <Table.Tr
         key={ability.name}
@@ -75,7 +80,7 @@ export const CharacterAbilitiesTable = ({
         >
           {extraButtons ? (
             <Group justify='space-between'>
-              {ability.name}
+              {translatedName}
               <Group gap='xs'>
                 <ActionIcon
                   variant='subtle'
@@ -98,7 +103,7 @@ export const CharacterAbilitiesTable = ({
               </Group>
             </Group>
           ) : (
-            ability.name
+            translatedName
           )}
         </Table.Td>
 

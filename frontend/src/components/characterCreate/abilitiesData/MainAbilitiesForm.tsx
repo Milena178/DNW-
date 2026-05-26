@@ -12,20 +12,7 @@ import {
 import styles from './AbilitiesCharacterForm.module.css';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import { ArrowRightIcon } from '@phosphor-icons/react';
-
-const MAIN_ABILITIES = [
-  'willpower',
-  'intelligence',
-  'charisma',
-  'initiative',
-  'dexterity',
-  'strength',
-  'resistance',
-  'agility',
-  'ballistic skills',
-  'combat skills',
-  'spell casting',
-];
+import { mainAbilitiesEnumSchema, mapMainAbilitiesToGerman } from '@shared/index';
 
 type AbilityAssignment = {
   id: string;
@@ -34,6 +21,8 @@ type AbilityAssignment = {
   modifier: number;
   total: number | null;
 };
+
+const NUMBER_OF_MAIN_ABILITIES = mainAbilitiesEnumSchema.options.length;
 
 type MainAbilitiesFormProps = {
   changeFormState: Dispatch<SetStateAction<'main' | 'sub'>>;
@@ -57,16 +46,14 @@ export const MainAbilitiesForm = ({
     value != null ? Array(value).fill(Number(key)) : []
   );
 
-  // Each roll is { idx, value }
   const [rollStates, setRollStates] = useState<{ idx: number; value: number }[]>(
     rolls.map((value, idx) => ({ idx, value }))
   );
 
-  // Initialize assignments on first render if empty
   useEffect(() => {
     if (assignments.length === 0) {
       setAssignments(
-        Array(MAIN_ABILITIES.length)
+        Array(NUMBER_OF_MAIN_ABILITIES)
           .fill(null)
           .map((_, idx) => ({
             id: `assignment-${idx}`,
@@ -80,13 +67,12 @@ export const MainAbilitiesForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // unassigned: array of roll idx
-  const [unassigned, setUnassigned] = useState<number[]>(rollStates.map(r => r.idx));
-  // draggedRoll: roll idx or null
+  const [unassigned, setUnassigned] = useState<number[]>(
+    rollStates.map(roll => roll.idx)
+  );
   const [draggedRoll, setDraggedRoll] = useState<number | null>(null);
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
 
-  // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [modalRollIdx, setModalRollIdx] = useState<number | null>(null);
 
@@ -98,17 +84,15 @@ export const MainAbilitiesForm = ({
       .filter((ability): ability is string => ability !== null);
   };
 
-  // Get available abilities for a slot (excluding already selected ones)
   const getAvailableAbilities = (currentSlotIdx: number) => {
     const selectedAbilities = getSelectedAbilities();
     const currentAbility = assignments[currentSlotIdx].ability;
 
-    return MAIN_ABILITIES.filter(
+    return mainAbilitiesEnumSchema.options.filter(
       ability => !selectedAbilities.includes(ability) || ability === currentAbility
     );
   };
 
-  // Drag handlers
   const onDragStart = (rollIdx: number) => setDraggedRoll(rollIdx);
   const onDragEnd = () => setDraggedRoll(null);
   const onDragOver = (idx: number) => setDragOverIdx(idx);
@@ -120,7 +104,8 @@ export const MainAbilitiesForm = ({
     setUnassigned(prev => prev.filter(ridx => ridx !== draggedRoll));
     setAssignments(prev => {
       const newArr = [...prev];
-      // Remove this roll from any previous assignment
+
+      // we need to remove the roll from any previous assignment
       newArr.forEach(a => {
         if (a.rollIdx === draggedRoll) {
           a.rollIdx = null;
@@ -139,7 +124,6 @@ export const MainAbilitiesForm = ({
     setDragOverIdx(null);
   };
 
-  // Allow re-dragging from assigned slot
   const handleAssignedDragStart = (idx: number) => {
     const rollIdx = assignments[idx].rollIdx;
     if (rollIdx == null) return;
@@ -156,7 +140,6 @@ export const MainAbilitiesForm = ({
     setUnassigned(prev => [...prev, rollIdx]);
   };
 
-  // Handle ability selection from dropdown
   const handleAbilityChange = (idx: number, ability: string | null) => {
     setAssignments(prev => {
       const newArr = [...prev];
@@ -189,7 +172,9 @@ export const MainAbilitiesForm = ({
 
               const newValue = Math.floor(Math.random() * 20) + 1;
               setRollStates(prev =>
-                prev.map(r => (r.idx === modalRollIdx ? { ...r, value: newValue } : r))
+                prev.map(roll =>
+                  roll.idx === modalRollIdx ? { ...roll, value: newValue } : roll
+                )
               );
               setAmountRerolls(prev => prev - 1);
               setModalOpen(false);
@@ -219,7 +204,7 @@ export const MainAbilitiesForm = ({
             onDragStart={() => onDragStart(rollIdx)}
             onDragEnd={onDragEnd}
             tabIndex={0}
-            aria-label={`Roll value ${getRollByIdx(rollIdx)}`}
+            aria-label={`Würfelwert ${getRollByIdx(rollIdx)}`}
             onContextMenu={e => {
               e.preventDefault();
               if (amountRerolls === 0) return;
@@ -253,7 +238,7 @@ export const MainAbilitiesForm = ({
               placeholder='Select an ability'
               data={getAvailableAbilities(idx).map(ability => ({
                 value: ability,
-                label: ability.charAt(0).toUpperCase() + ability.slice(1),
+                label: mapMainAbilitiesToGerman(ability),
               }))}
               value={assignment.ability}
               onChange={value => handleAbilityChange(idx, value)}
@@ -268,7 +253,7 @@ export const MainAbilitiesForm = ({
                 onDragStart={() => handleAssignedDragStart(idx)}
                 onDragEnd={onDragEnd}
                 tabIndex={0}
-                aria-label={`Assigned roll value ${getRollByIdx(assignment.rollIdx)}`}
+                aria-label={`Zugewiesener Würfelwert ${getRollByIdx(assignment.rollIdx)}`}
                 onContextMenu={e => {
                   e.preventDefault();
                   setModalRollIdx(assignment.rollIdx);
@@ -282,7 +267,7 @@ export const MainAbilitiesForm = ({
                 c='dimmed'
                 size='sm'
               >
-                Drop roll here
+                Drop Wert hier
               </Text>
             )}
 
