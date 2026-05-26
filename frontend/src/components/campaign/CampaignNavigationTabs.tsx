@@ -1,14 +1,11 @@
 import { useParams, useNavigate } from 'react-router';
-import { Tabs, Scroller } from '@mantine/core';
+import { Tabs } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
 import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
-import { NpcOverview } from '../npc/NpcOverviewTemp';
-import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
-import { MaterialTabTemp } from '../material/MaterialTabTemp';
 
 type TabsType =
   | 'overview'
@@ -65,13 +62,7 @@ export function CampaignNavigation() {
       case 'overview':
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
-        return <CharacterDetailView id='28' />; // here we need to fetch the character for loggedIn user
-      case 'npcs':
-        return <NpcOverview />;
-      case 'creatures':
-        return <MyCreatureTabTemp />;
-      case 'material':
-        return <MaterialTabTemp />;
+        return <CharacterDetailView id='19' />; // here we need to fetch the character for loggedIn user
       default:
         return <div>EMPTY</div>;
     }
@@ -80,35 +71,35 @@ export function CampaignNavigation() {
   if (!isLoading && !data) return <div>ERROR</div>;
 
   return (
-    <Scroller
-      classNames={{
-        root: styles.scroller,
-        content: styles.scrollerContent,
-      }}
-    >
-      <Tabs
-        value={activeTab}
-        onChange={value => {
-          if (isTabsType(value)) handleTabChange(value);
-        }}
-        variant='default'
-        classNames={{
-          root: styles.tabsRoot,
-          list: styles.tabsList,
-          tab: styles.tab,
-        }}
-      >
-        <Tabs.List grow>
-          {CAMPAIGN_TABS.map(tab => (
-            <Tabs.Tab
-              key={`tab-${tab.value}`}
-              value={tab.value}
-            >
-              {tab.label}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
+    <>
+      <div className={styles.stickyNav}>
+        <Tabs
+          value={activeTab}
+          onChange={value => {
+            if (isTabsType(value)) handleTabChange(value);
+          }}
+          variant='default'
+          classNames={{
+            list: styles.tabsList,
+            tab: styles.tab,
+          }}
+        >
+          <Tabs.List grow>
+            {CAMPAIGN_TABS.map(tab => (
+              <Tabs.Tab
+                key={`tab-${tab.value}`}
+                value={tab.value}
+              >
+                {tab.label}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs>
+      </div>
 
+      <div className={styles.stickyNavPlaceholder} />
+
+      <Tabs value={activeTab}>
         {CAMPAIGN_TABS.map(tab => (
           <Tabs.Panel
             key={`panel-${tab.value}`}
@@ -118,6 +109,6 @@ export function CampaignNavigation() {
           </Tabs.Panel>
         ))}
       </Tabs>
-    </Scroller>
+    </>
   );
 }

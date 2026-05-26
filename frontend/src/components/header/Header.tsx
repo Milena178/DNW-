@@ -12,7 +12,7 @@ import profilepicture from '../../assets/Profile.jpg';
 import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 import { authClient } from '../../api/authClient';
-import { useNavigate } from 'react-router';
+import { useNavigate, Link } from 'react-router';
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -25,12 +25,14 @@ export const Header = () => {
 
   return (
     <div className={classes.header}>
-      <Image
-        h={30}
-        w='auto'
-        fit='contain'
-        src={dicelogo}
-      />
+      <Link to='/'>
+        <Image
+          h={30}
+          w='auto'
+          fit='contain'
+          src={dicelogo}
+        />
+      </Link>
 
       <div className={classes.userSection}>
         {isPending ? (
@@ -57,7 +59,7 @@ export const Header = () => {
                   <Avatar
                     src={profilepicture}
                     radius='full'
-                    size='lg'
+                    size='md'
                   />
                 </Group>
               </UnstyledButton>
