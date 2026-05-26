@@ -20,19 +20,6 @@
   width: 45%;
 }
 
-.title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--mantine-color-brand-9);
-}
-
-.text {
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--mantine-color-gray-8);
-  line-height: 1.6;
-}
-
 .highlight {
   font-weight: 700;
   color: var(--mantine-color-brand-6);
@@ -53,22 +40,12 @@
   background-color: var(--mantine-color-brand-8);
 }
 
-.image {
-  width: 45%;
-  border-radius: 8px;
-}
-
 @media (max-width: 768px) {
   .group {
     flex-direction: column;
     justify-content: center;
     height: auto;
     padding: 1rem 0;
-  }
-
-  .image {
-    width: 50%;
-    order: -1;
   }
 
   .title {

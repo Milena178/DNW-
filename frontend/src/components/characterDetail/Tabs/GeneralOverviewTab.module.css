@@ -70,6 +70,9 @@
 
       .stats-tabs-list {
         width: 100%;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        overflow-x: auto;
 
         > button {
           width: calc(100% / 4);
