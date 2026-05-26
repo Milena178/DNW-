@@ -144,4 +144,19 @@ export const charactersData = [
     race: 'tiefling' as RaceEnumType,
     occupation: 'blacksmith' as OccupationEnumType,
   },
+  {
+    name: 'Playtest Held',
+    level: 1,
+    player: 'Playtester', // Passt zum Namen in usersData
+    sex: 'agender' as SexEnumType,
+    age: 25,
+    height: 180,
+    relativeAge: 25,
+    religion: 'none' as ReligionEnumType,
+    languages: ['common'] as LanguageEnumType[],
+    birthDate: new Date('2000-01-01').toISOString(),
+    ageStrength: 1,
+    race: 'human' as RaceEnumType,
+    occupation: 'none' as OccupationEnumType,
+  },
 ];

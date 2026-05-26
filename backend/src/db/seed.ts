@@ -66,14 +66,18 @@ const seedUsersCampaigns = async (
 ) => {
   console.log('🌱 Seeding users-campaigns relationships...');
 
-  const player = insertedUsers.find(u => u.role !== 'admin');
+  const player = insertedUsers.find(u => u.email === 'spieler@test.de');
   if (!player) throw new Error('No user found');
 
-  const relationships = [
-    { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
-    { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
-    { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const },
-  ];
+  const relationships = [];
+
+  if (player) {
+    relationships.push(
+      { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
+      { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
+      { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const }
+    );
+  }
 
   const inserted = await db.insert(usersCampaigns).values(relationships).returning();
   console.log(`✓ Inserted ${inserted.length} user-campaign relationships`);
@@ -232,6 +236,73 @@ const seedCharacterAbilities = async (
   console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
 };
 
+//Nur für den Playtest
+const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
+  console.log('\n🎮 Seeding Playtest Environment...');
+
+  const playtestUser = await db.query.user.findFirst({
+    where: (u, { eq }) => eq(u.email, 'playtester@test.de'),
+  });
+
+  if (!playtestUser)
+    throw new Error('Playtest User (playtester@test.de) nicht gefunden!');
+
+  const playtestCampaign = await db.query.campaigns.findFirst({
+    where: (c, { eq }) => eq(c.title, 'Playtest'),
+  });
+
+  if (!playtestCampaign) throw new Error('Playtest Kampagne nicht gefunden!');
+
+  const playtestCharacter = await db.query.characters.findFirst({
+    where: (c, { eq }) => eq(c.name, 'Playtest Held'),
+  });
+
+  if (!playtestCharacter) throw new Error('Playtest Charakter nicht gefunden!');
+
+  await db.insert(usersCampaigns).values({
+    userId: playtestUser.id,
+    campaignId: playtestCampaign.id,
+    role: 'player' as const,
+  });
+  console.log('🌱 Linked Playtest User to Campaign');
+
+  await db.insert(charactersToCampaigns).values({
+    characterId: playtestCharacter.id,
+    campaignId: playtestCampaign.id,
+  });
+  console.log('🌱 Linked Playtest Character to Campaign');
+
+  console.log('🌱 Seeding specific Playtest Abilities...');
+  const playtestAbilitiesData = [];
+
+  for (const ability of abilitiesData) {
+    if (ability.abilityType === 'extra') continue;
+
+    const tmpIncrement = 0;
+
+    let initial = getRandomInt(20, 50);
+    let increment = getRandomInt(0, 20);
+
+    if (ability.name === 'Magie wirken') {
+      initial = 50;
+      increment = 0;
+    }
+
+    playtestAbilitiesData.push({
+      abilityId: ability.id,
+      characterId: playtestCharacter.id,
+      initialValue: initial,
+      increment,
+      temporaryModifier: tmpIncrement,
+      totalValue: initial + increment + tmpIncrement,
+    });
+  }
+
+  await db.insert(characterAbilities).values(playtestAbilitiesData);
+
+  console.log('✓ Playtest Environment erfolgreich erstellt!');
+};
+
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
   await db.delete(usersCampaigns);
@@ -266,7 +337,10 @@ const seed = async () => {
     await seedAbilityRequirements();
     const abilitiesData = await seedAbilities();
 
-    await seedCharacterAbilities(charactersData, abilitiesData);
+    const normalCharacters = charactersData.filter(c => c.name !== 'Playtest Held');
+    await seedCharacterAbilities(normalCharacters, abilitiesData);
+    // nur für den Playtest
+    await seedPlaytestEnvironment(abilitiesData);
 
     await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);
