@@ -1,11 +1,12 @@
 import { Carousel } from '@mantine/carousel';
-import { Card, Text, Button, Stack } from '@mantine/core';
+import { Text, Button, Stack } from '@mantine/core';
 import '@mantine/carousel/styles.css';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { useNavigate } from 'react-router';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import { CampaignManageModal } from './CampaignManageModal';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 type Props = {
   campaigns: CampaignSelectType[];
@@ -44,7 +45,7 @@ export function CampaignCarousel({
       >
         {campaigns.map(campaign => (
           <Carousel.Slide key={campaign.id}>
-            <Card
+            <StyledCard
               shadow='sm'
               padding='md'
             >
@@ -70,7 +71,7 @@ export function CampaignCarousel({
                   Verwalten
                 </Button>
               </Stack>
-            </Card>
+            </StyledCard>
           </Carousel.Slide>
         ))}
       </Carousel>

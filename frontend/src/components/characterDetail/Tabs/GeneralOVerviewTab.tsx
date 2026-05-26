@@ -1,13 +1,4 @@
-import {
-  Text,
-  Card,
-  Container,
-  Divider,
-  Image,
-  Tooltip,
-  Progress,
-  Tabs,
-} from '@mantine/core';
+import { Text, Container, Divider, Image, Tooltip, Progress, Tabs } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
@@ -16,6 +7,7 @@ import { CharacterAbilitiesTable } from '../CharacterAttributesTable';
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
+import { StyledCard } from '../../global/styledCard/StyledCard';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -29,17 +21,20 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
           className={styles['image-wrapper']}
           p='md'
         >
-          <Image
-            src={hero}
-            alt={character.name}
-            fit='contain'
-          />
+          <StyledCard>
+            <Image
+              src={hero}
+              alt={character.name}
+              fit='contain'
+            />
+          </StyledCard>
 
           <div className={styles['floating-stats']}>
             <Tooltip label='CharakterLevel 6'>
-              <Card
-                className={styles['floating-card']}
+              <StyledCard
+                variant='simple'
                 shadow='xl'
+                className={styles['floating-card']}
               >
                 <StarIcon />
                 <Text
@@ -48,13 +43,14 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
                 >
                   6
                 </Text>
-              </Card>
+              </StyledCard>
             </Tooltip>
 
             <Tooltip label='Sozialer Status Geachteter (505)'>
-              <Card
-                className={styles['floating-card']}
+              <StyledCard
+                variant='simple'
                 shadow='xl'
+                className={styles['floating-card']}
               >
                 <UsersThreeIcon />
                 <Text
@@ -63,13 +59,14 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
                 >
                   505
                 </Text>
-              </Card>
+              </StyledCard>
             </Tooltip>
 
             <Tooltip label='Abenteurerrang A'>
-              <Card
-                className={styles['floating-card']}
+              <StyledCard
+                variant='simple'
                 shadow='xl'
+                className={styles['floating-card']}
               >
                 <ShieldChevronIcon />
                 <Text
@@ -78,16 +75,17 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
                 >
                   A
                 </Text>
-              </Card>
+              </StyledCard>
             </Tooltip>
           </div>
         </Container>
 
-        <Card className={styles['basic-stats-card']}>
+        <StyledCard variant='simple'>
           <Tooltip label='2310 / 2591'>
             <Text
               fw='bold'
               ta='left'
+              pt='xs'
             >
               Leben
             </Text>
@@ -98,6 +96,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <Text
               fw='bold'
               ta='left'
+              pt='xs'
             >
               Mana
             </Text>
@@ -108,6 +107,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <Text
               fw='bold'
               ta='left'
+              pt='xs'
             >
               Fokus
             </Text>
@@ -118,12 +118,13 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <Text
               fw='bold'
               ta='left'
+              pt='xs'
             >
               Zorn
             </Text>
           </Tooltip>
           <Progress value={(12 / 86) * 100} />
-        </Card>
+        </StyledCard>
       </div>
 
       <Divider
