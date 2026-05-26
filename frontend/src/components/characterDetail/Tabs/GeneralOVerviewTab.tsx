@@ -13,6 +13,9 @@ import hero from '../../../assets/hero-fallback.jpg';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttributesTable';
+import { GeneralTabTemp } from './GeneralTabTemp';
+import { InventoryTabTemp } from './InventoryTabTemp';
+import { CraftTabTemp } from './CraftTabTemp';
 
 const ABILITIES_MOCK: AbilitiesType = [
   {
@@ -242,6 +245,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
             <Tabs.Tab value='talents'>Talente</Tabs.Tab>
             <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
+            <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
             <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
           </Tabs.List>
 
@@ -255,8 +259,15 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             />
           </Tabs.Panel>
           <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
-          <Tabs.Panel value='inventory'>EMPTY</Tabs.Panel>
-          <Tabs.Panel value='general'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='inventory'>
+            <InventoryTabTemp />
+          </Tabs.Panel>
+          <Tabs.Panel value='craft'>
+            <CraftTabTemp />
+          </Tabs.Panel>
+          <Tabs.Panel value='general'>
+            <GeneralTabTemp />
+          </Tabs.Panel>
         </Tabs>
       </div>
     </section>

@@ -1,0 +1,95 @@
+/* https://freefrontend.com/css-borders/ */
+
+.btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid var(--mantine-color-gold-4);
+  border-bottom: 1px solid var(--mantine-color-gold-4);
+  height: 2rem;
+  padding: 0 1rem;
+  position: relative;
+  transition: background 200ms ease-in-out;
+  margin: 0.5em 2rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--mantine-color-darkblue-7);
+}
+
+.btn:hover .btn__corner {
+  background: var(--mantine-color-darkblue-7);
+}
+
+.btn__corner {
+  position: absolute;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-bottom: 1px solid var(--mantine-color-gold-4);
+  border-left: 1px solid var(--mantine-color-gold-4);
+  transition: background 200ms ease-in-out;
+  top: 50%;
+  margin-top: -0.725rem;
+}
+
+.btn__corner--left {
+  left: -0.75rem;
+  transform: rotate(45deg);
+}
+
+.btn__corner--right {
+  right: -0.75rem;
+  transform: rotate(-135deg);
+}
+
+.btn__corner::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--mantine-color-gold-4);
+  position: absolute;
+  top: calc(1rem - 1px);
+  left: calc(-0.4rem - 1px);
+}
+
+.btn__corner::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--mantine-color-gold-4);
+  position: absolute;
+  top: calc(1rem - 1px);
+  left: calc(0rem - 1px);
+}
+
+.btn--filled {
+  background: var(--mantine-color-gold-4);
+  color: var(--mantine-color-navy-9);
+  border-top-color: var(--mantine-color-gold-4);
+  border-bottom-color: var(--mantine-color-gold-4);
+}
+
+.btn--filled:hover {
+  background: var(--mantine-color-gold-5);
+}
+
+.btn--filled:hover .btn__corner {
+  background: var(--mantine-color-gold-5);
+}
+
+.btn--filled .btn__corner {
+  background: var(--mantine-color-gold-4);
+  border-bottom-color: var(--mantine-color-gold-4);
+  border-left-color: var(--mantine-color-gold-4);
+}
+
+.btn--filled .btn__corner::before {
+  border-color: var(--mantine-color-gold-4);
+}
+
+.btn--filled .btn__corner::after {
+  background: var(--mantine-color-navy-9);
+}

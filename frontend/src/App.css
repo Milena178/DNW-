@@ -182,3 +182,44 @@
     border-right-color: var(--border);
   }
 }
+
+html,
+body,
+#root {
+  /* overflow-y: scroll; */
+
+  min-height: 100vh;
+
+  background-color: var(--mantine-color-navy-9);
+
+  color: var(--mantine-color-gold-3);
+}
+
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mantine-AppShell-header {
+  /* background: transparent; */
+  background-color: var(--mantine-color-navy-9);
+  border: none;
+  box-shadow: none;
+}
+.mantine-AppShell-main {
+  background-color: var(--mantine-color-navy-9);
+}
+
+.mantine-Modal-inner {
+  padding-right: 0 !important;
+}
+
+.mantine-TextInput-input::placeholder {
+  color: var(--mantine-color-gold-4);
+  opacity: 0.6;
+}
+
+.mantine-Textarea-input::placeholder {
+  color: var(--mantine-color-gold-4);
+  opacity: 0.6;
+}

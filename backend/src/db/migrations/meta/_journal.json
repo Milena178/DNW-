@@ -57,6 +57,27 @@
       "when": 1778178262405,
       "tag": "0007_productive_jigsaw",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1778928595979,
+      "tag": "0008_lovely_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1778938081755,
+      "tag": "0009_faithful_secret_warriors",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1779292784843,
+      "tag": "0010_pale_naoko",
+      "breakpoints": true
     }
   ]
 }
