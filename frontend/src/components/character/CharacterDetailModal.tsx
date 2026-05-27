@@ -1,5 +1,6 @@
 import { Avatar, Badge, Divider, Group, Modal, Stack, Text, Title } from '@mantine/core';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
+import { StyledModal } from '../global/styledModal/StyledModal';
 
 interface CharacterDetailModalProps {
   character: CharacterSelectType | null;
@@ -15,12 +16,11 @@ export const CharacterDetailModal = ({
   if (!character) return null;
 
   return (
-    <Modal
+    <StyledModal
       opened={opened}
       onClose={onClose}
       size='lg'
-      radius='md'
-      padding='xl'
+      title={character.name}
     >
       {character && (
         <Stack p='md'>
@@ -113,6 +113,6 @@ export const CharacterDetailModal = ({
           </Stack>
         </Stack>
       )}
-    </Modal>
+    </StyledModal>
   );
 };

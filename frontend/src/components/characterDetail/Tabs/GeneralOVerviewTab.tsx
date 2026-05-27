@@ -112,28 +112,30 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
           </div>
         </Container>
 
-        <Card className={styles['basic-stats-card']}>
-          <BasicStatPopover
-            label='Leben'
-            totalValue={2591}
-            initialValue={2591}
-          />
-          <BasicStatPopover
-            label='Mana'
-            totalValue={201}
-            initialValue={142}
-          />
-          <BasicStatPopover
-            label='Fokus'
-            totalValue={175}
-            initialValue={102}
-          />
-          <BasicStatPopover
-            label='Zorn'
-            totalValue={86}
-            initialValue={50}
-          />
-        </Card>
+        <div className={styles['basic-stats-wrapper']}>
+          <Card className={styles['basic-stats-card']}>
+            <BasicStatPopover
+              label='Leben'
+              totalValue={2591}
+              initialValue={2591}
+            />
+            <BasicStatPopover
+              label='Mana'
+              totalValue={201}
+              initialValue={142}
+            />
+            <BasicStatPopover
+              label='Fokus'
+              totalValue={175}
+              initialValue={102}
+            />
+            <BasicStatPopover
+              label='Zorn'
+              totalValue={86}
+              initialValue={50}
+            />
+          </Card>
+        </div>
       </div>
 
       <Divider

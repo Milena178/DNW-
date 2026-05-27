@@ -57,9 +57,14 @@
       }
     }
 
+    .basic-stats-wrapper {
+      margin-bottom: 2rem;
+    }
+    
     .basic-stats-card {
       display: flex;
       flex-direction: column;
+      margin-bottom: 1.5rem;
       border: 1px solid var(--mantine-color-gold-6);
       border-radius: 0;
       background-color: var(--mantine-color-navy-9);
