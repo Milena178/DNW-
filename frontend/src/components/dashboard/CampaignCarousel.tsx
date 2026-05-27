@@ -13,6 +13,8 @@ import campaign4 from '../../assets/campaign_4.png';
 import campaign5 from '../../assets/campaign_5.png';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { Button } from '../../components/global/button/Button';
+import { CarouselArrow } from '../global/carouselArrow/CarouselArrow';
+import './CampaignCarousel.css';
 
 const fake_img = [campaign1, campaign2, campaign3, campaign4, campaign5];
 
@@ -46,10 +48,12 @@ export function CampaignCarousel({
     <>
       <Carousel
         withIndicators
-        height={400}
+        height={420}
         slideSize='33.333333%'
         slideGap='md'
         emblaOptions={{ loop: true }}
+        previousControlIcon={<CarouselArrow direction='left' />}
+        nextControlIcon={<CarouselArrow direction='right' />}
       >
         {campaigns.map((campaign, index) => (
           <Carousel.Slide key={campaign.id}>

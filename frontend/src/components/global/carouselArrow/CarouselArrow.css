@@ -1,0 +1,51 @@
+.carousel-arrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  opacity: 0.7;
+}
+
+.carousel-arrow__chevron {
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid var(--mantine-color-gold-4);
+  border-right: 1.5px solid var(--mantine-color-gold-4);
+  flex-shrink: 0;
+}
+
+.carousel-arrow__line {
+  width: 16px;
+  height: 1px;
+  background: var(--mantine-color-gold-4);
+}
+
+.carousel-arrow__diamond {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+}
+
+.carousel-arrow__diamond::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  border: 1px solid var(--mantine-color-gold-4);
+}
+
+.carousel-arrow--left .carousel-arrow__chevron {
+  transform: rotate(-135deg);
+}
+
+.carousel-arrow--right {
+  flex-direction: row-reverse;
+}
+
+.carousel-arrow--right .carousel-arrow__chevron {
+  transform: rotate(45deg);
+}
