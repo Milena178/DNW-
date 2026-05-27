@@ -223,7 +223,6 @@ const clearDatabase = async () => {
   await db.delete(usersCampaigns);
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
-  await db.delete(characterAbilities);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);

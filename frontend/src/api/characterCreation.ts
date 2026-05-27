@@ -32,8 +32,7 @@ export const validateGeneralCharacterData = async (
   if (formData == null) {
     return {
       valid: false,
-      message:
-        'Das Formular ist ungültig. Bitte füllen Sie alle erforderlichen Felder aus.',
+      message: 'Das Formular ist ungültig. Bitte fülle alle erforderlichen Felder aus.',
     };
   }
 
@@ -53,7 +52,7 @@ export const validateGeneralCharacterData = async (
     console.error(err);
     return {
       valid: false,
-      message: 'Die Daten konnten nicht validiert werden, bitte versuchen Sie es erneut.',
+      message: 'Die Daten konnten nicht validiert werden, bitte versuche es erneut.',
     };
   }
 };
@@ -88,8 +87,7 @@ export const createCharacter = async (
       console.error('Invalid response from server:', z.prettifyError(error));
       return {
         success: false,
-        message:
-          'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
+        message: 'Dein Charakter konnte nicht erstellt werden, bitte versuche es erneut.',
       };
     }
 
@@ -99,7 +97,7 @@ export const createCharacter = async (
         success: false,
         message:
           data?.message ||
-          'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
+          'Dein Charakter konnte nicht erstellt werden, bitte versuche es erneut.',
       };
     }
 
@@ -111,8 +109,7 @@ export const createCharacter = async (
     console.error(err);
     return {
       success: false,
-      message:
-        'Der Charakter konnte nicht erstellt werden, bitte versuchen Sie es erneut.',
+      message: 'Dein Charakter konnte nicht erstellt werden, bitte versuche es erneut.',
     };
   }
 };

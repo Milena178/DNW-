@@ -181,14 +181,14 @@ export const SubAbilitiesForm = ({
           gap='xs'
         >
           <Text size='sm'>
-            <strong>Benutzte Punkte für Hauptfähigkeiten:</strong>{' '}
+            <strong>Benutzte Punkte für Oberkategorien:</strong>{' '}
             {pointsForMainAbilities === null
               ? 'Unendlich'
               : `${getTotalUsedMainExtraPoints()} / ${pointsForMainAbilities}`}
           </Text>
 
           <Text size='sm'>
-            <strong>Benutzte Punkte für Unterfähigkeiten:</strong>{' '}
+            <strong>Benutzte Punkte für Unterkategorien:</strong>{' '}
             {pointsForSubAbilities === null
               ? 'Unendlich'
               : `${getTotalUsedSubExtraPoints()} / ${pointsForSubAbilities}`}

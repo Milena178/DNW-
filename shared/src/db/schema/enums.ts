@@ -1,9 +1,21 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
 import z from 'zod';
 
-export type SexEnumType = 'male' | 'female' | 'agender';
-export const sexEnumSchema = z.enum(['male', 'female', 'agender']);
-export const sexEnum = pgEnum('sex', ['male', 'female', 'agender']);
+export type SexEnumType = 'male' | 'female' | 'agender' | 'non-binary' | 'divers';
+export const sexEnumSchema = z.enum([
+  'male',
+  'female',
+  'agender',
+  'non-binary',
+  'divers',
+]);
+export const sexEnum = pgEnum('sex', [
+  'male',
+  'female',
+  'agender',
+  'non-binary',
+  'divers',
+]);
 
 export type ReligionEnumType = 'none';
 export const religionEnumSchema = z.enum(['none']);
@@ -264,7 +276,7 @@ export type SubAbilitiesEnumType =
   | 'ranged combat'
   | 'melee combat'
   | 'unarmed'
-  | 'parrying'
+  | 'counter'
   | 'mana sense'
   | 'counterspell'
   | 'undivided magic'
@@ -342,7 +354,7 @@ export const subAbilitiesEnumSchema = z.enum([
   'ranged combat',
   'melee combat',
   'unarmed',
-  'parrying',
+  'counter',
   'mana sense',
   'counterspell',
   'undivided magic',
@@ -481,7 +493,7 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
       return 'Nahkampf';
     case 'unarmed':
       return 'Freihand';
-    case 'parrying':
+    case 'counter':
       return 'Kontern';
     case 'mana sense':
       return 'Magiegespür';

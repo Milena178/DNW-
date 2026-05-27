@@ -241,7 +241,7 @@ export const abilitiesData = [
     abilityType: 'extra' as AbilityTypeEnumType,
   },
   {
-    name: 'paying music',
+    name: 'playing music',
     description: '...',
     parentAbility: 'dexterity' as MainAbilitiesEnumType,
     abilityType: 'extra' as AbilityTypeEnumType,
@@ -380,7 +380,7 @@ export const abilitiesData = [
     abilityType: 'standard' as AbilityTypeEnumType,
   },
   {
-    name: 'parrying',
+    name: 'counter',
     description: '...',
     parentAbility: 'combat skills' as MainAbilitiesEnumType,
     abilityType: 'extra' as AbilityTypeEnumType,
@@ -475,7 +475,7 @@ export const abilitiesData = [
     abilityType: 'extra' as AbilityTypeEnumType,
   },
   {
-    name: 'nekromantie',
+    name: 'nekromancy',
     description: '...',
     parentAbility: 'spell casting' as MainAbilitiesEnumType,
     abilityType: 'extra' as AbilityTypeEnumType,

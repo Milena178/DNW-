@@ -17,7 +17,7 @@ export const isGeneralCharacterDataValid = (
   if (data.height < stats.height - HEIGHT_RANGE_VALUE) {
     return {
       valid: false,
-      message: `Dein Charakter ist zu klen, die Größe muss min. ${stats.height - HEIGHT_RANGE_VALUE} cm sein`,
+      message: `Dein Charakter ist zu klein, die Größe muss min. ${stats.height - HEIGHT_RANGE_VALUE} cm sein`,
     };
   }
 
