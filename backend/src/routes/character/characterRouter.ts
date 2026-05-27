@@ -7,6 +7,7 @@ import {
   createCharacter,
   deleteCharacter,
   updateCharacter,
+  getCharactersByPlayerInCampaign,
 } from './characterHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -115,6 +116,11 @@ characterRegistry.registerPath({
 });
 
 characterRouter.get('/player/:player', getAllCharactersByPlayer);
+
+characterRouter.get(
+  '/campaign/:campaignId/player/:player',
+  getCharactersByPlayerInCampaign
+);
 
 // create character
 

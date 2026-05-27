@@ -35,10 +35,10 @@ export const CharacterAbilitiesTable = ({
 
     const filterAbilities = (abilities: AbilitiesType): AbilitiesType => {
       return abilities
-        .filter(ability => {
+        ?.filter(ability => {
           const matchesQuery = ability.name.toLowerCase().includes(query);
           const hasMatchingSubAbilities =
-            ability.subAbilities && filterAbilities(ability.subAbilities).length > 0;
+            ability.subAbilities && filterAbilities(ability.subAbilities)?.length > 0;
           return matchesQuery || hasMatchingSubAbilities;
         })
         .map(ability => ({
@@ -171,7 +171,7 @@ export const CharacterAbilitiesTable = ({
         </Table.Thead>
 
         <Table.Tbody>
-          {filteredAbilities.length > 0 ? (
+          {filteredAbilities?.length > 0 ? (
             filteredAbilities.flatMap(ability => renderAbilityRows(ability))
           ) : (
             <Table.Tr>

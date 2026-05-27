@@ -7,6 +7,7 @@ import {
   insertCharacter,
   deleteCharacterById,
   updateCharacterById,
+  selectCharactersByPlayerAndCampaignId,
 } from '../../db/queries/characterQueries';
 import {
   charactersInsertSchema,
@@ -70,6 +71,21 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
     res.json(result);
   } catch (err) {
     req.log.error('Error fetching characters by player: ' + (err as Error).message);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+export const getCharactersByPlayerInCampaign = async (req: Request, res: Response) => {
+  try {
+    const campaignId = Number(req.params.campaignId);
+    const player = String(req.params.player);
+
+    const result = await selectCharactersByPlayerAndCampaignId(player, campaignId);
+    res.json(result[0].characters);
+  } catch (err) {
+    req.log.error(
+      'Error fetching characters by player for campaing' + (err as Error).message
+    );
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };

@@ -37,6 +37,24 @@ export const selectAllCharactersByPlayer = async (player: string) => {
   return result;
 };
 
+export const selectCharactersByPlayerAndCampaignId = async (
+  player: string,
+  campaignId: number
+) => {
+  const result = await db
+    .select()
+    .from(characters)
+    .innerJoin(
+      charactersToCampaigns,
+      eq(charactersToCampaigns.characterId, characters.id)
+    )
+    .where(
+      and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.player, player))
+    );
+
+  return result;
+};
+
 export const insertCharacter = async (character: CharacterInsertType) => {
   const result = await db.insert(characters).values(character).returning();
   return result[0];

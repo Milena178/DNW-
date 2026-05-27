@@ -16,6 +16,7 @@ import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttribu
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
+import type { CharacterAbilitiesSelectType } from '@shared/index';
 
 const ABILITIES_MOCK: AbilitiesType = [
   {
@@ -122,9 +123,14 @@ const ABILITIES_MOCK: AbilitiesType = [
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
+  abilities: CharacterAbilitiesSelectType | null;
 };
 
 export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
+  if (character == null) return null;
+
+  // console.log('abilities', abilities);
+
   return (
     <section className={styles['overview-wrapper']}>
       <div className={styles['left-panel']}>
