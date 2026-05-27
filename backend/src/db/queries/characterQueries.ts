@@ -1,8 +1,11 @@
-import { characters } from '@shared/db/schema/characters';
+import {
+  CharacterInsertType,
+  CharacterUpdateType,
+  characters,
+} from '@shared/db/schema/characters';
 import { db } from '..';
 import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
-import { CharacterInsertType, CharacterUpdateType } from '@shared/db/schema/characters';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -30,6 +33,24 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
 
 export const selectAllCharactersByPlayer = async (player: string) => {
   const result = await db.select().from(characters).where(eq(characters.player, player));
+
+  return result;
+};
+
+export const selectCharactersByPlayerAndCampaignId = async (
+  player: string,
+  campaignId: number
+) => {
+  const result = await db
+    .select()
+    .from(characters)
+    .innerJoin(
+      charactersToCampaigns,
+      eq(charactersToCampaigns.characterId, characters.id)
+    )
+    .where(
+      and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.player, player))
+    );
 
   return result;
 };

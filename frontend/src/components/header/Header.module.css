@@ -35,6 +35,58 @@
   cursor: pointer;
 }
 
+/* Dropdown-Menü */
+.menuDropdown {
+  border-radius: 0;
+  border: 15px solid transparent;
+  outline: 2px solid var(--mantine-color-gold-4);
+  outline-offset: -10px;
+
+  background:
+    linear-gradient(var(--mantine-color-gold-4) 0 0) top,
+    linear-gradient(var(--mantine-color-gold-4) 0 0) bottom,
+    linear-gradient(var(--mantine-color-gold-4) 0 0) left,
+    linear-gradient(var(--mantine-color-gold-4) 0 0) right,
+    transparent;
+
+  background-size:
+    200% 2px,
+    200% 2px,
+    2px 200%,
+    2px 200%;
+  background-origin: padding-box;
+  background-repeat: no-repeat;
+
+  color: var(--mantine-color-gold-4);
+  padding: 8px;
+  overflow: hidden;
+}
+
+.menuItem {
+  border-radius: 0 !important;
+  background-color: var(--mantine-color-gold-4);
+  color: var(--mantine-color-navy-9);
+  padding: 10px 16px;
+}
+
+.menuItem:hover {
+  border-radius: 0 !important;
+  background-color: var(--mantine-color-gold-5) !important;
+  color: var(--mantine-color-navy-9);
+}
+
+.menuItemLogout {
+  border-radius: 0 !important;
+  background-color: var(--mantine-color-gold-4);
+  padding: 10px 16px;
+  border-top: 2px solid var(--mantine-color-navy-9) !important;
+}
+
+.menuItemLogout:hover {
+  border-radius: 0 !important;
+  background-color: var(--mantine-color-gold-5) !important;
+}
+
 /* Tablet */
 @media (max-width: 768px) {
   .logo,

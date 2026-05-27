@@ -61,3 +61,26 @@ export async function fetchCharacterByCampaignId(
     return [];
   }
 }
+
+export async function fetchCharacterByCampaignIdAndPlayerName(
+  campainId: string,
+  playerName: string
+) {
+  try {
+    const response = await fetch(
+      buildUrl(`/character/campaign/${campainId}/player/${playerName}`)
+    );
+    const data = await response.json();
+
+    const parsedData = charactersSelectSchema.safeParse(data);
+    if (!parsedData.success) {
+      console.log(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return parsedData.data as CharacterSelectType;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}
