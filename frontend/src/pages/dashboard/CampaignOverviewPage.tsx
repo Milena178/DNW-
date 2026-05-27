@@ -1,5 +1,4 @@
 import { useDisclosure } from '@mantine/hooks';
-import { Button } from '@mantine/core';
 import {
   fetchAllCampaigns,
   deleteCampaign,
@@ -9,6 +8,7 @@ import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
+import { Button } from '../../components/global/button/Button';
 
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
@@ -43,7 +43,11 @@ export const CampaignOverviewPage = () => {
 
       {/* Bereich für DM-Kampagnen */}
       <h2>Hier bist du Dungeon-Master</h2>
-      <Button>Neue Kampagne erstellen</Button>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Button
+          variant='filled'>
+          Neue Kampagne erstellen</Button>
+      </div>
       <CampaignCarousel
         campaigns={dmCampaigns}
         isDM={true}
@@ -54,12 +58,14 @@ export const CampaignOverviewPage = () => {
       {/* Bereich für Spieler-Kampagnen */}
       <h2>Hier bist du Spieler</h2>
 
-      <Button
-        variant='default'
-        onClick={open}
-      >
-        Einer Kampagne beitreten
-      </Button>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Button
+          onClick={open}
+          variant='filled'
+        >
+          Einer Kampagne beitreten
+        </Button>
+      </div>
       <CampaignCarousel
         campaigns={playerCampaigns}
         isDM={false}

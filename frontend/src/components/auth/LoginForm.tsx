@@ -1,9 +1,10 @@
-import { TextInput, PasswordInput, Stack, Button, Alert } from '@mantine/core';
+import { TextInput, PasswordInput, Stack, Alert } from '@mantine/core';
 import { EnvelopeIcon, LockIcon, WarningIcon } from '@phosphor-icons/react';
 import { useForm } from '@mantine/form';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { signIn } from '../../api/authClient';
+import { Button } from '../../components/global/button/Button';
 
 type LoginFormType = {
   email: string;
@@ -79,9 +80,7 @@ export const LoginForm = () => {
 
           <Button
             type='submit'
-            size='input-md'
-            loading={loading}
-            ml='auto'
+            variant='filled'
           >
             Login
           </Button>

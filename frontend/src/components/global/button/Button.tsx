@@ -6,13 +6,15 @@ interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   variant?: 'outline' | 'filled';
+  type?: 'submit' | 'button';
 }
 
-export function Button({ children, onClick, variant = 'outline' }: ButtonProps) {
+export function Button({ children, onClick, variant = 'outline', type = 'button' }: ButtonProps) {
   return (
     <UnstyledButton
       className={`btn btn--${variant}`}
       onClick={onClick}
+      type={type}
     >
       <span className='btn__corner btn__corner--left' />
       <span className='btn__corner btn__corner--right' />
