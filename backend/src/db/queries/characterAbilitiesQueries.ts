@@ -1,4 +1,8 @@
-import { characterAbilities, CharacterAbilitiesInsertType } from '@shared/index';
+import {
+  abilities,
+  characterAbilities,
+  CharacterAbilitiesInsertType,
+} from '@shared/index';
 import { db } from '..';
 import { eq } from 'drizzle-orm';
 
@@ -23,6 +27,7 @@ export const selectCharacterAbilitiesByCharacterId = async (characterId: number)
   const result = await db
     .select()
     .from(characterAbilities)
+    .innerJoin(abilities, eq(abilities.id, characterAbilities.abilityId))
     .where(eq(characterAbilities.characterId, characterId));
   return result;
 };
