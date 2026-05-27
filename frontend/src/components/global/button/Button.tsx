@@ -7,9 +7,15 @@ interface ButtonProps {
   onClick?: () => void;
   variant?: 'outline' | 'filled';
   type?: 'submit' | 'button';
+  loading?: boolean;
 }
 
-export function Button({ children, onClick, variant = 'outline', type = 'button' }: ButtonProps) {
+export function Button({
+  children,
+  onClick,
+  variant = 'outline',
+  type = 'button',
+}: ButtonProps) {
   return (
     <UnstyledButton
       className={`btn btn--${variant}`}

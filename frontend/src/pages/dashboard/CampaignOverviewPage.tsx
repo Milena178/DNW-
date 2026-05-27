@@ -44,9 +44,7 @@ export const CampaignOverviewPage = () => {
       {/* Bereich für DM-Kampagnen */}
       <h2>Hier bist du Dungeon-Master</h2>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <Button
-          variant='filled'>
-          Neue Kampagne erstellen</Button>
+        <Button variant='filled'>Neue Kampagne erstellen</Button>
       </div>
       <CampaignCarousel
         campaigns={dmCampaigns}

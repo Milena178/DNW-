@@ -1,6 +1,8 @@
-import { Modal, Button, TextInput, Text } from '@mantine/core';
 import { useState } from 'react';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
+import { TextInput, Text } from '@mantine/core';
+import { Button } from '../global/button/Button';
+import { StyledModal } from '../global/styledModal/StyledModal';
 
 type Props = {
   opened: boolean;
@@ -26,10 +28,11 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
   };
 
   return (
-    <Modal
+    <StyledModal
       opened={opened}
       onClose={handleClose}
       title='Kampagne beitreten'
+      size='md'
     >
       {!foundCampaign ? (
         <>
@@ -40,8 +43,8 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
           />
 
           <Button
-            mt='md'
             onClick={handleSearch}
+            variant='filled'
           >
             Kampagne suchen
           </Button>
@@ -62,6 +65,6 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
           </Button>
         </>
       )}
-    </Modal>
+    </StyledModal>
   );
 }

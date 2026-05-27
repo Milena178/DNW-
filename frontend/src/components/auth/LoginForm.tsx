@@ -81,6 +81,7 @@ export const LoginForm = () => {
           <Button
             type='submit'
             variant='filled'
+            loading={loading}
           >
             Login
           </Button>
