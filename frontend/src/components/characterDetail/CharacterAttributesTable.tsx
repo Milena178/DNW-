@@ -1,117 +1,33 @@
-import { Card, Table, Text, TextInput, Badge } from '@mantine/core';
+import { Card, Table, Text, TextInput, Badge, Group, ActionIcon } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
+import { MinusCircleIcon, PlusCircleIcon } from '@phosphor-icons/react';
+import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
 
-type AbilitiesType = Array<{
+export type AbilitiesType = Array<{
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
 }>;
 
-const ABILITIES_MOCK: AbilitiesType = [
-  {
-    name: 'Willenskraft',
-    stats: { start: 43, increase: 30, temporary: 3 },
-    subAbilities: [
-      { name: 'Ausdauer', stats: { start: 76, increase: 14 } },
-      { name: 'Körperbeherrschung', stats: { start: 76 } },
-      { name: 'Besonnenheit', stats: { start: 76, increase: 4 } },
-      { name: 'Zähmen', stats: { start: 76, increase: 30 } },
-    ],
-  },
-  {
-    name: 'Intelligenz',
-    stats: { start: 44, increase: 26, temporary: 3 },
-    subAbilities: [
-      { name: 'Sprachkunde', stats: { start: 73 } },
-      { name: 'Wissen (Tiere)', stats: { start: 73, increase: 10 } },
-      { name: 'Wissen (Koch)', stats: { start: 73, increase: 30 } },
-      { name: 'Naturkunde', stats: { start: 73, increase: 10 } },
-    ],
-  },
-  {
-    name: 'Charisma',
-    stats: { start: 33, increase: 17, temporary: 3 },
-    subAbilities: [
-      { name: 'Feilschen', stats: { start: 53 } },
-      { name: 'Tiere pflegen', stats: { start: 53, increase: 30 } },
-      { name: 'Verführen', stats: { start: 63 } },
-      { name: 'Singen', stats: { start: 53 } },
-      { name: 'Anführen', stats: { start: 53 } },
-      { name: 'Tauschen', stats: { start: 53 } },
-    ],
-  },
-  {
-    name: 'Initiave',
-    stats: { start: 50, increase: 30, temporary: 3 },
-    subAbilities: [
-      { name: 'Schätzen', stats: { start: 83 } },
-      { name: 'Orientierung', stats: { start: 93 } },
-      { name: 'Spurenlesen', stats: { start: 83 } },
-      { name: 'Wahrnehmung', stats: { start: 93, increase: 20 } },
-    ],
-  },
-  {
-    name: 'Geschick',
-    stats: { start: 46, increase: 38, temporary: 3 },
-    subAbilities: [
-      { name: 'Handwerk (Rüstungsschmied)', stats: { start: 87, increase: 15 } },
-      { name: 'Handwerk (Kochen)', stats: { start: 87, increase: 31 } },
-      { name: 'Segeln', stats: { start: 89, increase: 4 } },
-      { name: 'Musizieren (Flöte)', stats: { start: 87, increase: 20 } },
-      { name: 'Reiten', stats: { start: 87, increase: 20 } },
-    ],
-  },
-  {
-    name: 'Stärke',
-    stats: { start: 36, increase: 17, temporary: 3 },
-    subAbilities: [
-      { name: 'Einschüchtern', stats: { start: 56, increase: 1 } },
-      { name: 'Foltern', stats: { start: 56, increase: 1 } },
-    ],
-  },
-  {
-    name: 'Widerstand',
-    stats: { start: 35, increase: 30, temporary: 3 },
-    subAbilities: [
-      { name: 'Überleben', stats: { start: 68, increase: 32 } },
-      { name: 'Zechen', stats: { start: 68 } },
-    ],
-  },
-  {
-    name: 'Gewandtheit',
-    stats: { start: 53, increase: 45, temporary: 18 },
-    subAbilities: [
-      { name: 'Tanzen', stats: { start: 116 } },
-      { name: 'Klettern', stats: { start: 116, increase: 15 } },
-      { name: 'Ausweichen', stats: { start: 116, increase: 39 } },
-      { name: 'Schleichen', stats: { start: 116, increase: 34 } },
-    ],
-  },
-  {
-    name: 'Ballistische Fähigkeiten',
-    stats: { start: 58, increase: 40, temporary: 3 },
-    subAbilities: [
-      { name: 'Fernkampf (Kompositbogen)', stats: { start: 121, increase: 50 } },
-      { name: 'Werfen', stats: { start: 101 } },
-    ],
-  },
-  {
-    name: 'Kampfgeschick',
-    stats: { start: 25, temporary: 3 },
-    subAbilities: [{ name: 'Freihand', stats: { start: 28 } }],
-  },
-  {
-    name: 'Magie wirken',
-    stats: { start: 44, increase: 35, temporary: 3 },
-    subAbilities: [
-      { name: 'Magiegespür', stats: { start: 82, increase: 1 } },
-      { name: 'Magie wirken (Bestien)', stats: { start: 82, increase: 40 } },
-    ],
-  },
-];
+type CharacterAbilitiesTableProps = {
+  data: AbilitiesType;
+  showSearchbar?: boolean;
+  extraButtons?: {
+    // eslint-disable-next-line no-unused-vars
+    removeFunc: (level: 'sub' | 'main', name: string) => void;
+    // eslint-disable-next-line no-unused-vars
+    addFunc: (level: 'sub' | 'main', name: string) => void;
+    mainExtraPoints: Record<string, number>;
+    subExtraPoints: Record<string, number>;
+  };
+};
 
-export function CharacterAbilitiesTable() {
+export const CharacterAbilitiesTable = ({
+  data,
+  showSearchbar = false,
+  extraButtons,
+}: CharacterAbilitiesTableProps) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredAbilities = useMemo(() => {
@@ -119,10 +35,10 @@ export function CharacterAbilitiesTable() {
 
     const filterAbilities = (abilities: AbilitiesType): AbilitiesType => {
       return abilities
-        .filter(ability => {
+        ?.filter(ability => {
           const matchesQuery = ability.name.toLowerCase().includes(query);
           const hasMatchingSubAbilities =
-            ability.subAbilities && filterAbilities(ability.subAbilities).length > 0;
+            ability.subAbilities && filterAbilities(ability.subAbilities)?.length > 0;
           return matchesQuery || hasMatchingSubAbilities;
         })
         .map(ability => ({
@@ -133,22 +49,25 @@ export function CharacterAbilitiesTable() {
         }));
     };
 
-    return filterAbilities(ABILITIES_MOCK);
-  }, [searchQuery]);
+    return filterAbilities(data);
+  }, [searchQuery, data]);
 
   const calculateTotal = (stats: {
     start: number;
     increase?: number;
     temporary?: number;
   }) => {
-    const total = stats.start + (stats.increase || 0) + (stats.temporary || 0);
-    return total;
+    return stats.start + (stats.increase || 0) + (stats.temporary || 0);
   };
 
   const renderAbilityRows = (
-    ability: (typeof ABILITIES_MOCK)[0],
+    ability: AbilitiesType[number],
     isSubAbility: boolean = false
   ): ReactNode[] => {
+    const translatedName = isSubAbility
+      ? mapSubAbilitiesToGerman(ability.name)
+      : mapMainAbilitiesToGerman(ability.name);
+
     const rows: ReactNode[] = [
       <Table.Tr
         key={ability.name}
@@ -159,7 +78,33 @@ export function CharacterAbilitiesTable() {
           className={isSubAbility ? '' : styles['parentCell']}
           style={{ paddingLeft: isSubAbility ? '2.5rem' : '1rem' }}
         >
-          {ability.name}
+          {extraButtons ? (
+            <Group justify='space-between'>
+              {translatedName}
+              <Group gap='xs'>
+                <ActionIcon
+                  variant='subtle'
+                  color='green'
+                  onClick={() =>
+                    extraButtons.addFunc(isSubAbility ? 'sub' : 'main', ability.name)
+                  }
+                >
+                  <PlusCircleIcon size='16px' />
+                </ActionIcon>
+                <ActionIcon
+                  variant='subtle'
+                  color='red'
+                  onClick={() =>
+                    extraButtons.removeFunc(isSubAbility ? 'sub' : 'main', ability.name)
+                  }
+                >
+                  <MinusCircleIcon size='16px' />
+                </ActionIcon>
+              </Group>
+            </Group>
+          ) : (
+            translatedName
+          )}
         </Table.Td>
 
         <Table.Td
@@ -173,7 +118,7 @@ export function CharacterAbilitiesTable() {
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          {ability.stats.increase ?? '-'}
+          {ability.stats.increase ? ability.stats.increase : '-'}
         </Table.Td>
 
         <Table.Td
@@ -203,11 +148,13 @@ export function CharacterAbilitiesTable() {
 
   return (
     <Card className={styles['table-card-wrapper']}>
-      <TextInput
-        placeholder='nach Fähigkeiten suchen...'
-        value={searchQuery}
-        onChange={e => setSearchQuery(e.currentTarget.value)}
-      />
+      {showSearchbar && (
+        <TextInput
+          placeholder='nach Fähigkeiten suchen...'
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.currentTarget.value)}
+        />
+      )}
 
       <Table
         className={styles['tableWrapper']}
@@ -224,7 +171,7 @@ export function CharacterAbilitiesTable() {
         </Table.Thead>
 
         <Table.Tbody>
-          {filteredAbilities.length > 0 ? (
+          {filteredAbilities?.length > 0 ? (
             filteredAbilities.flatMap(ability => renderAbilityRows(ability))
           ) : (
             <Table.Tr>
@@ -240,4 +187,4 @@ export function CharacterAbilitiesTable() {
       </Table>
     </Card>
   );
-}
+};

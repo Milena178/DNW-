@@ -10,6 +10,8 @@ import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
 import { characterRouter } from './routes/character/characterRouter';
 import { campaignRouter } from './routes/campaign/campaignRouter';
+import { characterCreateRouter } from './routes/characterCreation/characterCreationRouter';
+import { characterAbilityRouter } from './routes/characterAbility/characterAbilityRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -30,6 +32,8 @@ app.use('/health-check', healthCheckRouter);
 
 app.use(`${baseApiPath}/test`, testRouter);
 app.use(`${baseApiPath}/character`, characterRouter);
+app.use(`${baseApiPath}/character-create`, characterCreateRouter);
+app.use(`${baseApiPath}/character-ability`, characterAbilityRouter);
 app.use(`${baseApiPath}/campaign`, campaignRouter);
 
 app.use('/docs', openApiRouter);

@@ -1,9 +1,24 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
+import z from 'zod';
 
-export type SexEnumType = 'male' | 'female' | 'agender';
-export const sexEnum = pgEnum('sex', ['male', 'female', 'agender']);
+export type SexEnumType = 'male' | 'female' | 'agender' | 'non-binary' | 'divers';
+export const sexEnumSchema = z.enum([
+  'male',
+  'female',
+  'agender',
+  'non-binary',
+  'divers',
+]);
+export const sexEnum = pgEnum('sex', [
+  'male',
+  'female',
+  'agender',
+  'non-binary',
+  'divers',
+]);
 
 export type ReligionEnumType = 'none';
+export const religionEnumSchema = z.enum(['none']);
 export const religionEnum = pgEnum('religion', ['none']);
 
 export type LanguageEnumType =
@@ -13,6 +28,14 @@ export type LanguageEnumType =
   | 'old_dwarvish'
   | 'orcish'
   | 'goblin';
+export const languageEnumSchema = z.enum([
+  'common',
+  'elvish',
+  'dwarvish',
+  'old_dwarvish',
+  'orcish',
+  'goblin',
+]);
 export const languageEnum = pgEnum('language', [
   'common',
   'elvish',
@@ -37,7 +60,42 @@ export type RaceEnumType =
   | 'half-elf'
   | 'high elf'
   | 'wood elf'
-  | 'dark elf';
+  | 'dark elf'
+  | 'demon lord'
+  | 'undead'
+  | 'ghost'
+  | 'gnome'
+  | 'devil'
+  | 'fairy'
+  | 'wereanimal'
+  | 'vampire'
+  | 'angel';
+export const raceEnumSchema = z.enum([
+  'orc-goblin',
+  'goblin',
+  'half-orc',
+  'orc',
+  'dryad',
+  'eulerich',
+  'halfling',
+  'human',
+  'tiefling',
+  'dragonborn',
+  'dwarf',
+  'half-elf',
+  'high elf',
+  'wood elf',
+  'dark elf',
+  'demon lord',
+  'undead',
+  'ghost',
+  'gnome',
+  'devil',
+  'fairy',
+  'wereanimal',
+  'vampire',
+  'angel',
+]);
 export const raceEnum = pgEnum('race', [
   'orc-goblin',
   'goblin',
@@ -54,6 +112,15 @@ export const raceEnum = pgEnum('race', [
   'high elf',
   'wood elf',
   'dark elf',
+  'demon lord',
+  'undead',
+  'ghost',
+  'gnome',
+  'devil',
+  'fairy',
+  'wereanimal',
+  'vampire',
+  'angel',
 ]);
 
 export type OccupationEnumType =
@@ -64,6 +131,15 @@ export type OccupationEnumType =
   | 'tailor'
   | 'alchemist'
   | 'cook';
+export const occupationEnumSchema = z.enum([
+  'none',
+  'blacksmith',
+  'tanner',
+  'magician',
+  'tailor',
+  'alchemist',
+  'cook',
+]);
 export const occupationEnum = pgEnum('occupation', [
   'none',
   'blacksmith',
@@ -86,6 +162,19 @@ export type MainAbilitiesEnumType =
   | 'ballistic skills'
   | 'combat skills'
   | 'spell casting';
+export const mainAbilitiesEnumSchema = z.enum([
+  'willpower',
+  'intelligence',
+  'charisma',
+  'initiative',
+  'dexterity',
+  'strength',
+  'resistance',
+  'agility',
+  'ballistic skills',
+  'combat skills',
+  'spell casting',
+]);
 export const mainAbilitiesEnum = pgEnum('mainAbilities', [
   'willpower',
   'intelligence',
@@ -100,10 +189,365 @@ export const mainAbilitiesEnum = pgEnum('mainAbilities', [
   'spell casting',
 ]);
 
+export const mapMainAbilitiesToGerman = (ability: string): string => {
+  if (!mainAbilitiesEnumSchema.safeParse(ability).success) return ability;
+
+  switch (ability) {
+    case 'willpower':
+      return 'Willenskraft';
+    case 'intelligence':
+      return 'Intelligenz';
+    case 'charisma':
+      return 'Charisma';
+    case 'initiative':
+      return 'Initiative';
+    case 'dexterity':
+      return 'Geschick';
+    case 'strength':
+      return 'Stärke';
+    case 'resistance':
+      return 'Widerstand';
+    case 'agility':
+      return 'Gewandtheit';
+    case 'ballistic skills':
+      return 'Ballistische Fähigkeiten';
+    case 'combat skills':
+      return 'Kampfgeschick';
+    case 'spell casting':
+      return 'Magie wirken';
+    default:
+      return ability;
+  }
+};
+
+export type SubAbilitiesEnumType =
+  | 'endurance'
+  | 'body control'
+  | 'composure'
+  | 'taming'
+  | 'meditate'
+  | 'language knowledge'
+  | 'knowledge'
+  | 'natural knowledge'
+  | 'composing'
+  | 'research'
+  | 'diplomacy'
+  | 'magic absorption'
+  | 'tactics'
+  | 'haggling'
+  | 'seduction'
+  | 'singing'
+  | 'leadership'
+  | 'deception'
+  | 'entertainment'
+  | 'prayer'
+  | 'animal care'
+  | 'acting'
+  | 'appraising'
+  | 'navigation'
+  | 'perception'
+  | 'intuition'
+  | 'tracking'
+  | 'cooking'
+  | 'art'
+  | 'lockpicking'
+  | 'theft'
+  | 'healing'
+  | 'fishing'
+  | 'sailing'
+  | 'training'
+  | 'playing music'
+  | 'riding'
+  | 'crafting'
+  | 'intimidation'
+  | 'torture'
+  | 'meditate (anger)'
+  | 'survival'
+  | 'drinking'
+  | 'magic resistance'
+  | 'dancing'
+  | 'climbing'
+  | 'dodging'
+  | 'stealth'
+  | 'swimming'
+  | 'acrobatics'
+  | 'meditate (focus)'
+  | 'throwing'
+  | 'ranged combat'
+  | 'melee combat'
+  | 'unarmed'
+  | 'counter'
+  | 'mana sense'
+  | 'counterspell'
+  | 'undivided magic'
+  | 'earth magic'
+  | 'fire magic'
+  | 'air magic'
+  | 'water magic'
+  | 'beast magic'
+  | 'plant magic'
+  | 'curse magic'
+  | 'psycho magic'
+  | 'dark magic'
+  | 'light magic'
+  | 'necromancy'
+  | 'heavens magic'
+  | 'hell magic'
+  | 'space magic'
+  | 'time magic'
+  | 'creation magic'
+  | 'destruction magic'
+  | 'elemental magic';
+export const subAbilitiesEnumSchema = z.enum([
+  'endurance',
+  'body control',
+  'composure',
+  'taming',
+  'meditate',
+  'language knowledge',
+  'knowledge',
+  'natural knowledge',
+  'composing',
+  'research',
+  'diplomacy',
+  'magic absorption',
+  'tactics',
+  'haggling',
+  'seduction',
+  'singing',
+  'leadership',
+  'deception',
+  'entertainment',
+  'prayer',
+  'animal care',
+  'acting',
+  'appraising',
+  'navigation',
+  'perception',
+  'intuition',
+  'tracking',
+  'cooking',
+  'art',
+  'lockpicking',
+  'theft',
+  'healing',
+  'fishing',
+  'sailing',
+  'training',
+  'playing music',
+  'riding',
+  'crafting',
+  'intimidation',
+  'torture',
+  'meditate (anger)',
+  'survival',
+  'drinking',
+  'magic resistance',
+  'dancing',
+  'climbing',
+  'dodging',
+  'stealth',
+  'swimming',
+  'acrobatics',
+  'meditate (focus)',
+  'throwing',
+  'ranged combat',
+  'melee combat',
+  'unarmed',
+  'counter',
+  'mana sense',
+  'counterspell',
+  'undivided magic',
+  'earth magic',
+  'fire magic',
+  'air magic',
+  'water magic',
+  'beast magic',
+  'plant magic',
+  'curse magic',
+  'psycho magic',
+  'dark magic',
+  'light magic',
+  'necromancy',
+  'heavens magic',
+  'hell magic',
+  'space magic',
+  'time magic',
+  'creation magic',
+  'destruction magic',
+  'elemental magic',
+]);
+
+export const mapSubAbilitiesToGerman = (ability: string): string => {
+  const { success, data } = subAbilitiesEnumSchema.safeParse(ability);
+  if (!success) return ability;
+
+  switch (data) {
+    case 'endurance':
+      return 'Ausdauer';
+    case 'body control':
+      return 'Körperbeherrschung';
+    case 'composure':
+      return 'Besonnenheit';
+    case 'taming':
+      return 'Zähmen';
+    case 'meditate':
+      return 'Meditation';
+    case 'language knowledge':
+      return 'Sprachenkenntnis';
+    case 'knowledge':
+      return 'Wissen (x)';
+    case 'natural knowledge':
+      return 'Naturkunde';
+    case 'composing':
+      return 'Komponieren';
+    case 'research':
+      return 'Nachforschen';
+    case 'diplomacy':
+      return 'Diplomatie';
+    case 'magic absorption':
+      return 'Magieabsorption';
+    case 'tactics':
+      return 'Taktik';
+    case 'haggling':
+      return 'Feilschen';
+    case 'seduction':
+      return 'Verführung';
+    case 'singing':
+      return 'Singen';
+    case 'leadership':
+      return 'Anführen';
+    case 'deception':
+      return 'Täuschung';
+    case 'entertainment':
+      return 'Unterhalten';
+    case 'prayer':
+      return 'Beten';
+    case 'animal care':
+      return 'Tiere pflegen';
+    case 'acting':
+      return 'Schauspielen';
+    case 'appraising':
+      return 'Schätzen';
+    case 'navigation':
+      return 'Orientierung';
+    case 'perception':
+      return 'Wahrnehmung';
+    case 'intuition':
+      return 'Intuition';
+    case 'tracking':
+      return 'Spuren lesen';
+    case 'cooking':
+      return 'Kochen';
+    case 'art':
+      return 'Kunst';
+    case 'lockpicking':
+      return 'Schlösser knacken';
+    case 'theft':
+      return 'Stehlen';
+    case 'healing':
+      return 'Verarzten';
+    case 'fishing':
+      return 'Angeln';
+    case 'sailing':
+      return 'Segeln';
+    case 'training':
+      return 'Dressieren';
+    case 'playing music':
+      return 'Musizieren';
+    case 'riding':
+      return 'Reiten';
+    case 'crafting':
+      return 'Handwerk';
+    case 'intimidation':
+      return 'Einschüchterung';
+    case 'torture':
+      return 'Foltern';
+    case 'meditate (anger)':
+      return 'Meditation (Wut)';
+    case 'survival':
+      return 'Überleben';
+    case 'drinking':
+      return 'Zechen';
+    case 'magic resistance':
+      return 'Magieresistenz';
+    case 'dancing':
+      return 'Tanzen';
+    case 'climbing':
+      return 'Klettern';
+    case 'dodging':
+      return 'Ausweichen';
+    case 'stealth':
+      return 'Schleichen';
+    case 'swimming':
+      return 'Schwimmen';
+    case 'acrobatics':
+      return 'Artistik';
+    case 'meditate (focus)':
+      return 'Meditatieren (Fokus)';
+    case 'throwing':
+      return 'Werfen';
+    case 'ranged combat':
+      return 'Fernkampf';
+    case 'melee combat':
+      return 'Nahkampf';
+    case 'unarmed':
+      return 'Freihand';
+    case 'counter':
+      return 'Kontern';
+    case 'mana sense':
+      return 'Magiegespür';
+    case 'counterspell':
+      return 'Counterspell';
+    case 'undivided magic':
+      return 'Ungeteilte Magie';
+    case 'earth magic':
+      return 'Erdmagie';
+    case 'fire magic':
+      return 'Feuermagie';
+    case 'air magic':
+      return 'Luftmagie';
+    case 'water magic':
+      return 'Wassermagie';
+    case 'beast magic':
+      return 'Bestienmagie';
+    case 'plant magic':
+      return 'Pflanzenmagie';
+    case 'curse magic':
+      return 'Fluchmagie';
+    case 'psycho magic':
+      return 'Psychomagie';
+    case 'dark magic':
+      return 'Dunkelmagie';
+    case 'light magic':
+      return 'Lichtmagie';
+    case 'necromancy':
+      return 'Nekromantie';
+    case 'heavens magic':
+      return 'Himmelsmagie';
+    case 'hell magic':
+      return 'Höllenmagie';
+    case 'space magic':
+      return 'Raummagie';
+    case 'time magic':
+      return 'Zeitmagie';
+    case 'creation magic':
+      return 'Erschaffungsmagie';
+    case 'destruction magic':
+      return 'Zerstörungsmagie';
+    case 'elemental magic':
+      return 'Elementarmagie';
+    default:
+      return ability;
+  }
+};
+
 export type AbilityTypeEnumType = 'standard' | 'extra' | 'main';
+export const abilityTypeEnumSchema = z.enum(['standard', 'extra', 'main']);
 export const abilityTypeEnum = pgEnum('abilityType', ['standard', 'extra', 'main']);
 
 export type AbilityConditionTypeEnumType = 'talent' | 'level' | 'abilityScore';
+export const abilityConditionTypeEnumSchema = z.enum(['talent', 'level', 'abilityScore']);
 export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
   'talent',
   'level',

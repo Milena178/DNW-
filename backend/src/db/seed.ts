@@ -14,12 +14,15 @@ import {
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
+  initialRaceStats,
+  InitialRaceStatsSelectType,
   usersCampaigns,
 } from '@shared/index';
 import { campaignsData } from './seedData/campaigns';
 import { charactersData } from './seedData/characters';
 import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
+import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
 
 const seedUsers = async () => {
@@ -151,35 +154,6 @@ const seedAbilities = async () => {
   return insertedAbilities as AbilitiesSelectType[];
 };
 
-const mapMainAbilityLabelToEnum = (value: string): MainAbilitiesEnumType => {
-  switch (value) {
-    case 'Willenskraft':
-      return 'willpower';
-    case 'Intelligenz':
-      return 'intelligence';
-    case 'Charisma':
-      return 'charisma';
-    case 'Initiative':
-      return 'initiative';
-    case 'Geschick':
-      return 'dexterity';
-    case 'Stärke':
-      return 'strength';
-    case 'Widerstand':
-      return 'resistance';
-    case 'Gewandtheit':
-      return 'agility';
-    case 'Ballistische Fähigkeiten':
-      return 'ballistic skills';
-    case 'Kampfgeschick':
-      return 'combat skills';
-    case 'Magie wirken':
-      return 'spell casting';
-    default:
-      throw Error('Invalid Abilities was passed to mapMainAbilityLabelToEnum()');
-  }
-};
-
 const getRandomInt = (min: number, max: number): number => {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -217,7 +191,7 @@ const seedCharacterAbilities = async (
       });
 
       if (ability.abilityType === 'main') {
-        currentMain.main = mapMainAbilityLabelToEnum(ability.name);
+        currentMain.main = ability.name as MainAbilitiesEnumType;
         currentMain.total = initial + increment + tmpIncrement;
       }
     }
@@ -232,6 +206,18 @@ const seedCharacterAbilities = async (
   console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
 };
 
+const seedInitialRaceStats = async () => {
+  console.log('🌱 Seeding initial race stats...');
+
+  const insertedInitialRaceStats = await db
+    .insert(initialRaceStats)
+    .values(initialRaceStatsData)
+    .returning();
+  console.log(`✓ Inserted ${insertedInitialRaceStats.length} initial race stats`);
+
+  return insertedInitialRaceStats as InitialRaceStatsSelectType[];
+};
+
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
   await db.delete(usersCampaigns);
@@ -241,6 +227,7 @@ const clearDatabase = async () => {
   await db.delete(campaigns);
   await db.delete(abilities);
   await db.delete(abilityRequirements);
+  await db.delete(initialRaceStats);
   await db.delete(session);
   await db.delete(verification);
   await db.delete(account);
@@ -267,6 +254,7 @@ const seed = async () => {
     const abilitiesData = await seedAbilities();
 
     await seedCharacterAbilities(charactersData, abilitiesData);
+    await seedInitialRaceStats();
 
     await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);
