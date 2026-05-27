@@ -323,7 +323,7 @@ const seed = async () => {
     await seedAbilityRequirements();
     const abilitiesData = await seedAbilities();
 
-    await seedCharacterAbilities(charactersData, abilitiesData);
+    //await seedCharacterAbilities(charactersData, abilitiesData);
     await seedInitialRaceStats();
 
     const normalCharacters = charactersData.filter(c => c.name !== 'Playtest Held');

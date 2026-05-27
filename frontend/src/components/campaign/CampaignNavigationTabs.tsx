@@ -9,6 +9,7 @@ import styles from './CampaignNavigation.module.css';
 import { NpcOverview } from '../npc/NpcOverviewTemp';
 import { MaterialTabTemp } from '../material/MaterialTabTemp';
 import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
+import { useSession } from '../../api/authClient';
 
 type TabsType = 'overview' | 'character' | 'npcs' | 'creatures' | 'material';
 
@@ -38,6 +39,8 @@ export function CampaignNavigation() {
     (tab as TabsType | undefined) ?? 'overview'
   );
 
+  const { data: session } = useSession();
+
   const { data, isLoading } = useQuery({
     queryKey: ['campaing-detail', id],
     queryFn: () => fetchCamapignById(id),
@@ -59,7 +62,12 @@ export function CampaignNavigation() {
       case 'overview':
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
-        return <CharacterDetailView campaignId={id} />; // here we need to fetch the character for loggedIn user
+        return (
+          <CharacterDetailView
+            campaignId={id}
+            playerName={session?.user?.name ?? ''}
+          />
+        ); // here we need to fetch the character for loggedIn user
       case 'npcs':
         return <NpcOverview />;
       case 'material':

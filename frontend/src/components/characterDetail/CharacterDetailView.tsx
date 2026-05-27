@@ -2,25 +2,36 @@ import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
-import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
+import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
 import { fetchCharacterAbilitiesByCharacterId } from '../../api/characterAbilities';
 
-export function CharacterDetailView({ campaignId }: { campaignId?: string }) {
+// 1. playerName zu den Props hinzugefügt
+export function CharacterDetailView({
+  campaignId,
+  playerName,
+}: {
+  campaignId?: string;
+  playerName: string;
+}) {
+  console.log(
+    `🛠️ CharacterDetailView lädt. Kampagne: ${campaignId} | Spieler: "${playerName}"`
+  );
   const { data, isLoading, error } = useQuery({
-    queryKey: ['character', 'admin', campaignId],
+    queryKey: ['character', playerName, campaignId],
     queryFn: async () => {
       const character = await fetchCharacterByCampaignIdAndPlayerName(
         campaignId ?? '',
-        'admin'
+        playerName
       );
       if (character == null) return null;
 
       const abilities = await fetchCharacterAbilitiesByCharacterId(character.id);
       return { character, abilities };
     },
+    enabled: !!campaignId && !!playerName,
   });
 
-  if (isLoading) {
+  if (isLoading || !playerName) {
     return (
       <section className={styles['error-loading-wrapper']}>
         <Loader />
