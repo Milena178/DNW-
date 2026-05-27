@@ -12,13 +12,13 @@
 }
 
 .table tr:hover td {
-  background-color: var(--mantine-color-navy-8) !important;
+  background-color: var(--mantine-color-darkblue-9) !important;
 }
 
 /* --- Styling for text --- */
 
 .textInput input {
-  background-color: var(--mantine-color-navy-8);
-  color: var(--mantine-color-gold-6);
+  background-color: var(--mantine-color-darkblue-9);
+  color: var(--mantine-color-gold-9);
   border-color: var(--mantine-color-gold-9);
 }

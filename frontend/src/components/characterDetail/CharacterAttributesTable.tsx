@@ -1,7 +1,6 @@
 import { Card, Table, Text, TextInput, Badge, Group, ActionIcon } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
-import { StyledCard } from '../global/styledCard/StyledCard';
 import { MinusCircleIcon, PlusCircleIcon } from '@phosphor-icons/react';
 import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
 
