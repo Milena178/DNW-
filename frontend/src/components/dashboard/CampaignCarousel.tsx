@@ -6,18 +6,12 @@ import { useNavigate } from 'react-router';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import { CampaignManageModal } from './CampaignManageModal';
-import campaign1 from '../../assets/campaign_1.png';
-import campaign2 from '../../assets/campaign_2.png';
-import campaign3 from '../../assets/campaign_3.png';
-import campaign4 from '../../assets/campaign_4.png';
-import campaign5 from '../../assets/campaign_5.png';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { Button } from '../../components/global/button/Button';
 import { CarouselArrow } from '../global/carouselArrow/CarouselArrow';
 import './CampaignCarousel.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
-
-const fake_img = [campaign1, campaign2, campaign3, campaign4, campaign5];
+import { getCampaignImage } from '../../utils/campaignImage';
 
 type Props = {
   campaigns: CampaignSelectType[];
@@ -56,7 +50,7 @@ export function CampaignCarousel({
         previousControlIcon={<CarouselArrow direction='left' />}
         nextControlIcon={<CarouselArrow direction='right' />}
       >
-        {campaigns.map((campaign, index) => (
+        {campaigns.map(campaign => (
           <Carousel.Slide key={campaign.id}>
             <StyledCard
               shadow='sm'
@@ -64,7 +58,7 @@ export function CampaignCarousel({
             >
               <StyledDivider />
               <Image
-                src={fake_img[index % fake_img.length]}
+                src={getCampaignImage(campaign.id)}
                 alt={campaign.title}
                 height={140}
                 mb='sm'

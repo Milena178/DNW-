@@ -1,7 +1,6 @@
 import {
   Avatar,
   Button,
-  Card,
   Divider,
   Grid,
   Group,
@@ -25,6 +24,7 @@ import { CharacterDetailModal } from '../../components/character/CharacterDetail
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
+import { getCampaignImage } from '../../utils/campaignImage';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -51,12 +51,14 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       {/* Hero Section */}
       <div className={styles['hero-section']}>
         <StyledDivider />
+
         <Image
-          src={hero}
+          src={getCampaignImage(campaign.id)}
           alt={campaign.title}
           className={styles['hero-image']}
           fallbackSrc={hero}
         />
+
         <StyledDivider />
         <div className={styles['hero-overlay']}>
           <Title
