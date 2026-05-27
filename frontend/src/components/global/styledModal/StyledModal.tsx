@@ -8,9 +8,16 @@ interface StyledModalProps {
   onClose: () => void;
   title: string;
   children: React.ReactNode;
+  size?: string | number;
 }
 
-export function StyledModal({ opened, onClose, title, children }: StyledModalProps) {
+export function StyledModal({
+  opened,
+  onClose,
+  title,
+  children,
+  size = 'md',
+}: StyledModalProps) {
   return (
     <Modal
       opened={opened}
@@ -18,7 +25,7 @@ export function StyledModal({ opened, onClose, title, children }: StyledModalPro
       withCloseButton={false}
       centered
       padding={0}
-      size='sm'
+      size={size}
       radius={0}
       lockScroll={false}
       classNames={{

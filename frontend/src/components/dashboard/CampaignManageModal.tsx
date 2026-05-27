@@ -1,6 +1,8 @@
-import { Modal, Button, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
+import { Stack, Text } from '@mantine/core';
+import { StyledModal } from '../global/styledModal/StyledModal';
+import { Button } from '../global/button/Button';
 
 type Props = {
   opened: boolean;
@@ -32,78 +34,72 @@ export function CampaignManageModal({
 
   if (confirm === 'archive') {
     return (
-      <Modal
+      <StyledModal
         opened={opened}
         onClose={handleClose}
         title='Kampagne archivieren'
-        centered
+        size='md'
       >
         <Text mb='md'>
           Möchtest du <b>{campaign.title}</b> wirklich archivieren?
         </Text>
         <Stack>
           <Button
-            color='yellow'
-            fullWidth
             onClick={() => {
               onArchive?.(campaign.id);
               handleClose();
             }}
+            variant='filled'
           >
             Ja, archivieren
           </Button>
           <Button
             variant='outline'
-            fullWidth
             onClick={() => setConfirm(null)}
           >
             Abbrechen
           </Button>
         </Stack>
-      </Modal>
+      </StyledModal>
     );
   }
 
   if (confirm === 'delete') {
     return (
-      <Modal
+      <StyledModal
         opened={opened}
         onClose={handleClose}
         title='Kampagne löschen'
-        centered
       >
         <Text mb='md'>
           Möchtest du <b>{campaign.title}</b> wirklich <b>unwiderruflich</b> löschen?
         </Text>
         <Stack>
           <Button
-            color='red'
-            fullWidth
             onClick={() => {
               onDelete?.(campaign.id);
               handleClose();
             }}
+            variant='filled'
           >
             Ja, löschen
           </Button>
           <Button
             variant='outline'
-            fullWidth
             onClick={() => setConfirm(null)}
           >
             Abbrechen
           </Button>
         </Stack>
-      </Modal>
+      </StyledModal>
     );
   }
 
   return (
-    <Modal
+    <StyledModal
       opened={opened}
       onClose={handleClose}
       title={campaign.title}
-      centered
     >
       <Text
         c='dimmed'
@@ -113,24 +109,20 @@ export function CampaignManageModal({
       </Text>
       <Stack>
         <Button
-          color='yellow'
           variant='filled'
-          fullWidth
           onClick={() => setConfirm('archive')}
         >
           Archivieren
         </Button>
         {isDM && (
           <Button
-            color='red'
-            variant='filled'
-            fullWidth
+            variant='outline'
             onClick={() => setConfirm('delete')}
           >
             Löschen
           </Button>
         )}
       </Stack>
-    </Modal>
+    </StyledModal>
   );
 }
