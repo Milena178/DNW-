@@ -41,6 +41,14 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
   return (
     <section className={styles['overview-wrapper']}>
       <div className={styles['left-panel']}>
+        <Text
+          size='2xl'
+          fw='bold'
+          ta='center'
+          className={styles['character-name']}
+        >
+          {character.name}
+        </Text>
         <Container
           className={styles['image-wrapper']}
           p='md'
@@ -104,7 +112,6 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
           </div>
         </Container>
 
-        <StyledCard variant='simple'></StyledCard>
         <Card className={styles['basic-stats-card']}>
           <BasicStatPopover
             label='Leben'
@@ -137,7 +144,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
         color='var(--mantine-color-navy-9)'
       />
 
-      <StyledCard>
+      <div className={styles['right-panel']}>
         <Tabs
           defaultValue='abilities'
           className={styles['stats-tabs']}
@@ -170,7 +177,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
             <GeneralTabTemp character={character} />
           </Tabs.Panel>
         </Tabs>
-      </StyledCard>
+      </div>
     </section>
   );
 };
@@ -200,6 +207,7 @@ export const BasicStatPopover = ({
           <Group className={styles['basic-stat']}>
             <Progress
               className={styles['stat-progress']}
+              color='var(--mantine-color-gold-6)'
               value={(value / totalValue) * 100}
             />
             <Text className={styles['stat-score']}>{`${value}/${totalValue}`}</Text>

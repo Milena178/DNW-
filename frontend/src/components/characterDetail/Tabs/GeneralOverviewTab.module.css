@@ -7,6 +7,11 @@
     height: 100%;
     width: 33%;
 
+    .character-name {
+      color: var(--mantine-color-gold-5);
+      margin-bottom: 0.5rem;
+    }
+
     .image-wrapper {
       position: relative;
       max-height: 500px;
@@ -40,7 +45,9 @@
           height: 5.5rem;
           padding: 0;
           cursor: pointer;
-          background-color: var(--mantine-color-gold-5);
+          background-color: var(--mantine-color-gold-6);
+          border: 1px solid var(--mantine-color-navy-9);
+          border-radius: 0;
 
           > svg {
             width: 2rem;
@@ -53,7 +60,9 @@
     .basic-stats-card {
       display: flex;
       flex-direction: column;
-      border: 1px solid black;
+      border: 1px solid var(--mantine-color-gold-6);
+      border-radius: 0;
+      background-color: var(--mantine-color-navy-9);
       align-items: center;
       gap: 1rem;
       padding: 1rem 1.5rem;
@@ -67,18 +76,22 @@
         .stat-label {
           width: 15%;
           font-weight: bold;
+          color: var(--mantine-color-gold-6);
         }
 
         .basic-stat {
           display: flex;
           gap: 1rem;
+          color: var(--mantine-color-gold-9);
+
 
           .stat-progress {
             width: 60%;
+            background-color: var(--mantine-color-navy-2);
           }
 
           .stat-score {
-            color: white;
+            color: var(--mantine-color-gold-5);
           }
         }
       }
@@ -100,11 +113,16 @@
 
         > button {
           width: calc(100% / 4);
+          border-radius: 0;
+          
+          &:hover { 
+            background-color: var(--mantine-color-darkblue-9);
+          }
         }
       }
 
       .character-abilities-panel {
-        height: 90%;
+        height: 100vh;
         overflow-y: scroll;
         margin-top: 1.5rem;
         background-color: var(--mantine-color-navy-9);
