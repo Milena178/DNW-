@@ -5,7 +5,6 @@ import {
   Image,
   UnstyledButton,
   Group,
-  Button,
   Skeleton,
 } from '@mantine/core';
 import profilepicture from '../../assets/Profile.jpg';
@@ -13,6 +12,7 @@ import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 import { authClient } from '../../api/authClient';
 import { useNavigate, Link } from 'react-router';
+import { Button } from '../global/button/Button';
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -51,6 +51,8 @@ export const Header = () => {
           <Menu
             position='bottom-end'
             withinPortal
+            offset={16} 
+            classNames={{ dropdown: classes.menuDropdown, item: classes.menuItem, }}
           >
             <Menu.Target>
               <UnstyledButton>
@@ -74,9 +76,9 @@ export const Header = () => {
               </Menu.Item>
 
               <Menu.Item>Einstellungen</Menu.Item>
-              <Menu.Divider />
+              
               <Menu.Item
-                color='red'
+                className={classes.menuItemLogout}
                 onClick={handleLogout}
               >
                 Abmelden
@@ -85,7 +87,7 @@ export const Header = () => {
           </Menu>
         ) : (
           <Button
-            variant='light'
+            variant='blue'
             onClick={() => navigate('/login')}
           >
             Anmelden
