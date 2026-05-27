@@ -1,0 +1,24 @@
+/* --- Styling for tables --- */
+
+.table {
+    color: var(--mantine-color-gold-6);
+    background-color: transparent;
+}
+
+.table :is(td, th, tr) {
+  color: var(--mantine-color-gold-6);
+  background-color: transparent;
+  border-color: var(--mantine-color-gold-9);
+}
+
+.table tr:hover td {
+  background-color: var(--mantine-color-navy-8) !important;
+}
+
+/* --- Styling for text --- */
+
+.textInput input {
+  background-color: var(--mantine-color-navy-8);
+  color: var(--mantine-color-gold-6);
+  border-color: var(--mantine-color-gold-9);
+}

@@ -132,9 +132,10 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
         size='sm'
         h='100%'
         orientation='vertical'
+        color='var(--mantine-color-navy-9)'
       />
 
-      <div className={styles['right-panel']}>
+      <StyledCard>
         <Tabs
           defaultValue='abilities'
           className={styles['stats-tabs']}
@@ -164,7 +165,7 @@ export const GeneralOverviewTab = ({ character }: GeneralOverviewTabProps) => {
             <GeneralTabTemp />
           </Tabs.Panel>
         </Tabs>
-      </div>
+      </StyledCard>
     </section>
   );
 };

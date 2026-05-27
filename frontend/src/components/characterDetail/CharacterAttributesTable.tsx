@@ -1,6 +1,7 @@
 import { Card, Table, Text, TextInput, Badge } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 type AbilitiesType = Array<{
   name: string;
@@ -204,13 +205,14 @@ export function CharacterAbilitiesTable() {
   return (
     <Card className={styles['table-card-wrapper']}>
       <TextInput
+        className='textInput'
         placeholder='nach Fähigkeiten suchen...'
         value={searchQuery}
         onChange={e => setSearchQuery(e.currentTarget.value)}
       />
 
       <Table
-        className={styles['tableWrapper']}
+        className='table'
         highlightOnHover
       >
         <Table.Thead>
