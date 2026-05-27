@@ -10,7 +10,9 @@ import {
   ActionIcon,
   Paper,
 } from '@mantine/core';
-import { GenderMale, PencilSimple, Translate } from '@phosphor-icons/react';
+import { GenderMaleIcon, PencilSimple, Translate } from '@phosphor-icons/react';
+import type { CharacterSelectType } from '@shared/index';
+import { occupationEnumLabels, raceEnumLabels } from '../../../utils/enumHelper';
 
 const DataField = ({ label, value }: { label: string; value: string | number }) => (
   <Box
@@ -41,7 +43,7 @@ const DataField = ({ label, value }: { label: string; value: string | number }) 
   </Box>
 );
 
-export function GeneralTabTemp() {
+export function GeneralTabTemp({ character }: { character: CharacterSelectType }) {
   return (
     <Box p='md'>
       {/* --- HEADER: Geschlecht, Name und Level --- */}
@@ -54,7 +56,7 @@ export function GeneralTabTemp() {
           color='gold'
           size='xl'
         >
-          <GenderMale
+          <GenderMaleIcon
             size={32}
             weight='duotone'
           />
@@ -67,7 +69,7 @@ export function GeneralTabTemp() {
             fontSize: '2rem',
           }}
         >
-          Waldelelf
+          {raceEnumLabels.find(label => label.value === character.race)?.label}
         </Title>
 
         <Badge
@@ -83,7 +85,7 @@ export function GeneralTabTemp() {
             },
           }}
         >
-          Lvl. 9
+          Lvl. {character.level}
         </Badge>
       </Group>
 
@@ -95,24 +97,27 @@ export function GeneralTabTemp() {
       >
         <DataField
           label='Alter'
-          value={29}
+          value={character.age}
         />
         <DataField
           label='Relatives Alter'
-          value={29}
+          value={character.relativeAge ?? character.age}
         />
         <DataField
           label='Geburtsdatum'
-          value='14.03.1997'
+          value={character.birthDate ?? new Date().toDateString()}
         />
 
         <DataField
           label='Größe'
-          value='178 cm'
+          value={`${character.height ?? 0} cm`}
         />
         <DataField
           label='Beruf'
-          value='Magicus'
+          value={
+            occupationEnumLabels.find(label => label.value === character.occupation)
+              ?.label ?? ''
+          }
         />
         <DataField
           label='Religion'

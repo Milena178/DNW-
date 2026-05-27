@@ -159,7 +159,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
             <CraftTabTemp />
           </Tabs.Panel>
           <Tabs.Panel value='general'>
-            <GeneralTabTemp />
+            <GeneralTabTemp character={character} />
           </Tabs.Panel>
         </Tabs>
       </div>
