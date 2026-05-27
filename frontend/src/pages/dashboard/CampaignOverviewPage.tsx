@@ -33,9 +33,8 @@ export const CampaignOverviewPage = () => {
 
   if (!data || data.length === 0) return <>KEINE KAMPAGNEN GEFUNDEN</>;
 
-  // TEMPORÄR - hier muss das Backend später die verschiedenen Rollen geben
-  const dmCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
-  const playerCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
+  const dmCampaigns = data.filter(c => c.userRole === 'dm');
+  const playerCampaigns = data.filter(c => c.userRole === 'player');
 
   return (
     <>
@@ -44,12 +43,16 @@ export const CampaignOverviewPage = () => {
       {/* Bereich für DM-Kampagnen */}
       <h2>Hier bist du Dungeon-Master</h2>
       <Button>Neue Kampagne erstellen</Button>
-      <CampaignCarousel
-        campaigns={dmCampaigns}
-        isDM={true}
-        onArchive={id => archiveMutation.mutate(id)}
-        onDelete={id => deleteMutation.mutate(id)}
-      />
+      {dmCampaigns.length > 0 ? (
+        <CampaignCarousel
+          campaigns={dmCampaigns}
+          isDM={true}
+          onArchive={id => archiveMutation.mutate(id)}
+          onDelete={id => deleteMutation.mutate(id)}
+        />
+      ) : (
+        <p>Du bist noch in keiner Kampagne als Dungeon-Master.</p>
+      )}
 
       {/* Bereich für Spieler-Kampagnen */}
       <h2>Hier bist du Spieler</h2>
@@ -60,11 +63,15 @@ export const CampaignOverviewPage = () => {
       >
         Einer Kampagne beitreten
       </Button>
-      <CampaignCarousel
-        campaigns={playerCampaigns}
-        isDM={false}
-        onArchive={id => archiveMutation.mutate(id)}
-      />
+      {playerCampaigns.length > 0 ? (
+        <CampaignCarousel
+          campaigns={playerCampaigns}
+          isDM={false}
+          onArchive={id => archiveMutation.mutate(id)}
+        />
+      ) : (
+        <p>Du bist noch in keiner Kampagne als Spieler.</p>
+      )}
 
       {/* Popup zum Kampagnenbeitritt */}
       <JoinCampaignModal
