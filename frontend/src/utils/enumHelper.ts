@@ -20,7 +20,7 @@ export const sexEnumLabels: LabelType<SexEnumType> = [
   { value: 'male', label: 'männlich' },
   { value: 'female', label: 'weiblich' },
   { value: 'agender', label: 'agender' },
-  { value: 'non-binary', label: 'nicht-binär' },
+  { value: 'non-binary', label: 'nicht binär' },
   { value: 'divers', label: 'divers' },
 ];
 
