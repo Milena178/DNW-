@@ -1,5 +1,4 @@
 import { useDisclosure } from '@mantine/hooks';
-import { Button } from '@mantine/core';
 import {
   fetchAllCampaigns,
   deleteCampaign,
@@ -9,6 +8,7 @@ import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
+import { Button } from '../../components/global/button/Button';
 
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
@@ -33,9 +33,8 @@ export const CampaignOverviewPage = () => {
 
   if (!data || data.length === 0) return <>KEINE KAMPAGNEN GEFUNDEN</>;
 
-  // TEMPORÄR - hier muss das Backend später die verschiedenen Rollen geben
-  const dmCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
-  const playerCampaigns = (data as CampaignSelectType[]).filter(c => !c.isArchived);
+  const dmCampaigns = data.filter(c => c.userRole === 'dm');
+  const playerCampaigns = data.filter(c => c.userRole === 'player');
 
   return (
     <>
@@ -43,28 +42,43 @@ export const CampaignOverviewPage = () => {
 
       {/* Bereich für DM-Kampagnen */}
       <h2>Hier bist du Dungeon-Master</h2>
-      <Button>Neue Kampagne erstellen</Button>
-      <CampaignCarousel
-        campaigns={dmCampaigns}
-        isDM={true}
-        onArchive={id => archiveMutation.mutate(id)}
-        onDelete={id => deleteMutation.mutate(id)}
-      />
+
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Button variant='filled'>Neue Kampagne erstellen</Button>
+      </div>
+
+      {dmCampaigns.length > 0 ? (
+        <CampaignCarousel
+          campaigns={dmCampaigns}
+          isDM={true}
+          onArchive={id => archiveMutation.mutate(id)}
+          onDelete={id => deleteMutation.mutate(id)}
+        />
+      ) : (
+        <p>Du bist noch in keiner Kampagne als Dungeon-Master.</p>
+      )}
 
       {/* Bereich für Spieler-Kampagnen */}
       <h2>Hier bist du Spieler</h2>
 
-      <Button
-        variant='default'
-        onClick={open}
-      >
-        Einer Kampagne beitreten
-      </Button>
-      <CampaignCarousel
-        campaigns={playerCampaigns}
-        isDM={false}
-        onArchive={id => archiveMutation.mutate(id)}
-      />
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Button
+          onClick={open}
+          variant='filled'
+        >
+          Einer Kampagne beitreten
+        </Button>
+      </div>
+
+      {playerCampaigns.length > 0 ? (
+        <CampaignCarousel
+          campaigns={playerCampaigns}
+          isDM={false}
+          onArchive={id => archiveMutation.mutate(id)}
+        />
+      ) : (
+        <p>Du bist noch in keiner Kampagne als Spieler.</p>
+      )}
 
       {/* Popup zum Kampagnenbeitritt */}
       <JoinCampaignModal

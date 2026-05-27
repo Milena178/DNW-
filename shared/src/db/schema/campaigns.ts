@@ -4,6 +4,8 @@ import { relations } from 'drizzle-orm';
 import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
 import { usersCampaigns } from './usersCampaigns';
+import { z } from 'zod';
+import { campaignRoleEnumType } from './enums';
 
 export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -33,8 +35,15 @@ const { createSelectSchema, createInsertSchema, createUpdateSchema } =
     coerce: { date: true },
   });
 
-export type CampaignSelectType = CampaignType;
 export const campaignSelectSchema = createSelectSchema(campaigns);
+
+export const campaignWithRoleSchema = campaignSelectSchema.extend({
+  userRole: z.enum(['player', 'dm']).optional(),
+});
+
+export type CampaignSelectType = CampaignType & {
+  userRole?: campaignRoleEnumType;
+};
 
 export type CampaignInsertType = Omit<CampaignType, 'id' | 'createdAt' | 'updatedAt'>;
 export const campaignInsertSchema = createInsertSchema(campaigns).omit({

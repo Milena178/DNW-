@@ -1,48 +1,24 @@
-import {
-  Anchor,
-  Checkbox,
-  Divider,
-  Group,
-  Paper,
-  PasswordInput,
-  Stack,
-  Text,
-  TextInput,
-  Center,
-} from '@mantine/core';
+import { Anchor, Checkbox, Group, PasswordInput, Stack, TextInput } from '@mantine/core';
 import { useToggle } from '@mantine/hooks';
 import { LoginForm } from '../../components/auth/LoginForm';
+import { StyledModal } from '../../components/global/styledModal/StyledModal';
 import classes from './AuthPage.module.css';
 
 export const AuthPage = () => {
   const [type, toggle] = useToggle(['login', 'register']);
 
   return (
-    <Center className={classes.center}>
-      <Paper
-        radius='md'
-        p='xl'
-        withBorder
-        w={500}
-        className={classes.paper}
-      >
-        <Text
-          size='lg'
-          fw={500}
-          mb='md'
-          className={classes.title}
-        >
-          {type === 'login' ? 'Willkommen zurück!' : 'Profil erstellen'}
-        </Text>
-        <Divider my='lg' />
-        <Stack>
+    <StyledModal
+      opened={true}
+      onClose={() => {}}
+      title={type === 'login' ? 'Willkommen zurück!' : 'Profil erstellen'}
+      size='md'
+    >
+      <div style={{ pointerEvents: 'auto' }}>
+        <Stack mt='md'>
           {type === 'login' ? (
-            //login
-            <>
-              <LoginForm />
-            </>
+            <LoginForm />
           ) : (
-            //register
             <>
               <TextInput
                 className={classes.input}
@@ -66,6 +42,7 @@ export const AuthPage = () => {
             </>
           )}
         </Stack>
+
         <Group
           justify='space-between'
           mt='xl'
@@ -81,7 +58,7 @@ export const AuthPage = () => {
               : 'Noch kein Profil? Registrieren'}
           </Anchor>
         </Group>
-      </Paper>
-    </Center>
+      </div>
+    </StyledModal>
   );
 };

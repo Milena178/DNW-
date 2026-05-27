@@ -1,20 +1,23 @@
 import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
-import { fetchCharacterById } from '../../api/character';
-import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
+import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
+import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
+import { fetchCharacterAbilitiesByCharacterId } from '../../api/characterAbilities';
 
-export function CharacterDetailView({ id }: { id: string | undefined }) {
-  const characterId = id ? parseInt(id, 10) : null;
+export function CharacterDetailView({ campaignId }: { campaignId?: string }) {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['character', 'admin', campaignId],
+    queryFn: async () => {
+      const character = await fetchCharacterByCampaignIdAndPlayerName(
+        campaignId ?? '',
+        'admin'
+      );
+      if (character == null) return null;
 
-  const {
-    data: character,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ['character', characterId],
-    queryFn: () => (characterId ? fetchCharacterById(characterId) : null),
-    enabled: !!characterId,
+      const abilities = await fetchCharacterAbilitiesByCharacterId(character.id);
+      return { character, abilities };
+    },
   });
 
   if (isLoading) {
@@ -25,7 +28,7 @@ export function CharacterDetailView({ id }: { id: string | undefined }) {
     );
   }
 
-  if (error || !character) {
+  if (error || !data) {
     return (
       <section className={styles['error-loading-wrapper']}>
         <Alert
@@ -38,5 +41,10 @@ export function CharacterDetailView({ id }: { id: string | undefined }) {
     );
   }
 
-  return <GeneralOverviewTab character={character} />;
+  return (
+    <GeneralOverviewTab
+      character={data.character}
+      abilities={data.abilities ?? []}
+    />
+  );
 }

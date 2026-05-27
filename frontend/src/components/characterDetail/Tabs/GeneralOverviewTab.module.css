@@ -51,13 +51,37 @@
     }
 
     .basic-stats-card {
-      display: grid;
-      grid-template-columns: 3fr 7fr;
-      grid-template-rows: repeat(4, auto);
+      display: flex;
+      flex-direction: column;
       border: 1px solid black;
       align-items: center;
       gap: 1rem;
       padding: 1rem 1.5rem;
+
+      .basic-stat-target {
+        width: 100%;
+        cursor: pointer;
+        justify-content: space-between;
+        gap: 0.25rem;
+
+        .stat-label {
+          width: 15%;
+          font-weight: bold;
+        }
+
+        .basic-stat {
+          display: flex;
+          gap: 1rem;
+
+          .stat-progress {
+            width: 60%;
+          }
+
+          .stat-score {
+            color: white;
+          }
+        }
+      }
     }
   }
 

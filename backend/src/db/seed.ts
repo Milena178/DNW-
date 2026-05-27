@@ -14,12 +14,15 @@ import {
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
+  initialRaceStats,
+  InitialRaceStatsSelectType,
   usersCampaigns,
 } from '@shared/index';
 import { campaignsData } from './seedData/campaigns';
 import { charactersData } from './seedData/characters';
 import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
+import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
 
 const seedUsers = async () => {
@@ -66,14 +69,18 @@ const seedUsersCampaigns = async (
 ) => {
   console.log('🌱 Seeding users-campaigns relationships...');
 
-  const player = insertedUsers.find(u => u.role !== 'admin');
+  const player = insertedUsers.find(u => u.email === 'spieler@test.de');
   if (!player) throw new Error('No user found');
 
-  const relationships = [
-    { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
-    { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
-    { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const },
-  ];
+  const relationships = [];
+
+  if (player) {
+    relationships.push(
+      { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
+      { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
+      { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const }
+    );
+  }
 
   const inserted = await db.insert(usersCampaigns).values(relationships).returning();
   console.log(`✓ Inserted ${inserted.length} user-campaign relationships`);
@@ -151,35 +158,6 @@ const seedAbilities = async () => {
   return insertedAbilities as AbilitiesSelectType[];
 };
 
-const mapMainAbilityLabelToEnum = (value: string): MainAbilitiesEnumType => {
-  switch (value) {
-    case 'Willenskraft':
-      return 'willpower';
-    case 'Intelligenz':
-      return 'intelligence';
-    case 'Charisma':
-      return 'charisma';
-    case 'Initiative':
-      return 'initiative';
-    case 'Geschick':
-      return 'dexterity';
-    case 'Stärke':
-      return 'strength';
-    case 'Widerstand':
-      return 'resistance';
-    case 'Gewandtheit':
-      return 'agility';
-    case 'Ballistische Fähigkeiten':
-      return 'ballistic skills';
-    case 'Kampfgeschick':
-      return 'combat skills';
-    case 'Magie wirken':
-      return 'spell casting';
-    default:
-      throw Error('Invalid Abilities was passed to mapMainAbilityLabelToEnum()');
-  }
-};
-
 const getRandomInt = (min: number, max: number): number => {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -217,7 +195,7 @@ const seedCharacterAbilities = async (
       });
 
       if (ability.abilityType === 'main') {
-        currentMain.main = mapMainAbilityLabelToEnum(ability.name);
+        currentMain.main = ability.name as MainAbilitiesEnumType;
         currentMain.total = initial + increment + tmpIncrement;
       }
     }
@@ -232,6 +210,84 @@ const seedCharacterAbilities = async (
   console.log(`✓ Inserted ${insertedCharacterAbilities.length} character abilities`);
 };
 
+const seedInitialRaceStats = async () => {
+  console.log('🌱 Seeding initial race stats...');
+
+  const insertedInitialRaceStats = await db
+    .insert(initialRaceStats)
+    .values(initialRaceStatsData)
+    .returning();
+  console.log(`✓ Inserted ${insertedInitialRaceStats.length} initial race stats`);
+
+  return insertedInitialRaceStats as InitialRaceStatsSelectType[];
+};
+//Nur für den Playtest
+const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
+  console.log('\n🎮 Seeding Playtest Environment...');
+
+  const playtestUser = await db.query.user.findFirst({
+    where: (u, { eq }) => eq(u.email, 'playtester@test.de'),
+  });
+
+  if (!playtestUser)
+    throw new Error('Playtest User (playtester@test.de) nicht gefunden!');
+
+  const playtestCampaign = await db.query.campaigns.findFirst({
+    where: (c, { eq }) => eq(c.title, 'Playtest'),
+  });
+
+  if (!playtestCampaign) throw new Error('Playtest Kampagne nicht gefunden!');
+
+  const playtestCharacter = await db.query.characters.findFirst({
+    where: (c, { eq }) => eq(c.name, 'Playtest Held'),
+  });
+
+  if (!playtestCharacter) throw new Error('Playtest Charakter nicht gefunden!');
+
+  await db.insert(usersCampaigns).values({
+    userId: playtestUser.id,
+    campaignId: playtestCampaign.id,
+    role: 'player' as const,
+  });
+  console.log('🌱 Linked Playtest User to Campaign');
+
+  await db.insert(charactersToCampaigns).values({
+    characterId: playtestCharacter.id,
+    campaignId: playtestCampaign.id,
+  });
+  console.log('🌱 Linked Playtest Character to Campaign');
+
+  console.log('🌱 Seeding specific Playtest Abilities...');
+  const playtestAbilitiesData = [];
+
+  for (const ability of abilitiesData) {
+    if (ability.abilityType === 'extra') continue;
+
+    const tmpIncrement = 0;
+
+    let initial = getRandomInt(20, 50);
+    let increment = getRandomInt(0, 20);
+
+    if (ability.name === 'spell casting') {
+      initial = 50;
+      increment = 0;
+    }
+
+    playtestAbilitiesData.push({
+      abilityId: ability.id,
+      characterId: playtestCharacter.id,
+      initialValue: initial,
+      increment,
+      temporaryModifier: tmpIncrement,
+      totalValue: initial + increment + tmpIncrement,
+    });
+  }
+
+  await db.insert(characterAbilities).values(playtestAbilitiesData);
+
+  console.log('✓ Playtest Environment erfolgreich erstellt!');
+};
+
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
   await db.delete(usersCampaigns);
@@ -241,6 +297,7 @@ const clearDatabase = async () => {
   await db.delete(campaigns);
   await db.delete(abilities);
   await db.delete(abilityRequirements);
+  await db.delete(initialRaceStats);
   await db.delete(session);
   await db.delete(verification);
   await db.delete(account);
@@ -267,6 +324,13 @@ const seed = async () => {
     const abilitiesData = await seedAbilities();
 
     await seedCharacterAbilities(charactersData, abilitiesData);
+    await seedInitialRaceStats();
+
+    const normalCharacters = charactersData.filter(c => c.name !== 'Playtest Held');
+    await seedCharacterAbilities(normalCharacters, abilitiesData);
+
+    // nur für den Playtest
+    await seedPlaytestEnvironment(abilitiesData);
 
     await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);

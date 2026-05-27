@@ -1,12 +1,13 @@
-import { Button, Text, Title, Image } from '@mantine/core';
+import { Text, Title, Image } from '@mantine/core';
 import { useNavigate } from 'react-router';
 import DiceSword from '../../assets/Dice-Sword.svg';
 import classes from './StartPage.module.css';
 import { authClient } from '../../api/authClient';
+import { Button } from '../../components/global/button/Button';
 
 export const StartPage = () => {
   const navigate = useNavigate();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
 
   const handleStartButtonClick = () => {
     if (session) {
@@ -36,7 +37,7 @@ export const StartPage = () => {
 
           <Button
             onClick={handleStartButtonClick}
-            loading={isPending}
+            variant='filled'
           >
             {session ? 'Deine Kampagnen' : 'Jetzt Einloggen & Starten'}
           </Button>

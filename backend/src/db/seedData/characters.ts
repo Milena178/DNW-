@@ -10,7 +10,7 @@ export const charactersData = [
   {
     name: 'Aragorn',
     level: 10,
-    player: 'Alice',
+    player: 'admin',
     sex: 'male' as SexEnumType,
     age: 35,
     height: 185,
@@ -86,7 +86,7 @@ export const charactersData = [
   {
     name: 'Karef Armstrong',
     level: 4,
-    player: 'Alice',
+    player: 'admin',
     sex: 'male' as SexEnumType,
     age: 54,
     height: 115,
@@ -132,7 +132,7 @@ export const charactersData = [
   {
     name: 'Mouse Peep',
     level: 16,
-    player: 'Zack',
+    player: 'admin',
     sex: 'agender' as SexEnumType,
     age: 22,
     relativeAge: 22,
@@ -143,5 +143,20 @@ export const charactersData = [
     ageStrength: 1,
     race: 'tiefling' as RaceEnumType,
     occupation: 'blacksmith' as OccupationEnumType,
+  },
+  {
+    name: 'Playtest Held',
+    level: 1,
+    player: 'Playtester', // Passt zum Namen in usersData
+    sex: 'agender' as SexEnumType,
+    age: 25,
+    height: 180,
+    relativeAge: 25,
+    religion: 'none' as ReligionEnumType,
+    languages: ['common'] as LanguageEnumType[],
+    birthDate: new Date('2000-01-01').toISOString(),
+    ageStrength: 1,
+    race: 'human' as RaceEnumType,
+    occupation: 'none' as OccupationEnumType,
   },
 ];

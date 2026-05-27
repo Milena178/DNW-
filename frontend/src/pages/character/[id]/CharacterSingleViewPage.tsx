@@ -4,5 +4,5 @@ import { CharacterDetailView } from '../../../components/characterDetail/Charact
 export const CharacterSingleViewPage = () => {
   const { id } = useParams();
 
-  return <CharacterDetailView id={id} />;
+  return <CharacterDetailView campaignId={id} />;
 };

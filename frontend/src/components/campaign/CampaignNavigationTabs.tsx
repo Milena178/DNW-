@@ -59,7 +59,7 @@ export function CampaignNavigation() {
       case 'overview':
         return data ? <CampaignDetailTab campaign={data} /> : null;
       case 'character':
-        return <CharacterDetailView id='20' />; // here we need to fetch the character for loggedIn user
+        return <CharacterDetailView campaignId={id} />; // here we need to fetch the character for loggedIn user
       case 'npcs':
         return <NpcOverview />;
       case 'material':
