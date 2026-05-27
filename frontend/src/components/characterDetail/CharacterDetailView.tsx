@@ -44,7 +44,7 @@ export function CharacterDetailView({ campaignId }: { campaignId?: string }) {
   return (
     <GeneralOverviewTab
       character={data.character}
-      abilites={data.abilities}
+      abilities={data.abilities ?? []}
     />
   );
 }

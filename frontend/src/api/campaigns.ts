@@ -1,5 +1,5 @@
 import {
-  campaignSelectSchema,
+  campaignWithRoleSchema,
   type CampaignSelectType,
 } from '@shared/db/schema/campaigns';
 import { buildUrl } from './helper';
@@ -11,7 +11,7 @@ export const fetchAllCampaigns = async (): Promise<CampaignSelectType[] | null> 
     });
     const data = await response.json();
 
-    const parsedData = campaignSelectSchema.array().safeParse(data);
+    const parsedData = campaignWithRoleSchema.array().safeParse(data);
     if (!parsedData.success) {
       console.log(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
@@ -33,7 +33,7 @@ export const fetchCamapignById = async (
     const response = await fetch(buildUrl(`/campaign/${id}`));
     const data = await response.json();
 
-    const parsedData = campaignSelectSchema.safeParse(data[0]);
+    const parsedData = campaignWithRoleSchema.safeParse(data[0]);
     if (!parsedData.success) {
       console.error(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
@@ -53,7 +53,7 @@ export const fetchArchivedCampaigns = async (): Promise<CampaignSelectType[] | n
     });
     const data = await response.json();
 
-    const parsedData = campaignSelectSchema.array().safeParse(data);
+    const parsedData = campaignWithRoleSchema.array().safeParse(data);
     if (!parsedData.success) {
       console.log(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
@@ -79,7 +79,7 @@ export const patchArchiveStatus = async (
     });
     const data = await response.json();
 
-    const parsedData = campaignSelectSchema.safeParse(data);
+    const parsedData = campaignWithRoleSchema.safeParse(data);
     if (!parsedData.success) {
       console.error(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
