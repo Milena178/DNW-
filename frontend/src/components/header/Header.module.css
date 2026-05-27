@@ -49,7 +49,11 @@
     linear-gradient(var(--mantine-color-gold-4) 0 0) right,
     transparent;
 
-  background-size: 200% 2px, 200% 2px, 2px 200%, 2px 200%;
+  background-size:
+    200% 2px,
+    200% 2px,
+    2px 200%,
+    2px 200%;
   background-origin: padding-box;
   background-repeat: no-repeat;
 
@@ -82,8 +86,6 @@
   border-radius: 0 !important;
   background-color: var(--mantine-color-gold-5) !important;
 }
-
-
 
 /* Tablet */
 @media (max-width: 768px) {

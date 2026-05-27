@@ -107,7 +107,7 @@
 
 .btn--blue:hover .btn__corner {
   background: var(--mantine-color-darkblue-7);
-} 
+}
 
 .btn--blue .btn__corner {
   background: var(--mantine-color-darkblue-9);

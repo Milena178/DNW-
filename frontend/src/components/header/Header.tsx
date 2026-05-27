@@ -51,8 +51,8 @@ export const Header = () => {
           <Menu
             position='bottom-end'
             withinPortal
-            offset={16} 
-            classNames={{ dropdown: classes.menuDropdown, item: classes.menuItem, }}
+            offset={16}
+            classNames={{ dropdown: classes.menuDropdown, item: classes.menuItem }}
           >
             <Menu.Target>
               <UnstyledButton>
@@ -76,7 +76,7 @@ export const Header = () => {
               </Menu.Item>
 
               <Menu.Item>Einstellungen</Menu.Item>
-              
+
               <Menu.Item
                 className={classes.menuItemLogout}
                 onClick={handleLogout}
