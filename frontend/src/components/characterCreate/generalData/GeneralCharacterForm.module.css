@@ -1,18 +1,18 @@
 .form-card {
-    .form-title {
-        text-align: left;
-        font-size: 2rem;
-    }
+  .form-title {
+    text-align: left;
+    font-size: 2rem;
+  }
 
-    .name-input {
-        width: 75%;
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
+  .name-input {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 
-        > label {
-            align-self: flex-start;
-            padding-left: 0.75em;
-        }
+    > label {
+      align-self: flex-start;
+      padding-left: 0.75em;
     }
+  }
 }
