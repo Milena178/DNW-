@@ -47,18 +47,30 @@ export const CharacterAbilitiesTable = ({
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
 
-    const filterAbilities = (abilities: AbilitiesType): AbilitiesType => {
+    const filterAbilities = (
+      abilities: AbilitiesType,
+      isSubAbility: boolean = false
+    ): AbilitiesType => {
       return abilities
         ?.filter(ability => {
-          const matchesQuery = ability.name.toLowerCase().includes(query);
+          const translatedName = isSubAbility
+            ? mapSubAbilitiesToGerman(ability.name)
+            : mapMainAbilitiesToGerman(ability.name);
+
+          const matchesQuery =
+            translatedName.toLowerCase().includes(query) ||
+            ability.name.toLowerCase().includes(query);
+
           const hasMatchingSubAbilities =
-            ability.subAbilities && filterAbilities(ability.subAbilities)?.length > 0;
+            ability.subAbilities &&
+            filterAbilities(ability.subAbilities, true)?.length > 0;
+
           return matchesQuery || hasMatchingSubAbilities;
         })
         .map(ability => ({
           ...ability,
           subAbilities: ability.subAbilities
-            ? filterAbilities(ability.subAbilities)
+            ? filterAbilities(ability.subAbilities, true)
             : undefined,
         }));
     };

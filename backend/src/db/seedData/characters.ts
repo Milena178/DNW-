@@ -147,7 +147,7 @@ export const charactersData = [
   {
     name: 'Playtest Held',
     level: 1,
-    player: 'Playtester', // Passt zum Namen in usersData
+    player: 'Playtest Tester', // Passt zum Namen in usersData
     sex: 'agender' as SexEnumType,
     age: 25,
     height: 180,
