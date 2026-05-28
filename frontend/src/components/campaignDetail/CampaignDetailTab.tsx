@@ -14,6 +14,7 @@ import {
 } from '@mantine/core';
 import { UserPlusIcon } from '@phosphor-icons/react';
 import hero from '../../assets/campaign-fallback.jpg';
+import campaignImg from '../../assets/campaign_1.png';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
@@ -51,7 +52,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       <div className={styles['hero-section']}>
         <StyledDivider />
         <Image
-          src={hero}
+          src={campaignImg}
           alt={campaign.title}
           className={styles['hero-image']}
           fallbackSrc={hero}
