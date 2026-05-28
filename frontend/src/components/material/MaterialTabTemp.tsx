@@ -167,6 +167,7 @@ export function MaterialTabTemp() {
         align='center'
       >
         <TextInput
+          className='textInput'
           placeholder='Suche nach Material...'
           leftSection={<MagnifyingGlass size={16} />}
           value={searchQuery}
@@ -175,6 +176,11 @@ export function MaterialTabTemp() {
         />
 
         <Select
+          classNames={{
+            input: 'selectInput',
+            dropdown: 'selectDropdown',
+            option: 'selectOption',
+          }}
           data={categories}
           value={selectedCategory}
           onChange={setSelectedCategory}
@@ -192,6 +198,7 @@ export function MaterialTabTemp() {
       >
         <ScrollArea h='calc(100vh - 280px)'>
           <Table
+            className='table'
             stickyHeader
             highlightOnHover
             verticalSpacing='sm'
@@ -215,7 +222,7 @@ export function MaterialTabTemp() {
                 <Table.Tr>
                   <Table.Td
                     colSpan={7}
-                    align='center'
+                    align='left'
                     py='xl'
                   >
                     <Text>Keine Materialien gefunden.</Text>

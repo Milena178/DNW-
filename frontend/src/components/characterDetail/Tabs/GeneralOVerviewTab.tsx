@@ -12,6 +12,7 @@ import {
   NumberInput,
   ActionIcon,
   Stack,
+  Title,
 } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
@@ -29,6 +30,7 @@ import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { useState } from 'react';
+import { TalentsTabTemp } from './TalentsTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterSelectType;
@@ -41,14 +43,17 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
   return (
     <section className={styles['overview-wrapper']}>
       <div className={styles['left-panel']}>
-        <Text
-          size='2xl'
-          fw='bold'
-          ta='center'
-          className={styles['character-name']}
+        <Title
+          order={2}
+          style={{
+            fontFamily: 'var(--mantine-font-family-headings)',
+            fontSize: '2rem',
+            marginBottom: '1rem',
+          }}
         >
           {character.name}
-        </Text>
+        </Title>
+
         <Container
           className={styles['image-wrapper']}
           p='md'
@@ -155,7 +160,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
             <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
             <Tabs.Tab value='talents'>Talente</Tabs.Tab>
             <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
-            <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
+            <Tabs.Tab value='craft'>Handwerke</Tabs.Tab>
             <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
           </Tabs.List>
 
@@ -168,7 +173,9 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
               showSearchbar
             />
           </Tabs.Panel>
-          <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
+          <Tabs.Panel value='talents'>
+            <TalentsTabTemp />
+          </Tabs.Panel>
           <Tabs.Panel value='inventory'>
             <InventoryTabTemp />
           </Tabs.Panel>

@@ -1,7 +1,21 @@
-import { Card, Table, Text, TextInput, Badge, Group, ActionIcon } from '@mantine/core';
+import {
+  Card,
+  Table,
+  Text,
+  TextInput,
+  Badge,
+  Group,
+  ActionIcon,
+  Title,
+} from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
-import { MinusCircleIcon, PlusCircleIcon } from '@phosphor-icons/react';
+import {
+  BookmarkSimple,
+  MagnifyingGlass,
+  MinusCircleIcon,
+  PlusCircleIcon,
+} from '@phosphor-icons/react';
 import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
 
 export type AbilitiesType = Array<{
@@ -147,45 +161,75 @@ export const CharacterAbilitiesTable = ({
   };
 
   return (
-    <Card className={styles['table-card-wrapper']}>
-      {showSearchbar && (
-        <TextInput
-          className='textInput'
-          placeholder='nach Fähigkeiten suchen...'
-          value={searchQuery}
-          onChange={e => setSearchQuery(e.currentTarget.value)}
-        />
-      )}
-
-      <Table
-        className='table'
-        highlightOnHover
+    <>
+      <Group
+        mb='xl'
+        align='center'
       >
-        <Table.Thead>
-          <Table.Tr>
-            <Table.Th align='left'>Fähigkeit</Table.Th>
-            <Table.Th>Anfangswert</Table.Th>
-            <Table.Th>Steigerung</Table.Th>
-            <Table.Th>Insgesamt</Table.Th>
-            <Table.Th>Temporär</Table.Th>
-          </Table.Tr>
-        </Table.Thead>
+        <ActionIcon
+          variant='transparent'
+          color='gold'
+          size='xl'
+        >
+          <BookmarkSimple
+            size={32}
+            weight='duotone'
+          />
+        </ActionIcon>
 
-        <Table.Tbody>
-          {filteredAbilities?.length > 0 ? (
-            filteredAbilities.flatMap(ability => renderAbilityRows(ability))
-          ) : (
+        <Title
+          order={2}
+          style={{
+            fontFamily: 'var(--mantine-font-family-headings)',
+            fontSize: '2rem',
+          }}
+        >
+          Fähigkeiten
+        </Title>
+      </Group>
+
+      <Card className={styles['table-card-wrapper']}>
+        {showSearchbar && (
+          <TextInput
+            className='textInput'
+            placeholder='nach Fähigkeiten suchen...'
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.currentTarget.value)}
+            leftSection={<MagnifyingGlass size={16} />}
+            mb='md'
+          />
+        )}
+
+        <Table
+          className='table'
+          highlightOnHover
+        >
+          <Table.Thead>
             <Table.Tr>
-              <Table.Td
-                colSpan={5}
-                align='center'
-              >
-                <Text c='dimmed'>No abilities found</Text>
-              </Table.Td>
+              <Table.Th align='left'>Fähigkeit</Table.Th>
+              <Table.Th>Anfangswert</Table.Th>
+              <Table.Th>Steigerung</Table.Th>
+              <Table.Th>Insgesamt</Table.Th>
+              <Table.Th>Temporär</Table.Th>
             </Table.Tr>
-          )}
-        </Table.Tbody>
-      </Table>
-    </Card>
+          </Table.Thead>
+
+          <Table.Tbody>
+            {filteredAbilities?.length > 0 ? (
+              filteredAbilities.flatMap(ability => renderAbilityRows(ability))
+            ) : (
+              <Table.Tr>
+                <Table.Td
+                  colSpan={5}
+                  align='center'
+                >
+                  <Text c='dimmed'>No abilities found</Text>
+                </Table.Td>
+              </Table.Tr>
+            )}
+          </Table.Tbody>
+        </Table>
+      </Card>
+    </>
   );
 };

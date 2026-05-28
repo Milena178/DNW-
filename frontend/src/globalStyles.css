@@ -3,6 +3,7 @@
 .table {
     color: var(--mantine-color-gold-6);
     background-color: transparent;
+    text-align: left;
 }
 
 .table :is(td, th, tr) {
@@ -21,4 +22,48 @@
   background-color: var(--mantine-color-darkblue-9);
   color: var(--mantine-color-gold-9);
   border-color: var(--mantine-color-gold-9);
+}
+
+
+/* --- Styling for Select-Field --- */
+
+.selectInput {
+  background-color: var(--mantine-color-darkblue-9);
+  color: var(--mantine-color-gold-9);
+  border-color: var(--mantine-color-gold-9);
+}
+
+.selectDropdown {
+  background-color: var(--mantine-color-darkblue-9);
+  border-color: var(--mantine-color-gold-9);
+}
+
+.selectOption {
+  color: var(--mantine-color-gold-9);
+}
+
+.selectOption:hover,
+.selectOption[data-combobox-selected] {
+  background-color: var(--mantine-color-navy-9);
+}
+
+/* --- Styling for Sheet Tab-Navigation --- */
+
+.tabs {
+  width: 100%;
+}
+
+.tabs [role="tablist"] {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.tabs [role="tab"] {
+  width: calc(100% / 4);
+  border-radius: 0;
+}
+
+.tabs [role="tab"]:hover {
+  background-color: var(--mantine-color-darkblue-9) !important;
 }
