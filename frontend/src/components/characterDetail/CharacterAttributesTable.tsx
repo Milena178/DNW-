@@ -1,4 +1,15 @@
-import { Card, Table, Text, TextInput, Badge, Group, ActionIcon } from '@mantine/core';
+import {
+  Card,
+  Table,
+  Text,
+  TextInput,
+  Badge,
+  Group,
+  ActionIcon,
+  Popover,
+  Stack,
+  NumberInput,
+} from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
 import { MinusCircleIcon, PlusCircleIcon } from '@phosphor-icons/react';
@@ -140,11 +151,20 @@ export const CharacterAbilitiesTable = ({
           <Badge variant='light'>{calculateTotal(ability.stats)}</Badge>
         </Table.Td>
 
-        <Table.Td
+        {/* <Table.Td
           align='center'
           className={isSubAbility ? '' : styles.parentCell}
         >
           {ability.stats.temporary ?? '-'}
+        </Table.Td> */}
+        <Table.Td
+          align='center'
+          className={isSubAbility ? '' : styles.parentCell}
+        >
+          <BasicStatPopover
+            label='Temporär'
+            initialValue={ability.stats.temporary ?? 0}
+          />
         </Table.Td>
       </Table.Tr>,
     ];
@@ -198,5 +218,64 @@ export const CharacterAbilitiesTable = ({
         </Table.Tbody>
       </Table>
     </Card>
+  );
+};
+
+type BasicStatPopoverProps = {
+  label: string;
+  totalValue?: number;
+  initialValue: number;
+};
+
+export const BasicStatPopover = ({ initialValue }: BasicStatPopoverProps) => {
+  const [value, setValue] = useState<number>(initialValue);
+  const [selectedNumber, setSelectedNumber] = useState(0);
+
+  return (
+    <Popover
+      position='top'
+      withArrow
+    >
+      <Popover.Target>
+        <Stack className={styles['basic-stat-target']}>
+          <Text className={styles['stat-label']}>{value}</Text>
+        </Stack>
+      </Popover.Target>
+
+      <Popover.Dropdown>
+        <Group>
+          <NumberInput
+            allowNegative={false}
+            allowLeadingZeros={false}
+            min={0}
+            value={selectedNumber}
+            onChange={e => {
+              const val = e.valueOf();
+              setSelectedNumber(typeof val === 'string' ? 0 : val);
+            }}
+          />
+
+          <ActionIcon
+            variant='subtle'
+            color='green'
+            onClick={() => {
+              setValue(prev => prev + selectedNumber);
+            }}
+          >
+            <PlusCircleIcon size='32px' />
+          </ActionIcon>
+
+          <ActionIcon
+            variant='subtle'
+            color='red'
+            onClick={() => {
+              setValue(prev => prev - selectedNumber);
+            }}
+          >
+            <MinusCircleIcon size='32px' />
+          </ActionIcon>
+        </Group>
+      </Popover.Dropdown>
+    </Popover>
   );
 };
