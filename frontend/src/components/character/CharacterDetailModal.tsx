@@ -1,4 +1,4 @@
-import { Avatar, Badge, Divider, Group, Modal, Stack, Text, Title } from '@mantine/core';
+import { Avatar, Badge, Divider, Group, Stack, Text, Title } from '@mantine/core';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { StyledModal } from '../global/styledModal/StyledModal';
 
