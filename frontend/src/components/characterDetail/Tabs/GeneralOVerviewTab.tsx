@@ -168,8 +168,8 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 };
 
 type BasicStatPopoverProps = {
-  label: 'Leben' | 'Mana' | 'Fokus' | 'Zorn';
-  totalValue: number;
+  label: string;
+  totalValue?: number;
   initialValue: number;
 };
 
@@ -190,11 +190,16 @@ export const BasicStatPopover = ({
         <Stack className={styles['basic-stat-target']}>
           <Text className={styles['stat-label']}>{label}</Text>
           <Group className={styles['basic-stat']}>
-            <Progress
-              className={styles['stat-progress']}
-              value={(value / totalValue) * 100}
-            />
-            <Text className={styles['stat-score']}>{`${value}/${totalValue}`}</Text>
+            {totalValue && (
+              <Progress
+                className={styles['stat-progress']}
+                value={(value / totalValue) * 100}
+              />
+            )}
+            <Text className={styles['stat-score']}>
+              {totalValue ? `${value}/${totalValue}` : `${value}`} // ← nur Wert ohne
+              Total
+            </Text>
           </Group>
         </Stack>
       </Popover.Target>
