@@ -18,7 +18,11 @@
     linear-gradient(var(--mantine-color-gold-4) 0 0) right,
     var(--mantine-color-navy-9);
 
-  background-size: 200% 1px, 200% 1px, 1px 200%, 1px 200%;
+  background-size:
+    200% 1px,
+    200% 1px,
+    1px 200%,
+    1px 200%;
   background-origin: padding-box;
   background-repeat: no-repeat;
 }

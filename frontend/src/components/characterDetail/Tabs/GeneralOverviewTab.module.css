@@ -60,7 +60,7 @@
     .basic-stats-wrapper {
       margin-bottom: 2rem;
     }
-    
+
     .basic-stats-card {
       display: flex;
       flex-direction: column;
@@ -88,7 +88,6 @@
           display: flex;
           gap: 1rem;
           color: var(--mantine-color-gold-9);
-
 
           .stat-progress {
             width: 60%;
@@ -119,8 +118,8 @@
         > button {
           width: calc(100% / 4);
           border-radius: 0;
-          
-          &:hover { 
+
+          &:hover {
             background-color: var(--mantine-color-darkblue-9);
           }
         }

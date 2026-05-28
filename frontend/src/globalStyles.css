@@ -1,9 +1,9 @@
 /* --- Styling for tables --- */
 
 .table {
-    color: var(--mantine-color-gold-6);
-    background-color: transparent;
-    text-align: left;
+  color: var(--mantine-color-gold-6);
+  background-color: transparent;
+  text-align: left;
 }
 
 .table :is(td, th, tr) {
@@ -23,7 +23,6 @@
   color: var(--mantine-color-gold-9);
   border-color: var(--mantine-color-gold-9);
 }
-
 
 /* --- Styling for Select-Field --- */
 
@@ -53,17 +52,17 @@
   width: 100%;
 }
 
-.tabs [role="tablist"] {
+.tabs [role='tablist'] {
   flex-wrap: nowrap;
   white-space: nowrap;
   overflow-x: auto;
 }
 
-.tabs [role="tab"] {
+.tabs [role='tab'] {
   width: calc(100% / 4);
   border-radius: 0;
 }
 
-.tabs [role="tab"]:hover {
+.tabs [role='tab']:hover {
   background-color: var(--mantine-color-darkblue-9) !important;
 }
