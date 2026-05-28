@@ -197,8 +197,7 @@ export const BasicStatPopover = ({
               />
             )}
             <Text className={styles['stat-score']}>
-              {totalValue ? `${value}/${totalValue}` : `${value}`} // ← nur Wert ohne
-              Total
+              {totalValue ? `${value}/${totalValue}` : `${value}`}
             </Text>
           </Group>
         </Stack>
