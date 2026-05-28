@@ -40,6 +40,7 @@ export const CharacterAbilitiesTable = ({
   extraButtons,
 }: CharacterAbilitiesTableProps) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [value, setValue] = useState<number>(0);
 
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
@@ -80,7 +81,7 @@ export const CharacterAbilitiesTable = ({
     increase?: number;
     temporary?: number;
   }) => {
-    return stats.start + (stats.increase || 0) + (stats.temporary || 0);
+    return stats.start + (stats.increase || 0) + (stats.temporary || 0) + value;
   };
 
   const renderAbilityRows = (
@@ -104,6 +105,7 @@ export const CharacterAbilitiesTable = ({
           {extraButtons ? (
             <Group justify='space-between'>
               {translatedName}
+
               <Group gap='xs'>
                 <ActionIcon
                   variant='subtle'
@@ -114,6 +116,7 @@ export const CharacterAbilitiesTable = ({
                 >
                   <PlusCircleIcon size='16px' />
                 </ActionIcon>
+
                 <ActionIcon
                   variant='subtle'
                   color='red'
@@ -162,7 +165,8 @@ export const CharacterAbilitiesTable = ({
           className={isSubAbility ? '' : styles.parentCell}
         >
           <BasicStatPopover
-            label='Temporär'
+            value={value}
+            abilityName={ability.name}
             initialValue={ability.stats.temporary ?? 0}
           />
         </Table.Td>
@@ -176,6 +180,66 @@ export const CharacterAbilitiesTable = ({
     }
 
     return rows;
+  };
+
+  type BasicStatPopoverProps = {
+    value: number;
+    abilityName: string;
+    initialValue: number;
+  };
+
+  const BasicStatPopover = ({ value, abilityName }: BasicStatPopoverProps) => {
+    const [selectedNumber, setSelectedNumber] = useState(0);
+
+    return (
+      <Popover
+        position='top'
+        withArrow
+      >
+        <Popover.Target>
+          <Stack className={styles['basic-stat-target']}>
+            <Text className={styles['stat-label']}>
+              {abilityName === 'spell casting' ? value : 0}
+            </Text>
+          </Stack>
+        </Popover.Target>
+
+        <Popover.Dropdown>
+          <Group>
+            <NumberInput
+              allowNegative={false}
+              allowLeadingZeros={false}
+              min={0}
+              value={selectedNumber}
+              onChange={e => {
+                const val = e.valueOf();
+                setSelectedNumber(typeof val === 'string' ? 0 : val);
+              }}
+            />
+
+            <ActionIcon
+              variant='subtle'
+              color='green'
+              onClick={() => {
+                setValue(prev => prev + selectedNumber);
+              }}
+            >
+              <PlusCircleIcon size='32px' />
+            </ActionIcon>
+
+            <ActionIcon
+              variant='subtle'
+              color='red'
+              onClick={() => {
+                setValue(prev => prev - selectedNumber);
+              }}
+            >
+              <MinusCircleIcon size='32px' />
+            </ActionIcon>
+          </Group>
+        </Popover.Dropdown>
+      </Popover>
+    );
   };
 
   return (
@@ -218,64 +282,5 @@ export const CharacterAbilitiesTable = ({
         </Table.Tbody>
       </Table>
     </Card>
-  );
-};
-
-type BasicStatPopoverProps = {
-  label: string;
-  totalValue?: number;
-  initialValue: number;
-};
-
-export const BasicStatPopover = ({ initialValue }: BasicStatPopoverProps) => {
-  const [value, setValue] = useState<number>(initialValue);
-  const [selectedNumber, setSelectedNumber] = useState(0);
-
-  return (
-    <Popover
-      position='top'
-      withArrow
-    >
-      <Popover.Target>
-        <Stack className={styles['basic-stat-target']}>
-          <Text className={styles['stat-label']}>{value}</Text>
-        </Stack>
-      </Popover.Target>
-
-      <Popover.Dropdown>
-        <Group>
-          <NumberInput
-            allowNegative={false}
-            allowLeadingZeros={false}
-            min={0}
-            value={selectedNumber}
-            onChange={e => {
-              const val = e.valueOf();
-              setSelectedNumber(typeof val === 'string' ? 0 : val);
-            }}
-          />
-
-          <ActionIcon
-            variant='subtle'
-            color='green'
-            onClick={() => {
-              setValue(prev => prev + selectedNumber);
-            }}
-          >
-            <PlusCircleIcon size='32px' />
-          </ActionIcon>
-
-          <ActionIcon
-            variant='subtle'
-            color='red'
-            onClick={() => {
-              setValue(prev => prev - selectedNumber);
-            }}
-          >
-            <MinusCircleIcon size='32px' />
-          </ActionIcon>
-        </Group>
-      </Popover.Dropdown>
-    </Popover>
   );
 };
