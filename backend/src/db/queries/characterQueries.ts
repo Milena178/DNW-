@@ -113,3 +113,13 @@ export const deleteCharacterById = async (id: number, player: string) => {
 
   return deleted;
 };
+
+export const getPlayerOfCharacterByCharacterId = async (id: number) => {
+  const character = await db
+    .select({ player: characters.player })
+    .from(characters)
+    .where(eq(characters.id, id))
+    .limit(1);
+
+  return character;
+};
