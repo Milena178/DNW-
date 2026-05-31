@@ -20,25 +20,28 @@
 
 .textInput input {
   background-color: var(--mantine-color-darkblue-9);
-  color: var(--mantine-color-gold-9);
-  border-color: var(--mantine-color-gold-9);
+  color: var(--mantine-color-gold-4);
+  border-color: var(--mantine-color-gold-4);
+  border-radius: 0;
 }
 
 /* --- Styling for Select-Field --- */
 
 .selectInput {
   background-color: var(--mantine-color-darkblue-9);
-  color: var(--mantine-color-gold-9);
-  border-color: var(--mantine-color-gold-9);
+  color: var(--mantine-color-gold-4);
+  border-color: var(--mantine-color-gold-4);
+  border-radius: 0;
 }
 
 .selectDropdown {
   background-color: var(--mantine-color-darkblue-9);
-  border-color: var(--mantine-color-gold-9);
+  border-color: var(--mantine-color-gold-4);
+  border-radius: 0;
 }
 
 .selectOption {
-  color: var(--mantine-color-gold-9);
+  color: var(--mantine-color-gold-4);
 }
 
 .selectOption:hover,

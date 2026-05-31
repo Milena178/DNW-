@@ -47,7 +47,6 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
           order={2}
           style={{
             fontFamily: 'var(--mantine-font-family-headings)',
-            fontSize: '2rem',
             marginBottom: '1rem',
           }}
         >
