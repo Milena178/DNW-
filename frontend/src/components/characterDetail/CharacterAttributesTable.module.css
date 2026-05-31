@@ -1,21 +1,46 @@
-.table-card-wrapper {
+.table-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   min-height: 0;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 1rem;
+  max-height: 620px !important;
+  overflow-y: auto !important;
 }
 
-.tableWrapper {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
+.table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
-.parentRow {
-  background-color: var(--mantine-color-gray-1);
+.table-header th {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-top: 1px solid var(--mantine-color-gold-9) !important;
+  border-bottom: 2px solid var(--mantine-color-gold-9) !important;
+  /* box-shadow als Workaround für border-collapse */
+  box-shadow:
+    0 3px 0 var(--mantine-color-navy-9),
+    0 4px 0 var(--mantine-color-gold-9);
+}
+
+.table-wrapper :global(table) {
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+.table-wrapper :global(td) {
+  border-bottom: 1px solid var(--mantine-color-gold-9) !important;
+}
+
+:global(.table) .parentRow {
+  color: var(--mantine-color-gold-5);
   font-weight: 600;
+  background-color: var(--mantine-color-darkblue-9);
 }
 
-.parentCell {
-  background-color: var(--mantine-color-gray-1);
+:global(.table) .parentCell {
+  background-color: var(--mantine-color-darkblue-9);
+  color: var(--mantine-color-gold-5);
 }

@@ -167,6 +167,7 @@ export function MaterialTabTemp() {
         align='center'
       >
         <TextInput
+          className='textInput'
           placeholder='Suche nach Material...'
           leftSection={<MagnifyingGlass size={16} />}
           value={searchQuery}
@@ -175,6 +176,11 @@ export function MaterialTabTemp() {
         />
 
         <Select
+          classNames={{
+            input: 'selectInput',
+            dropdown: 'selectDropdown',
+            option: 'selectOption',
+          }}
           data={categories}
           value={selectedCategory}
           onChange={setSelectedCategory}
@@ -182,21 +188,13 @@ export function MaterialTabTemp() {
         />
       </Group>
 
-      <Card
-        p={0}
-        withBorder
-        style={{
-          backgroundColor: 'var(--mantine-color-navy-9)',
-          border: '1px solid var(--mantine-color-gold-7)',
-        }}
-      >
+      <Card className='table-wrapper'>
         <ScrollArea h='calc(100vh - 280px)'>
           <Table
-            stickyHeader
+            className='table'
             highlightOnHover
-            verticalSpacing='sm'
           >
-            <Table.Thead>
+            <Table.Thead className='table-header'>
               <Table.Tr>
                 <Table.Th>Name</Table.Th>
                 <Table.Th>Kategorie</Table.Th>
@@ -215,7 +213,7 @@ export function MaterialTabTemp() {
                 <Table.Tr>
                   <Table.Td
                     colSpan={7}
-                    align='center'
+                    align='left'
                     py='xl'
                   >
                     <Text>Keine Materialien gefunden.</Text>
