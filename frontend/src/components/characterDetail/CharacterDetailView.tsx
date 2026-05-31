@@ -2,10 +2,9 @@ import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
-import { GeneralOverviewTab } from './Tabs/GeneralOVerviewTab';
+import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
 import { fetchCharacterAbilitiesByCharacterId } from '../../api/characterAbilities';
 
-// 1. playerName zu den Props hinzugefügt
 export function CharacterDetailView({
   campaignId,
   playerName,

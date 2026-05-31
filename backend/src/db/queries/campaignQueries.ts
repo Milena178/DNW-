@@ -1,4 +1,4 @@
-import { campaigns } from '@shared/db/schema/campaigns';
+import { type CampaignInsertType, campaigns } from '@shared/db/schema/campaigns';
 import { usersCampaigns } from '@shared/db/schema/usersCampaigns';
 import { db } from '..';
 import { eq, and } from 'drizzle-orm';
@@ -83,4 +83,28 @@ export const deleteCampaignById = async (id: number) => {
   const result = await db.delete(campaigns).where(eq(campaigns.id, id)).returning();
 
   return result[0] ?? null;
+};
+
+export const insertCampaignWithDM = async (
+  campaignData: Pick<CampaignInsertType, 'title' | 'description'>,
+  userId: string
+) => {
+  return await db.transaction(async tx => {
+    const [newCampaign] = await tx
+      .insert(campaigns)
+      .values({
+        title: campaignData.title,
+        description: campaignData.description,
+        isArchived: false,
+      })
+      .returning();
+
+    await tx.insert(usersCampaigns).values({
+      userId: userId,
+      campaignId: newCampaign.id,
+      role: 'dm',
+    });
+
+    return newCampaign;
+  });
 };

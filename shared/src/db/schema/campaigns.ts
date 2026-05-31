@@ -24,7 +24,7 @@ export const campaignsRelation = relations(campaigns, ({ many }) => ({
 export type CampaignType = {
   id: number;
   title: string;
-  description?: string;
+  description?: string | null;
   isArchived: boolean;
   createdAt: Date;
   updatedAt?: Date;
