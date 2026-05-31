@@ -64,19 +64,24 @@
 
     .stats-tabs {
       height: 100%;
+      border-bottom: 2px solid var(--mantine-color-gold-9) !important; /* gelbe Leiste */
 
       .stats-tabs-list {
         width: 100%;
         flex-wrap: nowrap;
         white-space: nowrap;
         overflow-x: auto;
+        border-bottom: 2px solid var(--mantine-color-gold-9) !important;
 
         > button {
           width: calc(100% / 4);
           border-radius: 0;
 
-          &:hover {
+          &:hover,
+          &[data-active] {
             background-color: var(--mantine-color-darkblue-9);
+            border: 1px solid var(--mantine-color-gold-4);
+            border-radius: 0;
           }
         }
       }
