@@ -52,7 +52,7 @@ type CharacterType = {
   id: number;
   name: string;
   level?: number;
-  adventureRank: AdventureRankEnumType | null;
+  adventureRank?: AdventureRankEnumType | null;
   player: string;
   sex: SexEnumType;
   age: number;

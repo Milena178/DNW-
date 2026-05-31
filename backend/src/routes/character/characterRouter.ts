@@ -3,7 +3,7 @@ import {
   getAllCharacter,
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
-  getCharacterById,
+  getFullCharacterById,
   createCharacter,
   deleteCharacter,
   updateCharacter,
@@ -18,6 +18,7 @@ import {
   charactersUpdateSchema,
   charactersInsertSchema,
 } from '@shared/db/schema/characters';
+import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -58,14 +59,19 @@ characterRegistry.registerPath({
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: charactersSelectSchema,
+      schema: z.object({
+        character: z.object({
+          ...charactersSelectSchema.shape,
+          basicStats: characterBasicStatsSelectSchema,
+        }),
+      }),
       description: 'Character data',
       statusCode: StatusCodes.OK,
     },
   ]),
 });
 
-characterRouter.get('/:id', getCharacterById);
+characterRouter.get('/:id', getFullCharacterById);
 
 characterRegistry.registerPath({
   method: 'get',
@@ -83,7 +89,12 @@ characterRegistry.registerPath({
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.array(charactersSelectSchema),
+      schema: z.array(
+        z.object({
+          ...charactersSelectSchema.shape,
+          basicStats: characterBasicStatsSelectSchema,
+        })
+      ),
       description: 'Characters in given campaign',
       statusCode: StatusCodes.OK,
     },
@@ -108,7 +119,13 @@ characterRegistry.registerPath({
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.array(charactersSelectSchema),
+      schema: z.array(
+        z.object({
+          id: z.number().nonnegative(),
+          name: z.string().nonempty(),
+          campaign: z.string().nonempty(),
+        })
+      ),
       description: 'Characters for given player',
       statusCode: StatusCodes.OK,
     },
