@@ -5,6 +5,8 @@ import {
   getArchivedCampaigns,
   patchCampaignArchiveStatus,
   deleteCampaign,
+  createCampaign,
+  joinCampaign,
 } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -108,3 +110,5 @@ campaignRouter.get('/archive', requireAuth, getArchivedCampaigns);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.get('/:id', getCampaignById);
+campaignRouter.post('/join', requireAuth, joinCampaign);
+campaignRouter.post('/', requireAuth, createCampaign);

@@ -108,3 +108,27 @@ export const insertCampaignWithDM = async (
     return newCampaign;
   });
 };
+
+export const checkUserInCampaign = async (campaignId: number, userId: string) => {
+  const result = await db
+    .select()
+    .from(usersCampaigns)
+    .where(
+      and(eq(usersCampaigns.campaignId, campaignId), eq(usersCampaigns.userId, userId))
+    );
+
+  return result.length > 0;
+};
+
+export const insertPlayerToCampaign = async (campaignId: number, userId: string) => {
+  const result = await db
+    .insert(usersCampaigns)
+    .values({
+      campaignId: campaignId,
+      userId: userId,
+      role: 'player',
+    })
+    .returning();
+
+  return result[0] ?? null;
+};
