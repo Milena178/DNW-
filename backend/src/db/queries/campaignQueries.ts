@@ -4,7 +4,19 @@ import { db } from '..';
 import { eq, and } from 'drizzle-orm';
 
 export const selectAllCampaigns = async () => {
-  const result = await db.select().from(campaigns).where(eq(campaigns.isArchived, false));
+  const result = await db
+    .select({
+      id: campaigns.id,
+      title: campaigns.title,
+      description: campaigns.description,
+      isArchived: campaigns.isArchived,
+      createdAt: campaigns.createdAt,
+      updatedAt: campaigns.updatedAt,
+      userRole: usersCampaigns.role,
+    })
+    .from(campaigns)
+    .innerJoin(usersCampaigns, eq(usersCampaigns.campaignId, campaigns.id))
+    .where(eq(campaigns.isArchived, false));
 
   return result;
 };

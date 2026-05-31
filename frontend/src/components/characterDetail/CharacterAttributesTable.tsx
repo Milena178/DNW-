@@ -6,12 +6,15 @@ import {
   Badge,
   Group,
   ActionIcon,
+  Popover,
+  Stack,
+  NumberInput,
   Title,
 } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
 import {
-  BookmarkSimple,
+  LightbulbFilamentIcon,
   MagnifyingGlass,
   MinusCircleIcon,
   PlusCircleIcon,
@@ -25,7 +28,7 @@ export type AbilitiesType = Array<{
 }>;
 
 type CharacterAbilitiesTableProps = {
-  data: AbilitiesType;
+  data?: AbilitiesType;
   showSearchbar?: boolean;
   extraButtons?: {
     // eslint-disable-next-line no-unused-vars
@@ -43,6 +46,7 @@ export const CharacterAbilitiesTable = ({
   extraButtons,
 }: CharacterAbilitiesTableProps) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [value, setValue] = useState<number>(0);
 
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
@@ -75,7 +79,7 @@ export const CharacterAbilitiesTable = ({
         }));
     };
 
-    return filterAbilities(data);
+    return filterAbilities(data!);
   }, [searchQuery, data]);
 
   const calculateTotal = (stats: {
@@ -83,7 +87,7 @@ export const CharacterAbilitiesTable = ({
     increase?: number;
     temporary?: number;
   }) => {
-    return stats.start + (stats.increase || 0) + (stats.temporary || 0);
+    return stats.start + (stats.increase || 0) + (stats.temporary || 0) + value;
   };
 
   const renderAbilityRows = (
@@ -107,6 +111,7 @@ export const CharacterAbilitiesTable = ({
           {extraButtons ? (
             <Group justify='space-between'>
               {translatedName}
+
               <Group gap='xs'>
                 <ActionIcon
                   variant='subtle'
@@ -117,6 +122,7 @@ export const CharacterAbilitiesTable = ({
                 >
                   <PlusCircleIcon size='16px' />
                 </ActionIcon>
+
                 <ActionIcon
                   variant='subtle'
                   color='red'
@@ -154,11 +160,21 @@ export const CharacterAbilitiesTable = ({
           <Badge variant='light'>{calculateTotal(ability.stats)}</Badge>
         </Table.Td>
 
-        <Table.Td
+        {/* <Table.Td
           align='center'
           className={isSubAbility ? '' : styles.parentCell}
         >
           {ability.stats.temporary ?? '-'}
+        </Table.Td> */}
+        <Table.Td
+          align='center'
+          className={isSubAbility ? '' : styles.parentCell}
+        >
+          <BasicStatPopover
+            value={value}
+            abilityName={ability.name}
+            initialValue={ability.stats.temporary ?? 0}
+          />
         </Table.Td>
       </Table.Tr>,
     ];
@@ -172,6 +188,66 @@ export const CharacterAbilitiesTable = ({
     return rows;
   };
 
+  type BasicStatPopoverProps = {
+    value: number;
+    abilityName: string;
+    initialValue: number;
+  };
+
+  const BasicStatPopover = ({ value, abilityName }: BasicStatPopoverProps) => {
+    const [selectedNumber, setSelectedNumber] = useState(0);
+
+    return (
+      <Popover
+        position='top'
+        withArrow
+      >
+        <Popover.Target>
+          <Stack className={styles['basic-stat-target']}>
+            <Text className={styles['stat-label']}>
+              {abilityName === 'spell casting' ? value : 0}
+            </Text>
+          </Stack>
+        </Popover.Target>
+
+        <Popover.Dropdown>
+          <Group>
+            <NumberInput
+              allowNegative={false}
+              allowLeadingZeros={false}
+              min={0}
+              value={selectedNumber}
+              onChange={e => {
+                const val = e.valueOf();
+                setSelectedNumber(typeof val === 'string' ? 0 : val);
+              }}
+            />
+
+            <ActionIcon
+              variant='subtle'
+              color='green'
+              onClick={() => {
+                setValue(prev => prev + selectedNumber);
+              }}
+            >
+              <PlusCircleIcon size='32px' />
+            </ActionIcon>
+
+            <ActionIcon
+              variant='subtle'
+              color='red'
+              onClick={() => {
+                setValue(prev => prev - selectedNumber);
+              }}
+            >
+              <MinusCircleIcon size='32px' />
+            </ActionIcon>
+          </Group>
+        </Popover.Dropdown>
+      </Popover>
+    );
+  };
+
   return (
     <>
       <Group
@@ -183,7 +259,7 @@ export const CharacterAbilitiesTable = ({
           color='gold'
           size='xl'
         >
-          <BookmarkSimple
+          <LightbulbFilamentIcon
             size={32}
             weight='duotone'
           />
@@ -193,7 +269,6 @@ export const CharacterAbilitiesTable = ({
           order={2}
           style={{
             fontFamily: 'var(--mantine-font-family-headings)',
-            fontSize: '2rem',
           }}
         >
           Fähigkeiten
