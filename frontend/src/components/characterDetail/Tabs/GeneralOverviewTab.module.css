@@ -56,50 +56,6 @@
         }
       }
     }
-
-    .basic-stats-wrapper {
-      margin-bottom: 2rem;
-    }
-
-    .basic-stats-card {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--mantine-color-gold-6);
-      border-radius: 0;
-      background-color: var(--mantine-color-navy-9);
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.5rem;
-
-      .basic-stat-target {
-        width: 100%;
-        cursor: pointer;
-        justify-content: space-between;
-        gap: 0.25rem;
-
-        .stat-label {
-          width: 15%;
-          font-weight: bold;
-          color: var(--mantine-color-gold-6);
-        }
-
-        .basic-stat {
-          display: flex;
-          gap: 1rem;
-          color: var(--mantine-color-gold-9);
-
-          .stat-progress {
-            width: 60%;
-            background-color: var(--mantine-color-navy-2);
-          }
-
-          .stat-score {
-            color: var(--mantine-color-gold-5);
-          }
-        }
-      }
-    }
   }
 
   .right-panel {
