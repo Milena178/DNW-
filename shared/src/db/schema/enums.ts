@@ -635,5 +635,53 @@ export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
   'abilityScore',
 ]);
 
-export type campaignRoleEnumType = 'player' | 'dm';
+export type CampaignRoleEnumType = 'player' | 'dm';
 export const campaignRoleEnum = pgEnum('campaignRole', ['player', 'dm']);
+
+export type AdventureRankEnumType =
+  | 'F'
+  | 'E'
+  | 'D'
+  | 'C'
+  | 'B'
+  | 'A'
+  | 'S'
+  | 'S*'
+  | 'S**';
+export const adventureRankEnum = pgEnum('adventureRank', [
+  'F',
+  'E',
+  'D',
+  'C',
+  'B',
+  'A',
+  'S',
+  'S*',
+  'S**',
+]);
+
+export type SocialStatusRankEnumType =
+  | 'Vogelfreier'
+  | 'Ausgestoßener'
+  | 'Niederer'
+  | 'Schlichter'
+  | 'Bewährter'
+  | 'Geachteter'
+  | 'Hochwürdiger'
+  | 'Einflussreicher'
+  | 'Erhabener'
+  | 'Legendärer'
+  | 'Göttlicher';
+export const socialStatusRankEnum = pgEnum('socialStatusRank', [
+  'Vogelfreier',
+  'Ausgestoßener',
+  'Niederer',
+  'Schlichter',
+  'Bewährter',
+  'Geachteter',
+  'Hochwürdiger',
+  'Einflussreicher',
+  'Erhabener',
+  'Legendärer',
+  'Göttlicher',
+]);

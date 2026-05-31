@@ -4,7 +4,7 @@ import { createSchemaFactory } from 'drizzle-zod';
 import { timestamps } from './helpers';
 import { campaigns } from './campaigns';
 import { user } from './auth';
-import { campaignRoleEnum, campaignRoleEnumType } from './enums';
+import { campaignRoleEnum, CampaignRoleEnumType } from './enums';
 
 export const usersCampaigns = pgTable('users_campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -40,7 +40,7 @@ export type UserCampaignType = {
   id: number;
   userId: string;
   campaignId: number;
-  role: campaignRoleEnumType;
+  role: CampaignRoleEnumType;
   createdAt: Date;
   updatedAt?: Date;
 };

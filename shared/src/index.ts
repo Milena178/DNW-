@@ -16,3 +16,4 @@ export * from './requests/characterCreation/createCharacter';
 export * from './requests/character/characterAbilities';
 export * from './db/schema/auth';
 export * from './db/schema/usersCampaigns';
+export * from './utils/ageConverter';
