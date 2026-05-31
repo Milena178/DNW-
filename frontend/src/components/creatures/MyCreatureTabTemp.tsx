@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Box,
   Text,
-  Card,
   Image,
   Progress,
   Tabs,
@@ -22,6 +21,7 @@ import {
 import { CharacterAbilitiesTable } from '../characterDetail/CharacterAttributesTable';
 import creature1 from '../../assets/placeholder/Creature1.png';
 import creature2 from '../../assets/placeholder/Creature2.png';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 const DUMMY_CREATURES = [
   {
@@ -164,7 +164,6 @@ export function MyCreatureTabTemp() {
               src={currentCreature.imageUrl}
               alt={currentCreature.name}
               fallbackSrc='https://placehold.co/400x400?text=Kreatur'
-              radius='md'
               style={{ border: '1px solid var(--mantine-color-gold-7)' }}
             />
 
@@ -178,12 +177,10 @@ export function MyCreatureTabTemp() {
                 zIndex: 2,
               }}
             >
-              <Card
-                shadow='xl'
+              <StyledCard
+                variant='simple'
                 p='xs'
-                radius='sm'
-                withBorder
-                style={{ backgroundColor: 'var(--mantine-color-navy-9)', width: '70px' }}
+                style={{ width: '70px' }}
               >
                 <Box
                   style={{
@@ -194,23 +191,23 @@ export function MyCreatureTabTemp() {
                 >
                   <ArrowRight
                     size={20}
-                    color='var(--mantine-color-gold-4)'
+                    weight='bold'
+                    color='var(--mantine-color-gold-6)'
                   />
                   <Text
                     fw='bold'
                     ta='center'
+                    style={{ color: 'var(--mantine-color-gold-6)' }}
                   >
                     {currentCreature.stats.floating.speed}
                   </Text>
                 </Box>
-              </Card>
+              </StyledCard>
 
-              <Card
-                shadow='xl'
+              <StyledCard
+                variant='simple'
                 p='xs'
-                radius='sm'
-                withBorder
-                style={{ backgroundColor: 'var(--mantine-color-navy-9)', width: '70px' }}
+                style={{ width: '70px' }}
               >
                 <Box
                   style={{
@@ -221,23 +218,23 @@ export function MyCreatureTabTemp() {
                 >
                   <BookmarkSimple
                     size={20}
-                    color='var(--mantine-color-gold-4)'
+                    weight='bold'
+                    color='var(--mantine-color-gold-6)'
                   />
                   <Text
                     fw='bold'
                     ta='center'
+                    style={{ color: 'var(--mantine-color-gold-6)' }}
                   >
                     {currentCreature.stats.floating.rank}
                   </Text>
                 </Box>
-              </Card>
+              </StyledCard>
 
-              <Card
-                shadow='xl'
+              <StyledCard
+                variant='simple'
                 p='xs'
-                radius='sm'
-                withBorder
-                style={{ backgroundColor: 'var(--mantine-color-navy-9)', width: '70px' }}
+                style={{ width: '70px' }}
               >
                 <Box
                   style={{
@@ -248,28 +245,23 @@ export function MyCreatureTabTemp() {
                 >
                   <ChartBar
                     size={20}
-                    color='var(--mantine-color-gold-4)'
+                    weight='bold'
+                    style={{ color: 'var(--mantine-color-gold-6)' }}
                   />
                   <Text
                     fw='bold'
                     ta='center'
+                    style={{ color: 'var(--mantine-color-gold-6)' }}
                   >
                     {currentCreature.stats.floating.threat}
                   </Text>
                 </Box>
-              </Card>
+              </StyledCard>
             </Group>
           </Box>
 
           {/* Ressourcen-Kasten */}
-          <Card
-            p='xl'
-            mt='xl'
-            style={{
-              backgroundColor: 'var(--mantine-color-navy-9)',
-              border: '1px solid var(--mantine-color-gold-7)',
-            }}
-          >
+          <StyledCard variant='simple'>
             <ResourceBar
               label='Leben'
               current={currentCreature.stats.resources.health.current}
@@ -290,7 +282,7 @@ export function MyCreatureTabTemp() {
               current={currentCreature.stats.resources.wrath.current}
               max={currentCreature.stats.resources.wrath.max}
             />
-          </Card>
+          </StyledCard>
         </Grid.Col>
 
         {/* RECHTE SPALTE: Tabs & Tabelle */}
@@ -299,6 +291,7 @@ export function MyCreatureTabTemp() {
           pl={{ sm: 'xl', lg: '2xl' }}
         >
           <Tabs
+            className='tabs'
             defaultValue='abilities'
             color='gold'
           >

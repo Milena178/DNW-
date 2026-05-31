@@ -27,7 +27,7 @@ export function CraftTabTemp() {
             fontSize: '2rem',
           }}
         >
-          Deine Handwerke
+          Handwerke
         </Title>
       </Group>
 

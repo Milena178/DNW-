@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { SimpleGrid, Card, Text, Group, Badge, Box, Image } from '@mantine/core';
+import { SimpleGrid, Text, Group, Badge, Box, Image } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import npc1 from '../../assets/placeholder/Npc1.png';
 import npc2 from '../../assets/placeholder/Npc2.png';
 import { StyledModal } from '../global/styledModal/StyledModal';
+import { StyledCard } from '../global/styledCard/StyledCard';
 
 interface Npc {
   id: string;
@@ -45,7 +46,7 @@ export function NpcOverview() {
         spacing='xl'
       >
         {DUMMY_NPCS.map(npc => (
-          <Card
+          <StyledCard
             key={npc.id}
             onClick={() => handleCardClick(npc)}
             p='lg'
@@ -95,7 +96,7 @@ export function NpcOverview() {
                 {npc.profession}
               </Badge>
             </Group>
-          </Card>
+          </StyledCard>
         ))}
       </SimpleGrid>
 

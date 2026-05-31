@@ -1,7 +1,6 @@
 import {
   Avatar,
   Button,
-  Card,
   Divider,
   Grid,
   Group,
@@ -14,7 +13,6 @@ import {
 } from '@mantine/core';
 import { UserPlusIcon } from '@phosphor-icons/react';
 import hero from '../../assets/campaign-fallback.jpg';
-import campaignImg from '../../assets/campaign_1.png';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
@@ -24,7 +22,9 @@ import { fetchCharacterByCampaignId } from '../../api/character';
 import { CharacterCard } from '../character/CharacterCard';
 import { CharacterDetailModal } from '../../components/character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
+import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
+import { getCampaignImage } from '../../utils/campaignImage';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -51,12 +51,14 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       {/* Hero Section */}
       <div className={styles['hero-section']}>
         <StyledDivider />
+
         <Image
-          src={campaignImg}
+          src={getCampaignImage(campaign.id)}
           alt={campaign.title}
           className={styles['hero-image']}
           fallbackSrc={hero}
         />
+
         <StyledDivider />
         <div className={styles['hero-overlay']}>
           <Title
@@ -70,10 +72,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
       {/* Description */}
       {campaign.description && (
-        <Card
-          className={styles['description-card']}
-          p='xl'
-        >
+        <StyledCard p='xl'>
           <Text
             fw={600}
             size='sm'
@@ -97,7 +96,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
               {campaign.description}
             </Text>
           </Spoiler>
-        </Card>
+        </StyledCard>
       )}
 
       <Divider
@@ -138,11 +137,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
               key={character.id}
               span={{ base: 12, sm: 6, lg: 4 }}
             >
-              <Card
-                className={styles['player-card']}
-                shadow='sm'
-                withBorder
-              >
+              <StyledCard shadow='sm'>
                 <Group
                   gap='md'
                   wrap='nowrap'
@@ -198,7 +193,7 @@ export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                     </Text>
                   </Stack>
                 </Group>
-              </Card>
+              </StyledCard>
             </Grid.Col>
           ))}
         </Grid>

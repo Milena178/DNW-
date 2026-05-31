@@ -1,32 +1,13 @@
-import {
-  Text,
-  Card,
-  Container,
-  Divider,
-  Image,
-  Tooltip,
-  Progress,
-  Tabs,
-  Popover,
-  Group,
-  NumberInput,
-  ActionIcon,
-  Stack,
-} from '@mantine/core';
+import { Text, Container, Divider, Image, Tooltip, Tabs, Title } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
-import {
-  MinusCircleIcon,
-  PlusCircleIcon,
-  ShieldChevronIcon,
-  StarIcon,
-  UsersThreeIcon,
-} from '@phosphor-icons/react';
+import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttributesTable';
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
-import { useState } from 'react';
+import { StyledCard } from '../../global/styledCard/StyledCard';
+import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
 
 type GeneralOverviewTabProps = {
@@ -39,207 +20,151 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
   const { basicStats } = character;
 
   return (
-    <section className={styles['overview-wrapper']}>
-      <div className={styles['left-panel']}>
-        <Container
-          className={styles['image-wrapper']}
-          p='md'
-        >
-          <Image
-            src={hero}
-            alt={character.name}
-            fit='contain'
-          />
+    <>
+      <Title
+        order={2}
+        style={{
+          fontFamily: 'var(--mantine-font-family-headings)',
+          margin: '1rem',
+        }}
+      >
+        {character.name}
+      </Title>
 
-          <div className={styles['floating-stats']}>
-            <Tooltip label='CharakterLevel 6'>
-              <Card
-                className={styles['floating-card']}
-                shadow='xl'
-              >
-                <StarIcon />
-                <Text
-                  size='xl'
-                  fw='bold'
-                >
-                  {character.level}
-                </Text>
-              </Card>
-            </Tooltip>
-
-            <Tooltip
-              label={`Sozialer Status ${basicStats.socialStatusRank} (${basicStats.socialStatusPoints})`}
-            >
-              <Card
-                className={styles['floating-card']}
-                shadow='xl'
-              >
-                <UsersThreeIcon />
-                <Text
-                  size='xl'
-                  fw='bold'
-                >
-                  {basicStats.socialStatusPoints}
-                </Text>
-              </Card>
-            </Tooltip>
-
-            <Tooltip label='Abenteurerrang A'>
-              <Card
-                className={styles['floating-card']}
-                shadow='xl'
-              >
-                <ShieldChevronIcon />
-                <Text
-                  size='xl'
-                  fw='bold'
-                >
-                  {character.adventureRank ?? '-'}
-                </Text>
-              </Card>
-            </Tooltip>
-          </div>
-        </Container>
-
-        <Card className={styles['basic-stats-card']}>
-          <BasicStatPopover
-            label='Leben'
-            totalValue={basicStats.healthTotal}
-            initialValue={basicStats.healthCurrently}
-          />
-          <BasicStatPopover
-            label='Mana'
-            totalValue={basicStats.manaTotal}
-            initialValue={basicStats.manaCurrently}
-          />
-          <BasicStatPopover
-            label='Fokus'
-            totalValue={basicStats.focusTotal}
-            initialValue={basicStats.focusCurrently}
-          />
-          <BasicStatPopover
-            label='Zorn'
-            totalValue={basicStats.angerTotal}
-            initialValue={basicStats.angerCurrently}
-          />
-        </Card>
-      </div>
-
-      <Divider
-        mx='xl'
-        size='sm'
-        h='100%'
-        orientation='vertical'
-      />
-
-      <div className={styles['right-panel']}>
-        <Tabs
-          defaultValue='general'
-          className={styles['stats-tabs']}
-        >
-          <Tabs.List className={styles['stats-tabs-list']}>
-            <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
-            <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
-            <Tabs.Tab value='talents'>Talente</Tabs.Tab>
-            <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
-            <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
-          </Tabs.List>
-
-          <Tabs.Panel value='general'>
-            <GeneralTabTemp character={character} />
-          </Tabs.Panel>
-          <Tabs.Panel
-            className={styles['character-abilities-panel']}
-            value='abilities'
+      <section className={styles['overview-wrapper']}>
+        <div className={styles['left-panel']}>
+          <Container
+            className={styles['image-wrapper']}
+            p='md'
           >
-            <CharacterAbilitiesTable
-              data={abilities}
-              showSearchbar
-            />
-          </Tabs.Panel>
-          <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
-          <Tabs.Panel value='inventory'>
-            <InventoryTabTemp />
-          </Tabs.Panel>
-          <Tabs.Panel value='craft'>
-            <CraftTabTemp />
-          </Tabs.Panel>
-        </Tabs>
-      </div>
-    </section>
-  );
-};
-
-type BasicStatPopoverProps = {
-  label: string;
-  totalValue?: number;
-  initialValue: number;
-};
-
-export const BasicStatPopover = ({
-  initialValue,
-  totalValue,
-  label,
-}: BasicStatPopoverProps) => {
-  const [value, setValue] = useState<number>(initialValue);
-  const [selectedNumber, setSelectedNumber] = useState(0);
-
-  return (
-    <Popover
-      position='top'
-      withArrow
-    >
-      <Popover.Target>
-        <Stack className={styles['basic-stat-target']}>
-          <Text className={styles['stat-label']}>{label}</Text>
-          <Group className={styles['basic-stat']}>
-            {totalValue && (
-              <Progress
-                className={styles['stat-progress']}
-                value={(value / totalValue) * 100}
+            <StyledCard>
+              <Image
+                src={hero}
+                alt={character.name}
+                fit='contain'
               />
-            )}
-            <Text className={styles['stat-score']}>
-              {totalValue ? `${value}/${totalValue}` : `${value}`}
-            </Text>
-          </Group>
-        </Stack>
-      </Popover.Target>
+            </StyledCard>
 
-      <Popover.Dropdown>
-        <Group>
-          <NumberInput
-            allowNegative={false}
-            allowLeadingZeros={false}
-            min={0}
-            value={selectedNumber}
-            onChange={e => {
-              const val = e.valueOf();
-              setSelectedNumber(typeof val === 'string' ? 0 : val);
-            }}
-          />
+            <div className={styles['floating-stats']}>
+              <Tooltip label={`Charakterlevel ${character.level}`}>
+                <StyledCard
+                  variant='simple'
+                  shadow='xl'
+                  className={styles['floating-card']}
+                >
+                  <StarIcon />
+                  <Text
+                    size='xl'
+                    fw='bold'
+                  >
+                    {character.level}
+                  </Text>
+                </StyledCard>
+              </Tooltip>
 
-          <ActionIcon
-            variant='subtle'
-            color='green'
-            onClick={() => {
-              setValue(prev => prev + selectedNumber);
-            }}
+              <Tooltip
+                label={`Sozialer Status ${basicStats.socialStatusRank} (${basicStats.socialStatusPoints})`}
+              >
+                <StyledCard
+                  variant='simple'
+                  shadow='xl'
+                  className={styles['floating-card']}
+                >
+                  <UsersThreeIcon />
+                  <Text
+                    size='xl'
+                    fw='bold'
+                  >
+                    {basicStats.socialStatusPoints}
+                  </Text>
+                </StyledCard>
+              </Tooltip>
+
+              <Tooltip label={`Abenteurerrang ${character.adventureRank}`}>
+                <StyledCard
+                  variant='simple'
+                  shadow='xl'
+                  className={styles['floating-card']}
+                >
+                  <ShieldChevronIcon />
+                  <Text
+                    size='xl'
+                    fw='bold'
+                  >
+                    {character.adventureRank ?? '-'}
+                  </Text>
+                </StyledCard>
+              </Tooltip>
+            </div>
+          </Container>
+
+          <StyledCard variant='simple'>
+            <BasicStatPopover
+              label='Leben'
+              totalValue={basicStats.healthTotal}
+              initialValue={basicStats.healthCurrently}
+            />
+            <BasicStatPopover
+              label='Mana'
+              totalValue={basicStats.manaTotal}
+              initialValue={basicStats.manaCurrently}
+            />
+            <BasicStatPopover
+              label='Fokus'
+              totalValue={basicStats.focusTotal}
+              initialValue={basicStats.focusCurrently}
+            />
+            <BasicStatPopover
+              label='Zorn'
+              totalValue={basicStats.angerTotal}
+              initialValue={basicStats.angerCurrently}
+            />
+          </StyledCard>
+        </div>
+
+        <Divider
+          mx='xl'
+          size='sm'
+          h='100%'
+          orientation='vertical'
+          color='var(--mantine-color-navy-9)'
+        />
+
+        <div className={styles['right-panel']}>
+          <Tabs
+            defaultValue='general'
+            className={styles['stats-tabs']}
           >
-            <PlusCircleIcon size='32px' />
-          </ActionIcon>
+            <Tabs.List className={styles['stats-tabs-list']}>
+              <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
+              <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
+              <Tabs.Tab value='talents'>Talente</Tabs.Tab>
+              <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
+              <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
+            </Tabs.List>
 
-          <ActionIcon
-            variant='subtle'
-            color='red'
-            onClick={() => {
-              setValue(prev => prev - selectedNumber);
-            }}
-          >
-            <MinusCircleIcon size='32px' />
-          </ActionIcon>
-        </Group>
-      </Popover.Dropdown>
-    </Popover>
+            <Tabs.Panel value='general'>
+              <GeneralTabTemp character={character} />
+            </Tabs.Panel>
+            <Tabs.Panel
+              className={styles['character-abilities-panel']}
+              value='abilities'
+            >
+              <CharacterAbilitiesTable
+                data={abilities}
+                showSearchbar
+              />
+            </Tabs.Panel>
+            <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
+            <Tabs.Panel value='inventory'>
+              <InventoryTabTemp />
+            </Tabs.Panel>
+            <Tabs.Panel value='craft'>
+              <CraftTabTemp />
+            </Tabs.Panel>
+          </Tabs>
+        </div>
+      </section>
+    </>
   );
 };
