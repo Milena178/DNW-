@@ -1,7 +1,9 @@
 import { integer, pgTable } from 'drizzle-orm/pg-core';
 import { characters } from './characters';
-import { socialStatusRankEnum } from './enums';
+import { socialStatusRankEnum, SocialStatusRankEnumType } from './enums';
 import { timestamps } from './helpers';
+import { relations } from 'drizzle-orm';
+import { createSchemaFactory } from 'drizzle-zod';
 
 export const characterBasicStats = pgTable('character_basic_stats', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -36,3 +38,59 @@ export const characterBasicStats = pgTable('character_basic_stats', {
 
   ...timestamps,
 });
+
+export const relation = relations(characterBasicStats, ({ one }) => ({
+  characters: one(characters),
+}));
+
+type CharacterBasicStatsType = {
+  id: number;
+  characterId: number;
+  toughnessPoints: number;
+  destinyPoints: number;
+  socialStatusPoints: number;
+  socialStatusRank: SocialStatusRankEnumType;
+  movement: number;
+  jumpHeight: number;
+  jumpWidth: number;
+  throwingDistance: number;
+  initiativeBonus: number;
+  healthTotal: number;
+  healthCurrently: number;
+  healthTemp: number | null;
+  manaTotal: number;
+  manaCurrently: number;
+  manaTemp: number | null;
+  focusTotal: number;
+  focusCurrently: number;
+  focusTemp: number | null;
+  angerTotal: number;
+  angerCurrently: number;
+  angerTemp: number | null;
+  createdAt: Date;
+  updatedAt: Date | null;
+};
+
+const { createSelectSchema, createInsertSchema, createUpdateSchema } =
+  createSchemaFactory({
+    coerce: { date: true },
+  });
+
+export type CharacterBasicStatsSelectType = CharacterBasicStatsType;
+export const characterBasicStatsSelectSchema = createSelectSchema(characterBasicStats);
+
+export type CharacterBasicStatsInsertType = Omit<
+  CharacterBasicStatsType,
+  'id' | 'createdAt' | 'updatedAt'
+>;
+export const characterBasicStatsInsertSchema = createInsertSchema(
+  characterBasicStats
+).omit({
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type CharacterBasicStatsUpdateType = Partial<CharacterBasicStatsInsertType>;
+export const characterBasicStatsUpdateSchema = createUpdateSchema(characterBasicStats)
+  .omit({ createdAt: true, updatedAt: true })
+  .partial();
