@@ -254,16 +254,11 @@ export const CharacterAbilitiesTable = ({
         mb='xl'
         align='center'
       >
-        <ActionIcon
-          variant='transparent'
-          color='gold'
-          size='xl'
-        >
-          <LightbulbFilamentIcon
-            size={32}
-            weight='duotone'
-          />
-        </ActionIcon>
+        <LightbulbFilamentIcon
+          size={32}
+          weight='duotone'
+          color='var(--mantine-color-gold-6)'
+        />
 
         <Title
           order={2}
@@ -275,23 +270,23 @@ export const CharacterAbilitiesTable = ({
         </Title>
       </Group>
 
-      <Card className={styles['table-card-wrapper']}>
-        {showSearchbar && (
-          <TextInput
-            className='textInput'
-            placeholder='nach Fähigkeiten suchen...'
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.currentTarget.value)}
-            leftSection={<MagnifyingGlass size={16} />}
-            mb='md'
-          />
-        )}
+      {showSearchbar && (
+        <TextInput
+          className='textInput'
+          placeholder='nach Fähigkeiten suchen...'
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.currentTarget.value)}
+          leftSection={<MagnifyingGlass size={16} />}
+          mb='md'
+        />
+      )}
 
+      <Card className={styles['table-wrapper']}>
         <Table
           className='table'
           highlightOnHover
         >
-          <Table.Thead>
+          <Table.Thead className='table-header'>
             <Table.Tr>
               <Table.Th align='left'>Fähigkeit</Table.Th>
               <Table.Th>Anfangswert</Table.Th>

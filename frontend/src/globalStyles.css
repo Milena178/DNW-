@@ -1,9 +1,45 @@
 /* --- Styling for tables --- */
 
+.table-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 1rem;
+  max-height: 100vh !important;
+  overflow-y: auto !important;
+}
+
+.table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-header th {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-top: 1px solid var(--mantine-color-gold-9) !important;
+  border-bottom: 2px solid var(--mantine-color-gold-9) !important;
+  box-shadow: 0 3px 0 var(--mantine-color-navy-9), 0 4px 0 var(--mantine-color-gold-9);
+}
+
+.table-wrapper table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+.table-wrapper td {
+  border-bottom: 1px solid var(--mantine-color-gold-9) !important;
+}
+
 .table {
   color: var(--mantine-color-gold-6);
   background-color: transparent;
   text-align: left;
+  border: 1px solid var(--mantine-color-gold-9);
+  border-radius: 0;
 }
 
 .table :is(td, th, tr) {

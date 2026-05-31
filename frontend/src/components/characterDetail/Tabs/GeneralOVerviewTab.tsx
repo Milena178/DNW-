@@ -39,6 +39,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
       >
         {character.name}
       </Title>
+
       <section className={styles['overview-wrapper']}>
         <div className={styles['left-panel']}>
           <Container

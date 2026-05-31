@@ -188,22 +188,13 @@ export function MaterialTabTemp() {
         />
       </Group>
 
-      <Card
-        p={0}
-        withBorder
-        style={{
-          backgroundColor: 'var(--mantine-color-navy-9)',
-          border: '1px solid var(--mantine-color-gold-7)',
-        }}
-      >
+      <Card className='table-wrapper'>
         <ScrollArea h='calc(100vh - 280px)'>
           <Table
             className='table'
-            stickyHeader
             highlightOnHover
-            verticalSpacing='sm'
           >
-            <Table.Thead>
+            <Table.Thead className='table-header'>
               <Table.Tr>
                 <Table.Th>Name</Table.Th>
                 <Table.Th>Kategorie</Table.Th>
