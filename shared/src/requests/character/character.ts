@@ -1,0 +1,48 @@
+import z from 'zod';
+import { CharacterSelectType, charactersSelectSchema } from '../../db/schema/characters';
+import {
+  characterBasicStatsSelectSchema,
+  CharacterBasicStatsSelectType,
+} from '../../db/schema/characterBasicStats';
+
+export type AbilitiesType = Array<{
+  name: string;
+  stats: { start: number; increase?: number; temporary?: number };
+  subAbilities?: AbilitiesType;
+}>;
+
+const abilitiesSchema = z.array(
+  z.object({
+    name: z.string().nonempty(),
+    stats: z.object({
+      start: z.number().gte(0),
+      increase: z.number().gte(0).optional(),
+      temporary: z.number().gte(0).optional(),
+    }),
+    subAbilities: z.array(
+      z.object({
+        name: z.string().nonempty(),
+        stats: z.object({
+          start: z.number().gte(0),
+          increase: z.number().gte(0).optional(),
+          temporary: z.number().gte(0).optional(),
+        }),
+      })
+    ),
+  })
+);
+
+export const characterByCampaignIdAndPlayerNameResponseSchema = z.array(
+  z.object({
+    character: z.object({
+      ...charactersSelectSchema.shape,
+      basicStats: characterBasicStatsSelectSchema,
+    }),
+    characterAbilities: abilitiesSchema,
+  })
+);
+
+export type CharacterByCampaignIdAndPlayerNameResponseType = Array<{
+  character: CharacterSelectType & { basicStats: CharacterBasicStatsSelectType };
+  characterAbilities: AbilitiesType;
+}>;

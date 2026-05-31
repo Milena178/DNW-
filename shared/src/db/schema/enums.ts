@@ -41,24 +41,66 @@ export type LanguageEnumType =
   | 'elvish'
   | 'dwarvish'
   | 'old_dwarvish'
-  | 'orcish'
-  | 'goblin';
+  | 'orc'
+  | 'goblin'
+  | 'gnomish'
+  | 'giant'
+  | 'halfling'
+  | 'draconic'
+  | 'infernal';
 export const languageEnumSchema = z.enum([
   'common',
   'elvish',
   'dwarvish',
   'old_dwarvish',
-  'orcish',
+  'orc',
   'goblin',
+  'gnomish',
+  'giant',
+  'halfling',
+  'draconic',
+  'infernal',
 ]);
 export const languageEnum = pgEnum('language', [
   'common',
   'elvish',
   'dwarvish',
   'old_dwarvish',
-  'orcish',
+  'orc',
   'goblin',
+  'gnomish',
+  'giant',
+  'halfling',
+  'draconic',
+  'infernal',
 ]);
+export const mapLanguageEnumToGerman = (value: LanguageEnumType) => {
+  switch (value) {
+    case 'elvish':
+      return 'Elfisch';
+    case 'dwarvish':
+      return 'Zwergisch';
+    case 'old_dwarvish':
+      return 'Alt-Zwergisch';
+    case 'orc':
+      return 'Orkisch';
+    case 'goblin':
+      return 'Goblinisch';
+    case 'gnomish':
+      return 'Gnomisch';
+    case 'giant':
+      return 'Riesisch';
+    case 'halfling':
+      return 'Halblingisch';
+    case 'draconic':
+      return 'Drakonisch';
+    case 'infernal':
+      return 'Infernalisch';
+    default:
+    case 'common':
+      return 'Gemeine Zunge';
+  }
+};
 
 export type RaceEnumType =
   | 'orc-goblin'

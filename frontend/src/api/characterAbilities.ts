@@ -5,7 +5,7 @@ import {
 import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
 import { buildUrl } from './helper';
 
-const sortAbilitiesIntoHierarchy = (
+export const sortAbilitiesIntoHierarchy = (
   data: CharacterAbilitiesByCharacterIdResponseType
 ): AbilitiesType => {
   const abilityMap = new Map<

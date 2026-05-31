@@ -15,6 +15,8 @@ import {
 } from '@shared/db/schema/characters';
 import { ZodError } from 'zod';
 import { StatusCodes } from 'http-status-codes';
+import { selectCharacterAbiltiesForMultipleCharacterIds } from '../../db/queries/characterAbilitiesQueries';
+import { createAbilityDataForTables } from '../characterAbility/characterAbilityService';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -91,8 +93,34 @@ export const getCharactersByPlayerInCampaign = async (req: Request, res: Respons
     const campaignId = Number(req.params.campaignId);
     const player = String(req.params.player);
 
-    const result = await selectCharactersByPlayerAndCampaignId(player, campaignId);
-    res.json(result);
+    const charactersWithStats = await selectCharactersByPlayerAndCampaignId(
+      player,
+      campaignId
+    );
+    const characterIds = charactersWithStats.map(character => character.character.id);
+
+    if (characterIds.length === 0) {
+      return charactersWithStats.map(cws => ({
+        ...cws,
+        characterAbilities: [],
+      }));
+    }
+
+    const characterAbilitiesWithNames =
+      await selectCharacterAbiltiesForMultipleCharacterIds(characterIds);
+
+    const sortedData = charactersWithStats.map(character => {
+      const abilitiesForCharacter = characterAbilitiesWithNames
+        .filter(ab => ab.ability.characterId === character.character.id)
+        .map(ab => ab.ability);
+
+      return {
+        character: character.character,
+        characterAbilities: createAbilityDataForTables(abilitiesForCharacter),
+      };
+    });
+
+    res.json(sortedData);
   } catch (err) {
     req.log.error(
       'Error fetching characters by player for campaing' + (err as Error).message

@@ -11,7 +11,7 @@ export const charactersData = [
   {
     name: 'Aragorn',
     level: 10,
-    player: 'admin',
+    player: 'Admina Admin',
     sex: 'male' as SexEnumType,
     age: 35,
     height: 185,
@@ -92,7 +92,7 @@ export const charactersData = [
   {
     name: 'Karef Armstrong',
     level: 4,
-    player: 'admin',
+    player: 'Admina Admin',
     sex: 'male' as SexEnumType,
     age: 54,
     height: 115,
@@ -141,7 +141,7 @@ export const charactersData = [
   {
     name: 'Mouse Peep',
     level: 16,
-    player: 'admin',
+    player: 'Admina Admin',
     sex: 'agender' as SexEnumType,
     age: 22,
     relativeAge: 22,

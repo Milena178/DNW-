@@ -1,10 +1,12 @@
 import {
   abilities,
+  AbilityTypeEnumType,
   characterAbilities,
   CharacterAbilitiesInsertType,
+  CharacterAbilitiesSelectType,
 } from '@shared/index';
 import { db } from '..';
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 
 export const insertCharacterAbility = async (
   characterAbility: CharacterAbilitiesInsertType
@@ -25,9 +27,43 @@ export const insertCharacterAbilities = async (
 
 export const selectCharacterAbilitiesByCharacterId = async (characterId: number) => {
   const result = await db
-    .select()
+    .select({
+      abilities: {
+        ...characterAbilities,
+        abilityName: abilities.name,
+        abilityType: abilities.abilityType,
+        parentAbility: abilities.parentAbility,
+      },
+    })
     .from(characterAbilities)
     .innerJoin(abilities, eq(abilities.id, characterAbilities.abilityId))
     .where(eq(characterAbilities.characterId, characterId));
   return result;
+};
+
+type CharacterAbiltiesReturnType = {
+  ability: CharacterAbilitiesSelectType & {
+    abilityName: string;
+    abilityType: AbilityTypeEnumType;
+    parentAbility: string | null;
+  };
+};
+
+export const selectCharacterAbiltiesForMultipleCharacterIds = async (
+  characterIds: number[]
+) => {
+  const result = await db
+    .select({
+      ability: {
+        ...characterAbilities,
+        abilityName: abilities.name,
+        abilityType: abilities.abilityType,
+        parentAbility: abilities.parentAbility,
+      },
+    })
+    .from(characterAbilities)
+    .innerJoin(abilities, eq(abilities.id, characterAbilities.abilityId))
+    .where(inArray(characterAbilities.characterId, characterIds));
+
+  return result as unknown as CharacterAbiltiesReturnType[];
 };

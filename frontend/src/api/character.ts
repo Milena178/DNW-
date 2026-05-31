@@ -3,6 +3,11 @@ import {
   type CharacterSelectType,
 } from '@shared/db/schema/characters';
 import { buildUrl } from './helper';
+import {
+  characterByCampaignIdAndPlayerNameResponseSchema,
+  type CharacterByCampaignIdAndPlayerNameResponseType,
+} from '@shared/index';
+import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
 
 export async function fetchAllCharacters(): Promise<CharacterSelectType[] | null> {
   try {
@@ -62,23 +67,36 @@ export async function fetchCharacterByCampaignId(
   }
 }
 
+export type CharacterWithBasicStatsType =
+  CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
+
 export async function fetchCharacterByCampaignIdAndPlayerName(
   campainId: string,
   playerName: string
-) {
+): Promise<{
+  character: CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
+  characterAbilities: AbilitiesType;
+} | null> {
   try {
     const response = await fetch(
       buildUrl(`/character/campaign/${campainId}/player/${playerName}`)
     );
     const data = await response.json();
 
-    const parsedData = charactersSelectSchema.safeParse(data);
+    const parsedData = characterByCampaignIdAndPlayerNameResponseSchema.safeParse(data);
     if (!parsedData.success) {
       console.log(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
     }
 
-    return parsedData.data as CharacterSelectType;
+    // todo: for now return first hit, later filter for not dead character
+    const characterData = parsedData
+      .data[0] as CharacterByCampaignIdAndPlayerNameResponseType[number];
+
+    return {
+      character: characterData.character,
+      characterAbilities: characterData.characterAbilities,
+    };
   } catch (err) {
     console.error(err);
     return null;

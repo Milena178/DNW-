@@ -10,9 +10,21 @@ import {
   ActionIcon,
   Paper,
 } from '@mantine/core';
-import { GenderMaleIcon, PencilSimple, Translate } from '@phosphor-icons/react';
-import type { CharacterSelectType } from '@shared/index';
-import { occupationEnumLabels, raceEnumLabels } from '../../../utils/enumHelper';
+import {
+  GenderFemaleIcon,
+  GenderIntersexIcon,
+  GenderMaleIcon,
+  GenderNonbinaryIcon,
+  PencilSimple,
+  TranslateIcon,
+} from '@phosphor-icons/react';
+import type { CharacterSelectType, SexEnumType } from '@shared/index';
+import {
+  languageEnumLabels,
+  occupationEnumLabels,
+  raceEnumLabels,
+  religionEnumLabels,
+} from '../../../utils/enumHelper';
 
 const DataField = ({ label, value }: { label: string; value: string | number }) => (
   <Box
@@ -46,7 +58,6 @@ const DataField = ({ label, value }: { label: string; value: string | number }) 
 export function GeneralTabTemp({ character }: { character: CharacterSelectType }) {
   return (
     <Box p='md'>
-      {/* --- HEADER: Geschlecht, Name und Level --- */}
       <Group
         mb='xl'
         align='center'
@@ -56,10 +67,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
           color='gold'
           size='xl'
         >
-          <GenderMaleIcon
-            size={32}
-            weight='duotone'
-          />
+          <GeneralGenderIcon gender={character.sex} />
         </ActionIcon>
 
         <Title
@@ -69,7 +77,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
             fontSize: '2rem',
           }}
         >
-          {raceEnumLabels.find(label => label.value === character.race)?.label}
+          {`${character.name} (${raceEnumLabels.find(label => label.value === character.race)?.label})`}
         </Title>
 
         <Badge
@@ -119,16 +127,20 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
               ?.label ?? ''
           }
         />
+
         <DataField
           label='Religion'
-          value='keine'
+          value={
+            religionEnumLabels.find(label => label.value === character.religion)?.label ??
+            ''
+          }
         />
       </SimpleGrid>
 
       <Box mb='xl'>
         <DataField
           label='Familienstatus'
-          value='ledig, zwei Geschwister'
+          value={character.maritalStatus ?? '-'}
         />
       </Box>
 
@@ -138,7 +150,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
           gap='xs'
           mb='sm'
         >
-          <Translate
+          <TranslateIcon
             size={20}
             color='var(--mantine-color-gold-4)'
           />
@@ -150,22 +162,16 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
           </Text>
         </Group>
         <Group gap='sm'>
-          <Badge
-            size='lg'
-            radius='xl'
-            variant='outline'
-            color='gold'
-          >
-            Elfisch
-          </Badge>
-          <Badge
-            size='lg'
-            radius='xl'
-            variant='outline'
-            color='gold'
-          >
-            Gemeine Zunge
-          </Badge>
+          {character.languages?.map(lang => (
+            <Badge
+              size='lg'
+              radius='xl'
+              variant='outline'
+              color='gold'
+            >
+              {languageEnumLabels.find(label => label.value === lang)?.label ?? '-'}
+            </Badge>
+          ))}
         </Group>
       </Box>
 
@@ -228,3 +234,41 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
     </Box>
   );
 }
+
+type GeneralGenderIconProps = {
+  gender: SexEnumType;
+};
+
+const GeneralGenderIcon = ({ gender }: GeneralGenderIconProps) => {
+  switch (gender) {
+    case 'male':
+      return (
+        <GenderMaleIcon
+          size={32}
+          weight='duotone'
+        />
+      );
+    case 'female':
+      return (
+        <GenderFemaleIcon
+          size={32}
+          weight='duotone'
+        />
+      );
+    case 'agender':
+      return (
+        <GenderIntersexIcon
+          size={32}
+          weight='duotone'
+        />
+      );
+    case 'divers':
+    case 'non-binary':
+      return (
+        <GenderNonbinaryIcon
+          size={32}
+          weight='duotone'
+        />
+      );
+  }
+};

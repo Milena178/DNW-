@@ -1,4 +1,6 @@
 import {
+  languageEnumSchema,
+  mapLanguageEnumToGerman,
   mapOccupationEnumToGerman,
   mapRaceEnumToGerman,
   mapSexEnumToGerman,
@@ -6,6 +8,7 @@ import {
   raceEnumSchema,
   religionEnumSchema,
   sexEnumSchema,
+  type LanguageEnumType,
   type OccupationEnumType,
   type RaceEnumType,
   type ReligionEnumType,
@@ -51,4 +54,10 @@ export const occupationEnumLabels: LabelType<OccupationEnumType> =
   occupationEnumSchema.options.map(occupation => ({
     value: occupation,
     label: mapOccupationEnumToGerman(occupation),
+  }));
+
+export const languageEnumLabels: LabelType<LanguageEnumType> =
+  languageEnumSchema.options.map(lang => ({
+    value: lang,
+    label: mapLanguageEnumToGerman(lang),
   }));

@@ -19,6 +19,7 @@ import {
   charactersInsertSchema,
 } from '@shared/db/schema/characters';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
+import { characterByCampaignIdAndPlayerNameResponseSchema } from '@shared/index';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -133,6 +134,29 @@ characterRegistry.registerPath({
 });
 
 characterRouter.get('/player/:player', getAllCharactersByPlayer);
+
+characterRegistry.registerPath({
+  method: 'get',
+  path: '/campaign/:campaignId/player/:player',
+  tags: ['Character'],
+  responses: createApiResponses([
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Campaign not found',
+      statusCode: StatusCodes.NOT_FOUND,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+    {
+      schema: characterByCampaignIdAndPlayerNameResponseSchema,
+      description: 'Characters for given player',
+      statusCode: StatusCodes.OK,
+    },
+  ]),
+});
 
 characterRouter.get(
   '/campaign/:campaignId/player/:player',

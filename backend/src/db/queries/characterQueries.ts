@@ -4,10 +4,10 @@ import {
   characters,
 } from '@shared/db/schema/characters';
 import { db } from '..';
-import { eq, and, inArray } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
-import { abilities, campaigns, characterAbilities } from '@shared/index';
+import { campaigns } from '@shared/index';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -87,34 +87,7 @@ export const selectCharactersByPlayerAndCampaignId = async (
       and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.player, player))
     );
 
-  const characterIds = charactersWithStats.map(character => character.character.id);
-
-  if (characterIds.length === 0) {
-    return charactersWithStats.map(cws => ({
-      ...cws,
-      characterAbilities: [],
-    }));
-  }
-
-  const characterAbilitiesWithNames = await db
-    .select({
-      ability: {
-        ...characterAbilities,
-        abilityName: abilities.name,
-      },
-    })
-    .from(characterAbilities)
-    .innerJoin(abilities, eq(abilities.id, characterAbilities.abilityId))
-    .where(inArray(characterAbilities.characterId, characterIds));
-
-  return charactersWithStats.map(character => ({
-    ...character,
-    characterAbilities: characterAbilitiesWithNames.map(cawn => {
-      if (cawn.ability.characterId === character.character.id) {
-        return cawn.ability;
-      }
-    }),
-  }));
+  return charactersWithStats;
 };
 
 export const insertCharacter = async (character: CharacterInsertType) => {

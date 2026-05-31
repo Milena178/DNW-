@@ -15,7 +15,6 @@ import {
 } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import {
   MinusCircleIcon,
   PlusCircleIcon,
@@ -28,14 +27,16 @@ import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
 import { useState } from 'react';
+import type { CharacterWithBasicStatsType } from '../../../api/character';
 
 type GeneralOverviewTabProps = {
-  character: CharacterSelectType;
+  character: CharacterWithBasicStatsType;
   abilities: AbilitiesType;
 };
 
 export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabProps) => {
   if (character == null) return null;
+  const { basicStats } = character;
 
   return (
     <section className={styles['overview-wrapper']}>
@@ -61,12 +62,14 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                   size='xl'
                   fw='bold'
                 >
-                  6
+                  {character.level}
                 </Text>
               </Card>
             </Tooltip>
 
-            <Tooltip label='Sozialer Status Geachteter (505)'>
+            <Tooltip
+              label={`Sozialer Status ${basicStats.socialStatusRank} (${basicStats.socialStatusPoints})`}
+            >
               <Card
                 className={styles['floating-card']}
                 shadow='xl'
@@ -76,7 +79,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                   size='xl'
                   fw='bold'
                 >
-                  505
+                  {basicStats.socialStatusPoints}
                 </Text>
               </Card>
             </Tooltip>
@@ -91,7 +94,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                   size='xl'
                   fw='bold'
                 >
-                  A
+                  {character.adventureRank ?? '-'}
                 </Text>
               </Card>
             </Tooltip>
@@ -101,23 +104,23 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
         <Card className={styles['basic-stats-card']}>
           <BasicStatPopover
             label='Leben'
-            totalValue={2591}
-            initialValue={2591}
+            totalValue={basicStats.healthTotal}
+            initialValue={basicStats.healthCurrently}
           />
           <BasicStatPopover
             label='Mana'
-            totalValue={201}
-            initialValue={142}
+            totalValue={basicStats.manaTotal}
+            initialValue={basicStats.manaCurrently}
           />
           <BasicStatPopover
             label='Fokus'
-            totalValue={175}
-            initialValue={102}
+            totalValue={basicStats.focusTotal}
+            initialValue={basicStats.focusCurrently}
           />
           <BasicStatPopover
             label='Zorn'
-            totalValue={86}
-            initialValue={50}
+            totalValue={basicStats.angerTotal}
+            initialValue={basicStats.angerCurrently}
           />
         </Card>
       </div>
@@ -131,17 +134,20 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
       <div className={styles['right-panel']}>
         <Tabs
-          defaultValue='abilities'
+          defaultValue='general'
           className={styles['stats-tabs']}
         >
           <Tabs.List className={styles['stats-tabs-list']}>
+            <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
             <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
             <Tabs.Tab value='talents'>Talente</Tabs.Tab>
             <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
             <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
-            <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
           </Tabs.List>
 
+          <Tabs.Panel value='general'>
+            <GeneralTabTemp character={character} />
+          </Tabs.Panel>
           <Tabs.Panel
             className={styles['character-abilities-panel']}
             value='abilities'
@@ -157,9 +163,6 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
           </Tabs.Panel>
           <Tabs.Panel value='craft'>
             <CraftTabTemp />
-          </Tabs.Panel>
-          <Tabs.Panel value='general'>
-            <GeneralTabTemp character={character} />
           </Tabs.Panel>
         </Tabs>
       </div>
