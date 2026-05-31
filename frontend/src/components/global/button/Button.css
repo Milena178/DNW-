@@ -16,11 +16,11 @@
 }
 
 .btn:hover {
-  background: var(--mantine-color-darkblue-7);
+  background: var(--mantine-color-darkblue-9);
 }
 
 .btn:hover .btn__corner {
-  background: var(--mantine-color-darkblue-7);
+  background: var(--mantine-color-darkblue-9);
 }
 
 .btn__corner {

@@ -176,6 +176,7 @@ export function InventoryTabTemp() {
         }}
       >
         <TextInput
+          className='textInput'
           placeholder='Nach Items suchen...'
           value={searchQuery}
           onChange={e => setSearchQuery(e.currentTarget.value)}
@@ -185,6 +186,7 @@ export function InventoryTabTemp() {
 
         <ScrollArea>
           <Table
+            className='table'
             verticalSpacing='sm'
             horizontalSpacing='sm'
             style={{ minWidth: 500 }}
@@ -202,7 +204,7 @@ export function InventoryTabTemp() {
                 </Table.Th>
                 <Table.Th ta='left'>Beschreibung</Table.Th>
                 <Table.Th
-                  w={70}
+                  w={60}
                   ta='left'
                 >
                   Menge
