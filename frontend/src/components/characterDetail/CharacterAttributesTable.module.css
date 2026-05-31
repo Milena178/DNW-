@@ -17,13 +17,14 @@
 }
 
 .table-header th {
-background-color: var(--mantine-color-navy-9) !important;
+  background-color: var(--mantine-color-navy-9) !important;
   border-top: 1px solid var(--mantine-color-gold-9) !important;
   border-bottom: 2px solid var(--mantine-color-gold-9) !important;
   /* box-shadow als Workaround für border-collapse */
-  box-shadow: 0 3px 0 var(--mantine-color-navy-9), 0 4px 0 var(--mantine-color-gold-9);
+  box-shadow:
+    0 3px 0 var(--mantine-color-navy-9),
+    0 4px 0 var(--mantine-color-gold-9);
 }
-
 
 .table-wrapper :global(table) {
   border-collapse: separate !important;

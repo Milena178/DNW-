@@ -1,13 +1,4 @@
-import {
-  Text,
-  Card,
-  Container,
-  Divider,
-  Image,
-  Tooltip,
-  Tabs,
-  Title,
-} from '@mantine/core';
+import { Text, Container, Divider, Image, Tooltip, Tabs, Title } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
