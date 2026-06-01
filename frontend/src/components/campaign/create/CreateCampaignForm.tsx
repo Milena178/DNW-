@@ -1,21 +1,14 @@
 // frontend/src/components/dashboard/CreateCampaignForm.tsx
 
-import {
-  Card,
-  Stack,
-  Title,
-  Divider,
-  TextInput,
-  Textarea,
-  Button,
-  Text,
-  Center,
-} from '@mantine/core';
+import { Stack, TextInput, Textarea, Text, Center, Group } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { FlagIcon, ImageSquareIcon, ScrollIcon } from '@phosphor-icons/react';
+import { ImageSquareIcon, ScrollIcon } from '@phosphor-icons/react';
 import { createCampaign } from '../../../api/campaigns';
+import { StyledCard } from '../../global/styledCard/StyledCard';
+import { StyledDividerWithLabel } from '../../global/styledDivider/StyledDivider';
+import { Button } from '../../global/button/Button';
 
 type CreateCampaignFormValues = {
   title: string;
@@ -51,7 +44,6 @@ export const CreateCampaignForm = () => {
         return;
       }
       queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
-      // User ist garantiert DM nach dem Erstellen
       navigate(`/campaign/${result.data.id}`, { state: { role: 'dm' } });
     },
   });
@@ -64,22 +56,19 @@ export const CreateCampaignForm = () => {
   };
 
   return (
-    <Card
-      withBorder
-      shadow='sm'
-      radius='md'
+    <StyledCard
+      variant='normal'
       p='xl'
-      maw={560}
       w='100%'
     >
       <Stack gap='lg'>
-        <Title order={3}>Neue Kampagne erstellen</Title>
-        <Divider my='xs' />
+        <StyledDividerWithLabel label='Neue Kampagne' />
 
         {isError && (
           <Text
-            c='red'
+            c='error.5'
             size='sm'
+            ta='center'
           >
             {(error as Error)?.message ?? 'Ein Fehler ist aufgetreten.'}
           </Text>
@@ -87,12 +76,12 @@ export const CreateCampaignForm = () => {
 
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack gap='md'>
-            {/* PLATZHALTER BILD */}
-            <Card
-              withBorder
-              radius='md'
+            {/* Placeholder Image*/}
+            <StyledCard
+              variant='simple'
               p='xl'
-              bg='var(--mantine-color-gray-0)'
+              bg='var(--mantine-color-navy-9)'
+              style={{ border: '1px dashed var(--mantine-color-gold-6)' }}
             >
               <Center>
                 <Stack
@@ -101,30 +90,44 @@ export const CreateCampaignForm = () => {
                 >
                   <ImageSquareIcon
                     size={48}
-                    color='var(--mantine-color-gray-5)'
+                    color='var(--mantine-color-gold-5)'
                   />
                   <Text
                     fw={500}
-                    c='dimmed'
+                    c='var(--mantine-color-gold-4)'
                   >
                     Kampagnen-Bild hinzufügen
                   </Text>
                 </Stack>
               </Center>
-            </Card>
+            </StyledCard>
+
             <TextInput
+              className='textInput'
+              styles={{ label: { width: '100%', textAlign: 'left', display: 'block' } }}
               label='Titel'
               placeholder='Name der Kampagne ...'
               required
-              leftSection={<FlagIcon size={18} />}
               key={form.key('title')}
               {...form.getInputProps('title')}
             />
 
             <Textarea
-              label='Beschreibung'
+              className='textInput'
+              styles={{ label: { width: '100%', textAlign: 'left', display: 'block' } }}
+              label={
+                <Group
+                  gap='xs'
+                  mb={4}
+                >
+                  <ScrollIcon
+                    size={18}
+                    color='var(--mantine-color-gold-4)'
+                  />
+                  Beschreibung
+                </Group>
+              }
               placeholder='Worum geht es in dieser Kampagne? (optional)'
-              leftSection={<ScrollIcon size={18} />}
               autosize
               minRows={3}
               maxRows={6}
@@ -132,17 +135,20 @@ export const CreateCampaignForm = () => {
               {...form.getInputProps('description')}
             />
 
-            <Button
-              type='submit'
-              loading={isPending}
-              fullWidth
-              mt='sm'
+            <Group
+              justify='flex-end'
+              mt='md'
             >
-              Kampagne erstellen
-            </Button>
+              <Button
+                type='submit'
+                variant='filled'
+              >
+                {isPending ? 'Wird erstellt...' : 'Kampagne erstellen'}
+              </Button>
+            </Group>
           </Stack>
         </form>
       </Stack>
-    </Card>
+    </StyledCard>
   );
 };
