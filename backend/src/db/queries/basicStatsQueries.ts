@@ -2,7 +2,7 @@ import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import { eq, sql } from 'drizzle-orm';
 import { db } from '..';
 
-// we use any here because we its a annoying type to check :(
+// we use any here because it's an annoying type to check :(
 const STAT_FIELD_MAP: Record<string, any> = {
   health: characterBasicStats.healthCurrently,
   mana: characterBasicStats.manaCurrently,
