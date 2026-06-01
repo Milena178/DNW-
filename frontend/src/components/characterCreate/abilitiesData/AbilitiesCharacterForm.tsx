@@ -16,15 +16,7 @@ type AbilityAssignment = {
   total: number | null;
 };
 
-type AbilitiesCharacterFormProps = {
-  nextFunc: () => void;
-  prevFunc: () => void;
-};
-
-export const AbilitiesCharacterForm = ({
-  nextFunc,
-  prevFunc,
-}: AbilitiesCharacterFormProps) => {
+export const AbilitiesCharacterForm = () => {
   const [formState, setFormState] = useState<'main' | 'sub'>('main');
   const form = useCharacterCreateFormContext();
   const [assignments, setAssignments] = useState<AbilityAssignment[]>([]);

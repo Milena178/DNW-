@@ -27,7 +27,7 @@ export const CharacterCreatePage = () => {
   });
 
   const nextStep = () => setActiveStep(current => (current < 3 ? current + 1 : current));
-  const prevStep = () => setActiveStep(current => (current > 0 ? current - 1 : current));
+  // const prevStep = () => setActiveStep(current => (current > 0 ? current - 1 : current));
 
   return (
     <CharacterCreateFormProvider form={form}>
@@ -50,10 +50,7 @@ export const CharacterCreatePage = () => {
             label='Fähigkeiten'
             icon={<CaretDoubleUpIcon size={32} />}
           >
-            <AbilitiesCharacterForm
-              nextFunc={nextStep}
-              prevFunc={prevStep}
-            />
+            <AbilitiesCharacterForm />
           </Stepper.Step>
 
           <Stepper.Step
