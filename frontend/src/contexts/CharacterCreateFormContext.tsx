@@ -1,5 +1,6 @@
 import { createFormContext, type UseFormInput } from '@mantine/form';
 import type {
+  LanguageEnumType,
   OccupationEnumType,
   RaceEnumType,
   ReligionEnumType,
@@ -14,8 +15,8 @@ import {
 
 export type CharacterCreateFormContextType = {
   generalData: CharacterGeneralDataFormType | null;
-  abilitiesData: null;
-  talentsData: null;
+  // abilitiesData: null;
+  // talentsData: null;
 };
 
 export type CharacterGeneralDataFormType = {
@@ -23,10 +24,12 @@ export type CharacterGeneralDataFormType = {
   sex: SexEnumType | null;
   age: number;
   height: number;
-  maritalStatus?: string;
+  maritalStatus: string;
   religion: ReligionEnumType | null;
   race: RaceEnumType | null;
   occupation: OccupationEnumType | null;
+  languages: LanguageEnumType[];
+  birthData: Date;
 };
 
 const initalGeneralData: CharacterGeneralDataFormType = {
@@ -38,13 +41,15 @@ const initalGeneralData: CharacterGeneralDataFormType = {
   religion: null,
   race: null,
   occupation: null,
+  languages: ['common'],
+  birthData: new Date(),
 };
 
 export const getInitialCharacterCreateFormData = (): CharacterCreateFormContextType => {
   return {
     generalData: initalGeneralData,
-    abilitiesData: null,
-    talentsData: null,
+    // abilitiesData: null,
+    // talentsData: null,
   };
 };
 
@@ -70,6 +75,8 @@ export const characterCreateFormValidation: CharacterCreateFormValidationType = 
     religion: value => (!isReligionEnum(value) ? 'Wähle eine Religion aus!' : null),
     race: value => (!isRaceEnum(value) ? 'Wähle eine Rasse aus!' : null),
     occupation: value => (!isOccupationEnum(value) ? 'Wähle ein Handwerk aus!' : null),
+    languages: value =>
+      value && value.length < 1 ? 'Wähle mindestens eine Sprache aus!' : null,
   },
   // abilitiesData: value => (value == null ? 'Fülle die Fähigkeiten aus!' : null),
   // talentsData: value => (value == null ? 'Fülle die Talente aus!' : null),
