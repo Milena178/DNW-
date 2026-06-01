@@ -25,6 +25,7 @@ import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { getCampaignImage } from '../../utils/campaignImage';
+import { InvitePlayerModal } from './InvitePlayerModal';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -40,6 +41,8 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
     null
   );
+
+  const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
 
   const handleCardClick = (character: CharacterSelectType) => {
     setSelectedCharacter(character);
@@ -81,7 +84,7 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
             tt='uppercase'
             className={styles['description-label']}
           >
-            Beschreibung für den DM
+            Beschreibung
           </Text>
           <Spoiler
             maxHeight={80}
@@ -120,7 +123,7 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
-          disabled
+          onClick={openInvite}
         >
           Spieler einladen
         </Button>
@@ -250,6 +253,12 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         character={selectedCharacter}
         opened={opened}
         onClose={close}
+      />
+
+      <InvitePlayerModal
+        opened={inviteOpened}
+        onClose={closeInvite}
+        campaignId={campaign.id}
       />
     </div>
   );
