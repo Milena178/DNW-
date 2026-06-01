@@ -587,7 +587,7 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
     case 'torture':
       return 'Foltern';
     case 'meditate (anger)':
-      return 'Meditatieren (Wut)';
+      return 'Meditatieren (Zorn)';
     case 'survival':
       return 'Überleben';
     case 'drinking':
