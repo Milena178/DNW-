@@ -100,22 +100,26 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
           <StyledCard variant='simple'>
             <BasicStatPopover
-              label='Leben'
+              statType='health'
+              characterId={character.id}
               totalValue={basicStats.healthTotal}
               initialValue={basicStats.healthCurrently}
             />
             <BasicStatPopover
-              label='Mana'
+              statType='mana'
+              characterId={character.id}
               totalValue={basicStats.manaTotal}
               initialValue={basicStats.manaCurrently}
             />
             <BasicStatPopover
-              label='Fokus'
+              statType='focus'
+              characterId={character.id}
               totalValue={basicStats.focusTotal}
               initialValue={basicStats.focusCurrently}
             />
             <BasicStatPopover
-              label='Zorn'
+              statType='anger'
+              characterId={character.id}
               totalValue={basicStats.angerTotal}
               initialValue={basicStats.angerCurrently}
             />

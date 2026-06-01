@@ -6,7 +6,6 @@ import { updateBasicStatField } from '../../db/queries/basicStatsQueries';
 
 const basicStatsUpdateSchema = z.object({
   characterId: z.number(),
-  statType: z.enum(['health', 'mana', 'focus', 'anger']),
   type: z.enum(['increment', 'decrement']),
   amount: z.number().gt(0),
 });
@@ -14,6 +13,8 @@ const basicStatsUpdateSchema = z.object({
 const createStatsHandler = (statType: 'health' | 'mana' | 'focus' | 'anger') => {
   return async (req: Request, res: Response) => {
     try {
+      console.log('Ich bin in MANA drin');
+
       const user = req.user;
       if (!user) {
         res.status(StatusCodes.UNAUTHORIZED).json({ error: 'not authenticated' });

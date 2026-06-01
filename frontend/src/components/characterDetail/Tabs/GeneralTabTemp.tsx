@@ -15,7 +15,7 @@ import {
   GenderIntersexIcon,
   GenderMaleIcon,
   GenderNonbinaryIcon,
-  PencilSimple,
+  PencilSimpleIcon,
   TranslateIcon,
 } from '@phosphor-icons/react';
 import type { CharacterSelectType, SexEnumType } from '@shared/index';
@@ -199,7 +199,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
               color='gold'
               radius='xl'
             >
-              <PencilSimple size={18} />
+              <PencilSimpleIcon size={18} />
             </ActionIcon>
           </Tooltip>
         </Group>
