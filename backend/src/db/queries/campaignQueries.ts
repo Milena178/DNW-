@@ -21,10 +21,33 @@ export const selectAllCampaigns = async () => {
   return result;
 };
 
-export const selectCampaignById = async (id: number) => {
-  const result = await db.select().from(campaigns).where(eq(campaigns.id, id));
+export const selectCampaignById = async (id: number, userId?: string) => {
+  if (userId) {
+    const result = await db
+      .select({
+        id: campaigns.id,
+        title: campaigns.title,
+        description: campaigns.description,
+        isArchived: campaigns.isArchived,
+        createdAt: campaigns.createdAt,
+        updatedAt: campaigns.updatedAt,
+        userRole: usersCampaigns.role,
+      })
+      .from(campaigns)
+      .innerJoin(
+        usersCampaigns,
+        and(
+          eq(usersCampaigns.campaignId, campaigns.id),
+          eq(usersCampaigns.userId, userId)
+        )
+      )
+      .where(eq(campaigns.id, id));
+    return result[0] ?? null;
+  }
 
-  return result;
+  // Fallback ohne userId (für joinCampaign-Check)
+  const result = await db.select().from(campaigns).where(eq(campaigns.id, id));
+  return result[0] ?? null;
 };
 
 export const selectCampaignsByUserId = async (userId: string) => {

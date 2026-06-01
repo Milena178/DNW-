@@ -20,7 +20,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import { fetchCharacterByCampaignId } from '../../api/character';
 import { CharacterCard } from '../character/CharacterCard';
-import { CharacterDetailModal } from '../../components/character/CharacterDetailModal';
+import { CharacterDetailModal } from '../character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
@@ -30,7 +30,7 @@ type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
 };
 
-export function CampaignDetailTab({ campaign }: CampaignDetailTabProps) {
+export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   const { data: characters = [], isLoading } = useQuery({
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),

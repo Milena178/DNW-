@@ -45,7 +45,7 @@ export const getCampaignById = async (req: Request, res: Response) => {
       return;
     }
 
-    const data = await selectCampaignById(id);
+    const data = await selectCampaignById(id, req.user?.id);
     if (data == null) {
       res
         .status(StatusCodes.NOT_FOUND)
@@ -182,7 +182,7 @@ export const joinCampaign = async (req: Request, res: Response) => {
     const parsedCampaignId = Number(campaignId);
 
     const campaignExists = await selectCampaignById(parsedCampaignId);
-    if (!campaignExists || campaignExists.length === 0) {
+    if (!campaignExists) {
       res.status(StatusCodes.NOT_FOUND).json({
         error: 'Campaign not found',
         msg: `Eine Kampagne mit dem Code ${parsedCampaignId} wurde nicht gefunden.`,

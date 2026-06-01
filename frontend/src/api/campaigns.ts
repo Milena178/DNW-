@@ -32,10 +32,12 @@ export const fetchCamapignById = async (
   if (id == null) return null;
 
   try {
-    const response = await fetch(buildUrl(`/campaign/${id}`));
+    const response = await fetch(buildUrl(`/campaign/${id}`), {
+      credentials: 'include',
+    });
     const data = await response.json();
 
-    const parsedData = campaignWithRoleSchema.safeParse(data[0]);
+    const parsedData = campaignWithRoleSchema.safeParse(data);
     if (!parsedData.success) {
       console.error(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);

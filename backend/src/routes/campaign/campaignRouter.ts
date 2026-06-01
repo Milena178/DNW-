@@ -109,6 +109,6 @@ campaignRouter.get('/all', requireAuth, getAllCampaigns);
 campaignRouter.get('/archive', requireAuth, getArchivedCampaigns);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
-campaignRouter.get('/:id', getCampaignById);
+campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
 campaignRouter.post('/', requireAuth, createCampaign);
