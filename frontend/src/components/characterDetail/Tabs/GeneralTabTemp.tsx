@@ -164,6 +164,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
         <Group gap='sm'>
           {character.languages?.map(lang => (
             <Badge
+              key={`lang-badge-${lang}`}
               size='lg'
               radius='xl'
               variant='outline'
