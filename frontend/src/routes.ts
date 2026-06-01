@@ -8,37 +8,38 @@ import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
 import { CharacterCreatePage } from './pages/character/create/CharacterCreatePage';
 import { AuthPage } from './pages/auth/AuthPage';
 import { ArchivedCampaignsPage } from './pages/campaign/ArchivedCampaignsPage';
-
 import { TestPage } from './pages/testpage/TestPage';
 import { CreateCampaignPage } from './pages/campaign/create/CreateCampaignPage';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
 
 const router = createBrowserRouter([
   {
     Component: App,
     children: [
+      // --- ÖFFENTLICHE ROUTEN ---
       { index: true, Component: StartPage },
       { path: 'login', Component: AuthPage },
+      { path: 'testpage', Component: TestPage },
+
+      // --- GESCHÜTZTE ROUTEN (Nur mit Login) ---
       {
-        path: 'character',
+        Component: ProtectedRoute,
         children: [
-          { index: true, Component: CharacterOverviewPage },
-          { path: ':id', Component: CharacterSingleViewPage },
-          { path: 'create', Component: CharacterCreatePage },
+          // Charaktere
+          {
+            path: 'character',
+            children: [
+              { index: true, Component: CharacterOverviewPage },
+              { path: ':id', Component: CharacterSingleViewPage },
+              { path: 'create', Component: CharacterCreatePage },
+            ],
+          },
+          // Kampagnen
+          { path: 'dashboard', Component: CampaignOverviewPage },
+          { path: 'campaigns/archived', Component: ArchivedCampaignsPage },
+          { path: 'campaign/:id/:tab?', Component: CampaignDetailPage },
+          { path: 'campaign/create', Component: CreateCampaignPage },
         ],
-      },
-      {
-        path: 'dashboard',
-        Component: CampaignOverviewPage,
-      },
-      { path: 'campaigns/archived', Component: ArchivedCampaignsPage },
-      {
-        path: 'campaign/:id/:tab?',
-        Component: CampaignDetailPage,
-      },
-      { path: 'campaign/create', Component: CreateCampaignPage },
-      {
-        path: 'testpage',
-        Component: TestPage,
       },
     ],
   },
