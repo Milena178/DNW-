@@ -7,7 +7,6 @@ import {
 import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { Button } from '../../components/global/button/Button';
 import { useNavigate } from 'react-router';
 
@@ -92,7 +91,6 @@ export const CampaignOverviewPage = () => {
       <JoinCampaignModal
         opened={opened}
         onClose={close}
-        campaigns={data as CampaignSelectType[]}
       />
     </>
   );

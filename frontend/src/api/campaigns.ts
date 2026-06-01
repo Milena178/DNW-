@@ -137,3 +137,22 @@ export const createCampaign = async (
     };
   }
 };
+
+export const joinCampaignByCode = async (campaignId: string) => {
+  const response = await fetch(buildUrl('/campaign/join'), {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ campaignId }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.msg || data.error || 'Beitritt fehlgeschlagen');
+  }
+
+  return data;
+};

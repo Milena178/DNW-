@@ -8,6 +8,7 @@ interface ButtonProps {
   variant?: 'outline' | 'filled';
   type?: 'submit' | 'button';
   loading?: boolean;
+  disabled?: boolean;
 }
 
 export function Button({
@@ -15,12 +16,17 @@ export function Button({
   onClick,
   variant = 'outline',
   type = 'button',
+  loading = false,
+  disabled = false,
 }: ButtonProps) {
+  const isDisabled = disabled || loading;
+
   return (
     <UnstyledButton
       className={`btn btn--${variant}`}
       onClick={onClick}
       type={type}
+      disabled={isDisabled}
     >
       <span className='btn__corner btn__corner--left' />
       <span className='btn__corner btn__corner--right' />
