@@ -1,6 +1,8 @@
 import {
   campaignWithRoleSchema,
   type CampaignSelectType,
+  type CreateCampaignPayload,
+  type CreateCampaignResult,
 } from '@shared/db/schema/campaigns';
 import { buildUrl } from './helper';
 
@@ -99,4 +101,37 @@ export const deleteCampaign = async (id: number) => {
   });
   if (!res.ok) throw new Error('Delete failed');
   return res.json();
+};
+
+export const createCampaign = async (
+  payload: CreateCampaignPayload
+): Promise<CreateCampaignResult> => {
+  try {
+    const response = await fetch(buildUrl('/campaign'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data?.msg ?? 'Die Kampagne konnte nicht erstellt werden.',
+      };
+    }
+
+    return { success: true, data };
+  } catch (err) {
+    console.error(err);
+    return {
+      success: false,
+      message: 'Die Kampagne konnte nicht erstellt werden, bitte versuche es erneut.',
+    };
+  }
 };

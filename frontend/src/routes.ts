@@ -10,6 +10,7 @@ import { AuthPage } from './pages/auth/AuthPage';
 import { ArchivedCampaignsPage } from './pages/campaign/ArchivedCampaignsPage';
 
 import { TestPage } from './pages/testpage/TestPage';
+import { CreateCampaignPage } from './pages/campaign/create/CreateCampaignPage';
 
 const router = createBrowserRouter([
   {
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
         path: 'campaign/:id/:tab?',
         Component: CampaignDetailPage,
       },
+      { path: 'campaign/create', Component: CreateCampaignPage },
       {
         path: 'testpage',
         Component: TestPage,

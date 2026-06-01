@@ -9,12 +9,15 @@ import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { Button } from '../../components/global/button/Button';
+import { useNavigate } from 'react-router';
 
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
     queryKey: ['allCampaigns'],
     queryFn: () => fetchAllCampaigns(),
   });
+
+  const navigate = useNavigate();
 
   const [opened, { open, close }] = useDisclosure(false);
 
@@ -44,7 +47,12 @@ export const CampaignOverviewPage = () => {
       <h2>Hier bist du Dungeon-Master</h2>
 
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <Button variant='filled'>Neue Kampagne erstellen</Button>
+        <Button
+          variant='filled'
+          onClick={() => navigate('/campaign/create')}
+        >
+          Neue Kampagne erstellen
+        </Button>
       </div>
 
       {dmCampaigns.length > 0 ? (
