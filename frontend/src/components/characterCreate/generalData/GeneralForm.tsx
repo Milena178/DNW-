@@ -168,28 +168,27 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       <div className={styles['button-wrapper']}>
         <ActionIcon
           onClick={async () => {
-            // form.clearFieldError('generalData');
-            // if (!form.isDirty()) {
-            //   form.setFieldError(
-            //     'generalData',
-            //     'Bitte ändere mindestens ein Feld, bevor du fortfährst!'
-            //   );
-            //   return;
-            // }
+            form.clearFieldError('generalData');
+            if (!form.isDirty()) {
+              form.setFieldError(
+                'generalData',
+                'Bitte ändere mindestens ein Feld, bevor du fortfährst!'
+              );
+              return;
+            }
 
-            // const result = form.validate();
-            // if (!result.hasErrors) {
-            //   const isDataValid = await validateGeneralCharacterData(
-            //     form.values.generalData
-            //   );
-            //   if (!isDataValid.valid) {
-            //     form.setFieldError('generalData', isDataValid.message);
-            //     return;
-            //   }
+            const result = form.validate();
+            if (!result.hasErrors) {
+              const isDataValid = await validateGeneralCharacterData(
+                form.values.generalData
+              );
+              if (!isDataValid.valid) {
+                form.setFieldError('generalData', isDataValid.message);
+                return;
+              }
 
-            //   nextFunc();
-            // }
-            nextFunc();
+              nextFunc();
+            }
           }}
           size={'input-md'}
           mr={32}

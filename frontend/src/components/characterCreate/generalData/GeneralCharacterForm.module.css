@@ -52,7 +52,7 @@
     width: 85%;
 
     @media screen and (min-width: 840px) {
-      width: 40%
+      width: 40%;
     }
   }
 

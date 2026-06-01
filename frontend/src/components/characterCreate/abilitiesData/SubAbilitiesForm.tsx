@@ -1,14 +1,4 @@
-import {
-  ActionIcon,
-  Group,
-  Tooltip,
-  Paper,
-  Text,
-  Stack,
-  Overlay,
-  Loader,
-  Flex,
-} from '@mantine/core';
+import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex } from '@mantine/core';
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
