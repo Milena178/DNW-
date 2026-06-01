@@ -10,6 +10,8 @@ import {
   insertCampaignWithDM,
   checkUserInCampaign,
   insertPlayerToCampaign,
+  removeUserFromCampaign,
+  getUserCampaignMembership,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
 import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
@@ -211,6 +213,52 @@ export const joinCampaign = async (req: Request, res: Response) => {
   } catch (err) {
     req.log.error('Error joining campaign: ' + (err as Error).message);
     res.status(500).json({
+      error: 'Internal server Error',
+      msg: (err as Error).message,
+    });
+  }
+};
+
+export const leaveCampaign = async (req: Request, res: Response) => {
+  try {
+    const user = req.user;
+    const campaignId = Number(req.params.id);
+
+    if (!user) {
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'not authenticated' });
+      return;
+    }
+
+    if (!campaignId) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'invalid campaign id' });
+      return;
+    }
+
+    const membership = await getUserCampaignMembership(campaignId, user.id);
+
+    if (!membership) {
+      res.status(StatusCodes.NOT_FOUND).json({ error: 'User is not in this campaign' });
+      return;
+    }
+
+    if (membership.role === 'dm') {
+      res.status(StatusCodes.FORBIDDEN).json({
+        error: 'Forbidden',
+        msg: 'Als Dungeon Master kannst du deine eigene Kampagne nicht verlassen. Du kannst sie stattdessen löschen oder archivieren.',
+      });
+      return;
+    }
+
+    const removedRelation = await removeUserFromCampaign(campaignId, user.id);
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: 'Du hast die Kampagne erfolgreich verlassen.',
+      data: removedRelation,
+    });
+  } catch (err) {
+    req.log.error('Error leaving campaign: ' + (err as Error).message);
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       error: 'Internal server Error',
       msg: (err as Error).message,
     });

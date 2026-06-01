@@ -156,3 +156,17 @@ export const joinCampaignByCode = async (campaignId: string) => {
 
   return data;
 };
+
+export const leaveCampaign = async (id: number) => {
+  const response = await fetch(buildUrl(`/campaign/${id}/leave`), {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(data?.error || 'Konnte die Kampagne nicht verlassen');
+  }
+
+  return response.json();
+};

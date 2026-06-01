@@ -155,3 +155,25 @@ export const insertPlayerToCampaign = async (campaignId: number, userId: string)
 
   return result[0] ?? null;
 };
+
+export const getUserCampaignMembership = async (campaignId: number, userId: string) => {
+  const result = await db
+    .select()
+    .from(usersCampaigns)
+    .where(
+      and(eq(usersCampaigns.campaignId, campaignId), eq(usersCampaigns.userId, userId))
+    );
+
+  return result[0] ?? null;
+};
+
+export const removeUserFromCampaign = async (campaignId: number, userId: string) => {
+  const result = await db
+    .delete(usersCampaigns)
+    .where(
+      and(eq(usersCampaigns.campaignId, campaignId), eq(usersCampaigns.userId, userId))
+    )
+    .returning();
+
+  return result[0] ?? null;
+};

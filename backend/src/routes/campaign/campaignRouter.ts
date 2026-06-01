@@ -7,6 +7,7 @@ import {
   deleteCampaign,
   createCampaign,
   joinCampaign,
+  leaveCampaign,
 } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -112,3 +113,4 @@ campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
 campaignRouter.post('/', requireAuth, createCampaign);
+campaignRouter.delete('/:id/leave', requireAuth, leaveCampaign);

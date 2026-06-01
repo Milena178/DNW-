@@ -11,7 +11,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { UserPlusIcon } from '@phosphor-icons/react';
+import { SignOutIcon, UserPlusIcon } from '@phosphor-icons/react';
 import hero from '../../assets/campaign-fallback.jpg';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
@@ -25,6 +25,7 @@ import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { getCampaignImage } from '../../utils/campaignImage';
+import { LeaveCampaignModal } from './LeaveCampaignModal';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -40,6 +41,8 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
     null
   );
+
+  const [leaveOpened, { open: openLeave, close: closeLeave }] = useDisclosure(false);
 
   const handleCardClick = (character: CharacterSelectType) => {
     setSelectedCharacter(character);
@@ -118,11 +121,12 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           {isLoading ? '...' : `${characters.length} Spieler`}
         </Text>
         <Button
-          leftSection={<UserPlusIcon size={16} />}
-          variant='outline'
-          disabled
+          leftSection={<SignOutIcon size={16} />}
+          variant='light'
+          color='red'
+          onClick={openLeave}
         >
-          Spieler einladen
+          Kampagne verlassen
         </Button>
       </Group>
 
@@ -250,6 +254,14 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         character={selectedCharacter}
         opened={opened}
         onClose={close}
+      />
+
+      {/* leave campaign modal */}
+      <LeaveCampaignModal
+        opened={leaveOpened}
+        onClose={closeLeave}
+        campaignId={campaign.id}
+        campaignTitle={campaign.title}
       />
     </div>
   );
