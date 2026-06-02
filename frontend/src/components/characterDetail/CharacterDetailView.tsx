@@ -2,10 +2,8 @@ import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
-import { fetchCharacterAbilitiesByCharacterId } from '../../api/characterAbilities';
-import { GeneralOverviewTab } from './tabs/GeneralOVerviewTab';
+import { GeneralOverviewTab } from './Tabs/GeneralOverviewTab';
 
-// 1. playerName zu den Props hinzugefügt
 export function CharacterDetailView({
   campaignId,
   playerName,
@@ -19,14 +17,12 @@ export function CharacterDetailView({
   const { data, isLoading, error } = useQuery({
     queryKey: ['character', playerName, campaignId],
     queryFn: async () => {
-      const character = await fetchCharacterByCampaignIdAndPlayerName(
+      const data = await fetchCharacterByCampaignIdAndPlayerName(
         campaignId ?? '',
         playerName
       );
-      if (character == null) return null;
 
-      const abilities = await fetchCharacterAbilitiesByCharacterId(character.id);
-      return { character, abilities };
+      return data;
     },
     enabled: !!campaignId && !!playerName,
   });
@@ -55,7 +51,7 @@ export function CharacterDetailView({
   return (
     <GeneralOverviewTab
       character={data.character}
-      abilities={data.abilities ?? []}
+      abilities={data.characterAbilities}
     />
   );
 }

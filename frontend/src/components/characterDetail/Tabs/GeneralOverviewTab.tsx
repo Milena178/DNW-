@@ -1,23 +1,23 @@
 import { Text, Container, Divider, Image, Tooltip, Tabs, Title } from '@mantine/core';
 import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttributesTable';
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
 import { StyledCard } from '../../global/styledCard/StyledCard';
-import { TalentsTabTemp } from './TalentsTabTemp';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
+import type { CharacterWithBasicStatsType } from '../../../api/character';
 
 type GeneralOverviewTabProps = {
-  character: CharacterSelectType;
+  character: CharacterWithBasicStatsType;
   abilities: AbilitiesType;
 };
 
 export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabProps) => {
   if (character == null) return null;
+  const { basicStats } = character;
 
   return (
     <>
@@ -46,7 +46,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
             </StyledCard>
 
             <div className={styles['floating-stats']}>
-              <Tooltip label='CharakterLevel 6'>
+              <Tooltip label={`Charakterlevel ${character.level}`}>
                 <StyledCard
                   variant='simple'
                   shadow='xl'
@@ -57,12 +57,14 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                     size='xl'
                     fw='bold'
                   >
-                    6
+                    {character.level}
                   </Text>
                 </StyledCard>
               </Tooltip>
 
-              <Tooltip label='Sozialer Status Geachteter (505)'>
+              <Tooltip
+                label={`Sozialer Status ${basicStats.socialStatusRank} (${basicStats.socialStatusPoints})`}
+              >
                 <StyledCard
                   variant='simple'
                   shadow='xl'
@@ -73,12 +75,12 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                     size='xl'
                     fw='bold'
                   >
-                    505
+                    {basicStats.socialStatusPoints}
                   </Text>
                 </StyledCard>
               </Tooltip>
 
-              <Tooltip label='Abenteurerrang A'>
+              <Tooltip label={`Abenteurerrang ${character.adventureRank}`}>
                 <StyledCard
                   variant='simple'
                   shadow='xl'
@@ -89,7 +91,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                     size='xl'
                     fw='bold'
                   >
-                    A
+                    {character.adventureRank ?? '-'}
                   </Text>
                 </StyledCard>
               </Tooltip>
@@ -98,24 +100,28 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
           <StyledCard variant='simple'>
             <BasicStatPopover
-              label='Leben'
-              totalValue={2591}
-              initialValue={2591}
+              statType='health'
+              characterId={character.id}
+              totalValue={basicStats.healthTotal}
+              initialValue={basicStats.healthCurrently}
             />
             <BasicStatPopover
-              label='Mana'
-              totalValue={201}
-              initialValue={142}
+              statType='mana'
+              characterId={character.id}
+              totalValue={basicStats.manaTotal}
+              initialValue={basicStats.manaCurrently}
             />
             <BasicStatPopover
-              label='Fokus'
-              totalValue={175}
-              initialValue={102}
+              statType='focus'
+              characterId={character.id}
+              totalValue={basicStats.focusTotal}
+              initialValue={basicStats.focusCurrently}
             />
             <BasicStatPopover
-              label='Zorn'
-              totalValue={86}
-              initialValue={50}
+              statType='anger'
+              characterId={character.id}
+              totalValue={basicStats.angerTotal}
+              initialValue={basicStats.angerCurrently}
             />
           </StyledCard>
         </div>
@@ -130,17 +136,20 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
         <div className={styles['right-panel']}>
           <Tabs
-            defaultValue='abilities'
+            defaultValue='general'
             className={styles['stats-tabs']}
           >
             <Tabs.List className={styles['stats-tabs-list']}>
+              <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
               <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
               <Tabs.Tab value='talents'>Talente</Tabs.Tab>
               <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
-              <Tabs.Tab value='craft'>Handwerke</Tabs.Tab>
-              <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
+              <Tabs.Tab value='craft'>Deine Handwerke</Tabs.Tab>
             </Tabs.List>
 
+            <Tabs.Panel value='general'>
+              <GeneralTabTemp character={character} />
+            </Tabs.Panel>
             <Tabs.Panel
               className={styles['character-abilities-panel']}
               value='abilities'
@@ -150,17 +159,12 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                 showSearchbar
               />
             </Tabs.Panel>
-            <Tabs.Panel value='talents'>
-              <TalentsTabTemp />
-            </Tabs.Panel>
+            <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
             <Tabs.Panel value='inventory'>
               <InventoryTabTemp />
             </Tabs.Panel>
             <Tabs.Panel value='craft'>
               <CraftTabTemp />
-            </Tabs.Panel>
-            <Tabs.Panel value='general'>
-              <GeneralTabTemp character={character} />
             </Tabs.Panel>
           </Tabs>
         </div>

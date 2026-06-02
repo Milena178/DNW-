@@ -1,6 +1,8 @@
 import { date, integer, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import { timestamps } from './helpers';
 import {
+  adventureRankEnum,
+  AdventureRankEnumType,
   languageEnum,
   LanguageEnumType,
   occupationEnum,
@@ -16,11 +18,13 @@ import { relations } from 'drizzle-orm';
 import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
 import { characterAbilities } from './characterAbilities';
+import { characterBasicStats } from './characterBasicStats';
 
 export const characters = pgTable('characters', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: varchar('name', { length: 256 }).notNull(),
   level: integer('level').default(1).notNull(),
+  adventureRank: adventureRankEnum('adventure_rank'),
   player: varchar('player', { length: 256 }).notNull(),
 
   sex: sexEnum('sex').notNull(),
@@ -38,15 +42,17 @@ export const characters = pgTable('characters', {
   ...timestamps,
 });
 
-export const relation = relations(characters, ({ many }) => ({
+export const relation = relations(characters, ({ many, one }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
   characterAbilities: many(characterAbilities),
+  characterBasicStats: one(characterBasicStats),
 }));
 
 type CharacterType = {
   id: number;
   name: string;
   level?: number;
+  adventureRank?: AdventureRankEnumType | null;
   player: string;
   sex: SexEnumType;
   age: number;
