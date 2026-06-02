@@ -1,29 +1,49 @@
 import { useState } from 'react';
-import type { CampaignSelectType } from '@shared/db/schema/campaigns';
-import { TextInput, Text } from '@mantine/core';
+import { Text, Loader, Alert, TextInput } from '@mantine/core';
 import { Button } from '../global/button/Button';
 import { StyledModal } from '../global/styledModal/StyledModal';
+import { useNavigate } from 'react-router';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { joinCampaignByCode } from '../../api/campaigns';
+import { InfoIcon } from '@phosphor-icons/react';
 
 type Props = {
   opened: boolean;
   onClose: () => void;
-  campaigns: CampaignSelectType[];
 };
 
-export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
+export function JoinCampaignModal({ opened, onClose }: Props) {
   const [joinCode, setJoinCode] = useState('');
-  const [foundCampaign, setFoundCampaign] = useState<CampaignSelectType | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSearch = () => {
-    // Hier später die Kampagne mit dem Beitrittscode anzeigen.
-    if (campaigns.length > 0) {
-      setFoundCampaign(campaigns[0]);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const joinMutation = useMutation({
+    mutationFn: (code: string) => joinCampaignByCode(code),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+      handleClose();
+      navigate(`/campaign/${joinCode}/overview`);
+    },
+    onError: (error: Error) => {
+      setErrorMessage(error.message);
+    },
+  });
+
+  const handleJoin = () => {
+    setErrorMessage(null);
+    if (!joinCode.trim()) {
+      setErrorMessage('Bitte gib einen Code ein.');
+      return;
     }
+    joinMutation.mutate(joinCode);
   };
 
   const handleClose = () => {
     setJoinCode('');
-    setFoundCampaign(null);
+    setErrorMessage(null);
+    joinMutation.reset();
     onClose();
   };
 
@@ -34,37 +54,54 @@ export function JoinCampaignModal({ opened, onClose, campaigns }: Props) {
       title='Kampagne beitreten'
       size='md'
     >
-      {!foundCampaign ? (
-        <>
-          <TextInput
-            placeholder='Gib einen Kampagnen-Code ein'
-            value={joinCode}
-            onChange={e => setJoinCode(e.currentTarget.value)}
-          />
+      <Text
+        size='sm'
+        mb='md'
+        c='dimmed'
+      >
+        Gib den Einladungscode (ID) ein, den du von deinem Dungeon Master erhalten hast.
+      </Text>
 
-          <Button
-            onClick={handleSearch}
-            variant='filled'
-          >
-            Kampagne suchen
-          </Button>
-        </>
-      ) : (
-        <>
-          <Text>{foundCampaign.title}</Text>
+      <TextInput
+        className='textInput'
+        placeholder='z.B. 42'
+        value={joinCode}
+        onChange={e => {
+          setJoinCode(e.currentTarget.value);
+          setErrorMessage(null);
+        }}
+        disabled={joinMutation.isPending}
+        mb='md'
+        onKeyDown={e => e.key === 'Enter' && handleJoin()}
+      />
 
-          <Text>{foundCampaign.description}</Text>
-
-          <Button>Beitreten</Button>
-
-          <Button
-            variant='outline'
-            onClick={handleClose}
-          >
-            Abbrechen
-          </Button>
-        </>
+      {errorMessage && (
+        <Alert
+          icon={<InfoIcon size={16} />}
+          color='red'
+          mb='md'
+          variant='light'
+        >
+          {errorMessage}
+        </Alert>
       )}
+
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+        <Button
+          onClick={handleJoin}
+          variant='filled'
+          disabled={!joinCode.trim() || joinMutation.isPending}
+        >
+          {joinMutation.isPending ? (
+            <Loader
+              size='sm'
+              color='white'
+            />
+          ) : (
+            'Beitreten'
+          )}
+        </Button>
+      </div>
     </StyledModal>
   );
 }

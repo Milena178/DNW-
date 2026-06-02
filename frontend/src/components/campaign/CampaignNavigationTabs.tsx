@@ -2,7 +2,8 @@ import { useParams, useNavigate } from 'react-router';
 import { Tabs } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
-import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
+import { PlayerCampaignDetailTab } from '../campaignDetail/PlayerCampaignDetailTab';
+import { DMCampaignDetailTab } from '../campaignDetail/DMCampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
@@ -11,7 +12,14 @@ import { MaterialTabTemp } from '../material/MaterialTabTemp';
 import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
 import { useSession } from '../../api/authClient';
 
-type TabsType = 'overview' | 'character' | 'npcs' | 'creatures' | 'material';
+type TabsType =
+  | 'overview'
+  | 'character'
+  | 'npcs'
+  | 'creatures'
+  | 'material'
+  | 'all-characters'
+  | 'all-creatures';
 
 const isTabsType = (value: unknown): value is TabsType => {
   return (
@@ -20,15 +28,25 @@ const isTabsType = (value: unknown): value is TabsType => {
       value === 'character' ||
       value === 'npcs' ||
       value === 'creatures' ||
-      value === 'material')
+      value === 'material' ||
+      value === 'all-characters' ||
+      value === 'all-creatures')
   );
 };
 
-const CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
+const PLAYER_CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
   { value: 'overview', label: 'Überblick' },
   { value: 'character', label: 'Mein Charakter' },
   { value: 'npcs', label: 'NPCs' },
   { value: 'creatures', label: 'Meine Kreaturen' },
+  { value: 'material', label: 'Materialien' },
+];
+
+const DM_CAMPAIGN_TABS: Array<{ value: TabsType; label: string }> = [
+  { value: 'overview', label: 'Überblick' },
+  { value: 'all-characters', label: 'Alle Charaktere' },
+  { value: 'npcs', label: 'NPCs' },
+  { value: 'all-creatures', label: 'Alle Kreaturen' },
   { value: 'material', label: 'Materialien' },
 ];
 
@@ -46,11 +64,17 @@ export function CampaignNavigation() {
     queryFn: () => fetchCamapignById(id),
   });
 
+  const isDM = data?.userRole === 'dm';
+  const activeTabsList = isDM ? DM_CAMPAIGN_TABS : PLAYER_CAMPAIGN_TABS;
+
   useEffect(() => {
-    if (tab && isTabsType(tab)) {
-      setActiveTab(tab);
+    if (tab && activeTabsList.some(t => t.value === tab)) {
+      setActiveTab(tab as TabsType);
+    } else if (data) {
+      setActiveTab('overview');
+      navigate(`/campaign/${id}/overview`, { replace: true });
     }
-  }, [tab]);
+  }, [tab, data, activeTabsList, navigate, id]);
 
   const handleTabChange = (value: TabsType) => {
     setActiveTab(value);
@@ -58,9 +82,21 @@ export function CampaignNavigation() {
   };
 
   const getPanel = (value: TabsType) => {
+    if (!data) return null;
     switch (value) {
       case 'overview':
-        return data ? <CampaignDetailTab campaign={data} /> : null;
+        return isDM ? (
+          <DMCampaignDetailTab campaign={data} />
+        ) : (
+          <PlayerCampaignDetailTab campaign={data} />
+        );
+      // DM-SPEZIFISCH
+      case 'all-characters':
+        return <div>Platzhalter: Alle Charaktere der Kampagne</div>; // <AllCharactersTab />
+      case 'all-creatures':
+        return <div>Platzhalter: Alle Kreaturen</div>; // <AllCreaturesTab />
+
+      // SPIELER-SPEZIFISCH
       case 'character':
         return (
           <CharacterDetailView
@@ -68,16 +104,21 @@ export function CampaignNavigation() {
             playerName={session?.user?.name ?? ''}
           />
         ); // here we need to fetch the character for loggedIn user
+      case 'creatures':
+        return <MyCreatureTabTemp />;
+      // FÜR BEIDE ?
       case 'npcs':
         return <NpcOverview />;
       case 'material':
         return <MaterialTabTemp />;
-      case 'creatures':
-        return <MyCreatureTabTemp />;
       default:
         return <div>EMPTY</div>;
     }
   };
+
+  if (isLoading) {
+    return <div>Lade Kampagnen-Daten...</div>;
+  }
 
   if (!isLoading && !data) return <div>ERROR</div>;
 
@@ -96,7 +137,7 @@ export function CampaignNavigation() {
           }}
         >
           <Tabs.List grow>
-            {CAMPAIGN_TABS.map(tab => (
+            {activeTabsList.map(tab => (
               <Tabs.Tab
                 key={`tab-${tab.value}`}
                 value={tab.value}
@@ -111,7 +152,7 @@ export function CampaignNavigation() {
       <div className={styles.stickyNavPlaceholder} />
 
       <Tabs value={activeTab}>
-        {CAMPAIGN_TABS.map(tab => (
+        {activeTabsList.map(tab => (
           <Tabs.Panel
             key={`panel-${tab.value}`}
             value={tab.value}

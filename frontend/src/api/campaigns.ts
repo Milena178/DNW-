@@ -1,6 +1,8 @@
 import {
   campaignWithRoleSchema,
   type CampaignSelectType,
+  type CreateCampaignPayload,
+  type CreateCampaignResult,
 } from '@shared/db/schema/campaigns';
 import { buildUrl } from './helper';
 
@@ -30,10 +32,12 @@ export const fetchCamapignById = async (
   if (id == null) return null;
 
   try {
-    const response = await fetch(buildUrl(`/campaign/${id}`));
+    const response = await fetch(buildUrl(`/campaign/${id}`), {
+      credentials: 'include',
+    });
     const data = await response.json();
 
-    const parsedData = campaignWithRoleSchema.safeParse(data[0]);
+    const parsedData = campaignWithRoleSchema.safeParse(data);
     if (!parsedData.success) {
       console.error(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
@@ -99,4 +103,82 @@ export const deleteCampaign = async (id: number) => {
   });
   if (!res.ok) throw new Error('Delete failed');
   return res.json();
+};
+
+export const createCampaign = async (
+  payload: CreateCampaignPayload
+): Promise<CreateCampaignResult> => {
+  try {
+    const response = await fetch(buildUrl('/campaign'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data?.msg ?? 'Die Kampagne konnte nicht erstellt werden.',
+      };
+    }
+
+    return { success: true, data };
+  } catch (err) {
+    console.error(err);
+    return {
+      success: false,
+      message: 'Die Kampagne konnte nicht erstellt werden, bitte versuche es erneut.',
+    };
+  }
+};
+
+export const joinCampaignByCode = async (campaignId: string) => {
+  const response = await fetch(buildUrl('/campaign/join'), {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ campaignId }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.msg || data.error || 'Beitritt fehlgeschlagen');
+  }
+
+  return data;
+};
+
+export const leaveCampaign = async (id: number) => {
+  const response = await fetch(buildUrl(`/campaign/${id}/leave`), {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(data?.error || 'Konnte die Kampagne nicht verlassen');
+  }
+
+  return response.json();
+};
+
+export const fetchPlayersByCampaignId = async (id: number) => {
+  const response = await fetch(buildUrl(`/campaign/${id}/players`), {
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    throw new Error('Fehler beim Laden der Spieler');
+  }
+
+  return response.json();
 };
