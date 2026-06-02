@@ -36,6 +36,19 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       '#212529',
     ],
 
+    greyblue: [
+      "#f1f6f8",
+      "#e4e8eb",
+      "#c4d0d7",
+      "#a2b7c4",
+      "#85a2b4",
+      "#7295aa",
+      "#678ea7",
+      "#567b92",
+      "#496d83",
+      "#34576b"
+    ],
+
     darkblue: [
       '#eff3fa',
       '#dee4ee',
