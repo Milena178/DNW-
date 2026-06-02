@@ -2,6 +2,7 @@ import { type CampaignInsertType, campaigns } from '@shared/db/schema/campaigns'
 import { usersCampaigns } from '@shared/db/schema/usersCampaigns';
 import { db } from '..';
 import { eq, and } from 'drizzle-orm';
+import { user } from '@shared/db/schema/auth';
 
 export const selectAllCampaigns = async () => {
   const result = await db
@@ -176,4 +177,18 @@ export const removeUserFromCampaign = async (campaignId: number, userId: string)
     .returning();
 
   return result[0] ?? null;
+};
+
+export const selectPlayersByCampaignId = async (campaignId: number) => {
+  const result = await db
+    .select({
+      id: user.id,
+      name: user.name,
+      role: usersCampaigns.role,
+    })
+    .from(usersCampaigns)
+    .innerJoin(user, eq(usersCampaigns.userId, user.id))
+    .where(eq(usersCampaigns.campaignId, campaignId));
+
+  return result;
 };

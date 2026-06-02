@@ -170,3 +170,15 @@ export const leaveCampaign = async (id: number) => {
 
   return response.json();
 };
+
+export const fetchPlayersByCampaignId = async (id: number) => {
+  const response = await fetch(buildUrl(`/campaign/${id}/players`), {
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    throw new Error('Fehler beim Laden der Spieler');
+  }
+
+  return response.json();
+};

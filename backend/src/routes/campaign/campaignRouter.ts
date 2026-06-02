@@ -8,6 +8,7 @@ import {
   createCampaign,
   joinCampaign,
   leaveCampaign,
+  getCampaignPlayers,
 } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -199,8 +200,43 @@ campaignRegistry.registerPath({
   ]),
 });
 
+campaignRegistry.registerPath({
+  method: 'get',
+  path: '/:id/players',
+  tags: ['Campaign'],
+  responses: createApiResponses([
+    {
+      schema: z.array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          role: z.enum(['dm', 'player']),
+        })
+      ),
+      description: 'A list of all users/players in the campaign',
+      statusCode: StatusCodes.OK,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Invalid campaign ID',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: z.object({ error: z.string(), msg: z.string() }),
+      description: 'Internal server error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
 campaignRouter.get('/all', requireAuth, getAllCampaigns);
 campaignRouter.get('/archive', requireAuth, getArchivedCampaigns);
+campaignRouter.get('/:id/players', requireAuth, getCampaignPlayers);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.get('/:id', requireAuth, getCampaignById);

@@ -1,12 +1,10 @@
 import {
-  Avatar,
   Button,
   Divider,
   Grid,
   Group,
   Image,
   Loader,
-  Stack,
   Spoiler,
   Text,
   Title,
@@ -26,13 +24,14 @@ import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { getCampaignImage } from '../../utils/campaignImage';
 import { InvitePlayerModal } from './InvitePlayerModal';
+import { CampaignPlayersSection } from './CampaignPlayersSection';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
 };
 
 export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
-  const { data: characters = [], isLoading } = useQuery({
+  const { data: characters = [], isLoading: isLoadingCharacters } = useQuery({
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),
   });
@@ -41,7 +40,6 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
     null
   );
-
   const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
 
   const handleCardClick = (character: CharacterSelectType) => {
@@ -102,113 +100,26 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </StyledCard>
       )}
 
-      <Divider
-        my='xl'
-        label='Deine Mitspieler'
-        labelPosition='center'
-      />
-
       {/* Players Section */}
-      <Group
-        justify='space-between'
-        align='center'
-        mb='md'
-      >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoading ? '...' : `${characters.length} Spieler`}
-        </Text>
-        <Button
-          leftSection={<UserPlusIcon size={16} />}
-          variant='outline'
-          onClick={openInvite}
-        >
-          Spieler einladen
-        </Button>
-      </Group>
-
-      {isLoading ? (
-        <Group justify='center'>
-          <Loader />
-        </Group>
-      ) : (
-        <Grid gap='md'>
-          {characters.map(character => (
-            <Grid.Col
-              key={character.id}
-              span={{ base: 12, sm: 6, lg: 4 }}
-            >
-              <StyledCard shadow='sm'>
-                <Group
-                  gap='md'
-                  wrap='nowrap'
-                >
-                  <Avatar
-                    size='lg'
-                    radius='xl'
-                    color='blue'
-                  >
-                    {character.player[0]}
-                  </Avatar>
-
-                  <Stack
-                    gap={4}
-                    className={styles['player-info-stack']}
-                  >
-                    {/* Player name */}
-                    <Text
-                      size='xs'
-                      c='dimmed'
-                      fw={500}
-                      tt='uppercase'
-                      className={styles['meta-label']}
-                    >
-                      Spieler
-                    </Text>
-                    <Text
-                      fw={700}
-                      size='md'
-                      truncate
-                    >
-                      {character.player}
-                    </Text>
-
-                    <Divider my={4} />
-
-                    {/* Character */}
-                    <Text
-                      size='xs'
-                      c='dimmed'
-                      fw={500}
-                      tt='uppercase'
-                      style={{ letterSpacing: '0.04em' }}
-                    >
-                      Spielt als
-                    </Text>
-                    <Text
-                      fw={600}
-                      size='sm'
-                      truncate
-                    >
-                      {character.name}
-                    </Text>
-                  </Stack>
-                </Group>
-              </StyledCard>
-            </Grid.Col>
-          ))}
-        </Grid>
-      )}
-
-      <Divider
-        my='xl'
-        label='Charaktere'
-        labelPosition='center'
+      <CampaignPlayersSection
+        campaignId={campaign.id}
+        actionButton={
+          <Button
+            leftSection={<UserPlusIcon size={16} />}
+            variant='outline'
+            onClick={openInvite}
+          >
+            Spieler einladen
+          </Button>
+        }
       />
 
       {/* Characters Section */}
+      <Divider
+        my='xl'
+        label='Charaktere in der Kampagne'
+        labelPosition='center'
+      />
       <Group
         justify='space-between'
         align='center'
@@ -218,7 +129,7 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           fw={600}
           size='lg'
         >
-          {isLoading ? '...' : `${characters.length} Charaktere`}
+          {isLoadingCharacters ? '...' : `${characters.length} Charaktere`}
         </Text>
         <Button
           leftSection={<UserPlusIcon size={16} />}
@@ -229,7 +140,7 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </Button>
       </Group>
 
-      {isLoading ? (
+      {isLoadingCharacters ? (
         <Group justify='center'>
           <Loader />
         </Group>

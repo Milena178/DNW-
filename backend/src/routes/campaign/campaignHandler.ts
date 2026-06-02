@@ -12,6 +12,7 @@ import {
   insertPlayerToCampaign,
   removeUserFromCampaign,
   getUserCampaignMembership,
+  selectPlayersByCampaignId,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
 import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
@@ -262,5 +263,23 @@ export const leaveCampaign = async (req: Request, res: Response) => {
       error: 'Internal server Error',
       msg: (err as Error).message,
     });
+  }
+};
+
+export const getCampaignPlayers = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+    if (!id) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'invalid id' });
+      return;
+    }
+
+    const players = await selectPlayersByCampaignId(id);
+    res.json(players);
+  } catch (err) {
+    req.log.error('Error fetching campaign players: ' + (err as Error).message);
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: 'Internal server Error', msg: (err as Error).message });
   }
 };

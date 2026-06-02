@@ -1,12 +1,10 @@
 import {
-  Avatar,
   Button,
   Divider,
   Grid,
   Group,
   Image,
   Loader,
-  Stack,
   Spoiler,
   Text,
   Title,
@@ -26,6 +24,7 @@ import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { getCampaignImage } from '../../utils/campaignImage';
 import { LeaveCampaignModal } from './LeaveCampaignModal';
+import { CampaignPlayersSection } from './CampaignPlayersSection';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -102,110 +101,24 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </StyledCard>
       )}
 
-      <Divider
-        my='xl'
-        label='Deine Mitspieler'
-        labelPosition='center'
+      {/* Players Section */}
+      <CampaignPlayersSection
+        campaignId={campaign.id}
+        actionButton={
+          <Button
+            leftSection={<SignOutIcon size={16} />}
+            variant='light'
+            color='red'
+            onClick={openLeave}
+          >
+            Kampagne verlassen
+          </Button>
+        }
       />
 
-      {/* Players Section */}
-      <Group
-        justify='space-between'
-        align='center'
-        mb='md'
-      >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoading ? '...' : `${characters.length} Spieler`}
-        </Text>
-        <Button
-          leftSection={<SignOutIcon size={16} />}
-          variant='light'
-          color='red'
-          onClick={openLeave}
-        >
-          Kampagne verlassen
-        </Button>
-      </Group>
-
-      {isLoading ? (
-        <Group justify='center'>
-          <Loader />
-        </Group>
-      ) : (
-        <Grid gap='md'>
-          {characters.map(character => (
-            <Grid.Col
-              key={character.id}
-              span={{ base: 12, sm: 6, lg: 4 }}
-            >
-              <StyledCard shadow='sm'>
-                <Group
-                  gap='md'
-                  wrap='nowrap'
-                >
-                  <Avatar
-                    size='lg'
-                    radius='xl'
-                    color='blue'
-                  >
-                    {character.player[0]}
-                  </Avatar>
-
-                  <Stack
-                    gap={4}
-                    className={styles['player-info-stack']}
-                  >
-                    {/* Player name */}
-                    <Text
-                      size='xs'
-                      c='dimmed'
-                      fw={500}
-                      tt='uppercase'
-                      className={styles['meta-label']}
-                    >
-                      Spieler
-                    </Text>
-                    <Text
-                      fw={700}
-                      size='md'
-                      truncate
-                    >
-                      {character.player}
-                    </Text>
-
-                    <Divider my={4} />
-
-                    {/* Character */}
-                    <Text
-                      size='xs'
-                      c='dimmed'
-                      fw={500}
-                      tt='uppercase'
-                      style={{ letterSpacing: '0.04em' }}
-                    >
-                      Spielt als
-                    </Text>
-                    <Text
-                      fw={600}
-                      size='sm'
-                      truncate
-                    >
-                      {character.name}
-                    </Text>
-                  </Stack>
-                </Group>
-              </StyledCard>
-            </Grid.Col>
-          ))}
-        </Grid>
-      )}
-
       <Divider
         my='xl'
-        label='Charaktere'
+        label='Charaktere in der Kampagne'
         labelPosition='center'
       />
 
