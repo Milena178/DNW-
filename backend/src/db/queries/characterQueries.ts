@@ -6,6 +6,8 @@ import {
 import { db } from '..';
 import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
+import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
+import { campaigns } from '@shared/index';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -14,25 +16,52 @@ export const selectAllCharacters = async () => {
 };
 
 export const selectCharacterById = async (id: number) => {
-  const result = await db.select().from(characters).where(eq(characters.id, id));
+  const result = await db
+    .select({
+      character: {
+        ...characters,
+        basicStats: characterBasicStats,
+      },
+    })
+    .from(characters)
+    .innerJoin(characterBasicStats, eq(characterBasicStats.characterId, characters.id))
+    .where(eq(characters.id, id));
 
   return result.length !== 1 ? null : result[0];
 };
 
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
-    .select({ character: characters })
+    .select({
+      character: {
+        ...characters,
+        basicStats: characterBasicStats,
+      },
+    })
     .from(characters)
     .innerJoin(
       charactersToCampaigns,
       eq(charactersToCampaigns.characterId, characters.id)
     )
+    .innerJoin(characterBasicStats, eq(characterBasicStats.characterId, characters.id))
     .where(eq(charactersToCampaigns.campaignId, campaignId));
   return result.map(r => r.character);
 };
 
 export const selectAllCharactersByPlayer = async (player: string) => {
-  const result = await db.select().from(characters).where(eq(characters.player, player));
+  const result = await db
+    .select({
+      id: characters.id,
+      name: characters.name,
+      campaign: campaigns.title,
+    })
+    .from(characters)
+    .innerJoin(
+      charactersToCampaigns,
+      eq(charactersToCampaigns.characterId, characters.id)
+    )
+    .innerJoin(campaigns, eq(charactersToCampaigns.campaignId, campaigns.id))
+    .where(eq(characters.player, player));
 
   return result;
 };
@@ -41,18 +70,24 @@ export const selectCharactersByPlayerAndCampaignId = async (
   player: string,
   campaignId: number
 ) => {
-  const result = await db
-    .select()
+  const charactersWithStats = await db
+    .select({
+      character: {
+        ...characters,
+        basicStats: characterBasicStats,
+      },
+    })
     .from(characters)
     .innerJoin(
       charactersToCampaigns,
       eq(charactersToCampaigns.characterId, characters.id)
     )
+    .innerJoin(characterBasicStats, eq(characterBasicStats.characterId, characters.id))
     .where(
       and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.player, player))
     );
 
-  return result;
+  return charactersWithStats;
 };
 
 export const insertCharacter = async (character: CharacterInsertType) => {
@@ -77,4 +112,14 @@ export const deleteCharacterById = async (id: number, player: string) => {
     .returning();
 
   return deleted;
+};
+
+export const getPlayerOfCharacterByCharacterId = async (id: number) => {
+  const character = await db
+    .select({ player: characters.player })
+    .from(characters)
+    .where(eq(characters.id, id))
+    .limit(1);
+
+  return character;
 };

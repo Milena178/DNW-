@@ -2,7 +2,7 @@ export const usersData = [
   {
     email: 'admin@test.de',
     password: 'Test1234!',
-    name: 'Admin User',
+    name: 'Admina Admin',
     role: 'admin' as const,
   },
   {

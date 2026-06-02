@@ -16,6 +16,21 @@ export const sexEnum = pgEnum('sex', [
   'non-binary',
   'divers',
 ]);
+export const mapSexEnumToGerman = (value: SexEnumType) => {
+  switch (value) {
+    case 'male':
+      return 'männlich';
+    case 'female':
+      return 'weiblich';
+    case 'agender':
+      return 'agender';
+    case 'non-binary':
+      return 'nicht-binär';
+    case 'divers':
+    default:
+      return 'divers';
+  }
+};
 
 export type ReligionEnumType = 'none';
 export const religionEnumSchema = z.enum(['none']);
@@ -26,24 +41,66 @@ export type LanguageEnumType =
   | 'elvish'
   | 'dwarvish'
   | 'old_dwarvish'
-  | 'orcish'
-  | 'goblin';
+  | 'orc'
+  | 'goblin'
+  | 'gnomish'
+  | 'giant'
+  | 'halfling'
+  | 'draconic'
+  | 'infernal';
 export const languageEnumSchema = z.enum([
   'common',
   'elvish',
   'dwarvish',
   'old_dwarvish',
-  'orcish',
+  'orc',
   'goblin',
+  'gnomish',
+  'giant',
+  'halfling',
+  'draconic',
+  'infernal',
 ]);
 export const languageEnum = pgEnum('language', [
   'common',
   'elvish',
   'dwarvish',
   'old_dwarvish',
-  'orcish',
+  'orc',
   'goblin',
+  'gnomish',
+  'giant',
+  'halfling',
+  'draconic',
+  'infernal',
 ]);
+export const mapLanguageEnumToGerman = (value: LanguageEnumType) => {
+  switch (value) {
+    case 'elvish':
+      return 'Elfisch';
+    case 'dwarvish':
+      return 'Zwergisch';
+    case 'old_dwarvish':
+      return 'Alt-Zwergisch';
+    case 'orc':
+      return 'Orkisch';
+    case 'goblin':
+      return 'Goblinisch';
+    case 'gnomish':
+      return 'Gnomisch';
+    case 'giant':
+      return 'Riesisch';
+    case 'halfling':
+      return 'Halblingisch';
+    case 'draconic':
+      return 'Drakonisch';
+    case 'infernal':
+      return 'Infernalisch';
+    default:
+    case 'common':
+      return 'Gemeine Zunge';
+  }
+};
 
 export type RaceEnumType =
   | 'orc-goblin'
@@ -122,10 +179,48 @@ export const raceEnum = pgEnum('race', [
   'vampire',
   'angel',
 ]);
+export const mapRaceEnumToGerman = (value: RaceEnumType) => {
+  switch (value) {
+    case 'orc-goblin':
+      return 'Orkgoblin';
+    case 'goblin':
+      return 'Goblin';
+    case 'half-orc':
+      return 'Halbork';
+    case 'orc':
+      return 'Ork';
+    case 'dryad':
+      return 'Dryade';
+    case 'eulerich':
+      return 'Eulerich';
+    case 'halfling':
+      return 'Halbling';
+    case 'human':
+      return 'Mensch';
+    case 'tiefling':
+      return 'Tiefling';
+    case 'dragonborn':
+      return 'Drachengeborener';
+    case 'dwarf':
+      return 'Zwerg';
+    case 'half-elf':
+      return 'Habelf';
+    case 'high elf':
+      return 'Hochelf';
+    case 'wood elf':
+      return 'Waldelf';
+    case 'dark elf':
+      return 'Dunkelelf';
+    default:
+      return '';
+  }
+};
 
 export type OccupationEnumType =
   | 'none'
-  | 'blacksmith'
+  | 'goldsmith'
+  | 'armorsmith'
+  | 'weaponsmith'
   | 'tanner'
   | 'magician'
   | 'tailor'
@@ -133,7 +228,9 @@ export type OccupationEnumType =
   | 'cook';
 export const occupationEnumSchema = z.enum([
   'none',
-  'blacksmith',
+  'goldsmith',
+  'armorsmith',
+  'weaponsmith',
   'tanner',
   'magician',
   'tailor',
@@ -142,13 +239,39 @@ export const occupationEnumSchema = z.enum([
 ]);
 export const occupationEnum = pgEnum('occupation', [
   'none',
-  'blacksmith',
+  'goldsmith',
+  'armorsmith',
+  'weaponsmith',
   'tanner',
   'magician',
   'tailor',
   'alchemist',
   'cook',
 ]);
+export const mapOccupationEnumToGerman = (value: OccupationEnumType) => {
+  switch (value) {
+    case 'none':
+      return 'Kein Beruf';
+    case 'goldsmith':
+      return 'Goldschmied';
+    case 'armorsmith':
+      return 'Rüstungsschmied';
+    case 'weaponsmith':
+      return 'Waffenschmied';
+    case 'tanner':
+      return 'Gerber';
+    case 'magician':
+      return 'Magikus';
+    case 'tailor':
+      return 'Schneider';
+    case 'alchemist':
+      return 'Alchemist';
+    case 'cook':
+      return 'Koch';
+    default:
+      return '';
+  }
+};
 
 export type MainAbilitiesEnumType =
   | 'willpower'
@@ -392,9 +515,9 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
     case 'taming':
       return 'Zähmen';
     case 'meditate':
-      return 'Meditation';
+      return 'Meditieren';
     case 'language knowledge':
-      return 'Sprachenkenntnis';
+      return 'Sprachenkunde';
     case 'knowledge':
       return 'Wissen (x)';
     case 'natural knowledge':
@@ -412,13 +535,13 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
     case 'haggling':
       return 'Feilschen';
     case 'seduction':
-      return 'Verführung';
+      return 'Verführen';
     case 'singing':
       return 'Singen';
     case 'leadership':
       return 'Anführen';
     case 'deception':
-      return 'Täuschung';
+      return 'Täuschen';
     case 'entertainment':
       return 'Unterhalten';
     case 'prayer':
@@ -460,11 +583,11 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
     case 'crafting':
       return 'Handwerk';
     case 'intimidation':
-      return 'Einschüchterung';
+      return 'Einschüchtern';
     case 'torture':
       return 'Foltern';
     case 'meditate (anger)':
-      return 'Meditation (Wut)';
+      return 'Meditatieren (Zorn)';
     case 'survival':
       return 'Überleben';
     case 'drinking':
@@ -554,5 +677,53 @@ export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
   'abilityScore',
 ]);
 
-export type campaignRoleEnumType = 'player' | 'dm';
+export type CampaignRoleEnumType = 'player' | 'dm';
 export const campaignRoleEnum = pgEnum('campaignRole', ['player', 'dm']);
+
+export type AdventureRankEnumType =
+  | 'F'
+  | 'E'
+  | 'D'
+  | 'C'
+  | 'B'
+  | 'A'
+  | 'S'
+  | 'S*'
+  | 'S**';
+export const adventureRankEnum = pgEnum('adventureRank', [
+  'F',
+  'E',
+  'D',
+  'C',
+  'B',
+  'A',
+  'S',
+  'S*',
+  'S**',
+]);
+
+export type SocialStatusRankEnumType =
+  | 'Vogelfreier'
+  | 'Ausgestoßener'
+  | 'Niederer'
+  | 'Schlichter'
+  | 'Bewährter'
+  | 'Geachteter'
+  | 'Hochwürdiger'
+  | 'Einflussreicher'
+  | 'Erhabener'
+  | 'Legendärer'
+  | 'Göttlicher';
+export const socialStatusRankEnum = pgEnum('socialStatusRank', [
+  'Vogelfreier',
+  'Ausgestoßener',
+  'Niederer',
+  'Schlichter',
+  'Bewährter',
+  'Geachteter',
+  'Hochwürdiger',
+  'Einflussreicher',
+  'Erhabener',
+  'Legendärer',
+  'Göttlicher',
+]);

@@ -14,6 +14,7 @@ import {
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
+  getRankFromSocialStatusPoints,
   initialRaceStats,
   InitialRaceStatsSelectType,
   usersCampaigns,
@@ -24,6 +25,11 @@ import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
 import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
+import {
+  characterBasicStats,
+  CharacterBasicStatsInsertType,
+} from '@shared/db/schema/characterBasicStats';
+import { basicStatsData } from './seedData/characterBasicStats';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -221,6 +227,31 @@ const seedInitialRaceStats = async () => {
 
   return insertedInitialRaceStats as InitialRaceStatsSelectType[];
 };
+
+const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
+  console.log('🌱 Seeding character basic stats...');
+  const hydratedData: CharacterBasicStatsInsertType[] = [];
+  let basicStatsIndex = 0;
+
+  for (const character of characters) {
+    const basicStats = basicStatsData[basicStatsIndex];
+    const { socialStatusPoints } = basicStats;
+
+    hydratedData.push({
+      ...basicStats,
+      socialStatusRank: getRankFromSocialStatusPoints(socialStatusPoints),
+      characterId: character.id,
+    });
+
+    basicStatsIndex = basicStatsIndex < basicStatsData.length ? basicStatsIndex++ : 0;
+  }
+
+  const insertedCharacterBasicStats = await db
+    .insert(characterBasicStats)
+    .values(hydratedData)
+    .returning();
+  console.log(`✓ Inserted ${insertedCharacterBasicStats.length} character abilities`);
+};
 //Nur für den Playtest
 const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
   console.log('\n🎮 Seeding Playtest Environment...');
@@ -293,6 +324,7 @@ const clearDatabase = async () => {
   await db.delete(usersCampaigns);
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
+  await db.delete(characterBasicStats);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
@@ -319,6 +351,7 @@ const seed = async () => {
 
     await seedCharactersToCampaigns(campaignsData, charactersData);
     await seedUsersCampaigns(insertedUsers, campaignsData);
+    await seedCharacterBasicStats(charactersData);
 
     await seedAbilityRequirements();
     const abilitiesData = await seedAbilities();
