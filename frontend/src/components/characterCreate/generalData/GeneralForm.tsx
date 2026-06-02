@@ -29,6 +29,7 @@ import {
   sexEnumLabels,
 } from '../../../utils/enumHelper';
 import { validateGeneralCharacterData } from '../../../api/characterCreation';
+import { useDebouncedCallback } from '@mantine/hooks';
 
 type GeneralFormProps = {
   nextFunc: () => void;
@@ -36,6 +37,23 @@ type GeneralFormProps = {
 
 export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
   const form = useCharacterCreateFormContext();
+
+  // form is weird and needs a debounce to correctly store the new value
+  const handleAgeChange = useDebouncedCallback((value: string | number) => {
+    form.setFieldValue('generalData.age', typeof value === 'number' ? value : 0);
+  }, 500);
+
+  const handleHeightChange = useDebouncedCallback((value: string | number) => {
+    form.setFieldValue('generalData.height', typeof value === 'number' ? value : 0);
+  }, 500);
+
+  const handleNameChange = useDebouncedCallback((value: string) => {
+    form.setFieldValue('generalData.name', value);
+  }, 500);
+
+  const handleMaritalStatusChange = useDebouncedCallback((value: string) => {
+    form.setFieldValue('generalData.maritalStatus', value);
+  }, 500);
 
   return (
     <>
@@ -63,6 +81,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
           required
           key={form.key('generalData.name')}
           {...form.getInputProps('generalData.name')}
+          onChange={e => handleNameChange(e.target.value)}
         />
 
         <Select
@@ -80,9 +99,9 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       <Radio.Group
         className={styles['sex-radio']}
         name='sex'
-        label='Dein Gednder'
-        key={form.key('generalData.sex')}
+        label='Dein Geschlecht'
         required
+        key={form.key('generalData.sex')}
         {...form.getInputProps('generalData.sex')}
       >
         <Group>
@@ -107,15 +126,20 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
           min={0}
           key={form.key('generalData.height')}
           {...form.getInputProps('generalData.height')}
+          onChange={handleHeightChange}
         />
         <NumberInput
           className={styles['age-input']}
           label='Alter'
           leftSection={<RulerIcon size={18} />}
           required
-          min={0}
+          defaultValue={1}
+          allowNegative={false}
+          allowDecimal={false}
+          min={1}
           key={form.key('generalData.age')}
           {...form.getInputProps('generalData.age')}
+          onChange={handleAgeChange}
         />
         <TextInput
           className={styles['marital-status-input']}
@@ -124,6 +148,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
           placeholder='Single, Married, etc.'
           key={form.key('generalData.maritalStatus')}
           {...form.getInputProps('generalData.maritalStatus')}
+          onChange={e => handleMaritalStatusChange(e.target.value)}
         />
       </Group>
 
@@ -168,20 +193,11 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       <div className={styles['button-wrapper']}>
         <ActionIcon
           onClick={async () => {
-            form.clearFieldError('generalData');
-            if (!form.isDirty()) {
-              form.setFieldError(
-                'generalData',
-                'Bitte ändere mindestens ein Feld, bevor du fortfährst!'
-              );
-              return;
-            }
-
             const result = form.validate();
             if (!result.hasErrors) {
-              const isDataValid = await validateGeneralCharacterData(
-                form.values.generalData
-              );
+              const dataToValidate = form.values.generalData;
+
+              const isDataValid = await validateGeneralCharacterData(dataToValidate);
               if (!isDataValid.valid) {
                 form.setFieldError('generalData', isDataValid.message);
                 return;

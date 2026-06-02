@@ -35,5 +35,12 @@ export const isGeneralCharacterDataValid = (
     };
   }
 
+  if (data.languages.length === 0) {
+    return {
+      valid: false,
+      message: 'Wähle mindestens eine Sprache aus.',
+    };
+  }
+
   return { valid: true };
 };

@@ -16,7 +16,9 @@ export const getInitialAbilitiesForCharacter = async (
   if (race == null) return null;
 
   try {
-    const response = await fetch(buildUrl('/character-create/abilities', { race }));
+    const response = await fetch(buildUrl('/character-create/abilities', { race }), {
+      credentials: 'include',
+    });
     const data = await response.json();
 
     return data as MainAbilitiesCharacterResponse;
@@ -39,6 +41,7 @@ export const validateGeneralCharacterData = async (
   try {
     const response = await fetch(buildUrl('/character-create/validate/general-data'), {
       method: 'POST',
+      credentials: 'include',
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
@@ -67,6 +70,7 @@ export const createCharacter = async (
   try {
     const response = await fetch(buildUrl('/character-create/create'), {
       method: 'POST',
+      credentials: 'include',
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',

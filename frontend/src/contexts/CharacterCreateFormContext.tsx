@@ -1,17 +1,12 @@
 import { createFormContext, type UseFormInput } from '@mantine/form';
-import type {
-  LanguageEnumType,
-  OccupationEnumType,
-  RaceEnumType,
-  ReligionEnumType,
-  SexEnumType,
-} from '@shared/index';
+import type { GeneralDataValidationRequest } from '@shared/index';
 import {
   isOccupationEnum,
   isRaceEnum,
   isReligionEnum,
   isSexEnum,
 } from '../utils/enumHelper';
+import type { FieldsNullable } from '../utils/typeHelper';
 
 export type CharacterCreateFormContextType = {
   generalData: CharacterGeneralDataFormType | null;
@@ -19,18 +14,10 @@ export type CharacterCreateFormContextType = {
   // talentsData: null;
 };
 
-export type CharacterGeneralDataFormType = {
-  name: string;
-  sex: SexEnumType | null;
-  age: number;
-  height: number;
-  maritalStatus: string;
-  religion: ReligionEnumType | null;
-  race: RaceEnumType | null;
-  occupation: OccupationEnumType | null;
-  languages: LanguageEnumType[];
-  birthData: Date;
-};
+export type CharacterGeneralDataFormType = FieldsNullable<
+  GeneralDataValidationRequest,
+  'sex' | 'religion' | 'race' | 'occupation'
+>;
 
 const initalGeneralData: CharacterGeneralDataFormType = {
   name: '',
@@ -42,7 +29,7 @@ const initalGeneralData: CharacterGeneralDataFormType = {
   race: null,
   occupation: null,
   languages: ['common'],
-  birthData: new Date(),
+  birthDate: new Date().toISOString().split('T')[0],
 };
 
 export const getInitialCharacterCreateFormData = (): CharacterCreateFormContextType => {

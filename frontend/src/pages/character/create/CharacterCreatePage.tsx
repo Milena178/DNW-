@@ -24,6 +24,9 @@ export const CharacterCreatePage = () => {
     mode: 'uncontrolled',
     initialValues: getInitialCharacterCreateFormData(),
     validate: characterCreateFormValidation,
+    onValuesChange: () => {
+      form.clearFieldError('generalData');
+    },
   });
 
   const nextStep = () => setActiveStep(current => (current < 3 ? current + 1 : current));
