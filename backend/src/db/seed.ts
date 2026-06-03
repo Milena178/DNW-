@@ -87,12 +87,14 @@ const seedUsersCampaigns = async (
     { userId: player1.id, campaignId: campaignsData[0].id, role: 'dm' as const },
     { userId: player1.id, campaignId: campaignsData[1].id, role: 'player' as const },
     { userId: player1.id, campaignId: campaignsData[2].id, role: 'player' as const },
-    { userId: player2.id, campaignId: campaignsData[0].id, role: 'player' as const },
     { userId: player2.id, campaignId: campaignsData[1].id, role: 'dm' as const },
-    { userId: player2.id, campaignId: campaignsData[2].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[0].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[3].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[4].id, role: 'dm' as const }
+    { userId: player2.id, campaignId: campaignsData[0].id, role: 'player' as const },
+    { userId: player2.id, campaignId: campaignsData[3].id, role: 'player' as const },
+    { userId: player2.id, campaignId: campaignsData[4].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[3].id, role: 'dm' as const },
+    { userId: player3.id, campaignId: campaignsData[2].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[5].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[4].id, role: 'player' as const }
   );
 
   const inserted = await db.insert(usersCampaigns).values(relationships).returning();
