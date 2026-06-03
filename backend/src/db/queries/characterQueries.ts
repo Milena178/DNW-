@@ -48,7 +48,7 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
   return result.map(r => r.character);
 };
 
-export const selectAllCharactersByPlayer = async (player: string) => {
+export const selectAllCharactersByPlayer = async (userId: string) => {
   const result = await db
     .select({
       id: characters.id,
@@ -61,13 +61,13 @@ export const selectAllCharactersByPlayer = async (player: string) => {
       eq(charactersToCampaigns.characterId, characters.id)
     )
     .innerJoin(campaigns, eq(charactersToCampaigns.campaignId, campaigns.id))
-    .where(eq(characters.player, player));
+    .where(eq(characters.userId, userId));
 
   return result;
 };
 
 export const selectCharactersByPlayerAndCampaignId = async (
-  player: string,
+  userId: string,
   campaignId: number
 ) => {
   const charactersWithStats = await db
@@ -84,7 +84,7 @@ export const selectCharactersByPlayerAndCampaignId = async (
     )
     .innerJoin(characterBasicStats, eq(characterBasicStats.characterId, characters.id))
     .where(
-      and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.player, player))
+      and(eq(charactersToCampaigns.campaignId, campaignId), eq(characters.userId, userId))
     );
 
   return charactersWithStats;
@@ -105,10 +105,10 @@ export const updateCharacterById = async (id: number, character: CharacterUpdate
   return result[0];
 };
 
-export const deleteCharacterById = async (id: number, player: string) => {
+export const deleteCharacterById = async (id: number, userId: string) => {
   const deleted = await db
     .delete(characters)
-    .where(and(eq(characters.id, id), eq(characters.player, player)))
+    .where(and(eq(characters.id, id), eq(characters.userId, userId)))
     .returning();
 
   return deleted;
@@ -116,7 +116,7 @@ export const deleteCharacterById = async (id: number, player: string) => {
 
 export const getPlayerOfCharacterByCharacterId = async (id: number) => {
   const character = await db
-    .select({ player: characters.player })
+    .select({ player: characters.userId })
     .from(characters)
     .where(eq(characters.id, id))
     .limit(1);
