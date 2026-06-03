@@ -11,7 +11,7 @@ export const charactersData = [
   {
     name: 'Aragorn',
     level: 10,
-    player: 'Admina Admin',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'male' as SexEnumType,
     age: 35,
     height: 185,
@@ -27,7 +27,7 @@ export const charactersData = [
   {
     name: 'Legolas',
     level: 9,
-    player: 'Bob',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'male' as SexEnumType,
     age: 28,
     height: 170,
@@ -44,7 +44,7 @@ export const charactersData = [
   {
     name: 'Gimli',
     level: 9,
-    player: 'Charlie',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'male' as SexEnumType,
     age: 142,
     relativeAge: 50,
@@ -60,7 +60,7 @@ export const charactersData = [
   {
     name: 'Drannu',
     level: 12,
-    player: 'Donald',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'female' as SexEnumType,
     age: 125,
     height: 85,
@@ -76,13 +76,13 @@ export const charactersData = [
   {
     name: 'Pozer Soz',
     level: 1,
-    player: 'Peter',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'male' as SexEnumType,
     age: 12,
     height: 203,
     relativeAge: 40,
     religion: 'none' as ReligionEnumType,
-    languages: ['common', 'orcish'] as LanguageEnumType[],
+    languages: ['common', 'orc'] as LanguageEnumType[],
     birthDate: new Date('1633-12-02').toISOString(),
     ageStrength: 1,
     adventureRank: null,
@@ -92,7 +92,7 @@ export const charactersData = [
   {
     name: 'Karef Armstrong',
     level: 4,
-    player: 'Admina Admin',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'male' as SexEnumType,
     age: 54,
     height: 115,
@@ -109,7 +109,7 @@ export const charactersData = [
   {
     name: 'Pzarr',
     level: 12,
-    player: 'Theresa',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'female' as SexEnumType,
     age: 12,
     height: 215,
@@ -125,7 +125,7 @@ export const charactersData = [
   {
     name: 'Xanwarith',
     level: 10,
-    player: 'Charlie',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'agender' as SexEnumType,
     age: 1200,
     relativeAge: 80,
@@ -141,7 +141,7 @@ export const charactersData = [
   {
     name: 'Mouse Peep',
     level: 16,
-    player: 'Admina Admin',
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'agender' as SexEnumType,
     age: 22,
     relativeAge: 22,
@@ -157,7 +157,7 @@ export const charactersData = [
   {
     name: 'Playtest Held',
     level: 1,
-    player: 'Playtest Tester', // Passt zum Namen in usersData
+    userId: '<USER_ID>', // replace in seed with real id
     sex: 'agender' as SexEnumType,
     age: 25,
     height: 180,
