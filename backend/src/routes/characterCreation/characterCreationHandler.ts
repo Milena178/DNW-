@@ -121,7 +121,7 @@ export const createCharacter = async (req: Request, res: Response) => {
 
     const { calculatedAgeStrength, characterData } = createCharacterForInsert(
       data.generalData,
-      player.name
+      player.id
     );
 
     await db.transaction(async tx => {

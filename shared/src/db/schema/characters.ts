@@ -19,13 +19,16 @@ import { createSchemaFactory } from 'drizzle-zod';
 import { charactersToCampaigns } from './charactersToCampaigns';
 import { characterAbilities } from './characterAbilities';
 import { characterBasicStats } from './characterBasicStats';
+import { user } from './auth';
 
 export const characters = pgTable('characters', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: varchar('name', { length: 256 }).notNull(),
   level: integer('level').default(1).notNull(),
   adventureRank: adventureRankEnum('adventure_rank'),
-  player: varchar('player', { length: 256 }).notNull(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => user.id),
 
   sex: sexEnum('sex').notNull(),
   age: integer('age').notNull(),
@@ -46,6 +49,7 @@ export const relation = relations(characters, ({ many, one }) => ({
   charactersToCampaigns: many(charactersToCampaigns),
   characterAbilities: many(characterAbilities),
   characterBasicStats: one(characterBasicStats),
+  user: one(user),
 }));
 
 type CharacterType = {
@@ -53,7 +57,7 @@ type CharacterType = {
   name: string;
   level?: number;
   adventureRank?: AdventureRankEnumType | null;
-  player: string;
+  userId: string;
   sex: SexEnumType;
   age: number;
   relativeAge?: number | null;

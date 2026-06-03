@@ -62,7 +62,7 @@ export const isGeneralCharacterDataValid = (
 
 export const createCharacterForInsert = (
   generalData: CreateCharacterRequestType['generalData'],
-  playerName: string
+  userId: string
 ) => {
   const calculatedRelativeAge = getRelativeAge(generalData.race, generalData.age);
   const calculatedAgeStrength = getAgeStrength(calculatedRelativeAge);
@@ -71,7 +71,7 @@ export const createCharacterForInsert = (
     name: generalData.name,
     level: 1,
     adventureRank: null,
-    player: playerName,
+    userId: userId,
     sex: generalData.sex,
     age: generalData.age,
     relativeAge: calculatedRelativeAge,
