@@ -11,6 +11,7 @@ import {
   campaigns,
   type CampaignSelectType,
   characterAbilities,
+  CharacterInsertType,
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
@@ -75,18 +76,26 @@ const seedUsersCampaigns = async (
 ) => {
   console.log('🌱 Seeding users-campaigns relationships...');
 
-  const player = insertedUsers.find(u => u.email === 'spieler@test.de');
-  if (!player) throw new Error('No user found');
+  const player1 = insertedUsers.find(u => u.email === 'spieler1@test.de');
+  const player2 = insertedUsers.find(u => u.email === 'spieler2@test.de');
+  const player3 = insertedUsers.find(u => u.email === 'spieler3@test.de');
+  if (!player1 || !player2 || !player3) throw new Error('Not all players found');
 
   const relationships = [];
 
-  if (player) {
-    relationships.push(
-      { userId: player.id, campaignId: campaignsData[0].id, role: 'player' as const },
-      { userId: player.id, campaignId: campaignsData[1].id, role: 'player' as const },
-      { userId: player.id, campaignId: campaignsData[2].id, role: 'player' as const }
-    );
-  }
+  relationships.push(
+    { userId: player1.id, campaignId: campaignsData[0].id, role: 'dm' as const },
+    { userId: player1.id, campaignId: campaignsData[1].id, role: 'player' as const },
+    { userId: player1.id, campaignId: campaignsData[2].id, role: 'player' as const },
+    { userId: player2.id, campaignId: campaignsData[1].id, role: 'dm' as const },
+    { userId: player2.id, campaignId: campaignsData[0].id, role: 'player' as const },
+    { userId: player2.id, campaignId: campaignsData[3].id, role: 'player' as const },
+    { userId: player2.id, campaignId: campaignsData[4].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[3].id, role: 'dm' as const },
+    { userId: player3.id, campaignId: campaignsData[2].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[5].id, role: 'player' as const },
+    { userId: player3.id, campaignId: campaignsData[4].id, role: 'player' as const }
+  );
 
   const inserted = await db.insert(usersCampaigns).values(relationships).returning();
   console.log(`✓ Inserted ${inserted.length} user-campaign relationships`);
@@ -101,13 +110,23 @@ const seedCampaigns = async () => {
   return insertedCampaigns as CampaignSelectType[];
 };
 
-const seedCharacters = async () => {
+const seedCharacters = async (insertedUsers: Awaited<ReturnType<typeof seedUsers>>) => {
   console.log('🌱 Seeding characters...');
+  const hydratedData: CharacterInsertType[] = [];
+  let userIndex = 0;
 
-  const insertedCharacters = await db
-    .insert(characters)
-    .values(charactersData)
-    .returning();
+  for (const character of charactersData) {
+    const userId = insertedUsers[userIndex].id;
+
+    hydratedData.push({
+      ...character,
+      userId: character.userId.replace('<USER_ID>', userId),
+    });
+
+    userIndex = userIndex < insertedUsers.length ? userIndex++ : 0;
+  }
+
+  const insertedCharacters = await db.insert(characters).values(hydratedData).returning();
   console.log(`✓ Inserted ${insertedCharacters.length} characters`);
 
   return insertedCharacters as CharacterSelectType[];
@@ -347,7 +366,7 @@ const seed = async () => {
     const insertedUsers = await seedUsers();
 
     const campaignsData = await seedCampaigns();
-    const charactersData = await seedCharacters();
+    const charactersData = await seedCharacters(insertedUsers);
 
     await seedCharactersToCampaigns(campaignsData, charactersData);
     await seedUsersCampaigns(insertedUsers, campaignsData);

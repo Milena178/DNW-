@@ -11,7 +11,7 @@ export const characterBasicStats = pgTable('character_basic_stats', {
     .notNull()
     .references(() => characters.id),
 
-  toughnessPoints: integer('toughness_pints').notNull().default(0),
+  toughnessPoints: integer('toughness_points').notNull().default(0),
   destinyPoints: integer('destiny_points').notNull().default(0),
   socialStatusPoints: integer('social_status_points').notNull().default(0),
   socialStatusRank: socialStatusRankEnum('social_status_rank')

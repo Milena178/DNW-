@@ -19,3 +19,4 @@ export * from './db/schema/auth';
 export * from './db/schema/usersCampaigns';
 export * from './utils/ageConverter';
 export * from './utils/socialStatus';
+export * from './utils/basicStats';

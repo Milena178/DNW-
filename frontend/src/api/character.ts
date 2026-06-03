@@ -71,15 +71,18 @@ export type CharacterWithBasicStatsType =
   CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
 
 export async function fetchCharacterByCampaignIdAndPlayerName(
-  campainId: string,
-  playerName: string
+  campainId: string
 ): Promise<{
   character: CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
   characterAbilities: AbilitiesType;
 } | null> {
   try {
     const response = await fetch(
-      buildUrl(`/character/campaign/${campainId}/player/${playerName}`)
+      buildUrl(`/character/campaign/${campainId}/for-player`),
+      {
+        method: 'GET',
+        credentials: 'include',
+      }
     );
     const data = await response.json();
 

@@ -22,7 +22,7 @@ const createStatsHandler = (statType: 'health' | 'mana' | 'focus' | 'anger') => 
       }
 
       const data = basicStatsUpdateSchema.parse(req.body);
-      const isUserOwner = await isUserOwnerOfCharacter(user.name, data.characterId);
+      const isUserOwner = await isUserOwnerOfCharacter(user.id, data.characterId);
       if (!isUserOwner) {
         res
           .status(StatusCodes.UNAUTHORIZED)

@@ -101,7 +101,7 @@ export function CampaignNavigation() {
         return (
           <CharacterDetailView
             campaignId={id}
-            playerName={session?.user?.name ?? ''}
+            playerId={session?.user?.id ?? ''}
           />
         ); // here we need to fetch the character for loggedIn user
       case 'creatures':

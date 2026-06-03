@@ -43,6 +43,7 @@ export const selectCampaignById = async (id: number, userId?: string) => {
         )
       )
       .where(eq(campaigns.id, id));
+
     return result[0] ?? null;
   }
 

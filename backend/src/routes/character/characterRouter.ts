@@ -20,6 +20,7 @@ import {
 } from '@shared/db/schema/characters';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
 import { characterByCampaignIdAndPlayerNameResponseSchema } from '@shared/index';
+import { requireAuth } from '../../middlewares/requireAuth';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -133,11 +134,11 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.get('/player/:player', getAllCharactersByPlayer);
+characterRouter.get('/player/:player', requireAuth, getAllCharactersByPlayer);
 
 characterRegistry.registerPath({
   method: 'get',
-  path: '/campaign/:campaignId/player/:player',
+  path: '/campaign/:campaignId/for-player',
   tags: ['Character'],
   responses: createApiResponses([
     {
@@ -159,7 +160,8 @@ characterRegistry.registerPath({
 });
 
 characterRouter.get(
-  '/campaign/:campaignId/player/:player',
+  '/campaign/:campaignId/for-player',
+  requireAuth,
   getCharactersByPlayerInCampaign
 );
 
@@ -236,7 +238,7 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.patch('/:id', updateCharacter);
+characterRouter.patch('/:id', requireAuth, updateCharacter);
 
 // delete character
 
@@ -269,4 +271,4 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.delete('/:id', deleteCharacter);
+characterRouter.delete('/:id', requireAuth, deleteCharacter);

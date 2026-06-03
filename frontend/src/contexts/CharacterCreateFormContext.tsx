@@ -1,33 +1,23 @@
 import { createFormContext, type UseFormInput } from '@mantine/form';
-import type {
-  OccupationEnumType,
-  RaceEnumType,
-  ReligionEnumType,
-  SexEnumType,
-} from '@shared/index';
+import type { GeneralDataValidationRequest } from '@shared/index';
 import {
   isOccupationEnum,
   isRaceEnum,
   isReligionEnum,
   isSexEnum,
 } from '../utils/enumHelper';
+import type { FieldsNullable } from '../utils/typeHelper';
 
 export type CharacterCreateFormContextType = {
   generalData: CharacterGeneralDataFormType | null;
-  abilitiesData: null;
-  talentsData: null;
+  // abilitiesData: null;
+  // talentsData: null;
 };
 
-export type CharacterGeneralDataFormType = {
-  name: string;
-  sex: SexEnumType | null;
-  age: number;
-  height: number;
-  maritalStatus?: string;
-  religion: ReligionEnumType | null;
-  race: RaceEnumType | null;
-  occupation: OccupationEnumType | null;
-};
+export type CharacterGeneralDataFormType = FieldsNullable<
+  GeneralDataValidationRequest,
+  'sex' | 'religion' | 'race' | 'occupation'
+>;
 
 const initalGeneralData: CharacterGeneralDataFormType = {
   name: '',
@@ -38,13 +28,15 @@ const initalGeneralData: CharacterGeneralDataFormType = {
   religion: null,
   race: null,
   occupation: null,
+  languages: ['common'],
+  birthDate: new Date().toISOString().split('T')[0],
 };
 
 export const getInitialCharacterCreateFormData = (): CharacterCreateFormContextType => {
   return {
     generalData: initalGeneralData,
-    abilitiesData: null,
-    talentsData: null,
+    // abilitiesData: null,
+    // talentsData: null,
   };
 };
 
@@ -70,6 +62,8 @@ export const characterCreateFormValidation: CharacterCreateFormValidationType = 
     religion: value => (!isReligionEnum(value) ? 'Wähle eine Religion aus!' : null),
     race: value => (!isRaceEnum(value) ? 'Wähle eine Rasse aus!' : null),
     occupation: value => (!isOccupationEnum(value) ? 'Wähle ein Handwerk aus!' : null),
+    languages: value =>
+      value && value.length < 1 ? 'Wähle mindestens eine Sprache aus!' : null,
   },
   // abilitiesData: value => (value == null ? 'Fülle die Fähigkeiten aus!' : null),
   // talentsData: value => (value == null ? 'Fülle die Talente aus!' : null),

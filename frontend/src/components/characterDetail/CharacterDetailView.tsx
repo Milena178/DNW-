@@ -6,28 +6,25 @@ import { GeneralOverviewTab } from './Tabs/GeneralOverviewTab';
 
 export function CharacterDetailView({
   campaignId,
-  playerName,
+  playerId,
 }: {
   campaignId?: string;
-  playerName: string;
+  playerId: string;
 }) {
   console.log(
-    `🛠️ CharacterDetailView lädt. Kampagne: ${campaignId} | Spieler: "${playerName}"`
+    `🛠️ CharacterDetailView lädt. Kampagne: ${campaignId} | Spieler: "${playerId}"`
   );
   const { data, isLoading, error } = useQuery({
-    queryKey: ['character', playerName, campaignId],
+    queryKey: ['character', playerId, campaignId],
     queryFn: async () => {
-      const data = await fetchCharacterByCampaignIdAndPlayerName(
-        campaignId ?? '',
-        playerName
-      );
+      const data = await fetchCharacterByCampaignIdAndPlayerName(campaignId ?? '');
 
       return data;
     },
-    enabled: !!campaignId && !!playerName,
+    enabled: !!campaignId && !!playerId,
   });
 
-  if (isLoading || !playerName) {
+  if (isLoading || !playerId) {
     return (
       <section className={styles['error-loading-wrapper']}>
         <Loader />

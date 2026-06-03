@@ -1,24 +1,9 @@
 import z from 'zod';
-import {
-  occupationEnumSchema,
-  raceEnumSchema,
-  religionEnumSchema,
-  sexEnumSchema,
-} from '../../db/schema/enums';
 import { charactersSelectSchema } from '../../db/schema/characters';
+import { generalDataValidationRequestSchema } from './formValidation';
 
 export const createCharacterRequestSchema = z.object({
-  generalData: z.object({
-    name: z.string().nonempty(),
-    sex: sexEnumSchema,
-    race: raceEnumSchema,
-    age: z.number().gt(0),
-    height: z.number().gt(0),
-    maritalStatus: z.string().optional(),
-    religion: religionEnumSchema,
-    occupation: occupationEnumSchema,
-  }),
-  player: z.string().nonempty(),
+  generalData: generalDataValidationRequestSchema,
   assignments: z.array(
     z.object({
       name: z.string().nonempty(),
@@ -44,6 +29,8 @@ export const createCharacterRequestSchema = z.object({
   mainAbilityExtraPoints: z.record(z.string(), z.number()),
   subAbilityExtraPoints: z.record(z.string(), z.number()),
 });
+
+export type CreateCharacterRequestType = z.infer<typeof createCharacterRequestSchema>;
 
 export const createCharacterResponseSchema = z.object({
   success: z.boolean(),

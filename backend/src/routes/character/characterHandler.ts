@@ -77,8 +77,14 @@ export const getAllCharactersInCampaign = async (req: Request, res: Response) =>
 
 export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
   try {
-    const player = req.params.player;
-    const result = await selectAllCharactersByPlayer(String(player));
+    const player = req.user;
+    if (!player) {
+      req.log.error('No User is logged in');
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
+      return;
+    }
+
+    const result = await selectAllCharactersByPlayer(player.id);
     res.json(result);
   } catch (err) {
     req.log.error('Error fetching characters by player: ' + (err as Error).message);
@@ -90,11 +96,18 @@ export const getAllCharactersByPlayer = async (req: Request, res: Response) => {
 
 export const getCharactersByPlayerInCampaign = async (req: Request, res: Response) => {
   try {
+    const player = req.user;
+    if (!player) {
+      req.log.error('No User is logged in');
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
+      return;
+    }
+
     const campaignId = Number(req.params.campaignId);
-    const player = String(req.params.player);
+    const userId = player.id;
 
     const charactersWithStats = await selectCharactersByPlayerAndCampaignId(
-      player,
+      userId,
       campaignId
     );
     const characterIds = charactersWithStats.map(character => character.character.id);
@@ -172,10 +185,16 @@ export const updateCharacter = async (req: Request, res: Response) => {
 
 export const deleteCharacter = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
-    const player = req.params.player;
+    const player = req.user;
+    if (!player) {
+      req.log.error('No User is logged in');
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
+      return;
+    }
 
-    const deleted = await deleteCharacterById(Number(id), String(player));
+    const id = req.params.id;
+
+    const deleted = await deleteCharacterById(Number(id), player.id);
     if (deleted.length === 0) {
       res.status(StatusCodes.NOT_FOUND).json({ error: 'Character not found' });
       return;

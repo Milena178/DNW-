@@ -14,7 +14,7 @@ export const requirements = [
   {
     conditionType: 'talent' as AbilityConditionTypeEnumType,
     minLevel: null,
-    requiredTalent: 'Meditation (Mana)',
+    requiredTalent: 'Meditieren (Mana)',
     requiredAbility: null,
     requiredScore: null,
   },

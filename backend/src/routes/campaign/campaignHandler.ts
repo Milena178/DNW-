@@ -48,7 +48,10 @@ export const getCampaignById = async (req: Request, res: Response) => {
       return;
     }
 
-    const data = await selectCampaignById(id, req.user?.id);
+    const data = await selectCampaignById(
+      id,
+      req.user?.role !== 'admin' ? req.user?.id : undefined
+    );
     if (data == null) {
       res
         .status(StatusCodes.NOT_FOUND)
