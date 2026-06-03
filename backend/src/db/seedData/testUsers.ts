@@ -24,9 +24,15 @@ export const usersData = [
     role: 'user' as const,
   },
   {
-    email: 'playtester@test.de',
-    password: 'DnWSoSe2026',
-    name: 'Playtest Tester',
+    email: 'spieler4@test.de',
+    password: 'Test1234!',
+    name: 'Ursula Mustertier',
+    role: 'user' as const,
+  },
+  {
+    email: 'spieler5@test.de',
+    password: 'Test1234!',
+    name: 'Bernd Klabauter',
     role: 'user' as const,
   },
 ];
