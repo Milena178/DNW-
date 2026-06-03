@@ -24,7 +24,7 @@ export const campaignsRelation = relations(campaigns, ({ many }) => ({
 export type CampaignType = {
   id: number;
   title: string;
-  description?: string;
+  description?: string | null;
   isArchived: boolean;
   createdAt: Date;
   updatedAt?: Date;
@@ -46,7 +46,12 @@ export type CampaignSelectType = CampaignType & {
 };
 
 export type CampaignInsertType = Omit<CampaignType, 'id' | 'createdAt' | 'updatedAt'>;
-export const campaignInsertSchema = createInsertSchema(campaigns).omit({
+export const campaignInsertSchema = createInsertSchema(campaigns, {
+  title: z
+    .string()
+    .min(3, 'Der Titel muss mindestens 3 Zeichen lang sein.')
+    .max(100, 'Der Titel darf maximal 100 Zeichen lang sein.'),
+}).omit({
   createdAt: true,
   updatedAt: true,
 });
@@ -55,3 +60,12 @@ export type CampaignUpdateType = Partial<CampaignInsertType>;
 export const campaignUpdateSchema = createUpdateSchema(campaigns)
   .omit({ createdAt: true, updatedAt: true })
   .partial();
+
+export type CreateCampaignPayload = {
+  title: string;
+  description?: string;
+};
+
+export type CreateCampaignResult =
+  | { success: true; data: CampaignSelectType }
+  | { success: false; message: string };

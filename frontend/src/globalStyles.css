@@ -56,7 +56,8 @@
 
 /* --- Styling for text --- */
 
-.textInput input {
+.textInput input,
+.textInput textarea {
   background-color: var(--mantine-color-darkblue-9);
   color: var(--mantine-color-gold-4);
   border-color: var(--mantine-color-gold-4);
