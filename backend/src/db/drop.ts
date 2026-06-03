@@ -1,4 +1,3 @@
-import { db } from './index';
 import postgres from 'postgres';
 import { env } from '../utils/env';
 
