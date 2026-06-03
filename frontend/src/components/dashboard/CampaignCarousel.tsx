@@ -40,16 +40,36 @@ export function CampaignCarousel({
   };
 
   const renderCard = (campaign: CampaignSelectType) => (
-    <StyledCard key={campaign.id} shadow='sm' padding='md'>
+    <StyledCard
+      key={campaign.id}
+      shadow='sm'
+      padding='md'
+    >
       <StyledDivider />
-      <Image src={getCampaignImage(campaign.id)} alt={campaign.title} height={140} mb='sm' />
+      <Image
+        src={getCampaignImage(campaign.id)}
+        alt={campaign.title}
+        height={140}
+        mb='sm'
+      />
       <StyledDivider />
-      <Text fw={500} mb='sm'>{campaign.title}</Text>
+      <Text
+        fw={500}
+        mb='sm'
+      >
+        {campaign.title}
+      </Text>
       <Stack gap='xs'>
-        <Button onClick={() => navigate(`/campaign/${campaign.id}`)} variant='filled'>
+        <Button
+          onClick={() => navigate(`/campaign/${campaign.id}`)}
+          variant='filled'
+        >
           Öffnen
         </Button>
-        <Button onClick={() => handleVerwalten(campaign)} variant='outline'>
+        <Button
+          onClick={() => handleVerwalten(campaign)}
+          variant='outline'
+        >
           Verwalten
         </Button>
       </Stack>
@@ -69,15 +89,16 @@ export function CampaignCarousel({
           nextControlIcon={<CarouselArrow direction='right' />}
         >
           {campaigns.map(campaign => (
-            <Carousel.Slide key={campaign.id}>
-              {renderCard(campaign)}
-            </Carousel.Slide>
+            <Carousel.Slide key={campaign.id}>{renderCard(campaign)}</Carousel.Slide>
           ))}
         </Carousel>
       ) : (
         <div className='campaign-cards-grid'>
           {campaigns.map(campaign => (
-            <div key={campaign.id} className='campaign-card-wrapper'>
+            <div
+              key={campaign.id}
+              className='campaign-card-wrapper'
+            >
               {renderCard(campaign)}
             </div>
           ))}

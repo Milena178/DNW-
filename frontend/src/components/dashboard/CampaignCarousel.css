@@ -28,7 +28,7 @@
 
 .campaign-cards-grid {
   display: flex;
-  gap: var(--mantine-spacing-md); 
+  gap: var(--mantine-spacing-md);
   height: 420px;
 }
 

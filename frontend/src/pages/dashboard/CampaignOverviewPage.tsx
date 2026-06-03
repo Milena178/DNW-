@@ -41,14 +41,31 @@ export const CampaignOverviewPage = () => {
 
   return (
     <>
-
       {/* Buttons */}
-      <Title order={1} mb='md'>Deine Kampagnen</Title>
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center',  marginBottom: '2rem' }}>
-        <Button variant='filled' onClick={() => navigate('/campaign/create')}>
+      <Title
+        order={1}
+        mb='md'
+      >
+        Deine Kampagnen
+      </Title>
+      <div
+        style={{
+          display: 'flex',
+          gap: '1rem',
+          justifyContent: 'center',
+          marginBottom: '2rem',
+        }}
+      >
+        <Button
+          variant='filled'
+          onClick={() => navigate('/campaign/create')}
+        >
           Neue Kampagne erstellen
         </Button>
-        <Button onClick={open} variant='filled'>
+        <Button
+          onClick={open}
+          variant='filled'
+        >
           Einer Kampagne beitreten
         </Button>
       </div>
