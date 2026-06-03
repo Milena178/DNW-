@@ -9,6 +9,7 @@ import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../components/global/button/Button';
 import { useNavigate } from 'react-router';
+import { Title } from '@mantine/core';
 
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
@@ -40,51 +41,41 @@ export const CampaignOverviewPage = () => {
 
   return (
     <>
-      <h1>Deine Kampagnen</h1>
 
-      {/* Bereich für DM-Kampagnen */}
-      <h2>Hier bist du Dungeon-Master</h2>
-
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <Button
-          variant='filled'
-          onClick={() => navigate('/campaign/create')}
-        >
+      {/* Buttons */}
+      <Title order={1}>Deine Kampagnen</Title>
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+        <Button variant='filled' onClick={() => navigate('/campaign/create')}>
           Neue Kampagne erstellen
         </Button>
-      </div>
-
-      {dmCampaigns.length > 0 ? (
-        <CampaignCarousel
-          campaigns={dmCampaigns}
-          isDM={true}
-          onArchive={id => archiveMutation.mutate(id)}
-          onDelete={id => deleteMutation.mutate(id)}
-        />
-      ) : (
-        <p>Du bist noch in keiner Kampagne als Dungeon-Master.</p>
-      )}
-
-      {/* Bereich für Spieler-Kampagnen */}
-      <h2>Hier bist du Spieler</h2>
-
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <Button
-          onClick={open}
-          variant='filled'
-        >
+        <Button onClick={open} variant='filled'>
           Einer Kampagne beitreten
         </Button>
       </div>
 
-      {playerCampaigns.length > 0 ? (
-        <CampaignCarousel
-          campaigns={playerCampaigns}
-          isDM={false}
-          onArchive={id => archiveMutation.mutate(id)}
-        />
-      ) : (
-        <p>Du bist noch in keiner Kampagne als Spieler.</p>
+      {/* Bereich für DM-Kampagnen – nur wenn User DM ist */}
+      {dmCampaigns.length > 0 && (
+        <>
+          <Title order={2}>Hier bist du Dungeon-Master</Title>
+          <CampaignCarousel
+            campaigns={dmCampaigns}
+            isDM={true}
+            onArchive={id => archiveMutation.mutate(id)}
+            onDelete={id => deleteMutation.mutate(id)}
+          />
+        </>
+      )}
+
+      {/* Bereich für Spieler-Kampagnen – nur wenn User Spieler ist */}
+      {playerCampaigns.length > 0 && (
+        <>
+          <Title order={2}>Hier bist du Spieler</Title>
+          <CampaignCarousel
+            campaigns={playerCampaigns}
+            isDM={false}
+            onArchive={id => archiveMutation.mutate(id)}
+          />
+        </>
       )}
 
       {/* Popup zum Kampagnenbeitritt */}

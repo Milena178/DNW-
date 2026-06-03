@@ -39,56 +39,50 @@ export function CampaignCarousel({
     open();
   };
 
+  const renderCard = (campaign: CampaignSelectType) => (
+    <StyledCard key={campaign.id} shadow='sm' padding='md'>
+      <StyledDivider />
+      <Image src={getCampaignImage(campaign.id)} alt={campaign.title} height={140} mb='sm' />
+      <StyledDivider />
+      <Text fw={500} mb='sm'>{campaign.title}</Text>
+      <Stack gap='xs'>
+        <Button onClick={() => navigate(`/campaign/${campaign.id}`)} variant='filled'>
+          Öffnen
+        </Button>
+        <Button onClick={() => handleVerwalten(campaign)} variant='outline'>
+          Verwalten
+        </Button>
+      </Stack>
+    </StyledCard>
+  );
+
   return (
     <>
-      <Carousel
-        withIndicators
-        height={420}
-        slideSize='33.333333%'
-        slideGap='md'
-        emblaOptions={{ loop: true }}
-        previousControlIcon={<CarouselArrow direction='left' />}
-        nextControlIcon={<CarouselArrow direction='right' />}
-      >
-        {campaigns.map(campaign => (
-          <Carousel.Slide key={campaign.id}>
-            <StyledCard
-              shadow='sm'
-              padding='md'
-            >
-              <StyledDivider />
-              <Image
-                src={getCampaignImage(campaign.id)}
-                alt={campaign.title}
-                height={140}
-                mb='sm'
-              />
-              <StyledDivider />
-              <Text
-                fw={500}
-                mb='sm'
-              >
-                {campaign.title}
-              </Text>
-              <Stack gap='xs'>
-                <Button
-                  onClick={() => navigate(`/campaign/${campaign.id}`)}
-                  variant='filled'
-                >
-                  Öffnen
-                </Button>
-                <Button
-                  onClick={() => handleVerwalten(campaign)}
-                  variant='outline'
-                >
-                  Verwalten
-                </Button>
-              </Stack>
-            </StyledCard>
-          </Carousel.Slide>
-        ))}
-      </Carousel>
-
+      {campaigns.length > 3 ? (
+        <Carousel
+          withIndicators
+          height={420}
+          slideSize='33.333333%'
+          slideGap='md'
+          emblaOptions={{ loop: true }}
+          previousControlIcon={<CarouselArrow direction='left' />}
+          nextControlIcon={<CarouselArrow direction='right' />}
+        >
+          {campaigns.map(campaign => (
+            <Carousel.Slide key={campaign.id}>
+              {renderCard(campaign)}
+            </Carousel.Slide>
+          ))}
+        </Carousel>
+      ) : (
+        <div className='campaign-cards-grid'>
+          {campaigns.map(campaign => (
+            <div key={campaign.id} className='campaign-card-wrapper'>
+              {renderCard(campaign)}
+            </div>
+          ))}
+        </div>
+      )}
       <CampaignManageModal
         opened={opened}
         onClose={close}

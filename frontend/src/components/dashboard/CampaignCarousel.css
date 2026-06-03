@@ -15,3 +15,24 @@
   height: auto !important;
   padding: 8px !important;
 }
+
+.mantine-Carousel-indicator {
+  background-color: var(--mantine-color-gold-4);
+  opacity: 0.5;
+}
+
+.mantine-Carousel-indicator[data-active] {
+  background-color: var(--mantine-color-gold-4);
+  opacity: 1;
+}
+
+.campaign-cards-grid {
+  display: flex;
+  gap: var(--mantine-spacing-md); 
+  height: 420px;
+}
+
+.campaign-cards-grid .campaign-card-wrapper {
+  width: 33.333%;
+  flex-shrink: 0;
+}
