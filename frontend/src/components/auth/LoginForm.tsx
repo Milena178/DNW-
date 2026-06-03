@@ -44,6 +44,7 @@ export const LoginForm = () => {
       return;
     }
 
+    setLoading(false);
     navigate('/dashboard');
   };
 

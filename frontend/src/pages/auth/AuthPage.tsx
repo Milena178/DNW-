@@ -1,16 +1,28 @@
 import { Anchor, Checkbox, Group, PasswordInput, Stack, TextInput } from '@mantine/core';
-import { useToggle } from '@mantine/hooks';
+import { useToggle, useDisclosure } from '@mantine/hooks';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import { LoginForm } from '../../components/auth/LoginForm';
 import { StyledModal } from '../../components/global/styledModal/StyledModal';
+import { useSession } from '../../api/authClient';
 import classes from './AuthPage.module.css';
 
 export const AuthPage = () => {
   const [type, toggle] = useToggle(['login', 'register']);
+  const [opened, { close }] = useDisclosure(true);
+  const navigate = useNavigate();
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (session) {
+      navigate('/dashboard');
+    }
+  }, [session, navigate]);
 
   return (
     <StyledModal
-      opened={true}
-      onClose={() => {}}
+      opened={opened}
+      onClose={close}
       title={type === 'login' ? 'Willkommen zurück!' : 'Profil erstellen'}
       size='md'
     >
