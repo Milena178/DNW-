@@ -1,4 +1,7 @@
-import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
+import {
+  characterBasicStats,
+  CharacterBasicStatsInsertType,
+} from '@shared/db/schema/characterBasicStats';
 import { eq, sql } from 'drizzle-orm';
 import { db } from '..';
 
@@ -28,5 +31,12 @@ export const updateBasicStatField = async (
     .where(eq(characterBasicStats.characterId, characterId))
     .returning();
 
+  return result;
+};
+
+export const insertBasicStatsForCharacter = async (
+  data: CharacterBasicStatsInsertType
+) => {
+  const result = await db.insert(characterBasicStats).values(data).returning();
   return result;
 };

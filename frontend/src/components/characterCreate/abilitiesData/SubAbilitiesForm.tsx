@@ -10,7 +10,6 @@ import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 import { useNavigate } from 'react-router';
 import { useSubAbilitiesExtraPoints } from '../../../hooks/useSubAbilitiesExtraPoints';
-import { useSession } from '../../../api/authClient';
 
 export type AbilityAssignment = {
   id: string;
@@ -48,7 +47,6 @@ export const SubAbilitiesForm = ({
 
   const [showOverlay, setShowOverlay] = useState(false);
   const navigate = useNavigate();
-  const { data } = useSession();
 
   const createAbilitiesDataForTable = (): AbilitiesType => {
     const abilities = sub;
@@ -132,7 +130,6 @@ export const SubAbilitiesForm = ({
               setShowOverlay(true);
               const createResponse = await createCharacter(
                 form.values.generalData,
-                data?.user.name ?? 'TestPlayer',
                 createAbilitiesDataForTable(),
                 mainAbilityExtraPoints,
                 subAbilityExtraPoints

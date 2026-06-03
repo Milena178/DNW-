@@ -1,4 +1,46 @@
-import { SocialStatusRankEnumType } from '../db/schema/enums';
+import { AdventureRankEnumType, SocialStatusRankEnumType } from '../db/schema/enums';
+
+export const calculateSocialStatusPoints = (
+  base: number,
+  adventureRank: AdventureRankEnumType
+) => {
+  let points = base;
+
+  switch (adventureRank) {
+    case 'F':
+      break;
+    case 'E':
+      points += 10;
+      break;
+    case 'D':
+      points += 30;
+      break;
+    case 'C':
+      points += 70;
+      break;
+    case 'B':
+      points += 150;
+      break;
+    case 'A':
+      points += 310;
+      break;
+    case 'S':
+      points += 630;
+      break;
+    case 'S*':
+      points += 1270;
+      break;
+    case 'S**':
+      points += 2550;
+      break;
+  }
+
+  // add occupation grade
+
+  // add achievements (from talents somewhere :) )
+
+  return points;
+};
 
 export const getRankFromSocialStatusPoints = (
   points: number

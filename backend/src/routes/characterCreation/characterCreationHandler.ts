@@ -1,23 +1,27 @@
 import type { Response, Request } from 'express';
 import { StatusCodes } from 'http-status-codes';
 import z from 'zod';
-import {
-  getAllAbilitiesByAbilityType,
-  getAbilityByName,
-} from '../../db/queries/abilityQueries';
+import { getAllAbilitiesByAbilityType } from '../../db/queries/abilityQueries';
 import { getInitialStatsForRace } from '../../db/queries/characterCreationQueries';
-import { insertCharacter } from '../../db/queries/characterQueries';
-import { insertCharacterAbilities } from '../../db/queries/characterAbilitiesQueries';
 import { rollD20 } from '../../utils/dice';
+import { eq } from 'drizzle-orm';
 import {
   createCharacterRequestSchema,
   generalDataValidationRequestSchema,
   mainAbilitiesCharacterRequestSchema,
   MainAbilitiesCharacterResponse,
-  CharacterInsertType,
-  CharacterAbilitiesInsertType,
+  characters,
+  initialRaceStats,
+  characterAbilities,
 } from '@shared/index';
-import { isGeneralCharacterDataValid } from './characterCreationService';
+import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
+import {
+  createCharacterForInsert,
+  isGeneralCharacterDataValid,
+  prepareCharacterAbilitiesData,
+  calculateCharacterBasicStats,
+} from './characterCreationService';
+import { db } from '../../db';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
@@ -108,72 +112,65 @@ export const createCharacter = async (req: Request, res: Response) => {
       return;
     }
 
-    const { player } = data;
+    const player = req.user;
     if (!player) {
-      req.log.error('No player information found in request');
-      res
-        .status(StatusCodes.BAD_REQUEST)
-        .json({ error: 'Player information is required' });
+      req.log.error('No User is logged in');
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
       return;
     }
 
-    const characterData: CharacterInsertType = {
-      name: data.generalData.name,
-      player,
-      sex: data.generalData.sex,
-      age: data.generalData.age,
-      height: data.generalData.height,
-      maritalStatus: data.generalData.maritalStatus || null,
-      religion: data.generalData.religion,
-      occupation: data.generalData.occupation,
-      race: data.generalData.race,
-      level: 1,
-    };
+    const { calculatedAgeStrength, characterData } = createCharacterForInsert(
+      data.generalData,
+      player.name
+    );
 
-    const createdCharacter = await insertCharacter(characterData);
-    const characterAbilitiesData: CharacterAbilitiesInsertType[] = [];
+    await db.transaction(async tx => {
+      // insert character
+      const createdCharacter = await tx
+        .insert(characters)
+        .values(characterData)
+        .returning();
+      const characterId = createdCharacter[0].id;
 
-    const createCharacterAbilityRow = async (
-      name: string,
-      stats: (typeof data.assignments)[number]['stats']
-    ) => {
-      const ability = await getAbilityByName(name);
-      if (!ability) {
-        req.log.warn(`Ability not found: ${name}`);
-        return;
+      // get initial stats
+      const initialStatsResult = await tx
+        .select({
+          socialStatus: initialRaceStats.socialStatus,
+          movement: initialRaceStats.movement,
+          destinyPoints: initialRaceStats.destinyPoints,
+          toughnessPoints: initialRaceStats.toughnessPoints,
+        })
+        .from(initialRaceStats)
+        .where(eq(initialRaceStats.race, data.generalData.race));
+      if (!initialStatsResult || initialStatsResult.length === 0) {
+        throw new Error(`No initial stats found for race ${data.generalData.race}`);
       }
 
-      const { start, increase, temporary } = stats;
+      const initialStats = initialStatsResult[0];
+      const { characterAbilitiesData, mainAbilitiesForCalcData } =
+        await prepareCharacterAbilitiesData(
+          characterId,
+          data.assignments,
+          data.mainAbilityExtraPoints,
+          data.subAbilityExtraPoints
+        );
 
-      const increment =
-        data.mainAbilityExtraPoints[name] || data.subAbilityExtraPoints[name] || 0;
-      const totalIncrement = (increase ?? 0) + increment;
-
-      characterAbilitiesData.push({
-        characterId: createdCharacter.id,
-        abilityId: ability.id,
-        initialValue: start,
-        increment: totalIncrement,
-        temporaryModifier: temporary ?? 0,
-        totalValue: start + totalIncrement + (temporary ?? 0),
-      });
-    };
-
-    for (const assignment of data.assignments) {
-      await createCharacterAbilityRow(assignment.name, assignment.stats);
-
-      for (const sub of assignment.subAbilities ?? []) {
-        await createCharacterAbilityRow(sub.name, sub.stats);
+      if (characterAbilitiesData.length > 0) {
+        await tx.insert(characterAbilities).values(characterAbilitiesData);
       }
-    }
 
-    if (characterAbilitiesData.length > 0) {
-      await insertCharacterAbilities(characterAbilitiesData);
-    }
+      const basicStatsData = calculateCharacterBasicStats(
+        characterId,
+        mainAbilitiesForCalcData,
+        calculatedAgeStrength,
+        initialStats
+      );
+
+      await tx.insert(characterBasicStats).values(basicStatsData);
+    });
 
     res.status(StatusCodes.CREATED).json({
       success: true,
-      character: createdCharacter,
       message: 'Character created successfully',
     });
   } catch (err) {
