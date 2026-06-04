@@ -18,7 +18,10 @@ export const AuthPage = () => {
       navigate('/dashboard');
     }
   }, [session, navigate]);
-
+ const handleModalClose = () => {
+    close(); 
+    navigate('/');
+  };
   return (
     <StyledModal
       opened={opened}
