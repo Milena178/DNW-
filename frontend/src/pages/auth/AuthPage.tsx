@@ -18,8 +18,8 @@ export const AuthPage = () => {
       navigate('/dashboard');
     }
   }, [session, navigate]);
- const handleModalClose = () => {
-    close(); 
+  const handleModalClose = () => {
+    close();
     navigate('/');
   };
   return (
