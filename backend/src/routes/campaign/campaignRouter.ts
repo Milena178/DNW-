@@ -9,6 +9,7 @@ import {
   joinCampaign,
   leaveCampaign,
   getCampaignPlayers,
+  kickPlayer,
 } from './campaignHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -243,3 +244,4 @@ campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
 campaignRouter.post('/', requireAuth, createCampaign);
 campaignRouter.delete('/:id/leave', requireAuth, leaveCampaign);
+campaignRouter.delete('/:id/players/:playerId', requireAuth, kickPlayer);
