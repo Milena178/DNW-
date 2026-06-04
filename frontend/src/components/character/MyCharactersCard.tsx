@@ -1,14 +1,8 @@
-import {
-  Avatar,
-  Badge,
-  Divider,
-  Group,
-  Stack,
-  Text,
-  UnstyledButton,
-} from '@mantine/core';
+import { Badge, Group, Stack, Text, Image, Box, Divider, Button } from '@mantine/core';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import type { MyCharacterResponseType } from '@shared/index';
+import hero from '../../assets/hero-fallback.jpg';
+import { ArrowRight } from '@phosphor-icons/react';
 
 interface MyCharacterCardProps {
   data: MyCharacterResponseType;
@@ -18,83 +12,149 @@ export const MyCharacterCard = ({ data }: MyCharacterCardProps) => {
   const { character } = data;
 
   return (
-    <UnstyledButton
-      w='100%'
-      h='100%'
-    >
-      <StyledCard>
-        <Group gap='md'>
-          {/* Avatar (Anfangsbuchstabe des Namens) */}
-          <Avatar
-            size={80}
-            radius={10}
-            color='blue'
-          >
-            <Text
-              fw={700}
-              size='xl'
-            >
-              {character.name.charAt(0).toUpperCase()}
-            </Text>
-          </Avatar>
+    <StyledCard>
+      <Group
+        wrap='nowrap'
+        align='flex-start'
+      >
+        <Box
+          w={100}
+          h={200}
+        >
+          <Image
+            src={hero}
+            alt={character.name}
+            w='100%'
+            h='100%'
+            fit='cover'
+          />
+        </Box>
 
-          {/* Charakter-Infos */}
+        <Stack
+          gap={4}
+          style={{ flex: 1, minWidth: 0 }}
+        >
+          <Text
+            fw={800}
+            size='xl'
+            ta='left'
+            truncate
+          >
+            {character.name}
+          </Text>
+
+          <Group
+            gap='xs'
+            mt={8}
+          >
+            <Badge
+              size='md'
+              variant='outline'
+              color='var(--mantine-color-gold-4)'
+            >
+              Lv. {character.level}
+            </Badge>
+            <Badge
+              size='md'
+              variant='outline'
+              color='var(--mantine-color-gold-6)'
+            >
+              {character.race}
+            </Badge>
+            <Badge
+              size='md'
+              variant='outline'
+              color='var(--mantine-color-gold-8)'
+            >
+              {character.occupation}
+            </Badge>
+          </Group>
           <Stack
-            gap={4}
-            style={{ flex: 1, minWidth: 0 }}
+            gap='xs'
+            mt='md'
+            align='flex-start'
           >
-            <Text
-              size='sm'
-              fw={600}
-              tt='uppercase'
+            <Stack
+              gap={0}
+              align='flex-start'
             >
-              {character.name}
-            </Text>
-
-            <Group
-              gap='xs'
-              mt={4}
-            >
-              <Badge
-                size='sm'
-                variant='outline'
-                color='var(--mantine-color-gold-5)'
+              <Text
+                size='xs'
+                c='var(--mantine-color-gold-7)'
+                tt='uppercase'
+                fw={600}
               >
-                Lv. {character.level}
-              </Badge>
-              <Badge
+                Alter
+              </Text>
+              <Text
                 size='sm'
-                variant='outline'
-                color='var(--mantine-color-gold-8)'
+                c='var(--mantine-color-gold-4)'
+                fw={500}
               >
-                {character.race}
-              </Badge>
-            </Group>
+                {character.age} Jahre
+              </Text>
+            </Stack>
 
-            <Divider
-              mt='xs'
-              color='var(--mantine-color-gold-9)'
-            />
-
-            <Text
-              size='xs'
-              c='var(--mantine-color-gold-8)'
-              tt='uppercase'
-              fw={500}
+            <Stack
+              gap={0}
+              align='flex-start'
             >
-              gespielt in
-            </Text>
-            <Text
-              size='sm'
-              c='var(--mantine-color-gold-4)'
-              fw={600}
-              truncate
-            >
-              {character.campaign}
-            </Text>
+              <Text
+                size='xs'
+                c='var(--mantine-color-gold-7)'
+                tt='uppercase'
+                fw={600}
+              >
+                Geschlecht
+              </Text>
+              <Text
+                size='sm'
+                fw={500}
+                tt='capitalize'
+              >
+                {character.sex}
+              </Text>
+            </Stack>
           </Stack>
-        </Group>
-      </StyledCard>
-    </UnstyledButton>
+        </Stack>
+      </Group>
+
+      <Divider
+        mt='xl'
+        mb='xs'
+        color='var(--mantine-color-gold-9)'
+      />
+      <Button
+        variant='outline'
+        color='var(--mantine-color-gold-9)'
+        rightSection={<ArrowRight size={20} />}
+        h='auto'
+        p='xs'
+        radius={0}
+        justify='space-between'
+        w='100%'
+      >
+        <Stack
+          gap={0}
+          align='flex-start'
+        >
+          <Text
+            size='xs'
+            c='var(--mantine-color-gold-6)'
+            fw={600}
+            tt='uppercase'
+          >
+            Gespielt in
+          </Text>
+          <Text
+            size='sm'
+            c='var(--mantine-color-gold-4)'
+            fw={700}
+          >
+            {character.campaign}
+          </Text>
+        </Stack>
+      </Button>
+    </StyledCard>
   );
 };
