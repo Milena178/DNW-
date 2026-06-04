@@ -18,6 +18,7 @@ import {
   getRankFromSocialStatusPoints,
   initialRaceStats,
   InitialRaceStatsSelectType,
+  UserCampaignInsertType,
   usersCampaigns,
 } from '@shared/index';
 import { campaignsData } from './seedData/campaigns';
@@ -26,10 +27,7 @@ import { abilitiesData } from './seedData/abilities';
 import { requirements } from './seedData/requirements';
 import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
-import {
-  characterBasicStats,
-  CharacterBasicStatsInsertType,
-} from '@shared/db/schema/characterBasicStats';
+import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import { basicStatsData } from './seedData/characterBasicStats';
 
 const seedUsers = async () => {
@@ -76,26 +74,50 @@ const seedUsersCampaigns = async (
 ) => {
   console.log('🌱 Seeding users-campaigns relationships...');
 
-  const player1 = insertedUsers.find(u => u.email === 'spieler1@test.de');
-  const player2 = insertedUsers.find(u => u.email === 'spieler2@test.de');
-  const player3 = insertedUsers.find(u => u.email === 'spieler3@test.de');
-  if (!player1 || !player2 || !player3) throw new Error('Not all players found');
-
-  const relationships = [];
-
-  relationships.push(
-    { userId: player1.id, campaignId: campaignsData[0].id, role: 'dm' as const },
-    { userId: player1.id, campaignId: campaignsData[1].id, role: 'player' as const },
-    { userId: player1.id, campaignId: campaignsData[2].id, role: 'player' as const },
-    { userId: player2.id, campaignId: campaignsData[1].id, role: 'dm' as const },
-    { userId: player2.id, campaignId: campaignsData[0].id, role: 'player' as const },
-    { userId: player2.id, campaignId: campaignsData[3].id, role: 'player' as const },
-    { userId: player2.id, campaignId: campaignsData[4].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[3].id, role: 'dm' as const },
-    { userId: player3.id, campaignId: campaignsData[2].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[5].id, role: 'player' as const },
-    { userId: player3.id, campaignId: campaignsData[4].id, role: 'player' as const }
-  );
+  // 0 = admin, 1-5 player
+  const relationships = [
+    // spieler 1
+    {
+      userId: insertedUsers[1].id,
+      campaignId: campaignsData[0].id,
+      role: 'player',
+    },
+    {
+      userId: insertedUsers[1].id,
+      campaignId: campaignsData[1].id,
+      role: 'dm',
+    },
+    // spieler 2
+    {
+      userId: insertedUsers[2].id,
+      campaignId: campaignsData[0].id,
+      role: 'player',
+    },
+    // spieler 3
+    {
+      userId: insertedUsers[3].id,
+      campaignId: campaignsData[0].id,
+      role: 'player',
+    },
+    { userId: insertedUsers[3].id, campaignId: campaignsData[0].id, role: 'dm' },
+    // spieler 4
+    {
+      userId: insertedUsers[4].id,
+      campaignId: campaignsData[1].id,
+      role: 'player',
+    },
+    {
+      userId: insertedUsers[4].id,
+      campaignId: campaignsData[2].id,
+      role: 'dm',
+    },
+    // spieler 5
+    {
+      userId: insertedUsers[5].id,
+      campaignId: campaignsData[1].id,
+      role: 'player',
+    },
+  ] satisfies UserCampaignInsertType[];
 
   const inserted = await db.insert(usersCampaigns).values(relationships).returning();
   console.log(`✓ Inserted ${inserted.length} user-campaign relationships`);
@@ -112,19 +134,13 @@ const seedCampaigns = async () => {
 
 const seedCharacters = async (insertedUsers: Awaited<ReturnType<typeof seedUsers>>) => {
   console.log('🌱 Seeding characters...');
-  const hydratedData: CharacterInsertType[] = [];
-  let userIndex = 0;
 
-  for (const character of charactersData) {
-    const userId = insertedUsers[userIndex].id;
+  // 0 = admin, 1-5 players
+  const hydratedData = charactersData.map((character, idx) => {
+    const user = insertedUsers[idx + 1];
 
-    hydratedData.push({
-      ...character,
-      userId: character.userId.replace('<USER_ID>', userId),
-    });
-
-    userIndex = userIndex < insertedUsers.length ? userIndex++ : 0;
-  }
+    return { ...character, userId: user.id } as CharacterInsertType;
+  });
 
   const insertedCharacters = await db.insert(characters).values(hydratedData).returning();
   console.log(`✓ Inserted ${insertedCharacters.length} characters`);
@@ -144,12 +160,6 @@ const seedCharactersToCampaigns = async (
     { characterId: charactersData[2].id, campaignId: campaignsData[0].id },
     { characterId: charactersData[3].id, campaignId: campaignsData[1].id },
     { characterId: charactersData[4].id, campaignId: campaignsData[1].id },
-    { characterId: charactersData[5].id, campaignId: campaignsData[1].id },
-    { characterId: charactersData[5].id, campaignId: campaignsData[2].id },
-    { characterId: charactersData[6].id, campaignId: campaignsData[2].id },
-    { characterId: charactersData[7].id, campaignId: campaignsData[3].id },
-    { characterId: charactersData[8].id, campaignId: campaignsData[3].id },
-    { characterId: charactersData[8].id, campaignId: campaignsData[4].id },
   ];
 
   const insertedRelationships = await db
@@ -249,94 +259,92 @@ const seedInitialRaceStats = async () => {
 
 const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
   console.log('🌱 Seeding character basic stats...');
-  const hydratedData: CharacterBasicStatsInsertType[] = [];
-  let basicStatsIndex = 0;
 
-  for (const character of characters) {
-    const basicStats = basicStatsData[basicStatsIndex];
-    const { socialStatusPoints } = basicStats;
+  const hydratedData = basicStatsData.map((basicStat, idx) => {
+    const { socialStatusPoints } = basicStat;
+    const characterId = characters[idx].id;
 
-    hydratedData.push({
-      ...basicStats,
+    return {
+      ...basicStat,
       socialStatusRank: getRankFromSocialStatusPoints(socialStatusPoints),
-      characterId: character.id,
-    });
-
-    basicStatsIndex = basicStatsIndex < basicStatsData.length ? basicStatsIndex++ : 0;
-  }
+      characterId,
+    };
+  });
 
   const insertedCharacterBasicStats = await db
     .insert(characterBasicStats)
     .values(hydratedData)
     .returning();
+
   console.log(`✓ Inserted ${insertedCharacterBasicStats.length} character abilities`);
 };
+
 //Nur für den Playtest
-const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
-  console.log('\n🎮 Seeding Playtest Environment...');
+// const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
+//   console.log('\n🎮 Seeding Playtest Environment...');
 
-  const playtestUser = await db.query.user.findFirst({
-    where: (u, { eq }) => eq(u.email, 'playtester@test.de'),
-  });
+//   const playtestUser = await db.query.user.findFirst({
+//     where: (u, { eq }) => eq(u.email, 'playtester@test.de'),
+//   });
 
-  if (!playtestUser)
-    throw new Error('Playtest User (playtester@test.de) nicht gefunden!');
+//   if (!playtestUser)
+//     throw new Error('Playtest User (playtester@test.de) nicht gefunden!');
 
-  const playtestCampaign = await db.query.campaigns.findFirst({
-    where: (c, { eq }) => eq(c.title, 'Playtest'),
-  });
+//   const playtestCampaign = await db.query.campaigns.findFirst({
+//     where: (c, { eq }) => eq(c.title, 'Playtest'),
+//   });
 
-  if (!playtestCampaign) throw new Error('Playtest Kampagne nicht gefunden!');
+//   if (!playtestCampaign) throw new Error('Playtest Kampagne nicht gefunden!');
 
-  const playtestCharacter = await db.query.characters.findFirst({
-    where: (c, { eq }) => eq(c.name, 'Playtest Held'),
-  });
+//   const playtestCharacter = await db.query.characters.findFirst({
+//     where: (c, { eq }) => eq(c.name, 'Playtest Held'),
+//   });
 
-  if (!playtestCharacter) throw new Error('Playtest Charakter nicht gefunden!');
+//   if (!playtestCharacter) throw new Error('Playtest Charakter nicht gefunden!');
 
-  await db.insert(usersCampaigns).values({
-    userId: playtestUser.id,
-    campaignId: playtestCampaign.id,
-    role: 'player' as const,
-  });
-  console.log('🌱 Linked Playtest User to Campaign');
+//   await db.insert(usersCampaigns).values({
+//     userId: playtestUser.id,
+//     campaignId: playtestCampaign.id,
+//     role: 'player' as const,
+//   });
+//   console.log('🌱 Linked Playtest User to Campaign');
 
-  await db.insert(charactersToCampaigns).values({
-    characterId: playtestCharacter.id,
-    campaignId: playtestCampaign.id,
-  });
-  console.log('🌱 Linked Playtest Character to Campaign');
+//   await db.insert(charactersToCampaigns).values({
+//     characterId: playtestCharacter.id,
+//     campaignId: playtestCampaign.id,
+//   });
+//   console.log('🌱 Linked Playtest Character to Campaign');
 
-  console.log('🌱 Seeding specific Playtest Abilities...');
-  const playtestAbilitiesData = [];
+//   console.log('🌱 Seeding specific Playtest Abilities...');
+//   const playtestAbilitiesData = [];
 
-  for (const ability of abilitiesData) {
-    if (ability.abilityType === 'extra') continue;
+//   for (const ability of abilitiesData) {
+//     if (ability.abilityType === 'extra') continue;
 
-    const tmpIncrement = 0;
+//     const tmpIncrement = 0;
 
-    let initial = getRandomInt(20, 50);
-    let increment = getRandomInt(0, 20);
+//     let initial = getRandomInt(20, 50);
+//     let increment = getRandomInt(0, 20);
 
-    if (ability.name === 'spell casting') {
-      initial = 50;
-      increment = 0;
-    }
+//     if (ability.name === 'spell casting') {
+//       initial = 50;
+//       increment = 0;
+//     }
 
-    playtestAbilitiesData.push({
-      abilityId: ability.id,
-      characterId: playtestCharacter.id,
-      initialValue: initial,
-      increment,
-      temporaryModifier: tmpIncrement,
-      totalValue: initial + increment + tmpIncrement,
-    });
-  }
+//     playtestAbilitiesData.push({
+//       abilityId: ability.id,
+//       characterId: playtestCharacter.id,
+//       initialValue: initial,
+//       increment,
+//       temporaryModifier: tmpIncrement,
+//       totalValue: initial + increment + tmpIncrement,
+//     });
+//   }
 
-  await db.insert(characterAbilities).values(playtestAbilitiesData);
+//   await db.insert(characterAbilities).values(playtestAbilitiesData);
 
-  console.log('✓ Playtest Environment erfolgreich erstellt!');
-};
+//   console.log('✓ Playtest Environment erfolgreich erstellt!');
+// };
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
@@ -375,14 +383,11 @@ const seed = async () => {
     await seedAbilityRequirements();
     const abilitiesData = await seedAbilities();
 
-    //await seedCharacterAbilities(charactersData, abilitiesData);
     await seedInitialRaceStats();
-
-    const normalCharacters = charactersData.filter(c => c.name !== 'Playtest Held');
-    await seedCharacterAbilities(normalCharacters, abilitiesData);
+    await seedCharacterAbilities(charactersData, abilitiesData);
 
     // nur für den Playtest
-    await seedPlaytestEnvironment(abilitiesData);
+    // await seedPlaytestEnvironment(abilitiesData);
 
     await console.log('\n✅ Database seeding completed successfully!');
     process.exit(0);

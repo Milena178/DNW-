@@ -25,7 +25,7 @@ export const Header = () => {
 
   return (
     <div className={classes.header}>
-      <Link to='/'>
+      <Link to={session ? '/dashboard' : '/'}>
         <Image
           h={30}
           w='auto'
@@ -87,7 +87,7 @@ export const Header = () => {
           </Menu>
         ) : (
           <Button
-            variant='blue'
+            variant='outline'
             onClick={() => navigate('/login')}
           >
             Anmelden
