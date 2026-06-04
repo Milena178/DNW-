@@ -5,7 +5,9 @@ import {
 import { buildUrl } from './helper';
 import {
   characterByCampaignIdAndPlayerNameResponseSchema,
+  myCharactersResponseSchema,
   type CharacterByCampaignIdAndPlayerNameResponseType,
+  type MyCharacterResponseType,
 } from '@shared/index';
 import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
 
@@ -103,5 +105,31 @@ export async function fetchCharacterByCampaignIdAndPlayerName(
   } catch (err) {
     console.error(err);
     return null;
+  }
+}
+
+export async function fetchMyCharacters(): Promise<MyCharacterResponseType[]> {
+  try {
+    const response = await fetch(buildUrl('/character/player'), {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      throw new Error('Fehler beim Laden deiner Charaktere');
+    }
+
+    const data = await response.json();
+
+    const parsedData = myCharactersResponseSchema.array().safeParse(data);
+    if (!parsedData.success) {
+      console.error(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return parsedData.data;
+  } catch (err) {
+    console.error(err);
+    return [];
   }
 }

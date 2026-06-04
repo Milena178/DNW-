@@ -51,9 +51,10 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
 export const selectAllCharactersByPlayer = async (userId: string) => {
   const result = await db
     .select({
-      id: characters.id,
-      name: characters.name,
-      campaign: campaigns.title,
+      character: {
+        ...characters,
+        campaign: campaigns.title,
+      },
     })
     .from(characters)
     .innerJoin(
