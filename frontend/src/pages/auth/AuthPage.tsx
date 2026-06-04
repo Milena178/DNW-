@@ -25,7 +25,7 @@ export const AuthPage = () => {
   return (
     <StyledModal
       opened={opened}
-      onClose={close}
+      onClose={handleModalClose}
       title={type === 'login' ? 'Willkommen zurück!' : 'Profil erstellen'}
       size='md'
     >
