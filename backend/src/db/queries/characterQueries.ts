@@ -7,7 +7,7 @@ import { db } from '..';
 import { eq, and } from 'drizzle-orm';
 import { charactersToCampaigns } from '@shared/db/schema/charactersToCampaigns';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
-import { campaigns } from '@shared/index';
+import { campaigns, user } from '@shared/index';
 
 export const selectAllCharacters = async () => {
   const result = await db.select().from(characters);
@@ -36,6 +36,7 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
       character: {
         ...characters,
         basicStats: characterBasicStats,
+        playerName: user.name,
       },
     })
     .from(characters)
@@ -44,6 +45,7 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
       eq(charactersToCampaigns.characterId, characters.id)
     )
     .innerJoin(characterBasicStats, eq(characterBasicStats.characterId, characters.id))
+    .leftJoin(user, eq(user.id, characters.userId))
     .where(eq(charactersToCampaigns.campaignId, campaignId));
   return result.map(r => r.character);
 };
