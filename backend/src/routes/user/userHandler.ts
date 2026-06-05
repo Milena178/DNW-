@@ -12,15 +12,24 @@ export const uploadAvatar = async (req: Request, res: Response) => {
     return res.status(400).json({ error: 'Kein File oder User' });
   }
 
-  const fileExt = file.originalname.split('.').pop();
-  const fileName = `${userId}.${fileExt}`; // z.B. "user123.png"
+  const { data: existingFiles } = await supabase.storage
+    .from('avatars')
+    .list('', { search: userId });
 
-  // 1. Bild in Supabase Storage hochladen
+  // altes Bild löschen
+  if (existingFiles && existingFiles.length > 0) {
+    const filesToRemove = existingFiles.map(x => x.name);
+    await supabase.storage.from('avatars').remove(filesToRemove);
+  }
+
+  const fileExt = file.originalname.split('.').pop();
+  const fileName = `${userId}-${Date.now()}.${fileExt}`;
+
+  // 1. Bild in Supabase hochladen
   const { error: uploadError } = await supabase.storage
     .from('avatars')
     .upload(fileName, file.buffer, {
       contentType: file.mimetype,
-      upsert: true, // überschreibt falls schon vorhanden
     });
 
   if (uploadError) {
