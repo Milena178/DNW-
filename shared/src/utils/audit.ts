@@ -9,7 +9,7 @@ export const auditActionMessages: Record<AuditActionTypeEnumType, string> = {
     '{option} Wert von Fähigkeit "{abilityName}" von {oldValue} auf {newValue} geändert (Charakter: {characterName})',
 
   BASIC_STAT_CHANGED:
-    '{stat} des Charakters "{characterId}" von {oldValue} auf {newValue} geändert',
+    '{stat} des Charakters "{characterName}" von {oldValue} auf {newValue} geändert',
 };
 
 export const buildAuditMessage = (
@@ -18,7 +18,7 @@ export const buildAuditMessage = (
 ) => {
   let msg = auditActionMessages[type];
   Object.entries(data).forEach(([key, value]) => {
-    msg = msg.replace(`{${key}`, String(value));
+    msg = msg.replace(`{${key}}`, String(value));
   });
 
   return msg;

@@ -4,7 +4,8 @@ import z from 'zod';
 import { isUserOwnerOfCharacter } from '../../utils/user';
 import { updateBasicStatField } from '../../db/queries/basicStatsQueries';
 import { createNewAuditLog } from '../../services/auditLogsService';
-import { buildAuditMessage } from '@shared/index';
+import { buildAuditMessage, getGermanLabel } from '@shared/index';
+import { getCharacterNameById } from '../../db/queries/characterQueries';
 
 const basicStatsUpdateSchema = z.object({
   characterId: z.number(),
@@ -47,8 +48,8 @@ const createStatsHandler = (statType: 'health' | 'mana' | 'focus' | 'anger') => 
         entityId: result[0].id,
         characterId: result[0].characterId,
         description: buildAuditMessage('BASIC_STAT_CHANGED', {
-          stat: statType,
-          characterId: result[0].characterId,
+          stat: getGermanLabel(statType),
+          characterName: await getCharacterNameById(result[0].characterId),
           oldValue,
           newValue,
         }),

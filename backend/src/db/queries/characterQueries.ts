@@ -123,3 +123,13 @@ export const getPlayerOfCharacterByCharacterId = async (id: number) => {
 
   return character;
 };
+
+export const getCharacterNameById = async (id: number) => {
+  const name = await db
+    .select({ name: characters.name })
+    .from(characters)
+    .where(eq(characters.id, id))
+    .limit(1);
+
+  return name[0].name;
+};
