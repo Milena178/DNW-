@@ -3,6 +3,7 @@ import { StyledCard } from '../global/styledCard/StyledCard';
 import type { MyCharacterResponseType } from '@shared/index';
 import hero from '../../assets/hero-fallback.jpg';
 import { ArrowRight } from '@phosphor-icons/react';
+import { useNavigate } from 'react-router';
 
 interface MyCharacterCardProps {
   data: MyCharacterResponseType;
@@ -10,6 +11,7 @@ interface MyCharacterCardProps {
 
 export const MyCharacterCard = ({ data }: MyCharacterCardProps) => {
   const { character } = data;
+  const navigate = useNavigate();
 
   return (
     <StyledCard>
@@ -133,6 +135,7 @@ export const MyCharacterCard = ({ data }: MyCharacterCardProps) => {
         radius={0}
         justify='space-between'
         w='100%'
+        onClick={() => navigate(`/campaign/${character.campaignId}`)}
       >
         <Stack
           gap={0}

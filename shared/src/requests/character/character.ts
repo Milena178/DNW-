@@ -50,6 +50,7 @@ export type CharacterByCampaignIdAndPlayerNameResponseType = Array<{
 export const myCharactersResponseSchema = z.object({
   character: charactersSelectSchema.extend({
     campaign: z.string(),
+    campaignId: z.number(),
   }),
 });
 

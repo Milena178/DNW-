@@ -54,6 +54,7 @@ export const selectAllCharactersByPlayer = async (userId: string) => {
       character: {
         ...characters,
         campaign: campaigns.title,
+        campaignId: campaigns.id,
       },
     })
     .from(characters)

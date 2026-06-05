@@ -42,21 +42,26 @@ export const MyCharactersPage = () => {
           Du spielst aktuell noch keine Charaktere in einer Kampagne.
         </Text>
       ) : (
-        <Grid
-          mt='xl'
-          gap='md'
-          justify='center'
-        >
-          {myCharacters.map(item => (
-            <Grid.Col
-              key={item.character.id}
-              span={{ base: 12, sm: 6, lg: 4 }}
-            >
-              <MyCharacterCard data={item} />
-            </Grid.Col>
-          ))}
-        </Grid>
+        // später ergänzen dass hier nur lebende Charakter angezeigt werden
+        <>
+          <Title order={3}>Lebende Charaktere</Title>
+          <Grid
+            mt='xl'
+            gap='md'
+            justify='center'
+          >
+            {myCharacters.map(item => (
+              <Grid.Col
+                key={item.character.id}
+                span={{ base: 12, sm: 6, lg: 4 }}
+              >
+                <MyCharacterCard data={item} />
+              </Grid.Col>
+            ))}
+          </Grid>
+        </>
       )}
+      {/* hier nochmal das gleiche für tote Charaktere bauen ? */}
     </Container>
   );
 };
