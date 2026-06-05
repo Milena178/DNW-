@@ -727,3 +727,22 @@ export const socialStatusRankEnum = pgEnum('socialStatusRank', [
   'Legendärer',
   'Göttlicher',
 ]);
+
+export type AuditActionTypeEnumType =
+  | 'CHARACTER_CREATED'
+  | 'CHARACTER_DELETED'
+  | 'ABILITY_CHANGED'
+  | 'BASIC_STAT_CHANGED';
+export const auditActionTypeEnum = pgEnum('auditActionType', [
+  'CHARACTER_CREATED',
+  'CHARACTER_DELETED',
+  'ABILITY_CHANGED',
+  'BASIC_STAT_CHANGED',
+]);
+
+export type AuditEntityTypeEnumType = 'CHARACTER' | 'ABILITY' | 'BASIC_STAT';
+export const auditEntityTypeEnum = pgEnum('auditEntityType', [
+  'CHARACTER',
+  'ABILITY',
+  'BASIC_STAT',
+]);

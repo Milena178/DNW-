@@ -4,7 +4,6 @@ import {
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
   getFullCharacterById,
-  createCharacter,
   deleteCharacter,
   updateCharacter,
   getCharactersByPlayerInCampaign,
@@ -16,7 +15,6 @@ import { StatusCodes } from 'http-status-codes';
 import {
   charactersSelectSchema,
   charactersUpdateSchema,
-  charactersInsertSchema,
 } from '@shared/db/schema/characters';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
 import { characterByCampaignIdAndPlayerNameResponseSchema } from '@shared/index';
@@ -164,40 +162,6 @@ characterRouter.get(
   requireAuth,
   getCharactersByPlayerInCampaign
 );
-
-// create character
-
-characterRegistry.registerPath({
-  method: 'post',
-  path: '/',
-  tags: ['Character'],
-  request: {
-    body: {
-      content: {
-        'application/json': { schema: charactersInsertSchema },
-      },
-    },
-  },
-  responses: createApiResponses([
-    {
-      schema: charactersSelectSchema,
-      description: 'Character created',
-      statusCode: StatusCodes.CREATED,
-    },
-    {
-      schema: z.object({ error: z.string() }),
-      description: 'Bad Request',
-      statusCode: StatusCodes.BAD_REQUEST,
-    },
-    {
-      schema: z.object({ error: z.string() }),
-      description: 'Internal Server Error',
-      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
-    },
-  ]),
-});
-
-characterRouter.post('/', createCharacter);
 
 // update charater
 characterRegistry.registerPath({

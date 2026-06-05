@@ -15,7 +15,10 @@ import {
   selectPlayersByCampaignId,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
-import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
+import {
+  validateCreateCampaignData,
+  validateJoinCampaignData,
+} from '../../services/campaignService';
 
 export const getAllCampaigns = async (req: Request, res: Response) => {
   try {
