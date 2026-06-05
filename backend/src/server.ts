@@ -13,6 +13,7 @@ import { campaignRouter } from './routes/campaign/campaignRouter';
 import { characterCreateRouter } from './routes/characterCreation/characterCreationRouter';
 import { characterAbilityRouter } from './routes/characterAbility/characterAbilityRouter';
 import { basicStatsRouter } from './routes/basicStats/basicStatsRouter';
+import userRouter from './routes/user/userRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -37,6 +38,7 @@ app.use(`${baseApiPath}/character-create`, characterCreateRouter);
 app.use(`${baseApiPath}/character-ability`, characterAbilityRouter);
 app.use(`${baseApiPath}/campaign`, campaignRouter);
 app.use(`${baseApiPath}/basic-stats`, basicStatsRouter);
+app.use(`${baseApiPath}/user`, userRouter);
 
 app.use('/docs', openApiRouter);
 
