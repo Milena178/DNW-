@@ -5,7 +5,9 @@ import {
 import { buildUrl } from './helper';
 import {
   characterByCampaignIdAndPlayerNameResponseSchema,
+  charactersWithPlayerSchema,
   type CharacterByCampaignIdAndPlayerNameResponseType,
+  type CharacterWithPlayerType,
 } from '@shared/index';
 import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
 
@@ -49,18 +51,18 @@ export async function fetchCharacterById(
 
 export async function fetchCharacterByCampaignId(
   campaignId: number
-): Promise<CharacterSelectType[]> {
+): Promise<CharacterWithPlayerType[]> {
   try {
     const response = await fetch(buildUrl(`/character/campaign/${campaignId}`));
     const data = await response.json();
 
-    const parsedData = charactersSelectSchema.array().safeParse(data);
+    const parsedData = charactersWithPlayerSchema.array().safeParse(data);
     if (!parsedData.success) {
       console.log(parsedData.error);
       throw new Error('Invalid Response: ' + parsedData.error);
     }
 
-    return parsedData.data as CharacterSelectType[];
+    return parsedData.data;
   } catch (err) {
     console.error(err);
     return [];
