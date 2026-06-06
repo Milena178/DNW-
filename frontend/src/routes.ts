@@ -11,6 +11,7 @@ import { ArchivedCampaignsPage } from './pages/campaign/ArchivedCampaignsPage';
 import { TestPage } from './pages/testpage/TestPage';
 import { CreateCampaignPage } from './pages/campaign/create/CreateCampaignPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { ProfilePage } from './pages/auth/ProfilePage';
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       {
         Component: ProtectedRoute,
         children: [
+          { path: 'profile', Component: ProfilePage },
           // Charaktere
           {
             path: 'character',
