@@ -1,7 +1,5 @@
 import {
   Avatar,
-  Button,
-  Card,
   Container,
   Divider,
   FileButton,
@@ -10,13 +8,17 @@ import {
   Stack,
   Text,
   Title,
+  ThemeIcon,
 } from '@mantine/core';
+import { IconUser, IconMail, IconCalendar } from '@tabler/icons-react';
 import { useState, useEffect } from 'react';
 import { useSession } from '../../api/authClient';
 import { uploadAvatar } from '../../api/user';
+import { StyledCard } from '../../components/global/styledCard/StyledCard';
+import { Button } from '../../components/global/button/Button';
 
 export const ProfilePage = () => {
-  const { data: session, isPending } = useSession();
+  const { data: session, isPending, refetch } = useSession();
   const user = session?.user;
 
   const [isUploading, setIsUploading] = useState(false);
@@ -36,6 +38,7 @@ export const ProfilePage = () => {
 
     if (response.success && response.image) {
       setAvatarUrl(response.image);
+      await refetch();
     } else {
       console.error(response.message);
     }
@@ -48,9 +51,9 @@ export const ProfilePage = () => {
       <Container
         size='sm'
         mt='xl'
-        style={{ display: 'flex', justifyContent: 'center' }}
+        style={{ display: 'flex', justifyContent: 'flex-start' }}
       >
-        <Loader color='blue' />
+        <Loader color='gold.4' />
       </Container>
     );
   }
@@ -61,12 +64,14 @@ export const ProfilePage = () => {
         size='sm'
         mt='xl'
       >
-        <Text
-          c='red'
-          ta='center'
-        >
-          Du bist nicht eingeloggt.
-        </Text>
+        <StyledCard>
+          <Text
+            c='error.5'
+            ta='left'
+          >
+            Du bist nicht eingeloggt.
+          </Text>
+        </StyledCard>
       </Container>
     );
   }
@@ -76,97 +81,159 @@ export const ProfilePage = () => {
       size='sm'
       mt='xl'
     >
-      <Card
+      <div>
+        <Title
+          order={2}
+          c='gold.4'
+        >
+          Mein Profil
+        </Title>
+      </div>
+      <StyledCard
         withBorder
         shadow='sm'
         radius='md'
         p='xl'
       >
-        <Title
-          order={2}
-          mb='xl'
+        <Stack
+          gap='xl'
+          ta='left'
         >
-          Mein Profil
-        </Title>
+          <Group
+            align='center'
+            gap='lg'
+          >
+            <Avatar
+              src={avatarUrl}
+              name={user.name}
+              size={120}
+              radius='100%'
+              color='gold.5'
+            />
 
-        <Group
-          align='center'
-          mb='xl'
-        >
-          <Avatar
-            src={avatarUrl}
-            name={user.name}
-            size='xl'
-            radius='100%'
-            color='blue'
-          />
-          <Stack gap='xs'>
             <FileButton
               onChange={handleAvatarUpload}
               accept='image/png,image/jpeg'
             >
               {props => (
-                <Button
-                  {...props}
-                  variant='light'
-                  size='xs'
-                  loading={isUploading}
-                >
-                  Profilbild ändern
-                </Button>
+                <div {...props}>
+                  <Button
+                    variant='outline'
+                    loading={isUploading}
+                  >
+                    Profilbild ändern
+                  </Button>
+                </div>
               )}
             </FileButton>
-          </Stack>
-        </Group>
-
-        <Divider mb='xl' />
-
-        <Stack gap='md'>
-          <div>
-            <Text
-              size='sm'
-              fw={500}
-              c='dimmed'
-            >
-              Name
-            </Text>
-            <Text
-              size='lg'
-              fw={500}
-            >
-              {user.name}
-            </Text>
-          </div>
-
-          <div>
-            <Text
-              size='sm'
-              fw={500}
-              c='dimmed'
-            >
-              E-Mail
-            </Text>
-            <Text size='lg'>{user.email}</Text>
-          </div>
-
-          <div>
-            <Text
-              size='sm'
-              fw={500}
-              c='dimmed'
-            >
-              Mitglied seit
-            </Text>
-            <Text size='lg'>
-              {new Date(user.createdAt).toLocaleDateString('de-DE', {
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric',
-              })}
-            </Text>
-          </div>
+          </Group>
         </Stack>
-      </Card>
+
+        <Divider
+          my='xl'
+          color='gold.9'
+        />
+
+        <Stack
+          gap='xl'
+          ta='left'
+        >
+          <Group
+            wrap='nowrap'
+            gap='lg'
+          >
+            <ThemeIcon
+              size='xl'
+              variant='light'
+              color='gold.4'
+              radius='xs'
+            >
+              <IconUser stroke={1.5} />
+            </ThemeIcon>
+            <div>
+              <Text
+                size='xs'
+                fw={600}
+                c='gold.7'
+                tt='uppercase'
+              >
+                Benutzername
+              </Text>
+              <Text
+                size='xl'
+                fw={500}
+                c='gold.4'
+              >
+                {user.name}
+              </Text>
+            </div>
+          </Group>
+
+          <Group
+            wrap='nowrap'
+            gap='lg'
+          >
+            <ThemeIcon
+              size='xl'
+              variant='light'
+              color='gold.4'
+              radius='xs'
+            >
+              <IconMail stroke={1.5} />
+            </ThemeIcon>
+            <div>
+              <Text
+                size='xs'
+                fw={600}
+                c='gold.7'
+                tt='uppercase'
+              >
+                E-Mail Adresse
+              </Text>
+              <Text
+                size='xl'
+                c='gold.4'
+              >
+                {user.email}
+              </Text>
+            </div>
+          </Group>
+
+          <Group
+            wrap='nowrap'
+            gap='lg'
+          >
+            <ThemeIcon
+              size='xl'
+              variant='light'
+              color='gold.4'
+              radius='xs'
+            >
+              <IconCalendar stroke={1.5} />
+            </ThemeIcon>
+            <div>
+              <Text
+                size='xs'
+                fw={600}
+                c='gold.7'
+                tt='uppercase'
+              >
+                Mitglied seit
+              </Text>
+              <Text
+                size='xl'
+                c='gold.4'
+              >
+                {new Date(user.createdAt).toLocaleDateString('de-DE', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </Text>
+            </div>
+          </Group>
+        </Stack>
+      </StyledCard>
     </Container>
   );
 };
