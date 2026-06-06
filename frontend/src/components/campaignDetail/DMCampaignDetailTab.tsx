@@ -49,56 +49,47 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
   return (
     <div className={styles['overview-wrapper']}>
-      {/* Hero Section */}
-      <div className={styles['hero-section']}>
-        <StyledDivider />
+      <Grid align='flex-start'>
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <StyledDivider />
 
-        <Image
-          src={getCampaignImage(campaign.id)}
-          alt={campaign.title}
-          className={styles['hero-image']}
-          fallbackSrc={hero}
-        />
+          <Image
+            src={getCampaignImage(campaign.id)}
+            alt={campaign.title}
+            className={styles['hero-image']}
+            fallbackSrc={hero}
+          />
+          <StyledDivider />
+        </Grid.Col>
 
-        <StyledDivider />
-        <div className={styles['hero-overlay']}>
-          <Title
-            order={1}
-            className={styles['hero-title']}
-          >
-            {campaign.title}
-          </Title>
-        </div>
-      </div>
-
-      {/* Description */}
-      {campaign.description && (
-        <StyledCard p='xl'>
-          <Text
-            fw={600}
-            size='sm'
-            c='dimmed'
-            mb='xs'
-            tt='uppercase'
-            className={styles['description-label']}
-          >
-            Beschreibung
-          </Text>
-          <Spoiler
-            maxHeight={80}
-            showLabel='Mehr anzeigen'
-            hideLabel='Weniger anzeigen'
-          >
-            <Text
-              size='md'
-              lh={1.7}
-              className={styles['description-text']}
+        {/* Description */}
+        {campaign.description && (
+          <Grid.Col span={{ base: 12, md: 6 }}>
+            <Title
+              order={2}
+              className={styles['hero-title']}
             >
-              {campaign.description}
-            </Text>
-          </Spoiler>
-        </StyledCard>
-      )}
+              {campaign.title}
+            </Title>
+            <StyledCard p='xl'>
+
+              <Spoiler
+                maxHeight={230}
+                showLabel='Mehr anzeigen'
+                hideLabel='Weniger anzeigen'
+              >
+                <Text
+                  size='md'
+                  lh={1.7}
+                  className={styles['description-text']}
+                >
+                  {campaign.description}
+                </Text>
+              </Spoiler>
+            </StyledCard>
+          </Grid.Col>
+        )}
+      </Grid>
 
       {/* Players Section */}
       <CampaignPlayersSection
@@ -140,25 +131,27 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </Button>
       </Group>
 
-      {isLoadingCharacters ? (
-        <Group justify='center'>
-          <Loader />
-        </Group>
-      ) : (
-        <Grid gap='md'>
-          {characters.map(character => (
-            <Grid.Col
-              key={character.id}
-              span={{ base: 12, sm: 6, lg: 4 }}
-            >
-              <CharacterCard
-                character={character}
-                onClick={handleCardClick}
-              />
-            </Grid.Col>
-          ))}
-        </Grid>
-      )}
+      {
+        isLoadingCharacters ? (
+          <Group justify='center'>
+            <Loader />
+          </Group>
+        ) : (
+          <Grid gap='md'>
+            {characters.map(character => (
+              <Grid.Col
+                key={character.id}
+                span={{ base: 12, sm: 6, lg: 4 }}
+              >
+                <CharacterCard
+                  character={character}
+                  onClick={handleCardClick}
+                />
+              </Grid.Col>
+            ))}
+          </Grid>
+        )
+      }
       {/* show detail modal */}
       <CharacterDetailModal
         character={selectedCharacter}
@@ -171,6 +164,6 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         onClose={closeInvite}
         campaignId={campaign.id}
       />
-    </div>
+    </div >
   );
 }
