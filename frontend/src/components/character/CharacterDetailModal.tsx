@@ -1,9 +1,9 @@
 import { Avatar, Badge, Divider, Group, Stack, Text, Title } from '@mantine/core';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { StyledModal } from '../global/styledModal/StyledModal';
+import type { CharacterWithPlayerType } from '@shared/index';
 
 interface CharacterDetailModalProps {
-  character: CharacterSelectType | null;
+  character: CharacterWithPlayerType | null;
   opened: boolean;
   onClose: () => void;
 }
@@ -69,7 +69,7 @@ export const CharacterDetailModal = ({
                   radius='xl'
                   color='blue'
                 >
-                  {character.player?.[0] ?? '?'}
+                  {character.playerName?.[0] ?? '?'}
                 </Avatar>
                 <Text
                   size='sm'
@@ -80,7 +80,7 @@ export const CharacterDetailModal = ({
                     span
                     fw={600}
                   >
-                    {character.player ?? '–'}
+                    {character.playerName ?? '–'}
                   </Text>
                 </Text>
               </Group>

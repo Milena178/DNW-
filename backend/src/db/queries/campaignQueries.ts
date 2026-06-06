@@ -1,8 +1,9 @@
 import { type CampaignInsertType, campaigns } from '@shared/db/schema/campaigns';
 import { usersCampaigns } from '@shared/db/schema/usersCampaigns';
 import { db } from '..';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, inArray } from 'drizzle-orm';
 import { user } from '@shared/db/schema/auth';
+import { characters, charactersToCampaigns } from '@shared/index';
 
 export const selectAllCampaigns = async () => {
   const result = await db
@@ -105,9 +106,26 @@ export const updateCampaignArchiveStatus = async (id: number, isArchived: boolea
 };
 
 export const deleteCampaignById = async (id: number) => {
-  const result = await db.delete(campaigns).where(eq(campaigns.id, id)).returning();
+  return await db.transaction(async tx => {
+    const charsInCampaign = await tx
+      .select({ id: characters.id })
+      .from(characters)
+      .innerJoin(
+        charactersToCampaigns,
+        eq(charactersToCampaigns.characterId, characters.id)
+      )
+      .where(eq(charactersToCampaigns.campaignId, id));
 
-  return result[0] ?? null;
+    const charIds = charsInCampaign.map(c => c.id);
+
+    if (charIds.length > 0) {
+      await tx.delete(characters).where(inArray(characters.id, charIds));
+    }
+
+    const result = await tx.delete(campaigns).where(eq(campaigns.id, id)).returning();
+
+    return result[0] ?? null;
+  });
 };
 
 export const insertCampaignWithDM = async (
@@ -170,14 +188,36 @@ export const getUserCampaignMembership = async (campaignId: number, userId: stri
 };
 
 export const removeUserFromCampaign = async (campaignId: number, userId: string) => {
-  const result = await db
-    .delete(usersCampaigns)
-    .where(
-      and(eq(usersCampaigns.campaignId, campaignId), eq(usersCampaigns.userId, userId))
-    )
-    .returning();
+  return await db.transaction(async tx => {
+    const userCharsInCampaign = await tx
+      .select({ id: characters.id })
+      .from(characters)
+      .innerJoin(
+        charactersToCampaigns,
+        eq(charactersToCampaigns.characterId, characters.id)
+      )
+      .where(
+        and(
+          eq(characters.userId, userId),
+          eq(charactersToCampaigns.campaignId, campaignId)
+        )
+      );
 
-  return result[0] ?? null;
+    const charIds = userCharsInCampaign.map(c => c.id);
+
+    if (charIds.length > 0) {
+      await tx.delete(characters).where(inArray(characters.id, charIds));
+    }
+
+    const result = await tx
+      .delete(usersCampaigns)
+      .where(
+        and(eq(usersCampaigns.campaignId, campaignId), eq(usersCampaigns.userId, userId))
+      )
+      .returning();
+
+    return result[0] ?? null;
+  });
 };
 
 export const selectPlayersByCampaignId = async (campaignId: number) => {
