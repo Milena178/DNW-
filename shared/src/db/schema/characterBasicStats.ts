@@ -9,7 +9,7 @@ export const characterBasicStats = pgTable('character_basic_stats', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   characterId: integer('character_id')
     .notNull()
-    .references(() => characters.id),
+    .references(() => characters.id, { onDelete: 'cascade' }),
 
   toughnessPoints: integer('toughness_points').notNull().default(0),
   destinyPoints: integer('destiny_points').notNull().default(0),
