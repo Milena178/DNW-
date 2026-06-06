@@ -1,6 +1,11 @@
 import { Badge, Group, Stack, Text, Image, Box, Divider, Button } from '@mantine/core';
 import { StyledCard } from '../global/styledCard/StyledCard';
-import { mapSexEnumToGerman, type MyCharacterResponseType } from '@shared/index';
+import {
+  mapOccupationEnumToGerman,
+  mapRaceEnumToGerman,
+  mapSexEnumToGerman,
+  type MyCharacterResponseType,
+} from '@shared/index';
 import hero from '../../assets/hero-fallback.jpg';
 import { ArrowRight } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router';
@@ -61,14 +66,14 @@ export const MyCharacterCard = ({ data }: MyCharacterCardProps) => {
               variant='outline'
               color='var(--mantine-color-gold-6)'
             >
-              {character.race}
+              {mapRaceEnumToGerman(character.race)}
             </Badge>
             <Badge
               size='md'
               variant='outline'
               color='var(--mantine-color-gold-8)'
             >
-              {character.occupation}
+              {mapOccupationEnumToGerman(character.occupation)}
             </Badge>
           </Group>
           <Stack
