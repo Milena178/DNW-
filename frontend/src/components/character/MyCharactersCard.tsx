@@ -1,6 +1,6 @@
 import { Badge, Group, Stack, Text, Image, Box, Divider, Button } from '@mantine/core';
 import { StyledCard } from '../global/styledCard/StyledCard';
-import type { MyCharacterResponseType } from '@shared/index';
+import { mapSexEnumToGerman, type MyCharacterResponseType } from '@shared/index';
 import hero from '../../assets/hero-fallback.jpg';
 import { ArrowRight } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router';
@@ -114,7 +114,7 @@ export const MyCharacterCard = ({ data }: MyCharacterCardProps) => {
                 fw={500}
                 tt='capitalize'
               >
-                {character.sex}
+                {mapSexEnumToGerman(character.sex)}
               </Text>
             </Stack>
           </Stack>
