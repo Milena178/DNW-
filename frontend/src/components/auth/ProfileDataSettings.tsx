@@ -7,18 +7,19 @@ import {
   PasswordInput,
   ActionIcon,
 } from '@mantine/core';
-import {
-  IconUser,
-  IconMail,
-  IconCalendar,
-  IconEdit,
-  IconCheck,
-  IconX,
-  IconLock,
-} from '@tabler/icons-react';
 import { useState } from 'react';
 import { authClient } from '../../api/authClient';
 import { Button } from '../../components/global/button/Button';
+import { notifications } from '@mantine/notifications';
+import {
+  Calendar,
+  Check,
+  Envelope,
+  LockKey,
+  PencilSimple,
+  User,
+  X,
+} from '@phosphor-icons/react';
 
 interface ProfileDataSettingsProps {
   user: any;
@@ -41,6 +42,30 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
     if (!error) {
       await refetch();
       setIsEditingName(false);
+
+      notifications.show({
+        title: 'Gespeichert',
+        message: 'Dein Benutzername wurde erfolgreich geändert.',
+        color: 'gold.4',
+        icon: (
+          <Check
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+    } else {
+      notifications.show({
+        title: 'Fehler',
+        message: 'Der Benutzername konnte nicht geändert werden.',
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
     }
     setIsSavingName(false);
   };
@@ -56,8 +81,30 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
       setIsEditingPassword(false);
       setCurrentPassword('');
       setNewPassword('');
+
+      notifications.show({
+        title: 'Passwort geändert',
+        message: 'Dein neues Passwort ist ab sofort aktiv.',
+        color: 'gold.4',
+        icon: (
+          <Check
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
     } else {
-      console.error(error.message);
+      notifications.show({
+        title: 'Fehler beim Speichern',
+        message: error.message,
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
     }
     setIsSavingPassword(false);
   };
@@ -79,7 +126,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
           radius='xs'
           mt={4}
         >
-          <IconUser stroke={1.5} />
+          <User size={24} />
         </ThemeIcon>
         <div style={{ flex: 1 }}>
           <Text
@@ -107,7 +154,10 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
                 onClick={handleSaveName}
                 loading={isSavingName}
               >
-                <IconCheck size={20} />
+                <Check
+                  size={20}
+                  weight='bold'
+                />
               </ActionIcon>
               <ActionIcon
                 color='red'
@@ -116,7 +166,10 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
                 onClick={() => setIsEditingName(false)}
                 disabled={isSavingName}
               >
-                <IconX size={20} />
+                <X
+                  size={20}
+                  weight='bold'
+                />
               </ActionIcon>
             </Group>
           ) : (
@@ -133,7 +186,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
                 color='gold.6'
                 onClick={() => setIsEditingName(true)}
               >
-                <IconEdit size={20} />
+                <PencilSimple size={20} />
               </ActionIcon>
             </Group>
           )}
@@ -151,7 +204,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
           color='gold.4'
           radius='xs'
         >
-          <IconMail stroke={1.5} />
+          <Envelope size={24} />
         </ThemeIcon>
         <div>
           <Text
@@ -183,7 +236,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
           radius='xs'
           mt={4}
         >
-          <IconLock stroke={1.5} />
+          <LockKey size={24} />
         </ThemeIcon>
         <div style={{ flex: 1 }}>
           <Text
@@ -242,7 +295,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
                 color='gold.6'
                 onClick={() => setIsEditingPassword(true)}
               >
-                <IconEdit size={20} />
+                <PencilSimple size={20} />
               </ActionIcon>
             </Group>
           )}
@@ -259,7 +312,7 @@ export const ProfileDataSettings = ({ user, refetch }: ProfileDataSettingsProps)
           color='gold.4'
           radius='xs'
         >
-          <IconCalendar stroke={1.5} />
+          <Calendar size={24} />
         </ThemeIcon>
         <div>
           <Text

@@ -2,6 +2,8 @@ import { Avatar, FileButton, Group, Stack } from '@mantine/core';
 import { useState, useEffect } from 'react';
 import { uploadAvatar } from '../../api/user';
 import { Button } from '../../components/global/button/Button';
+import { notifications } from '@mantine/notifications';
+import { Check, X } from '@phosphor-icons/react';
 
 interface ProfileAvatarConfigProps {
   user: any;
@@ -24,8 +26,32 @@ export const ProfileAvatarConfig = ({ user, refetch }: ProfileAvatarConfigProps)
     if (response.success && response.image) {
       setAvatarUrl(response.image);
       await refetch();
+
+      notifications.show({
+        title: 'Bild aktualisiert',
+        message: 'Dein neues Profilbild wurde erfolgreich hochgeladen.',
+        color: 'gold.4',
+        icon: (
+          <Check
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
     } else {
       console.error(response.message);
+
+      notifications.show({
+        title: 'Upload fehlgeschlagen',
+        message: response.message,
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
     }
     setIsUploading(false);
   };
