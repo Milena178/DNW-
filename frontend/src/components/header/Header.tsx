@@ -7,7 +7,6 @@ import {
   Group,
   Skeleton,
 } from '@mantine/core';
-import profilepicture from '../../assets/Profile.jpg';
 import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 import { authClient } from '../../api/authClient';
@@ -59,7 +58,9 @@ export const Header = () => {
                 <Group gap='sm'>
                   <Text className={classes.userName}>{session.user.name}</Text>
                   <Avatar
-                    src={profilepicture}
+                    src={session.user.image}
+                    name={session.user.name} //Wenn kein Profilbild
+                    color='darkblue'
                     radius='full'
                     size='md'
                   />
