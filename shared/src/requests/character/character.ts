@@ -52,3 +52,12 @@ export const charactersWithPlayerSchema = charactersSelectSchema.extend({
 });
 
 export type CharacterWithPlayerType = z.infer<typeof charactersWithPlayerSchema>;
+
+export const myCharactersResponseSchema = z.object({
+  character: charactersSelectSchema.extend({
+    campaign: z.string(),
+    campaignId: z.number(),
+  }),
+});
+
+export type MyCharacterResponseType = z.infer<typeof myCharactersResponseSchema>;
