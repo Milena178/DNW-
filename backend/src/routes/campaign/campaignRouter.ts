@@ -18,9 +18,12 @@ import { StatusCodes } from 'http-status-codes';
 import { campaignSelectSchema } from '@shared/db/schema/campaigns';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { userCampaignSelectSchema } from '@shared/index';
+import multer from 'multer';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
+
+const upload = multer({ storage: multer.memoryStorage() });
 
 campaignRegistry.registerPath({
   method: 'get',
@@ -352,7 +355,7 @@ campaignRouter.get('/archive', requireAuth, getArchivedCampaigns);
 campaignRouter.get('/:id/players', requireAuth, getCampaignPlayers);
 campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
-campaignRouter.post('/', requireAuth, createCampaign);
+campaignRouter.post('/', requireAuth, upload.single('image'), createCampaign);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.delete('/:id/leave', requireAuth, leaveCampaign);

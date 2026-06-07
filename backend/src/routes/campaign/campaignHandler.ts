@@ -16,6 +16,7 @@ import {
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
 import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
+import { supabase } from '../../supabaseClient';
 
 export const getAllCampaigns = async (req: Request, res: Response) => {
   try {
@@ -148,9 +149,50 @@ export const createCampaign = async (req: Request, res: Response) => {
       return;
     }
 
+    let imageUrl: string | undefined;
+
+    if (req.file) {
+      const mimeToExt: Record<string, string> = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+      };
+
+      const fileExt = mimeToExt[req.file.mimetype];
+
+      if (!fileExt) {
+        req.log.error(
+          'Campaign image upload failed: Invalid type (' + req.file.mimetype + ')'
+        );
+        res.status(StatusCodes.BAD_REQUEST).json({ error: 'Nur JPG und PNG Dateien.' });
+        return;
+      }
+      const fileName = `camp_${user.id}_${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('campaign-images')
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          upsert: false,
+        });
+
+      if (uploadError) {
+        req.log.error(
+          'Error uploading campaign image to Supabase: ' + uploadError.message
+        );
+        res
+          .status(StatusCodes.INTERNAL_SERVER_ERROR)
+          .json({ error: 'Fehler beim Hochladen des Bildes.' });
+        return;
+      }
+
+      const { data } = supabase.storage.from('campaign-images').getPublicUrl(fileName);
+      imageUrl = data.publicUrl;
+    }
+
     const data = {
       title: title as string,
       description: typeof description === 'string' ? description : undefined,
+      image: imageUrl,
     };
 
     const createdCampaign = await insertCampaignWithDM(data, user.id);

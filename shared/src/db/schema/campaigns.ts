@@ -11,6 +11,7 @@ export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   title: varchar('title').notNull(),
   description: text('description'),
+  image: text('image'),
   isArchived: boolean('is_archived').default(false).notNull(),
 
   ...timestamps,
@@ -25,6 +26,7 @@ export type CampaignType = {
   id: number;
   title: string;
   description?: string | null;
+  image: string | null;
   isArchived: boolean;
   createdAt: Date;
   updatedAt?: Date;
@@ -64,6 +66,7 @@ export const campaignUpdateSchema = createUpdateSchema(campaigns)
 export type CreateCampaignPayload = {
   title: string;
   description?: string;
+  image?: File;
 };
 
 export type CreateCampaignResult =

@@ -129,7 +129,7 @@ export const deleteCampaignById = async (id: number) => {
 };
 
 export const insertCampaignWithDM = async (
-  campaignData: Pick<CampaignInsertType, 'title' | 'description'>,
+  campaignData: Pick<CampaignInsertType, 'title' | 'description'> & { image?: string },
   userId: string
 ) => {
   return await db.transaction(async tx => {
@@ -138,6 +138,7 @@ export const insertCampaignWithDM = async (
       .values({
         title: campaignData.title,
         description: campaignData.description,
+        image: campaignData.image,
         isArchived: false,
       })
       .returning();
