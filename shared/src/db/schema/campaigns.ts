@@ -70,6 +70,11 @@ export type CreateCampaignPayload = {
   description?: string;
   image?: File;
 };
+export type UpdateCampaignPayload = {
+  title: string;
+  description?: string;
+  image?: File | null;
+};
 
 export type CreateCampaignResult =
   | { success: true; data: CampaignSelectType }
