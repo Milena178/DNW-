@@ -70,7 +70,9 @@ export const Header = () => {
 
             <Menu.Dropdown>
               <Menu.Item onClick={() => navigate('/profile')}>Mein Profil</Menu.Item>
-              <Menu.Item>Meine Charaktere</Menu.Item>
+              <Menu.Item onClick={() => navigate('/my-characters')}>
+                Meine Charaktere
+              </Menu.Item>
 
               <Menu.Item onClick={() => navigate('/campaigns/archived')}>
                 Archivierte Kampagnen
