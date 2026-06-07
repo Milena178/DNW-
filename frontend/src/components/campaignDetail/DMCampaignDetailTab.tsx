@@ -10,9 +10,7 @@ import {
   Title,
 } from '@mantine/core';
 import { UserPlusIcon, UsersThree } from '@phosphor-icons/react';
-import hero from '../../assets/campaign-fallback.jpg';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
@@ -22,10 +20,11 @@ import { CharacterDetailModal } from '../character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
-import { getCampaignImage } from '../../utils/campaignImage';
 import { InvitePlayerModal } from './InvitePlayerModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
 import { ManagePlayersModal } from './ManagePlayersModal';
+import type { CharacterWithPlayerType } from '@shared/index';
+import { getCampaignImage } from '../../utils/campaignImage';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -38,14 +37,13 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   });
 
   const [opened, { open, close }] = useDisclosure(false);
-  const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
-    null
-  );
+  const [selectedCharacter, setSelectedCharacter] =
+    useState<CharacterWithPlayerType | null>(null);
   const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
 
   const [manageOpened, { open: openManage, close: closeManage }] = useDisclosure(false);
 
-  const handleCardClick = (character: CharacterSelectType) => {
+  const handleCardClick = (character: CharacterWithPlayerType) => {
     setSelectedCharacter(character);
     open();
   };
@@ -57,10 +55,10 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         <StyledDivider />
 
         <Image
-          src={getCampaignImage(campaign.id)}
+          src={campaign.image || undefined}
           alt={campaign.title}
           className={styles['hero-image']}
-          fallbackSrc={hero}
+          fallbackSrc={getCampaignImage(campaign.id)}
         />
 
         <StyledDivider />
