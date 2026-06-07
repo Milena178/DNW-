@@ -106,17 +106,18 @@ export const deleteCampaign = async (id: number) => {
 };
 
 export const createCampaign = async (
-  payload: CreateCampaignPayload
+  payload: CreateCampaignPayload & { image?: File }
 ): Promise<CreateCampaignResult> => {
   try {
+    const formData = new FormData();
+    formData.append('title', payload.title);
+    if (payload.description) formData.append('description', payload.description);
+    if (payload.image) formData.append('image', payload.image);
+
     const response = await fetch(buildUrl('/campaign'), {
       method: 'POST',
       credentials: 'include',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
+      body: formData,
     });
 
     const data = await response.json();
