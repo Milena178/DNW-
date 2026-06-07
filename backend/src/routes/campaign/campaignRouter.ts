@@ -3,9 +3,6 @@ import {
   getAllCampaigns,
   getCampaignById,
   getArchivedCampaigns,
-  patchCampaignArchiveStatus,
-  deleteCampaign,
-  createCampaign,
   joinCampaign,
   leaveCampaign,
   getCampaignPlayers,
@@ -19,11 +16,20 @@ import { campaignSelectSchema } from '@shared/db/schema/campaigns';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { userCampaignSelectSchema } from '@shared/index';
 import multer from 'multer';
+import {
+  createCampaign,
+  deleteCampaign,
+  patchCampaignArchiveStatus,
+  updateCampaign,
+} from './campaignManageHandler';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
 
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
 
 campaignRegistry.registerPath({
   method: 'get',
@@ -356,6 +362,7 @@ campaignRouter.get('/:id/players', requireAuth, getCampaignPlayers);
 campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
 campaignRouter.post('/', requireAuth, upload.single('image'), createCampaign);
+campaignRouter.patch('/:id', requireAuth, upload.single('image'), updateCampaign);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.delete('/:id/leave', requireAuth, leaveCampaign);

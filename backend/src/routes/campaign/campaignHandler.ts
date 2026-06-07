@@ -5,9 +5,6 @@ import {
   selectCampaignsByUserId,
   selectArchivedCampaigns,
   selectArchivedCampaignsByUserId,
-  updateCampaignArchiveStatus,
-  deleteCampaignById,
-  insertCampaignWithDM,
   checkUserInCampaign,
   insertPlayerToCampaign,
   removeUserFromCampaign,
@@ -15,8 +12,7 @@ import {
   selectPlayersByCampaignId,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
-import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
-import { supabase } from '../../supabaseClient';
+import { validateJoinCampaignData } from '../../services/campaignService';
 
 export const getAllCampaigns = async (req: Request, res: Response) => {
   try {
@@ -82,128 +78,6 @@ export const getArchivedCampaigns = async (req: Request, res: Response) => {
   } catch (err) {
     req.log.error('Error fetching archived campaigns: ' + (err as Error).message);
     res.status(500).json({ error: 'Internal server Error', msg: (err as Error).message });
-  }
-};
-
-export const patchCampaignArchiveStatus = async (req: Request, res: Response) => {
-  try {
-    const id = Number(req.params.id);
-    if (!id) {
-      res.status(StatusCodes.BAD_REQUEST).json({ error: 'invalid id' });
-      return;
-    }
-    const { isArchived } = req.body as { isArchived: boolean };
-    const data = await updateCampaignArchiveStatus(id, isArchived);
-    if (!data) {
-      res.status(StatusCodes.NOT_FOUND).json({ error: 'Campaign not found' });
-      return;
-    }
-    res.json(data);
-  } catch (err) {
-    req.log.error('Error updating archive status: ' + (err as Error).message);
-    res.status(500).json({ error: 'Internal server Error', msg: (err as Error).message });
-  }
-};
-
-export const deleteCampaign = async (req: Request, res: Response) => {
-  try {
-    const id = Number(req.params.id);
-
-    if (!id) {
-      res.status(StatusCodes.BAD_REQUEST).json({ error: 'invalid id' });
-      return;
-    }
-
-    const data = await deleteCampaignById(id);
-
-    if (!data) {
-      res.status(StatusCodes.NOT_FOUND).json({ error: 'Campaign not found' });
-      return;
-    }
-
-    res.json(data);
-  } catch (err) {
-    req.log.error('Error deleting campaign: ' + (err as Error).message);
-    res.status(500).json({
-      error: 'Internal server Error',
-      msg: (err as Error).message,
-    });
-  }
-};
-
-export const createCampaign = async (req: Request, res: Response) => {
-  try {
-    const user = req.user;
-
-    if (!user) {
-      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'not authenticated' });
-      return;
-    }
-
-    const { title, description } = req.body as { title: unknown; description: unknown };
-
-    const validation = validateCreateCampaignData(title);
-
-    if (!validation.valid) {
-      res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid Request Body' });
-      return;
-    }
-
-    let imageUrl: string | undefined;
-
-    if (req.file) {
-      const mimeToExt: Record<string, string> = {
-        'image/jpeg': 'jpg',
-        'image/png': 'png',
-      };
-
-      const fileExt = mimeToExt[req.file.mimetype];
-
-      if (!fileExt) {
-        req.log.error(
-          'Campaign image upload failed: Invalid type (' + req.file.mimetype + ')'
-        );
-        res.status(StatusCodes.BAD_REQUEST).json({ error: 'Nur JPG und PNG Dateien.' });
-        return;
-      }
-      const fileName = `camp_${user.id}_${Date.now()}.${fileExt}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from('campaign-images')
-        .upload(fileName, req.file.buffer, {
-          contentType: req.file.mimetype,
-          upsert: false,
-        });
-
-      if (uploadError) {
-        req.log.error(
-          'Error uploading campaign image to Supabase: ' + uploadError.message
-        );
-        res
-          .status(StatusCodes.INTERNAL_SERVER_ERROR)
-          .json({ error: 'Fehler beim Hochladen des Bildes.' });
-        return;
-      }
-
-      const { data } = supabase.storage.from('campaign-images').getPublicUrl(fileName);
-      imageUrl = data.publicUrl;
-    }
-
-    const data = {
-      title: title as string,
-      description: typeof description === 'string' ? description : undefined,
-      image: imageUrl,
-    };
-
-    const createdCampaign = await insertCampaignWithDM(data, user.id);
-
-    res.status(StatusCodes.CREATED).json(createdCampaign);
-  } catch (err) {
-    req.log.error('Error creating campaign: ' + (err as Error).message);
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      error: 'Internal server Error',
-      msg: (err as Error).message,
-    });
   }
 };
 
