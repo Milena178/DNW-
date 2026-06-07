@@ -1,4 +1,4 @@
-import { Avatar, FileButton, Group, Stack } from '@mantine/core';
+import { Avatar, Box, FileButton, Group, LoadingOverlay, Stack } from '@mantine/core';
 import { useState, useEffect } from 'react';
 import { uploadAvatar } from '../../api/user';
 import { Button } from '../../components/global/button/Button';
@@ -65,13 +65,25 @@ export const ProfileAvatarConfig = ({ user, refetch }: ProfileAvatarConfigProps)
         align='center'
         gap='lg'
       >
-        <Avatar
-          src={avatarUrl}
-          name={user.name}
-          size={120}
-          radius='100%'
-          color='gold.5'
-        />
+        <Box
+          pos='relative'
+          w={120}
+          h={120}
+        >
+          <LoadingOverlay
+            visible={isUploading}
+            zIndex={1000}
+            overlayProps={{ radius: '100%', blur: 2 }}
+            loaderProps={{ color: 'gold.4' }}
+          />
+          <Avatar
+            src={avatarUrl}
+            name={user.name}
+            size={120}
+            radius='100%'
+            color='gold.5'
+          />
+        </Box>
 
         <FileButton
           onChange={handleAvatarUpload}
