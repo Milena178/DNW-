@@ -8,10 +8,10 @@ export const charactersToCampaigns = pgTable(
   {
     characterId: integer('character_id')
       .notNull()
-      .references(() => characters.id),
+      .references(() => characters.id, { onDelete: 'cascade' }),
     campaignId: integer('campaign_id')
       .notNull()
-      .references(() => campaigns.id),
+      .references(() => campaigns.id, { onDelete: 'cascade' }),
   },
   table => [primaryKey({ columns: [table.characterId, table.campaignId] })]
 );
