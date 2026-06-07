@@ -9,7 +9,7 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import { StyledCard } from '../global/styledCard/StyledCard';
-import type { CharacterWithPlayerType } from '@shared/index';
+import { mapRaceEnumToGerman, type CharacterWithPlayerType } from '@shared/index';
 
 interface CharacterCardProps {
   character: CharacterWithPlayerType;
@@ -71,7 +71,7 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
               variant='light'
               color='blue'
             >
-              {character.race}
+              {mapRaceEnumToGerman(character.race)}
             </Badge>
           </Group>
 
@@ -88,12 +88,12 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
           {character.playerName ? (
             <Group gap='xs'>
               <Avatar
+                src={character.playerImage}
+                name={character.playerName}
                 size={24}
                 radius='xl'
                 color='blue'
-              >
-                {character.playerName[0]}
-              </Avatar>
+              ></Avatar>
               <Text size='sm'>{character.playerName}</Text>
             </Group>
           ) : (
