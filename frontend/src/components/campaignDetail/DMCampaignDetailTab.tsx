@@ -108,20 +108,18 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       {/* Characters Section */}
       <Divider
         my='xl'
-        label='Charaktere in der Kampagne'
+        color='var(--mantine-color-greyblue-3)'
+        label={
+          <Text fw={500} size='md' c='var(--mantine-color-greyblue-3)'>
+            Charaktere in der Kampagne          </Text>
+        }
         labelPosition='center'
       />
       <Group
-        justify='space-between'
+        justify='flex-end'
         align='center'
         mb='md'
       >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoadingCharacters ? '...' : `${characters.length} Charaktere`}
-        </Text>
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
