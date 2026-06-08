@@ -41,8 +41,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.get('/all', getAllCharacter);
-
 characterRegistry.registerPath({
   method: 'get',
   path: '/:id',
@@ -70,8 +68,6 @@ characterRegistry.registerPath({
     },
   ]),
 });
-
-characterRouter.get('/:id', getFullCharacterById);
 
 characterRegistry.registerPath({
   method: 'get',
@@ -101,8 +97,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
-
 characterRegistry.registerPath({
   method: 'get',
   path: '/player/:player',
@@ -131,8 +125,6 @@ characterRegistry.registerPath({
     },
   ]),
 });
-
-characterRouter.get('/player/:player', requireAuth, getAllCharactersByPlayer);
 
 characterRegistry.registerPath({
   method: 'get',
@@ -202,8 +194,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.patch('/:id', requireAuth, updateCharacter);
-
 // delete character
 
 characterRegistry.registerPath({
@@ -235,4 +225,9 @@ characterRegistry.registerPath({
   ]),
 });
 
+characterRouter.get('/all', getAllCharacter);
+characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
+characterRouter.get('/player', requireAuth, getAllCharactersByPlayer);
+characterRouter.patch('/:id', requireAuth, updateCharacter);
+characterRouter.get('/:id', getFullCharacterById);
 characterRouter.delete('/:id', requireAuth, deleteCharacter);

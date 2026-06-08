@@ -182,3 +182,17 @@ export const fetchPlayersByCampaignId = async (id: number) => {
 
   return response.json();
 };
+
+export const kickPlayerFromCampaign = async (campaignId: number, playerId: string) => {
+  const response = await fetch(buildUrl(`/campaign/${campaignId}/players/${playerId}`), {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(data?.msg || data?.error || 'Fehler beim Entfernen des Spielers');
+  }
+
+  return response.json();
+};

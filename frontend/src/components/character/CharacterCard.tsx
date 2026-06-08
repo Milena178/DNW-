@@ -8,13 +8,13 @@ import {
   Text,
   UnstyledButton,
 } from '@mantine/core';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { StyledCard } from '../global/styledCard/StyledCard';
+import { mapRaceEnumToGerman, type CharacterWithPlayerType } from '@shared/index';
 
 interface CharacterCardProps {
-  character: CharacterSelectType;
+  character: CharacterWithPlayerType;
   // eslint-disable-next-line no-unused-vars
-  onClick: (character: CharacterSelectType) => void;
+  onClick: (character: CharacterWithPlayerType) => void;
 }
 
 export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
@@ -71,7 +71,7 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
               variant='light'
               color='blue'
             >
-              {character.race}
+              {mapRaceEnumToGerman(character.race)}
             </Badge>
           </Group>
 
@@ -85,16 +85,16 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
             gespielt von
           </Text>
 
-          {character.player ? (
+          {character.playerName ? (
             <Group gap='xs'>
               <Avatar
+                src={character.playerImage}
+                name={character.playerName}
                 size={24}
                 radius='xl'
                 color='blue'
-              >
-                {character.player[0]}
-              </Avatar>
-              <Text size='sm'>{character.player}</Text>
+              ></Avatar>
+              <Text size='sm'>{character.playerName}</Text>
             </Group>
           ) : (
             <Button

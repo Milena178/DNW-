@@ -57,11 +57,26 @@
 /* --- Styling for text --- */
 
 .textInput input,
-.textInput textarea {
+.textInput textarea,
+.textInput .mantine-PasswordInput-input {
   background-color: var(--mantine-color-darkblue-9);
   color: var(--mantine-color-gold-4);
   border-color: var(--mantine-color-gold-4);
   border-radius: 0;
+}
+
+.textInput .mantine-PasswordInput-innerInput {
+  -webkit-text-fill-color: var(--mantine-color-gold-4) !important;
+}
+
+.textInput .mantine-PasswordInput-section,
+.textInput .mantine-ActionIcon-root {
+  color: var(--mantine-color-gold-6);
+}
+
+.textInput .mantine-ActionIcon-root:hover {
+  background-color: var(--mantine-color-navy-9);
+  color: var(--mantine-color-gold-4);
 }
 
 /* --- Styling for Select-Field --- */

@@ -9,7 +9,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { UserPlusIcon } from '@phosphor-icons/react';
+import { UserPlusIcon, UsersThree } from '@phosphor-icons/react';
 import hero from '../../assets/campaign-fallback.jpg';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import type { CharacterSelectType } from '@shared/db/schema/characters';
@@ -25,6 +25,7 @@ import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import { getCampaignImage } from '../../utils/campaignImage';
 import { InvitePlayerModal } from './InvitePlayerModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
+import { ManagePlayersModal } from './ManagePlayersModal';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -41,6 +42,8 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
     null
   );
   const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
+
+  const [manageOpened, { open: openManage, close: closeManage }] = useDisclosure(false);
 
   const handleCardClick = (character: CharacterSelectType) => {
     setSelectedCharacter(character);
@@ -104,13 +107,23 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       <CampaignPlayersSection
         campaignId={campaign.id}
         actionButton={
-          <Button
-            leftSection={<UserPlusIcon size={16} />}
-            variant='outline'
-            onClick={openInvite}
-          >
-            Spieler einladen
-          </Button>
+          <Group gap='sm'>
+            <Button
+              leftSection={<UsersThree size={16} />}
+              variant='light'
+              color='gray'
+              onClick={openManage}
+            >
+              Spieler verwalten
+            </Button>
+            <Button
+              leftSection={<UserPlusIcon size={16} />}
+              variant='outline'
+              onClick={openInvite}
+            >
+              Spieler einladen
+            </Button>
+          </Group>
         }
       />
 
@@ -169,6 +182,11 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       <InvitePlayerModal
         opened={inviteOpened}
         onClose={closeInvite}
+        campaignId={campaign.id}
+      />
+      <ManagePlayersModal
+        opened={manageOpened}
+        onClose={closeManage}
         campaignId={campaign.id}
       />
     </div>
