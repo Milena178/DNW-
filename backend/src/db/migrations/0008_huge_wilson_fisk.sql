@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ALTER COLUMN "birth_date" DROP NOT NULL;

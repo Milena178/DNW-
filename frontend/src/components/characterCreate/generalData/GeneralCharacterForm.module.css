@@ -1,0 +1,68 @@
+.form-card {
+  .form-title {
+    text-align: left;
+    font-size: 2rem;
+  }
+
+  .name-input,
+  .race-input,
+  .sex-radio,
+  .height-input,
+  .age-input,
+  .marital-status-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    > label,
+    > :global(.mantine-InputWrapper-label) {
+      align-self: flex-start;
+      padding-left: 0.75em;
+      font-weight: 600;
+    }
+  }
+
+  .name-input {
+    width: 60%;
+  }
+
+  .race-input {
+    width: calc(40% - 1.5rem);
+  }
+
+  .height-input,
+  .age-input {
+    width: calc(50% - 1.5rem);
+
+    @media screen and (min-width: 1024px) {
+      width: 20%;
+    }
+  }
+
+  .marital-status-input {
+    width: 100%;
+
+    @media screen and (min-width: 1024px) {
+      width: calc(60% - 3rem);
+    }
+  }
+
+  .religion-select,
+  .occupation-select {
+    width: 85%;
+
+    @media screen and (min-width: 840px) {
+      width: 40%;
+    }
+  }
+
+  .langauges-select {
+    max-width: 850px;
+  }
+
+  .button-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
