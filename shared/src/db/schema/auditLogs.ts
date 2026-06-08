@@ -18,7 +18,7 @@ export const auditLogs = pgTable('audit_logs', {
     .notNull()
     .references(() => user.id),
   characterId: integer('character_id').references(() => characters.id),
-  campaignId: integer('camapign_id').references(() => campaigns.id),
+  campaignId: integer('campaign_id').references(() => campaigns.id),
 
   actionType: auditActionTypeEnum('action_type').notNull(),
   entityType: auditEntityTypeEnum('entity_type').notNull(),
