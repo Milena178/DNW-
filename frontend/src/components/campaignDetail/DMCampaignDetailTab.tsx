@@ -9,7 +9,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { UserPlusIcon, UsersThree } from '@phosphor-icons/react';
+import { PencilSimple, UserPlusIcon, UsersThree } from '@phosphor-icons/react';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
 import { useQuery } from '@tanstack/react-query';
 import { useDisclosure } from '@mantine/hooks';
@@ -25,6 +25,7 @@ import { CampaignPlayersSection } from './CampaignPlayersSection';
 import { ManagePlayersModal } from './ManagePlayersModal';
 import type { CharacterWithPlayerType } from '@shared/index';
 import { getCampaignImage } from '../../utils/campaignImage';
+import { EditCampaignModal } from '../campaign/EditCampaignModal';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -42,6 +43,8 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
 
   const [manageOpened, { open: openManage, close: closeManage }] = useDisclosure(false);
+
+  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
 
   const handleCardClick = (character: CharacterWithPlayerType) => {
     setSelectedCharacter(character);
@@ -63,12 +66,21 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
         <StyledDivider />
         <div className={styles['hero-overlay']}>
-          <Title
-            order={1}
-            className={styles['hero-title']}
-          >
-            {campaign.title}
-          </Title>
+          <Group justify='center'>
+            <Title
+              order={1}
+              className={styles['hero-title']}
+            >
+              {campaign.title}
+            </Title>
+            <Button
+              onClick={openEdit}
+              radius={2}
+              variant='outline'
+            >
+              <PencilSimple size={20} />
+            </Button>
+          </Group>
         </div>
       </div>
 
@@ -186,6 +198,12 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         opened={manageOpened}
         onClose={closeManage}
         campaignId={campaign.id}
+      />
+
+      <EditCampaignModal
+        opened={editOpened}
+        onClose={closeEdit}
+        campaign={campaign}
       />
     </div>
   );

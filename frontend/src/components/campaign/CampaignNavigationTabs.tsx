@@ -60,7 +60,7 @@ export function CampaignNavigation() {
   const { data: session } = useSession();
 
   const { data, isLoading } = useQuery({
-    queryKey: ['campaing-detail', id],
+    queryKey: ['campaign', Number(id)],
     queryFn: () => fetchCamapignById(id),
   });
 
