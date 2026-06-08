@@ -37,6 +37,7 @@ export const selectAllCharactersInCampaign = async (campaignId: number) => {
         ...characters,
         basicStats: characterBasicStats,
         playerName: user.name,
+        playerImage: user.image,
       },
     })
     .from(characters)

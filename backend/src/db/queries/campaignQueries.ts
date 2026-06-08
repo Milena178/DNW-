@@ -226,6 +226,7 @@ export const selectPlayersByCampaignId = async (campaignId: number) => {
       id: user.id,
       name: user.name,
       role: usersCampaigns.role,
+      image: user.image,
     })
     .from(usersCampaigns)
     .innerJoin(user, eq(usersCampaigns.userId, user.id))

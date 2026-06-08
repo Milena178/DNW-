@@ -49,6 +49,7 @@ export type CharacterByCampaignIdAndPlayerNameResponseType = Array<{
 
 export const charactersWithPlayerSchema = charactersSelectSchema.extend({
   playerName: z.string(),
+  playerImage: z.string().nullable().optional(),
 });
 
 export type CharacterWithPlayerType = z.infer<typeof charactersWithPlayerSchema>;

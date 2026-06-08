@@ -1,6 +1,10 @@
-import { Avatar, Badge, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { Avatar, Badge, Divider, Group, Stack, Text } from '@mantine/core';
 import { StyledModal } from '../global/styledModal/StyledModal';
-import type { CharacterWithPlayerType } from '@shared/index';
+import {
+  mapOccupationEnumToGerman,
+  mapRaceEnumToGerman,
+  type CharacterWithPlayerType,
+} from '@shared/index';
 
 interface CharacterDetailModalProps {
   character: CharacterWithPlayerType | null;
@@ -36,14 +40,12 @@ export const CharacterDetailModal = ({
               color='gray'
             />
             <Stack gap='xs'>
-              <Title order={2}>{character.name}</Title>
-
               <Group gap='xs'>
                 <Badge
                   variant='light'
                   color='blue'
                 >
-                  {character.race}
+                  {mapRaceEnumToGerman(character.race)}
                 </Badge>
                 <Badge
                   variant='light'
@@ -56,7 +58,7 @@ export const CharacterDetailModal = ({
                     variant='light'
                     color='teal'
                   >
-                    {character.occupation}
+                    {mapOccupationEnumToGerman(character.occupation)}
                   </Badge>
                 )}
               </Group>
@@ -65,12 +67,12 @@ export const CharacterDetailModal = ({
                 mt='xs'
               >
                 <Avatar
+                  src={character.playerImage}
+                  name={character.playerName}
                   size={20}
                   radius='xl'
                   color='blue'
-                >
-                  {character.playerName?.[0] ?? '?'}
-                </Avatar>
+                ></Avatar>
                 <Text
                   size='sm'
                   c='dimmed'
