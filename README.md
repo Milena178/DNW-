@@ -52,8 +52,9 @@ For avatar uploads to work, you need to create a storage bucket in your Supabase
 1. Go to your [Supabase Dashboard](https://supabase.com/dashboard)
 2. Navigate to **Storage** in the left sidebar
 3. Click **New Bucket**
-4. Name it exactly `avatars`
-5. Enable **Public Bucket** and confirm
+4. Create the following buckets and name them exactly:
+   - `avatars` (enable **Public Bucket**)
+   - `campaign-images` (enable **Public Bucket**)
 
 Then add the following to your backend `.env`:
 
