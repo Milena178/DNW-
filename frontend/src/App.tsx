@@ -21,6 +21,7 @@ function App() {
           position='bottom-left'
           zIndex={1000}
         />
+
         <QueryClientProvider client={queryClient}>
           <AppShell header={{ height: 70 }}>
             <AppShell.Header>

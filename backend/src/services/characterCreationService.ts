@@ -17,7 +17,7 @@ import {
   calculateAngerTotal,
 } from '@shared/index';
 import { CharacterBasicStatsInsertType } from '@shared/db/schema/characterBasicStats';
-import { getAbilityByName } from '../../db/queries/abilityQueries';
+import { getAbilityByName } from '../db/queries/abilityQueries';
 
 const HEIGHT_RANGE_VALUE = 20;
 

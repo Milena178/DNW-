@@ -197,3 +197,16 @@ export const calculateAngerTotal = (
 
   return (total <= 0 ? 0 + (angerTmp ?? 0) : Math.ceil(total) + (angerTmp ?? 0)) + 1;
 };
+
+export const getGermanLabel = (statType: 'health' | 'mana' | 'focus' | 'anger') => {
+  switch (statType) {
+    case 'health':
+      return 'Leben';
+    case 'mana':
+      return 'Mana';
+    case 'focus':
+      return 'Fokus';
+    case 'anger':
+      return 'Zorn';
+  }
+};

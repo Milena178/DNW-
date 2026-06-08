@@ -11,8 +11,8 @@
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
     "@mantine/carousel": "^9.1.1",
-    "@mantine/core": "^9.1.0",
-    "@mantine/form": "^9.2.1",
+    "@mantine/core": "^9.1.1",
+    "@mantine/form": "^9.1.1",
     "@mantine/hooks": "^9.1.0",
     "@mantine/notifications": "^9.3.0",
     "@phosphor-icons/react": "^2.1.10",

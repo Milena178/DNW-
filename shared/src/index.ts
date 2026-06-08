@@ -20,3 +20,4 @@ export * from './db/schema/usersCampaigns';
 export * from './utils/ageConverter';
 export * from './utils/socialStatus';
 export * from './utils/basicStats';
+export * from './utils/audit';
