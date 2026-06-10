@@ -13,6 +13,7 @@ import { CreateCampaignPage } from './pages/campaign/create/CreateCampaignPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { MyCharactersPage } from './pages/character/MyCharactersPage';
 import { ProfilePage } from './pages/auth/ProfilePage';
+import { RulesPage } from './pages/rules/RulesPage';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       // --- ÖFFENTLICHE ROUTEN ---
       { index: true, Component: StartPage },
       { path: 'login', Component: AuthPage },
+      { path: 'rules', Component: RulesPage },
       { path: 'testpage', Component: TestPage },
 
       // --- GESCHÜTZTE ROUTEN (Nur mit Login) ---

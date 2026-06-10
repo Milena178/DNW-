@@ -156,12 +156,26 @@ body {
   padding-right: 0 !important;
 }
 
-.mantine-TextInput-input::placeholder {
-  color: var(--mantine-color-gold-4);
+.mantine-TextInput-input::placeholder,
+.mantine-Textarea-input::placeholder {
+  color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
 }
 
-.mantine-Textarea-input::placeholder {
-  color: var(--mantine-color-gold-4);
+[class*="PasswordInput"] input::placeholder {
+  color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
+}
+
+.mantine-TextInput-section,
+.mantine-PasswordInput-section {
+  color: var(--mantine-color-gold-4);
+}
+
+.mantine-PasswordInput-visibilityToggle {
+  --ai-bg: transparent !important;
+  --ai-hover: transparent !important;
+  --ai-bd: none !important;
+  --ai-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
 }

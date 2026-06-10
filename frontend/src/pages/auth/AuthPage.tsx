@@ -50,10 +50,9 @@ export const AuthPage = () => {
               <PasswordInput
                 className={classes.input}
                 label='Passwort wiederholen'
-                placeholder='passwort wiederholen'
+                placeholder='Passwort wiederholen'
                 radius='md'
               />
-              <Checkbox label='Ich akzeptiere die AGB' />
             </>
           )}
         </Stack>

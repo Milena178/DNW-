@@ -24,14 +24,20 @@ export const Header = () => {
 
   return (
     <div className={classes.header}>
-      <Link to={session ? '/dashboard' : '/'}>
-        <Image
-          h={30}
-          w='auto'
-          fit='contain'
-          src={dicelogo}
-        />
-      </Link>
+      <Group gap='xl'>
+        <Link to='/'>
+          <Image
+            h={30}
+            w='auto'
+            fit='contain'
+            src={dicelogo}
+          />
+        </Link>
+    
+        <Link to='/rules' className={classes.navLink}>Regelwerk</Link>
+        <Link to={session ? '/dashboard' : '/login'} className={classes.navLink}>Deine Kampagnen</Link>
+        
+      </Group>
 
       <div className={classes.userSection}>
         {isPending ? (
@@ -90,7 +96,7 @@ export const Header = () => {
           </Menu>
         ) : (
           <Button
-            variant='outline'
+            variant='blue'
             onClick={() => navigate('/login')}
           >
             Anmelden
