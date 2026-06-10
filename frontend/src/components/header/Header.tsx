@@ -33,10 +33,19 @@ export const Header = () => {
             src={dicelogo}
           />
         </Link>
-    
-        <Link to='/rules' className={classes.navLink}>Regelwerk</Link>
-        <Link to={session ? '/dashboard' : '/login'} className={classes.navLink}>Deine Kampagnen</Link>
-        
+
+        <Link
+          to='/rules'
+          className={classes.navLink}
+        >
+          Regelwerk
+        </Link>
+        <Link
+          to={session ? '/dashboard' : '/login'}
+          className={classes.navLink}
+        >
+          Deine Kampagnen
+        </Link>
       </Group>
 
       <div className={classes.userSection}>

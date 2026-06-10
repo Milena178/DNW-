@@ -162,7 +162,7 @@ body {
   opacity: 0.6;
 }
 
-[class*="PasswordInput"] input::placeholder {
+[class*='PasswordInput'] input::placeholder {
   color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
 }
