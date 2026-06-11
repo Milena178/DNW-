@@ -15,7 +15,10 @@ import {
   selectPlayersByCampaignId,
 } from '../../db/queries/campaignQueries';
 import { StatusCodes } from 'http-status-codes';
-import { validateCreateCampaignData, validateJoinCampaignData } from './campaignService';
+import {
+  validateCreateCampaignData,
+  validateJoinCampaignData,
+} from '../../services/campaignService';
 
 export const getAllCampaigns = async (req: Request, res: Response) => {
   try {
@@ -284,5 +287,64 @@ export const getCampaignPlayers = async (req: Request, res: Response) => {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ error: 'Internal server Error', msg: (err as Error).message });
+  }
+};
+
+export const kickPlayer = async (req: Request, res: Response) => {
+  try {
+    const dmUser = req.user;
+    const campaignId = Number(req.params.id);
+    const playerId = String(req.params.playerId);
+
+    if (!dmUser) {
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'not authenticated' });
+      return;
+    }
+
+    if (!campaignId || !playerId) {
+      res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: 'invalid campaign id or player id' });
+      return;
+    }
+
+    const dmMembership = await getUserCampaignMembership(campaignId, dmUser.id);
+    if (!dmMembership || dmMembership.role !== 'dm') {
+      res.status(StatusCodes.FORBIDDEN).json({
+        error: 'Forbidden',
+        msg: 'Nur der DM kann Spieler aus der Kampagne entfernen.',
+      });
+      return;
+    }
+
+    const targetMembership = await getUserCampaignMembership(campaignId, playerId);
+    if (!targetMembership) {
+      res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: 'Spieler ist nicht in der Kampagne.' });
+      return;
+    }
+
+    if (playerId === dmUser.id) {
+      res.status(StatusCodes.BAD_REQUEST).json({
+        error: 'Bad Request',
+        msg: 'Du kannst dich als DM nicht selbst kicken.',
+      });
+      return;
+    }
+
+    const removedRelation = await removeUserFromCampaign(campaignId, playerId);
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: 'Spieler und sein Charakter wurden erfolgreich entfernt.',
+      data: removedRelation,
+    });
+  } catch (err) {
+    req.log.error('Error kicking player: ' + (err as Error).message);
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      error: 'Internal server Error',
+      msg: (err as Error).message,
+    });
   }
 };

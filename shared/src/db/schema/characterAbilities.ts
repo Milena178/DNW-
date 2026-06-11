@@ -9,7 +9,7 @@ export const characterAbilities = pgTable('character_abilities', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   characterId: integer('character_id')
     .notNull()
-    .references(() => characters.id),
+    .references(() => characters.id, { onDelete: 'cascade' }),
   abilityId: integer('ability_id')
     .notNull()
     .references(() => abilities.id),

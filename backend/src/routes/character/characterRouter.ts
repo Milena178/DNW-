@@ -4,7 +4,6 @@ import {
   getAllCharactersByPlayer,
   getAllCharactersInCampaign,
   getFullCharacterById,
-  createCharacter,
   deleteCharacter,
   updateCharacter,
   getCharactersByPlayerInCampaign,
@@ -16,7 +15,6 @@ import { StatusCodes } from 'http-status-codes';
 import {
   charactersSelectSchema,
   charactersUpdateSchema,
-  charactersInsertSchema,
 } from '@shared/db/schema/characters';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
 import { characterByCampaignIdAndPlayerNameResponseSchema } from '@shared/index';
@@ -42,8 +40,6 @@ characterRegistry.registerPath({
     },
   ]),
 });
-
-characterRouter.get('/all', getAllCharacter);
 
 characterRegistry.registerPath({
   method: 'get',
@@ -73,8 +69,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.get('/:id', getFullCharacterById);
-
 characterRegistry.registerPath({
   method: 'get',
   path: '/campaign/:campaignId',
@@ -102,8 +96,6 @@ characterRegistry.registerPath({
     },
   ]),
 });
-
-characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
 
 characterRegistry.registerPath({
   method: 'get',
@@ -134,8 +126,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.get('/player/:player', requireAuth, getAllCharactersByPlayer);
-
 characterRegistry.registerPath({
   method: 'get',
   path: '/campaign/:campaignId/for-player',
@@ -164,40 +154,6 @@ characterRouter.get(
   requireAuth,
   getCharactersByPlayerInCampaign
 );
-
-// create character
-
-characterRegistry.registerPath({
-  method: 'post',
-  path: '/',
-  tags: ['Character'],
-  request: {
-    body: {
-      content: {
-        'application/json': { schema: charactersInsertSchema },
-      },
-    },
-  },
-  responses: createApiResponses([
-    {
-      schema: charactersSelectSchema,
-      description: 'Character created',
-      statusCode: StatusCodes.CREATED,
-    },
-    {
-      schema: z.object({ error: z.string() }),
-      description: 'Bad Request',
-      statusCode: StatusCodes.BAD_REQUEST,
-    },
-    {
-      schema: z.object({ error: z.string() }),
-      description: 'Internal Server Error',
-      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
-    },
-  ]),
-});
-
-characterRouter.post('/', createCharacter);
 
 // update charater
 characterRegistry.registerPath({
@@ -238,8 +194,6 @@ characterRegistry.registerPath({
   ]),
 });
 
-characterRouter.patch('/:id', requireAuth, updateCharacter);
-
 // delete character
 
 characterRegistry.registerPath({
@@ -271,4 +225,9 @@ characterRegistry.registerPath({
   ]),
 });
 
+characterRouter.get('/all', getAllCharacter);
+characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
+characterRouter.get('/player', requireAuth, getAllCharactersByPlayer);
+characterRouter.patch('/:id', requireAuth, updateCharacter);
+characterRouter.get('/:id', getFullCharacterById);
 characterRouter.delete('/:id', requireAuth, deleteCharacter);

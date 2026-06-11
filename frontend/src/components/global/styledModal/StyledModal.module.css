@@ -39,11 +39,18 @@
 }
 
 .closeButton {
+  --ai-bg: transparent !important;
+  --ai-hover: transparent !important;
+  --ai-bd: none !important;
+  --ai-color: var(--mantine-color-gold-4) !important;
   color: var(--mantine-color-gold-4) !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 .closeButton:hover {
-  background: color-mix(in srgb, var(--mantine-color-gold-4) 15%, transparent) !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .body {

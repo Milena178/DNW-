@@ -46,6 +46,23 @@ Now you can start the dev instance
 
 For more infos about the accessible API routes visit the [OpenAPI Docs](http://localhost:3000/docs)
 
+### Supabase Storage Setup
+For avatar uploads to work, you need to create a storage bucket in your Supabase project:
+
+1. Go to your [Supabase Dashboard](https://supabase.com/dashboard)
+2. Navigate to **Storage** in the left sidebar
+3. Click **New Bucket**
+4. Name it exactly `avatars`
+5. Enable **Public Bucket** and confirm
+
+Then add the following to your backend `.env`:
+
+| Variable | Where to find it |
+|---|---|
+| `SUPABASE_URL` | Project Overview → under your Project Name → **Project URL** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase Dashboard → Settings → API Keys → Legacy anon, service_role API keys → **service_role secret** |
+
+
 ### Frontend
 
 Go into the frontend folder and setup the `.env` file. 

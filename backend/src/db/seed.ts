@@ -96,7 +96,7 @@ const seedUsersCampaigns = async (
     // spieler 3
     {
       userId: insertedUsers[3].id,
-      campaignId: campaignsData[0].id,
+      campaignId: campaignsData[1].id,
       role: 'player',
     },
     { userId: insertedUsers[3].id, campaignId: campaignsData[0].id, role: 'dm' },

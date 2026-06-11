@@ -7,7 +7,6 @@ import {
   Group,
   Skeleton,
 } from '@mantine/core';
-import profilepicture from '../../assets/Profile.jpg';
 import dicelogo from '../../assets/Dice-Logo.svg';
 import classes from './Header.module.css';
 import { authClient } from '../../api/authClient';
@@ -25,14 +24,29 @@ export const Header = () => {
 
   return (
     <div className={classes.header}>
-      <Link to={session ? '/dashboard' : '/'}>
-        <Image
-          h={30}
-          w='auto'
-          fit='contain'
-          src={dicelogo}
-        />
-      </Link>
+      <Group gap='xl'>
+        <Link to='/'>
+          <Image
+            h={30}
+            w='auto'
+            fit='contain'
+            src={dicelogo}
+          />
+        </Link>
+
+        <Link
+          to='/rules'
+          className={classes.navLink}
+        >
+          Regelwerk
+        </Link>
+        <Link
+          to='/dashboard'
+          className={classes.navLink}
+        >
+          Deine Kampagnen
+        </Link>
+      </Group>
 
       <div className={classes.userSection}>
         {isPending ? (
@@ -59,7 +73,9 @@ export const Header = () => {
                 <Group gap='sm'>
                   <Text className={classes.userName}>{session.user.name}</Text>
                   <Avatar
-                    src={profilepicture}
+                    src={session.user.image}
+                    name={session.user.name} //Wenn kein Profilbild
+                    color='darkblue'
                     radius='full'
                     size='md'
                   />
@@ -68,8 +84,10 @@ export const Header = () => {
             </Menu.Target>
 
             <Menu.Dropdown>
-              <Menu.Item>Mein Profil</Menu.Item>
-              <Menu.Item>Meine Charaktere</Menu.Item>
+              <Menu.Item onClick={() => navigate('/profile')}>Mein Profil</Menu.Item>
+              <Menu.Item onClick={() => navigate('/my-characters')}>
+                Meine Charaktere
+              </Menu.Item>
 
               <Menu.Item onClick={() => navigate('/campaigns/archived')}>
                 Archivierte Kampagnen
@@ -87,7 +105,7 @@ export const Header = () => {
           </Menu>
         ) : (
           <Button
-            variant='outline'
+            variant='blue'
             onClick={() => navigate('/login')}
           >
             Anmelden

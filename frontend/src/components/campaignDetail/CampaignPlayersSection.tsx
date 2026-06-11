@@ -10,6 +10,7 @@ type PlayerType = {
   id: string;
   name: string;
   role: 'dm' | 'player';
+  image?: string | null;
 };
 
 type CampaignPlayersSectionProps = {
@@ -68,12 +69,12 @@ export function CampaignPlayersSection({
                     wrap='nowrap'
                   >
                     <Avatar
+                      src={player.image}
+                      name={player.name}
                       size='lg'
                       radius='xl'
-                      color={player.role === 'dm' ? 'yellow' : 'blue'}
-                    >
-                      {player.name ? player.name[0].toUpperCase() : '?'}
-                    </Avatar>
+                      color={player.role === 'dm' ? 'gold' : 'darkblue'}
+                    />
 
                     <Stack
                       gap={4}

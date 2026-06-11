@@ -4,19 +4,16 @@ import {
   selectAllCharactersByPlayer,
   selectAllCharactersInCampaign,
   selectCharacterById,
-  insertCharacter,
   deleteCharacterById,
   updateCharacterById,
   selectCharactersByPlayerAndCampaignId,
 } from '../../db/queries/characterQueries';
-import {
-  charactersInsertSchema,
-  charactersUpdateSchema,
-} from '@shared/db/schema/characters';
-import { ZodError } from 'zod';
+import { charactersUpdateSchema } from '@shared/db/schema/characters';
 import { StatusCodes } from 'http-status-codes';
 import { selectCharacterAbiltiesForMultipleCharacterIds } from '../../db/queries/characterAbilitiesQueries';
-import { createAbilityDataForTables } from '../characterAbility/characterAbilityService';
+import { createAbilityDataForTables } from '../../services/characterAbilityService';
+import { createNewAuditLog } from '../../services/auditLogsService';
+import { buildAuditMessage } from '@shared/index';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -144,25 +141,6 @@ export const getCharactersByPlayerInCampaign = async (req: Request, res: Respons
   }
 };
 
-export const createCharacter = async (req: Request, res: Response) => {
-  try {
-    const character = charactersInsertSchema.parse(req.body);
-    const result = await insertCharacter(character);
-    res.status(StatusCodes.CREATED).send(result);
-  } catch (err) {
-    if (err instanceof ZodError) {
-      res
-        .status(StatusCodes.BAD_REQUEST)
-        .json({ error: 'Invalid input', details: (err as ZodError).message });
-      return;
-    }
-    req.log.error('Error creating character: ' + (err as Error).message);
-    res
-      .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: 'Internal Server Error' });
-  }
-};
-
 export const updateCharacter = async (req: Request, res: Response) => {
   try {
     const id = req.params.id;
@@ -199,6 +177,19 @@ export const deleteCharacter = async (req: Request, res: Response) => {
       res.status(StatusCodes.NOT_FOUND).json({ error: 'Character not found' });
       return;
     }
+
+    await createNewAuditLog('CHARACTER_DELETED', {
+      userId: player.id,
+      characterId: Number(id),
+      entityType: 'CHARACTER',
+      entityId: Number(id),
+      description: buildAuditMessage('CHARACTER_DELETED', {
+        characterName: deleted[0].name,
+        userName: player.name,
+      }),
+      changes: deleted[0],
+    });
+
     res.status(StatusCodes.NO_CONTENT).send();
   } catch (err) {
     req.log.error('Error deleting character by id: ' + (err as Error).message);

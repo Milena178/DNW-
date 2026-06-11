@@ -5,7 +5,7 @@ import './Button.css';
 interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
-  variant?: 'outline' | 'filled';
+  variant?: 'outline' | 'filled' | 'blue';
   type?: 'submit' | 'button';
   loading?: boolean;
   disabled?: boolean;

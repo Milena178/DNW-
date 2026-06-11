@@ -71,8 +71,17 @@ export function CampaignManageModal({
         onClose={handleClose}
         title='Kampagne löschen'
       >
-        <Text mb='md'>
-          Möchtest du <b>{campaign.title}</b> wirklich <b>unwiderruflich</b> löschen?
+        <Text mb='xl'>
+          Möchtest du <b>{campaign.title}</b> wirklich löschen? <br />
+          <br />
+          <Text
+            component='span'
+            c='red'
+            fw={500}
+          >
+            Dies löscht die Kampagne mitsamt{' '}
+            <b>allen darin gespielten Charakteren deiner Mitspieler</b> unwiderruflich!
+          </Text>
         </Text>
         <Stack>
           <Button

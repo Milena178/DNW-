@@ -40,8 +40,16 @@ export function LeaveCampaignModal({
       title='Kampagne verlassen'
     >
       <Text mb='xl'>
-        Bist du sicher, dass du die Kampagne <strong>{campaignTitle}</strong> wirklich
-        verlassen möchtest?
+        Kampagne <strong>{campaignTitle}</strong> wirklich verlassen? <br />
+        <br />
+        <Text
+          component='span'
+          c='red'
+          fw={500}
+        >
+          Dein Charakter wird dabei <b>dauerhaft gelöscht</b> und kann nicht
+          wiederhergestellt werden!
+        </Text>
       </Text>
 
       <Group justify='flex-end'>
