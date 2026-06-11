@@ -41,7 +41,7 @@ export const Header = () => {
           Regelwerk
         </Link>
         <Link
-          to={session ? '/dashboard' : '/login'}
+          to='/dashboard'
           className={classes.navLink}
         >
           Deine Kampagnen
