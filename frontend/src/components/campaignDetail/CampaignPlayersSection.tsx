@@ -36,22 +36,23 @@ export function CampaignPlayersSection({
     <>
       <Divider
         my='xl'
-        label='Deine Mitspieler'
+        color='var(--mantine-color-greyblue-3)'
+        label={
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Deine Mitspieler{' '}
+          </Text>
+        }
         labelPosition='center'
       />
 
       <Group
-        justify='space-between'
-        align='center'
+        justify='flex-end'
         mb='md'
       >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoading ? '...' : `${players.length} Spieler`}
-        </Text>
-
         {actionButton && actionButton}
       </Group>
 

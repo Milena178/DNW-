@@ -52,56 +52,46 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
   return (
     <div className={styles['overview-wrapper']}>
-      {/* Hero Section */}
-      <div className={styles['hero-section']}>
-        <StyledDivider />
+      <Grid align='flex-start'>
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <StyledDivider />
 
-        <Image
-          src={getCampaignImage(campaign.id)}
-          alt={campaign.title}
-          className={styles['hero-image']}
-          fallbackSrc={hero}
-        />
+          <Image
+            src={getCampaignImage(campaign.id)}
+            alt={campaign.title}
+            className={styles['hero-image']}
+            fallbackSrc={hero}
+          />
+          <StyledDivider />
+        </Grid.Col>
 
-        <StyledDivider />
-        <div className={styles['hero-overlay']}>
-          <Title
-            order={1}
-            className={styles['hero-title']}
-          >
-            {campaign.title}
-          </Title>
-        </div>
-      </div>
-
-      {/* Description */}
-      {campaign.description && (
-        <StyledCard p='xl'>
-          <Text
-            fw={600}
-            size='sm'
-            c='dimmed'
-            mb='xs'
-            tt='uppercase'
-            className={styles['description-label']}
-          >
-            Beschreibung
-          </Text>
-          <Spoiler
-            maxHeight={80}
-            showLabel='Mehr anzeigen'
-            hideLabel='Weniger anzeigen'
-          >
-            <Text
-              size='md'
-              lh={1.7}
-              className={styles['description-text']}
+        {/* Description */}
+        {campaign.description && (
+          <Grid.Col span={{ base: 12, md: 6 }}>
+            <Title
+              order={2}
+              className={styles['hero-title']}
             >
-              {campaign.description}
-            </Text>
-          </Spoiler>
-        </StyledCard>
-      )}
+              {campaign.title}
+            </Title>
+            <StyledCard p='xl'>
+              <Spoiler
+                maxHeight={230}
+                showLabel='Mehr anzeigen'
+                hideLabel='Weniger anzeigen'
+              >
+                <Text
+                  size='md'
+                  lh={1.7}
+                  className={styles['description-text']}
+                >
+                  {campaign.description}
+                </Text>
+              </Spoiler>
+            </StyledCard>
+          </Grid.Col>
+        )}
+      </Grid>
 
       {/* Players Section */}
       <CampaignPlayersSection
@@ -130,20 +120,23 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       {/* Characters Section */}
       <Divider
         my='xl'
-        label='Charaktere in der Kampagne'
+        color='var(--mantine-color-greyblue-3)'
+        label={
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Charaktere in der Kampagne{' '}
+          </Text>
+        }
         labelPosition='center'
       />
       <Group
-        justify='space-between'
+        justify='flex-end'
         align='center'
         mb='md'
       >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoadingCharacters ? '...' : `${characters.length} Charaktere`}
-        </Text>
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
