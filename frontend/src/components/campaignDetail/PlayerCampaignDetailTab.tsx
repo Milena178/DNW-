@@ -85,7 +85,7 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                     width: '100%',
                     textAlign: 'right',
                     color: 'var(--mantine-color-darkblue-3)',
-                  }
+                  },
                 }}
               >
                 <Text
@@ -120,8 +120,13 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         my='xl'
         color='var(--mantine-color-greyblue-3)'
         label={
-          <Text fw={500} size='md' c='var(--mantine-color-greyblue-3)'>
-            Charaktere in der Kampagne          </Text>
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Charaktere in der Kampagne{' '}
+          </Text>
         }
         labelPosition='center'
       />
@@ -141,27 +146,25 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </Button>
       </Group>
 
-      {
-        isLoading ? (
-          <Group justify='center'>
-            <Loader />
-          </Group>
-        ) : (
-          <Grid gap='md'>
-            {characters.map(character => (
-              <Grid.Col
-                key={character.id}
-                span={{ base: 12, sm: 6, lg: 4 }}
-              >
-                <CharacterCard
-                  character={character}
-                  onClick={handleCardClick}
-                />
-              </Grid.Col>
-            ))}
-          </Grid>
-        )
-      }
+      {isLoading ? (
+        <Group justify='center'>
+          <Loader />
+        </Group>
+      ) : (
+        <Grid gap='md'>
+          {characters.map(character => (
+            <Grid.Col
+              key={character.id}
+              span={{ base: 12, sm: 6, lg: 4 }}
+            >
+              <CharacterCard
+                character={character}
+                onClick={handleCardClick}
+              />
+            </Grid.Col>
+          ))}
+        </Grid>
+      )}
       {/* show detail modal */}
       <CharacterDetailModal
         character={selectedCharacter}
@@ -176,6 +179,6 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         campaignId={campaign.id}
         campaignTitle={campaign.title}
       />
-    </div >
+    </div>
   );
 }

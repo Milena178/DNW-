@@ -38,8 +38,13 @@ export function CampaignPlayersSection({
         my='xl'
         color='var(--mantine-color-greyblue-3)'
         label={
-          <Text fw={500} size='md' c='var(--mantine-color-greyblue-3)'>
-            Deine Mitspieler         </Text>
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Deine Mitspieler{' '}
+          </Text>
         }
         labelPosition='center'
       />

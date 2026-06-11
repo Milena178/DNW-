@@ -75,7 +75,6 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
               {campaign.title}
             </Title>
             <StyledCard p='xl'>
-
               <Spoiler
                 maxHeight={230}
                 showLabel='Mehr anzeigen'
@@ -123,8 +122,13 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         my='xl'
         color='var(--mantine-color-greyblue-3)'
         label={
-          <Text fw={500} size='md' c='var(--mantine-color-greyblue-3)'>
-            Charaktere in der Kampagne          </Text>
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Charaktere in der Kampagne{' '}
+          </Text>
         }
         labelPosition='center'
       />
@@ -142,27 +146,25 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </Button>
       </Group>
 
-      {
-        isLoadingCharacters ? (
-          <Group justify='center'>
-            <Loader />
-          </Group>
-        ) : (
-          <Grid gap='md'>
-            {characters.map(character => (
-              <Grid.Col
-                key={character.id}
-                span={{ base: 12, sm: 6, lg: 4 }}
-              >
-                <CharacterCard
-                  character={character}
-                  onClick={handleCardClick}
-                />
-              </Grid.Col>
-            ))}
-          </Grid>
-        )
-      }
+      {isLoadingCharacters ? (
+        <Group justify='center'>
+          <Loader />
+        </Group>
+      ) : (
+        <Grid gap='md'>
+          {characters.map(character => (
+            <Grid.Col
+              key={character.id}
+              span={{ base: 12, sm: 6, lg: 4 }}
+            >
+              <CharacterCard
+                character={character}
+                onClick={handleCardClick}
+              />
+            </Grid.Col>
+          ))}
+        </Grid>
+      )}
       {/* show detail modal */}
       <CharacterDetailModal
         character={selectedCharacter}
@@ -175,15 +177,11 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         onClose={closeInvite}
         campaignId={campaign.id}
       />
-<<<<<<< HEAD
-    </div >
-=======
       <ManagePlayersModal
         opened={manageOpened}
         onClose={closeManage}
         campaignId={campaign.id}
       />
     </div>
->>>>>>> origin/dev
   );
 }
