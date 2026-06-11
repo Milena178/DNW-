@@ -1,4 +1,4 @@
-import { Title, Text, Card, Textarea, TextInput } from '@mantine/core';
+import { Title, Text, Textarea, TextInput } from '@mantine/core';
 import { Button } from '../../components/global/button/Button';
 import { useState } from 'react';
 import { StyledModal } from '../../components/global/styledModal/StyledModal';
@@ -20,10 +20,6 @@ export const TestPage = () => {
         irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
         pariatur.
       </Text>
-
-      <Card>
-        <Text>This is a card component from Mantine.</Text>
-      </Card>
 
       <Button variant='outline'>Outline-Button</Button>
       <Button variant='filled'>Filled-Button</Button>
@@ -59,7 +55,6 @@ export const TestPage = () => {
       <br />
       <StyledDividerWithLabel label='Divider-Label' />
 
-      {/* TODO: Slider, Input, Caroussel, Header, SimpleCard, Tabelle */}
     </>
   );
 };

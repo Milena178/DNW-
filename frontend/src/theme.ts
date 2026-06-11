@@ -253,32 +253,6 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   focusRing: 'auto',
 
   components: {
-    // Card: {
-    //   // https://codepen.io/angelagiese/pen/mdMBYaM
-    //   styles: {
-    //     root: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       // Art-Deco-Rahmen------------------------------------------------------
-    //       borderRadius: 0,
-    //       // Unsichtbarer Abstand zwischen den zwei Linien
-    //       border: '15px solid transparent',
-    //       // Äußere Linie
-    //       outline: '1px solid var(--mantine-color-gold-4)',
-    //       outlineOffset: '-10px',
-    //       // Innere Linie (die Ecken-Lücken entstehen durch background-size: 200%)
-    //       background: `
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) top,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) bottom,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) left,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) right,
-    //         var(--mantine-color-navy-9)
-    //       `,
-    //       backgroundSize: '200% 1px, 200% 1px, 1px 200%, 1px 200%',
-    //       backgroundOrigin: 'padding-box',
-    //       backgroundRepeat: 'no-repeat',
-    //     },
-    //   },
-    // },
     TextInput: {
       styles: {
         input: {
