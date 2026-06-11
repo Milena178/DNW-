@@ -1,0 +1,25 @@
+.layout {
+  display: flex;
+  gap: 3rem;
+  margin: 1rem auto;
+}
+
+.toc {
+  position: sticky;
+  top: calc(var(--app-shell-header-height) + 1rem);
+  align-self: flex-start;
+  min-width: 200px;
+}
+
+.content {
+  flex: 1;
+  text-align: left;
+}
+
+.markdownImage {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  margin: 1rem 0;
+}
