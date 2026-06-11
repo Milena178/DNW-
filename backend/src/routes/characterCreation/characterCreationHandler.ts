@@ -13,6 +13,7 @@ import {
   characters,
   initialRaceStats,
   characterAbilities,
+  buildAuditMessage,
 } from '@shared/index';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import {
@@ -20,8 +21,9 @@ import {
   isGeneralCharacterDataValid,
   prepareCharacterAbilitiesData,
   calculateCharacterBasicStats,
-} from './characterCreationService';
+} from '../../services/characterCreationService';
 import { db } from '../../db';
+import { createNewAuditLog } from '../../services/auditLogsService';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
@@ -167,6 +169,18 @@ export const createCharacter = async (req: Request, res: Response) => {
       );
 
       await tx.insert(characterBasicStats).values(basicStatsData);
+
+      await createNewAuditLog('CHARACTER_CREATED', {
+        changes: {},
+        entityType: 'CHARACTER',
+        entityId: characterId,
+        characterId,
+        userId: player.id,
+        description: buildAuditMessage('CHARACTER_CREATED', {
+          characterName: characterData.name,
+          userName: player.name,
+        }),
+      });
     });
 
     res.status(StatusCodes.CREATED).json({
