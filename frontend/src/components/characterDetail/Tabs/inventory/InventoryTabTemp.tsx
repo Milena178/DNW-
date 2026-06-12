@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SegmentedControl, Tabs, Group, Text, Stack, Box } from '@mantine/core';
 import { Cube, TShirt, Shield, Sword, Diamond } from '@phosphor-icons/react';
+import { GeneralInventoryTable } from './GeneralInventoryTable';
 
 const DummyTable = ({ category, isActive }: { category: string; isActive: boolean }) => (
   <Box p='md'>
@@ -15,7 +16,6 @@ const DummyTable = ({ category, isActive }: { category: string; isActive: boolea
 );
 
 export const InventoryTabTemp = () => {
-  //aktiven/inaktiven Toggle
   const [inventoryState, setInventoryState] = useState<'active' | 'inactive'>('active');
 
   const isActive = inventoryState === 'active';
@@ -100,10 +100,7 @@ export const InventoryTabTemp = () => {
           value='inventory'
           pt='md'
         >
-          <DummyTable
-            category='Inventar (Allgemein)'
-            isActive={isActive}
-          />
+          <GeneralInventoryTable isActive={isActive} />
         </Tabs.Panel>
 
         <Tabs.Panel
