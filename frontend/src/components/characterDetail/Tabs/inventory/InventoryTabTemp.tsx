@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SegmentedControl, Tabs, Group, Text, Stack, Box } from '@mantine/core';
 import { Cube, TShirt, Shield, Sword, Diamond } from '@phosphor-icons/react';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
+import { ClothingTable } from './ClothingTable';
 
 const DummyTable = ({ category, isActive }: { category: string; isActive: boolean }) => (
   <Box p='md'>
@@ -107,10 +108,7 @@ export const InventoryTabTemp = () => {
           value='clothing'
           pt='md'
         >
-          <DummyTable
-            category='Kleidung'
-            isActive={isActive}
-          />
+          <ClothingTable isActive={isActive} />
         </Tabs.Panel>
 
         <Tabs.Panel

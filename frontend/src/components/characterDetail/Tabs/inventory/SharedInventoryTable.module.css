@@ -8,6 +8,7 @@
   margin-bottom: 1rem;
   max-height: 620px !important;
   overflow-y: auto !important;
+  overflow-x: auto !important;
 }
 
 .table-header {
@@ -24,6 +25,7 @@
   box-shadow:
     0 3px 0 var(--mantine-color-navy-9),
     0 4px 0 var(--mantine-color-gold-9);
+  white-space: nowrap;
 }
 
 .table-wrapper :global(table) {
