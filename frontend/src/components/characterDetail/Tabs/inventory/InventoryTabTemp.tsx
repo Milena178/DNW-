@@ -4,6 +4,7 @@ import { Cube, TShirt, Shield, Sword, Diamond } from '@phosphor-icons/react';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
+import { WeaponTable } from './WeaponTable';
 
 const DummyTable = ({ category, isActive }: { category: string; isActive: boolean }) => (
   <Box p='md'>
@@ -123,10 +124,7 @@ export const InventoryTabTemp = () => {
           value='weapons'
           pt='md'
         >
-          <DummyTable
-            category='Waffen'
-            isActive={isActive}
-          />
+          <WeaponTable isActive={isActive} />
         </Tabs.Panel>
 
         <Tabs.Panel
