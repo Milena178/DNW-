@@ -141,6 +141,13 @@
       "when": 1781461370753,
       "tag": "0019_mature_secret_warriors",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1781468470168,
+      "tag": "0020_clammy_baron_strucker",
+      "breakpoints": true
     }
   ]
 }

@@ -34,6 +34,7 @@ import { materialsData } from './seedData/materials';
 import { weaponsData } from './seedData/weapons';
 import { weapons, WeaponsSelectType } from '@shared/db/schema/weapons';
 import { meeleWeapons, MeeleWeaponsInserType } from '@shared/db/schema/meeleWeapons';
+import { rangeWeapons, RangeWeaponsInserType } from '@shared/db/schema/rangeWeapons';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -342,6 +343,53 @@ const seedMeeleWeapons = async (
   console.log(`✓ Inserted ${insertedMeeleWeapons.length} meele weapons`);
 };
 
+const seedRangeWeapons = async (
+  materials: MaterialSelectType[],
+  weapons: WeaponsSelectType[]
+) => {
+  console.log('🌱 Seeding range weapons...');
+  const rangeWeaponData: RangeWeaponsInserType[] = [];
+  const usableMaterial = materials.filter(
+    material => material.type === 'metal' || material.type === 'wood'
+  );
+
+  for (const weapon of weapons) {
+    if (weapon.weaponType !== 'range') continue;
+
+    for (const material of usableMaterial) {
+      if (
+        (weapon.name.includes('Kanone') && material.type !== 'metal') ||
+        (!weapon.name.includes('Kanone') && material.type === 'metal')
+      ) {
+        continue;
+      }
+
+      rangeWeaponData.push({
+        material: material.id,
+        weapon: weapon.id,
+        description: `${weapon.description} aus ${material.name} (${material.description})`,
+        name: `${material.name} - ${weapon.name}`,
+        price: '100 G', // todo: implement calculation
+        damage: '25d6 + 100', // todo: implement calculation
+        magicalDamage: material.isMagic ? '30d6 + 200' : null,
+        range: weapon.baseRange,
+        rarity: material.rarity,
+        weaponEffects: `Waffenfähigkeit: ${weapon.weaponEffect}, Materialeffekt: ${material.weaponEffectMeele}`,
+        inventorySpace: weapon.inventorySpace,
+        tpk: '3.5',
+        craftingChallenge: Math.round(2 * Number(weapon.craftingModifier)),
+        craftingChallengeWithFinese: Math.round(2 * Number(weapon.craftingModifier) - 3),
+      });
+    }
+  }
+
+  const insertedRangeWeapons = await db
+    .insert(rangeWeapons)
+    .values(rangeWeaponData)
+    .returning();
+  console.log(`✓ Inserted ${insertedRangeWeapons.length} range weapons`);
+};
+
 //Nur für den Playtest
 // const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
 //   console.log('\n🎮 Seeding Playtest Environment...');
@@ -455,6 +503,7 @@ const seed = async () => {
     const materials = await seedMaterials();
     const weapons = await seedWeapons();
     await seedMeeleWeapons(materials, weapons);
+    await seedRangeWeapons(materials, weapons);
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);

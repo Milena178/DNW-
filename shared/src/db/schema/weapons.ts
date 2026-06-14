@@ -5,6 +5,7 @@ import { relations } from 'drizzle-orm';
 import { meeleWeapons } from './meeleWeapons';
 import { createSchemaFactory } from 'drizzle-zod';
 import z from 'zod';
+import { rangeWeapons } from './rangeWeapons';
 
 export const weapons = pgTable('weapons', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -26,6 +27,7 @@ export const weapons = pgTable('weapons', {
 
 export const relation = relations(weapons, ({ many }) => ({
   meeleWeapons: many(meeleWeapons),
+  rangeWeapons: many(rangeWeapons),
 }));
 
 const { createSelectSchema, createInsertSchema } = createSchemaFactory({
