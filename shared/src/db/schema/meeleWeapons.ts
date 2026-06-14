@@ -35,9 +35,9 @@ export const meeleWeapons = pgTable('meele_weapons', {
   ...timestamps,
 });
 
-export const relation = relations(meeleWeapons, ({ one }) => ({
-  materials: one(materials),
-  weapons: one(weapons),
+export const relation = relations(meeleWeapons, ({ many }) => ({
+  materials: many(materials),
+  weapons: many(weapons),
 }));
 
 const { createSelectSchema, createInsertSchema } = createSchemaFactory({
