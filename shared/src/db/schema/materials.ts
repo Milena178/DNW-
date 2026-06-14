@@ -8,6 +8,8 @@ import {
 import { timestamps } from './helpers';
 import { createSchemaFactory } from 'drizzle-zod';
 import z from 'zod';
+import { relations } from 'drizzle-orm';
+import { meeleWeapons } from './meeleWeapons';
 
 export const materials = pgTable('materials', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -41,6 +43,10 @@ export const materials = pgTable('materials', {
 
   ...timestamps,
 });
+
+export const relation = relations(materials, ({ many }) => ({
+  meeleWeapons: many(meeleWeapons),
+}));
 
 const { createSelectSchema, createInsertSchema } = createSchemaFactory({
   coerce: { date: true },

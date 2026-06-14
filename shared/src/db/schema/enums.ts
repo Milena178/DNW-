@@ -687,3 +687,11 @@ export const materialOccuranceEnum = pgEnum('material_occurance', [
 export const temperatureEnumSchema = z.enum(['cold', 'moderate', 'warm']);
 export type TemperatureEnumType = z.infer<typeof temperatureEnumSchema>;
 export const temperatureEnum = pgEnum('temperature', ['cold', 'moderate', 'warm']);
+
+export const weaponHandlingEnumSchema = z.enum(['single', 'dual']);
+export type WeaponHandlingEnumType = z.infer<typeof weaponHandlingEnumSchema>;
+export const weaponHandlingEnum = pgEnum('weapon_handling_enum', ['single', 'dual']);
+
+export const baseWeaponTypeEnumSchema = z.enum(['meele', 'range', 'magic']);
+export type BaseWeaponTypeEnumType = z.infer<typeof baseWeaponTypeEnumSchema>;
+export const baseWeaponTypeEnum = pgEnum('base_weapon_type', ['meele', 'range', 'magic']);
