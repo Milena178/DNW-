@@ -1,7 +1,6 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
 import z from 'zod';
 
-export type SexEnumType = 'male' | 'female' | 'agender' | 'non-binary' | 'divers';
 export const sexEnumSchema = z.enum([
   'male',
   'female',
@@ -9,6 +8,7 @@ export const sexEnumSchema = z.enum([
   'non-binary',
   'divers',
 ]);
+export type SexEnumType = z.infer<typeof sexEnumSchema>;
 export const sexEnum = pgEnum('sex', [
   'male',
   'female',
@@ -32,22 +32,10 @@ export const mapSexEnumToGerman = (value: SexEnumType) => {
   }
 };
 
-export type ReligionEnumType = 'none';
 export const religionEnumSchema = z.enum(['none']);
+export type ReligionEnumType = z.infer<typeof religionEnumSchema>;
 export const religionEnum = pgEnum('religion', ['none']);
 
-export type LanguageEnumType =
-  | 'common'
-  | 'elvish'
-  | 'dwarvish'
-  | 'old_dwarvish'
-  | 'orc'
-  | 'goblin'
-  | 'gnomish'
-  | 'giant'
-  | 'halfling'
-  | 'draconic'
-  | 'infernal';
 export const languageEnumSchema = z.enum([
   'common',
   'elvish',
@@ -61,6 +49,7 @@ export const languageEnumSchema = z.enum([
   'draconic',
   'infernal',
 ]);
+export type LanguageEnumType = z.infer<typeof languageEnumSchema>;
 export const languageEnum = pgEnum('language', [
   'common',
   'elvish',
@@ -102,31 +91,6 @@ export const mapLanguageEnumToGerman = (value: LanguageEnumType) => {
   }
 };
 
-export type RaceEnumType =
-  | 'orc-goblin'
-  | 'goblin'
-  | 'half-orc'
-  | 'orc'
-  | 'dryad'
-  | 'eulerich'
-  | 'halfling'
-  | 'human'
-  | 'tiefling'
-  | 'dragonborn'
-  | 'dwarf'
-  | 'half-elf'
-  | 'high elf'
-  | 'wood elf'
-  | 'dark elf'
-  | 'demon lord'
-  | 'undead'
-  | 'ghost'
-  | 'gnome'
-  | 'devil'
-  | 'fairy'
-  | 'wereanimal'
-  | 'vampire'
-  | 'angel';
 export const raceEnumSchema = z.enum([
   'orc-goblin',
   'goblin',
@@ -153,6 +117,7 @@ export const raceEnumSchema = z.enum([
   'vampire',
   'angel',
 ]);
+export type RaceEnumType = z.infer<typeof raceEnumSchema>;
 export const raceEnum = pgEnum('race', [
   'orc-goblin',
   'goblin',
@@ -216,16 +181,6 @@ export const mapRaceEnumToGerman = (value: RaceEnumType) => {
   }
 };
 
-export type OccupationEnumType =
-  | 'none'
-  | 'goldsmith'
-  | 'armorsmith'
-  | 'weaponsmith'
-  | 'tanner'
-  | 'magician'
-  | 'tailor'
-  | 'alchemist'
-  | 'cook';
 export const occupationEnumSchema = z.enum([
   'none',
   'goldsmith',
@@ -237,6 +192,7 @@ export const occupationEnumSchema = z.enum([
   'alchemist',
   'cook',
 ]);
+export type OccupationEnumType = z.infer<typeof occupationEnumSchema>;
 export const occupationEnum = pgEnum('occupation', [
   'none',
   'goldsmith',
@@ -273,18 +229,6 @@ export const mapOccupationEnumToGerman = (value: OccupationEnumType) => {
   }
 };
 
-export type MainAbilitiesEnumType =
-  | 'willpower'
-  | 'intelligence'
-  | 'charisma'
-  | 'initiative'
-  | 'dexterity'
-  | 'strength'
-  | 'resistance'
-  | 'agility'
-  | 'ballistic skills'
-  | 'combat skills'
-  | 'spell casting';
 export const mainAbilitiesEnumSchema = z.enum([
   'willpower',
   'intelligence',
@@ -298,6 +242,7 @@ export const mainAbilitiesEnumSchema = z.enum([
   'combat skills',
   'spell casting',
 ]);
+export type MainAbilitiesEnumType = z.infer<typeof mainAbilitiesEnumSchema>;
 export const mainAbilitiesEnum = pgEnum('mainAbilities', [
   'willpower',
   'intelligence',
@@ -343,84 +288,6 @@ export const mapMainAbilitiesToGerman = (ability: string): string => {
   }
 };
 
-export type SubAbilitiesEnumType =
-  | 'endurance'
-  | 'body control'
-  | 'composure'
-  | 'taming'
-  | 'meditate'
-  | 'language knowledge'
-  | 'knowledge'
-  | 'natural knowledge'
-  | 'composing'
-  | 'research'
-  | 'diplomacy'
-  | 'magic absorption'
-  | 'tactics'
-  | 'haggling'
-  | 'seduction'
-  | 'singing'
-  | 'leadership'
-  | 'deception'
-  | 'entertainment'
-  | 'prayer'
-  | 'animal care'
-  | 'acting'
-  | 'appraising'
-  | 'navigation'
-  | 'perception'
-  | 'intuition'
-  | 'tracking'
-  | 'cooking'
-  | 'art'
-  | 'lockpicking'
-  | 'theft'
-  | 'healing'
-  | 'fishing'
-  | 'sailing'
-  | 'training'
-  | 'playing music'
-  | 'riding'
-  | 'crafting'
-  | 'intimidation'
-  | 'torture'
-  | 'meditate (anger)'
-  | 'survival'
-  | 'drinking'
-  | 'magic resistance'
-  | 'dancing'
-  | 'climbing'
-  | 'dodging'
-  | 'stealth'
-  | 'swimming'
-  | 'acrobatics'
-  | 'meditate (focus)'
-  | 'throwing'
-  | 'ranged combat'
-  | 'melee combat'
-  | 'unarmed'
-  | 'counter'
-  | 'mana sense'
-  | 'counterspell'
-  | 'undivided magic'
-  | 'earth magic'
-  | 'fire magic'
-  | 'air magic'
-  | 'water magic'
-  | 'beast magic'
-  | 'plant magic'
-  | 'curse magic'
-  | 'psycho magic'
-  | 'dark magic'
-  | 'light magic'
-  | 'necromancy'
-  | 'heavens magic'
-  | 'hell magic'
-  | 'space magic'
-  | 'time magic'
-  | 'creation magic'
-  | 'destruction magic'
-  | 'elemental magic';
 export const subAbilitiesEnumSchema = z.enum([
   'endurance',
   'body control',
@@ -500,6 +367,7 @@ export const subAbilitiesEnumSchema = z.enum([
   'destruction magic',
   'elemental magic',
 ]);
+export type SubAbilitiesEnumType = z.infer<typeof subAbilitiesEnumSchema>;
 
 export const mapSubAbilitiesToGerman = (ability: string): string => {
   const { success, data } = subAbilitiesEnumSchema.safeParse(ability);
@@ -665,20 +533,21 @@ export const mapSubAbilitiesToGerman = (ability: string): string => {
   }
 };
 
-export type AbilityTypeEnumType = 'standard' | 'extra' | 'main';
-export const abilityTypeEnumSchema = z.enum(['standard', 'extra', 'main']);
 export const abilityTypeEnum = pgEnum('abilityType', ['standard', 'extra', 'main']);
+export const abilityTypeEnumSchema = z.enum(['standard', 'extra', 'main']);
+export type AbilityTypeEnumType = z.infer<typeof abilityTypeEnumSchema>;
 
-export type AbilityConditionTypeEnumType = 'talent' | 'level' | 'abilityScore';
 export const abilityConditionTypeEnumSchema = z.enum(['talent', 'level', 'abilityScore']);
+export type AbilityConditionTypeEnumType = z.infer<typeof abilityConditionTypeEnumSchema>;
 export const abilityConditionTypeEnum = pgEnum('abilityConditionType', [
   'talent',
   'level',
   'abilityScore',
 ]);
 
-export type CampaignRoleEnumType = 'player' | 'dm';
 export const campaignRoleEnum = pgEnum('campaignRole', ['player', 'dm']);
+export const campaignRoleEnumSchema = z.enum(['player', 'dm']);
+export type CampaignRoleEnumType = z.infer<typeof campaignRoleEnumSchema>;
 
 export type AdventureRankEnumType =
   | 'F'
@@ -746,3 +615,75 @@ export const auditEntityTypeEnum = pgEnum('auditEntityType', [
   'ABILITY',
   'BASIC_STAT',
 ]);
+
+export const materialTypeEnumSchema = z.enum([
+  'metal',
+  'wood',
+  'crystal',
+  'magic crystal',
+  'plant',
+  'monster loot',
+  'leather',
+  'fabric',
+  'liquid',
+  'stone',
+  'food',
+]);
+export type MaterialTypeEnumType = z.infer<typeof materialTypeEnumSchema>;
+export const materialTypeEnum = pgEnum('materialType', [
+  'metal',
+  'wood',
+  'crystal',
+  'magic crystal',
+  'plant',
+  'monster loot',
+  'leather',
+  'fabric',
+  'liquid',
+  'stone',
+  'food',
+]);
+
+export const rarityEnumSchema = z.enum([
+  'common',
+  'uncommon',
+  'rare',
+  'scant',
+  'exquisite',
+  'extremely rare',
+  'sublime',
+  'epic',
+  'legendary',
+  'mythical',
+]);
+export type RarityEnumType = z.infer<typeof rarityEnumSchema>;
+export const rarityEnum = pgEnum('rarity', [
+  'common',
+  'uncommon',
+  'rare',
+  'scant',
+  'exquisite',
+  'extremely rare',
+  'sublime',
+  'epic',
+  'legendary',
+  'mythical',
+]);
+
+export const materialOccuranceEnumSchema = z.enum([
+  'terestrial',
+  'water',
+  'underground',
+  'air',
+]);
+export type MaterialOccuranceEnumType = z.infer<typeof materialOccuranceEnumSchema>;
+export const materialOccuranceEnum = pgEnum('material_occurance', [
+  'terestrial',
+  'water',
+  'underground',
+  'air',
+]);
+
+export const temperatureEnumSchema = z.enum(['cold', 'moderate', 'warm']);
+export type TemperatureEnumType = z.infer<typeof temperatureEnumSchema>;
+export const temperatureEnum = pgEnum('temperature', ['cold', 'moderate', 'warm']);
