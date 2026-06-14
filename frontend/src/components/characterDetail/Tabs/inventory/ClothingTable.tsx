@@ -17,9 +17,10 @@ export type ClothingItemType = {
 
 type ClothingTableProps = {
   isActive: boolean;
+  searchQuery?: string;
 };
 
-export const ClothingTable = ({ isActive }: ClothingTableProps) => {
+export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps) => {
   // DUMMY DATEN
   const dummyData: ClothingItemType[] = isActive
     ? [
@@ -67,6 +68,15 @@ export const ClothingTable = ({ isActive }: ClothingTableProps) => {
 
   const activeBodyParts: BodyPart[] = ['Kopf', 'Oberkörper', 'Hände', 'Beine', 'Füße'];
 
+  const filteredData = dummyData.filter(item => {
+    const query = searchQuery.toLowerCase();
+    return (
+      item.name.toLowerCase().includes(query) ||
+      item.bodyPart.toLowerCase().includes(query) ||
+      item.armorArea.toLowerCase().includes(query)
+    );
+  });
+
   const renderRow = (item: ClothingItemType, displayBodyPart?: BodyPart) => (
     <Table.Tr key={item.id}>
       <Table.Td
@@ -105,53 +115,41 @@ export const ClothingTable = ({ isActive }: ClothingTableProps) => {
   let rows;
 
   if (isActive) {
-    // AKTIVES INVENTAR: 5 feste Slots (eventuell noch einen 6. für "drüber" ?)
-    rows = activeBodyParts.map(part => {
-      const equippedItem = dummyData.find(item => item.bodyPart === part);
+    if (searchQuery) {
+      rows = filteredData.map(item => renderRow(item));
+    } else {
+      rows = activeBodyParts.map(part => {
+        const equippedItem = filteredData.find(item => item.bodyPart === part);
 
-      if (equippedItem) {
-        return renderRow(equippedItem, part);
-      }
+        if (equippedItem) {
+          return renderRow(equippedItem, part);
+        }
 
-      // Leerer Slot falls nichts ausgerüstet ist
-      return (
-        <Table.Tr key={`empty-${part}`}>
-          <Table.Td
-            fw={600}
-            c='var(--mantine-color-gold-2)'
-          >
-            {part}
-          </Table.Td>
-          <Table.Td
-            align='center'
-            colSpan={6}
-          >
-            <Text
-              c='dimmed'
-              fs='italic'
+        return (
+          <Table.Tr key={`empty-${part}`}>
+            <Table.Td
+              fw={600}
+              c='var(--mantine-color-gold-2)'
             >
-              - Frei -
-            </Text>
-          </Table.Td>
-        </Table.Tr>
-      );
-    });
+              {part}
+            </Table.Td>
+            <Table.Td
+              ta='center'
+              colSpan={6}
+            >
+              <Text
+                c='dimmed'
+                fs='italic'
+              >
+                - Frei -
+              </Text>
+            </Table.Td>
+          </Table.Tr>
+        );
+      });
+    }
   } else {
-    // INAKTIVES INVENTAR: alle Items auflisten
-    rows =
-      dummyData.length > 0 ? (
-        dummyData.map(item => renderRow(item))
-      ) : (
-        <Table.Tr>
-          <Table.Td
-            colSpan={8}
-            align='center'
-            py='xl'
-          >
-            <Text c='dimmed'>Keine Kleidung im inaktiven Inventar.</Text>
-          </Table.Td>
-        </Table.Tr>
-      );
+    rows = filteredData.map(item => renderRow(item));
   }
 
   return (
@@ -176,7 +174,25 @@ export const ClothingTable = ({ isActive }: ClothingTableProps) => {
           </Table.Tr>
         </Table.Thead>
 
-        <Table.Tbody>{rows}</Table.Tbody>
+        <Table.Tbody>
+          {rows.length > 0 ? (
+            rows
+          ) : (
+            <Table.Tr>
+              <Table.Td
+                colSpan={isActive ? 7 : 8}
+                ta='center'
+                py='xl'
+              >
+                <Text c='dimmed'>
+                  {searchQuery
+                    ? 'Keine passenden Items gefunden.'
+                    : 'Keine Kleidung im Inventar.'}
+                </Text>
+              </Table.Td>
+            </Table.Tr>
+          )}
+        </Table.Tbody>
       </Table>
     </Card>
   );

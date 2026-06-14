@@ -17,9 +17,10 @@ export type WeaponItemType = {
 
 type WeaponTableProps = {
   isActive: boolean;
+  searchQuery?: string;
 };
 
-export const WeaponTable = ({ isActive }: WeaponTableProps) => {
+export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) => {
   const dummyData: WeaponItemType[] = isActive
     ? [
         {
@@ -71,7 +72,13 @@ export const WeaponTable = ({ isActive }: WeaponTableProps) => {
         },
       ];
 
-  const rows = dummyData.map(item => (
+  const filteredData = dummyData.filter(item => {
+    const query = searchQuery.toLowerCase();
+    return (
+      item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query)
+    );
+  });
+  const rows = filteredData.map(item => (
     <Table.Tr key={item.id}>
       <Table.Td fw={500}>
         {item.name}
@@ -164,9 +171,11 @@ export const WeaponTable = ({ isActive }: WeaponTableProps) => {
                 py='xl'
               >
                 <Text c='dimmed'>
-                  {isActive
-                    ? 'Keine Ausrüstung getragen.'
-                    : 'Keine Waffen oder Schilde im inaktiven Inventar.'}
+                  {searchQuery
+                    ? 'Keine passenden Items gefunden.'
+                    : isActive
+                      ? 'Keine Ausrüstung getragen.'
+                      : 'Keine Waffen oder Schilde im inaktiven Inventar.'}
                 </Text>
               </Table.Td>
             </Table.Tr>

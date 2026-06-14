@@ -15,10 +15,14 @@ export type InventoryItemType = {
 
 type GeneralInventoryTableProps = {
   isActive: boolean;
+  searchQuery?: string;
   // später noch data: InventoryItemType[] dazu
 };
 
-export const GeneralInventoryTable = ({ isActive }: GeneralInventoryTableProps) => {
+export const GeneralInventoryTable = ({
+  isActive,
+  searchQuery = '',
+}: GeneralInventoryTableProps) => {
   // DUMMY DATEN
   const dummyData: InventoryItemType[] = isActive
     ? [
@@ -53,7 +57,14 @@ export const GeneralInventoryTable = ({ isActive }: GeneralInventoryTableProps) 
         },
       ];
 
-  const rows = dummyData.map(item => (
+  const filteredData = dummyData.filter(item => {
+    const query = searchQuery.toLowerCase();
+    return (
+      item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query)
+    );
+  });
+
+  const rows = filteredData.map(item => (
     <Table.Tr key={item.id}>
       <Table.Td
         align='left'
@@ -124,7 +135,13 @@ export const GeneralInventoryTable = ({ isActive }: GeneralInventoryTableProps) 
                 align='center'
                 py='xl'
               >
-                <Text c='dimmed'>Keine Items in diesem Inventar.</Text>
+                <Text c='dimmed'>
+                  {searchQuery
+                    ? 'Keine passenden Items gefunden.'
+                    : isActive
+                      ? 'Keine Ausrüstung getragen.'
+                      : 'Keine Waffen oder Schilde im inaktiven Inventar.'}
+                </Text>
               </Table.Td>
             </Table.Tr>
           )}

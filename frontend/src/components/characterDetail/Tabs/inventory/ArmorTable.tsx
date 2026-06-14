@@ -32,9 +32,10 @@ export type ArmorItemType = {
 
 type ArmorTableProps = {
   isActive: boolean;
+  searchQuery?: string;
 };
 
-export const ArmorTable = ({ isActive }: ArmorTableProps) => {
+export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
   // DUMMY DATEN
   const dummyData: ArmorItemType[] = isActive
     ? [
@@ -79,6 +80,14 @@ export const ArmorTable = ({ isActive }: ArmorTableProps) => {
           space: 4,
         },
       ];
+
+  const filteredData = dummyData.filter(item => {
+    const query = searchQuery.toLowerCase();
+    return (
+      item.name.toLowerCase().includes(query) ||
+      item.armorSlot.toLowerCase().includes(query)
+    );
+  });
   const renderRow = (item: ArmorItemType, displaySlot?: string) => (
     <Table.Tr key={item.id}>
       <Table.Td
@@ -117,53 +126,43 @@ export const ArmorTable = ({ isActive }: ArmorTableProps) => {
   let rows;
 
   if (isActive) {
-    rows = activeArmorSlots.map(slot => {
-      const equippedItem = dummyData.find(item => item.armorSlot === slot);
+    if (searchQuery) {
+      rows = filteredData.map(item => renderRow(item, item.armorSlot));
+    } else {
+      rows = activeArmorSlots.map(slot => {
+        const equippedItem = filteredData.find(item => item.armorSlot === slot);
 
-      if (equippedItem) {
-        return renderRow(equippedItem, slot);
-      }
+        if (equippedItem) {
+          return renderRow(equippedItem, slot);
+        }
 
-      // Leerer Slot
-      return (
-        <Table.Tr key={`empty-${slot}`}>
-          <Table.Td
-            fw={600}
-            c='var(--mantine-color-gold-2)'
-          >
-            {slot}
-          </Table.Td>
-          <Table.Td
-            align='center'
-            colSpan={6}
-          >
-            <Text
-              c='dimmed'
-              fs='italic'
+        // Leerer Slot
+        return (
+          <Table.Tr key={`empty-${slot}`}>
+            <Table.Td
+              fw={600}
+              c='var(--mantine-color-gold-2)'
             >
-              - Frei -
-            </Text>
-          </Table.Td>
-          <Table.Td ta='right' />
-        </Table.Tr>
-      );
-    });
+              {slot}
+            </Table.Td>
+            <Table.Td
+              ta='center'
+              colSpan={6}
+            >
+              <Text
+                c='dimmed'
+                fs='italic'
+              >
+                - Frei -
+              </Text>
+            </Table.Td>
+            <Table.Td ta='right' />
+          </Table.Tr>
+        );
+      });
+    }
   } else {
-    // INAKTIVES INVENTAR
-    rows =
-      dummyData.length > 0 ? (
-        dummyData.map(item => renderRow(item))
-      ) : (
-        <Table.Tr>
-          <Table.Td
-            colSpan={9}
-            align='center'
-            py='xl'
-          >
-            <Text c='dimmed'>Keine Rüstung im inaktiven Inventar.</Text>
-          </Table.Td>
-        </Table.Tr>
-      );
+    rows = filteredData.map(item => renderRow(item));
   }
 
   return (
@@ -188,7 +187,25 @@ export const ArmorTable = ({ isActive }: ArmorTableProps) => {
           </Table.Tr>
         </Table.Thead>
 
-        <Table.Tbody>{rows}</Table.Tbody>
+        <Table.Tbody>
+          {rows.length > 0 ? (
+            rows
+          ) : (
+            <Table.Tr>
+              <Table.Td
+                colSpan={isActive ? 7 : 8}
+                ta='center'
+                py='xl'
+              >
+                <Text c='dimmed'>
+                  {searchQuery
+                    ? 'Keine passenden Items gefunden.'
+                    : 'Keine Rüstung im Inventar.'}
+                </Text>
+              </Table.Td>
+            </Table.Tr>
+          )}
+        </Table.Tbody>
       </Table>
     </Card>
   );

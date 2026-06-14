@@ -1,26 +1,29 @@
 import { useState } from 'react';
-import { SegmentedControl, Tabs, Group, Text, Stack, Box } from '@mantine/core';
-import { Cube, TShirt, Shield, Sword, Diamond } from '@phosphor-icons/react';
+import {
+  SegmentedControl,
+  Tabs,
+  Group,
+  Text,
+  Stack,
+  Box,
+  TextInput,
+} from '@mantine/core';
+import {
+  Cube,
+  TShirt,
+  Shield,
+  Sword,
+  Diamond,
+  MagnifyingGlass,
+} from '@phosphor-icons/react';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
 
-const DummyTable = ({ category, isActive }: { category: string; isActive: boolean }) => (
-  <Box p='md'>
-    <Text
-      c='dimmed'
-      ta='center'
-    >
-      Tabelle für <b>{category}</b> im <b>{isActive ? 'aktiven' : 'inaktiven'}</b>{' '}
-      Inventar
-    </Text>
-  </Box>
-);
-
 export const InventoryTabTemp = () => {
   const [inventoryState, setInventoryState] = useState<'active' | 'inactive'>('active');
-
+  const [searchQuery, setSearchQuery] = useState('');
   const isActive = inventoryState === 'active';
 
   return (
@@ -98,43 +101,62 @@ export const InventoryTabTemp = () => {
           </Tabs.Tab>
         </Tabs.List>
 
-        {/* Panels: TODO echte Komponenten einfügen */}
+        <TextInput
+          placeholder='Inventar durchsuchen...'
+          leftSection={<MagnifyingGlass size={16} />}
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.currentTarget.value)}
+          mt='md'
+          mb='sm'
+        />
+
         <Tabs.Panel
           value='inventory'
           pt='md'
         >
-          <GeneralInventoryTable isActive={isActive} />
+          <GeneralInventoryTable
+            isActive={isActive}
+            searchQuery={searchQuery}
+          />
         </Tabs.Panel>
 
         <Tabs.Panel
           value='clothing'
           pt='md'
         >
-          <ClothingTable isActive={isActive} />
+          <ClothingTable
+            isActive={isActive}
+            searchQuery={searchQuery}
+          />
         </Tabs.Panel>
 
         <Tabs.Panel
           value='armor'
           pt='md'
         >
-          <ArmorTable isActive={isActive} />
+          <ArmorTable
+            isActive={isActive}
+            searchQuery={searchQuery}
+          />
         </Tabs.Panel>
 
         <Tabs.Panel
           value='weapons'
           pt='md'
         >
-          <WeaponTable isActive={isActive} />
+          <WeaponTable
+            isActive={isActive}
+            searchQuery={searchQuery}
+          />
         </Tabs.Panel>
 
         <Tabs.Panel
           value='jewelry'
           pt='md'
         >
-          <DummyTable
-            category='Schmuck'
-            isActive={isActive}
-          />
+          <Box p='md'>
+            <Text ta='center'>Schmuck kommt noch irgendwann...</Text>
+          </Box>
         </Tabs.Panel>
       </Tabs>
     </Stack>
