@@ -111,6 +111,7 @@ export const InventoryTabTemp = () => {
           </Tabs.Tab>
         </Tabs.List>
 
+        {/* Suchen */}
         <TextInput
           placeholder='Inventar durchsuchen...'
           leftSection={<MagnifyingGlass size={16} />}

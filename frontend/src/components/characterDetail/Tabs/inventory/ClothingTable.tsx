@@ -1,6 +1,8 @@
 import { Card, Table, ActionIcon, Badge, Text } from '@mantine/core';
 import { Info } from '@phosphor-icons/react';
 import styles from './SharedInventoryTable.module.css';
+import { useState } from 'react';
+import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 
 export type BodyPart = 'Kopf' | 'Oberkörper' | 'Hände' | 'Beine' | 'Füße';
 
@@ -12,7 +14,9 @@ export type ClothingItemType = {
   magicArmor: number;
   armorArea: string;
   rarity: string;
-  space?: number;
+  space: number;
+  preventsArmorSlot?: string;
+  description?: string;
 };
 
 type ClothingTableProps = {
@@ -21,6 +25,7 @@ type ClothingTableProps = {
 };
 
 export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps) => {
+  const [selectedItem, setSelectedItem] = useState<ClothingItemType | null>(null);
   // DUMMY DATEN
   const dummyData: ClothingItemType[] = isActive
     ? [
@@ -31,16 +36,22 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
           armor: 0,
           magicArmor: 0,
           armorArea: 'Oberkörper',
+          space: 2,
           rarity: 'Gewöhnlich',
+          description: 'nichts besonders',
         },
         {
           id: '2',
           bodyPart: 'Füße',
-          name: 'Schwere Stiefel',
+          name: 'Schwere Schuhe',
           armor: 1,
           magicArmor: 0,
           armorArea: 'Füße',
           rarity: 'Gewöhnlich',
+          space: 1,
+          preventsArmorSlot: 'schwere Stiefel',
+          description:
+            'aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)aus ungewöhnliches Leder (Dunkelbraun mit leicht schimmernder Oberfläche mit Unebenheiten und Narben)',
         },
       ]
     : [
@@ -104,7 +115,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
         <ActionIcon
           variant='subtle'
           color='gold.4'
-          onClick={() => console.log('Öffne Info-Modal für:', item.name)}
+          onClick={() => setSelectedItem(item)}
         >
           <Info size={20} />
         </ActionIcon>
@@ -152,48 +163,90 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
     rows = filteredData.map(item => renderRow(item));
   }
 
-  return (
-    <Card className={styles['table-wrapper']}>
-      <Table
-        className='table'
-        highlightOnHover
-      >
-        <Table.Thead className={styles['table-header']}>
-          <Table.Tr>
-            <Table.Th>Körperteil</Table.Th>
-            <Table.Th>Kleidung</Table.Th>
-            <Table.Th>Rüstung</Table.Th>
-            <Table.Th>Mag. Rüstung</Table.Th>
-            <Table.Th>Rüstungsbereich</Table.Th>
-            <Table.Th>Seltenheit</Table.Th>
-            {!isActive && <Table.Th>Platz</Table.Th>}
-            <Table.Th
-              ta='right'
-              w={60}
-            />
-          </Table.Tr>
-        </Table.Thead>
+  const getModalData = (item: ClothingItemType | null): ModalDataType | null => {
+    if (!item) return null;
+    const preventText =
+      item.armor > 0 && item.preventsArmorSlot
+        ? `Achtung: Da dieses Kleidungsstück Rüstung bietet, kann der Rüstungsslot "${item.preventsArmorSlot}" nicht zusätzlich belegt werden.`
+        : undefined;
 
-        <Table.Tbody>
-          {rows.length > 0 ? (
-            rows
-          ) : (
+    let finalDescription = item.description || '';
+    if (preventText) {
+      finalDescription = finalDescription
+        ? `${finalDescription}\n\n${preventText}`
+        : preventText;
+    }
+    return {
+      id: item.id,
+      name: item.name,
+      itemType: `Kleidung (${item.bodyPart})`,
+      rarity: item.rarity,
+      attributes: [
+        { label: 'Rüstungswert', value: item.armor },
+        {
+          label: 'Magische Rüstung',
+          value: item.magicArmor,
+        },
+        { label: 'Abgedeckter Bereich', value: item.armorArea },
+        { label: 'Benötigter Platz', value: item.space ?? 0 },
+      ],
+      description: finalDescription,
+    };
+  };
+
+  return (
+    <>
+      <Card className={styles['table-wrapper']}>
+        <Table
+          className='table'
+          highlightOnHover
+        >
+          <Table.Thead className={styles['table-header']}>
             <Table.Tr>
-              <Table.Td
-                colSpan={isActive ? 7 : 8}
-                ta='center'
-                py='xl'
-              >
-                <Text c='dimmed'>
-                  {searchQuery
-                    ? 'Keine passenden Items gefunden.'
-                    : 'Keine Kleidung im Inventar.'}
-                </Text>
-              </Table.Td>
+              <Table.Th>Körperteil</Table.Th>
+              <Table.Th>Kleidung</Table.Th>
+              <Table.Th>Rüstung</Table.Th>
+              <Table.Th>Mag. Rüstung</Table.Th>
+              <Table.Th>Rüstungsbereich</Table.Th>
+              <Table.Th>Seltenheit</Table.Th>
+              {!isActive && <Table.Th>Platz</Table.Th>}
+              <Table.Th
+                ta='right'
+                w={60}
+              />
             </Table.Tr>
-          )}
-        </Table.Tbody>
-      </Table>
-    </Card>
+          </Table.Thead>
+
+          <Table.Tbody>
+            {rows.length > 0 ? (
+              rows
+            ) : (
+              <Table.Tr>
+                <Table.Td
+                  colSpan={isActive ? 7 : 8}
+                  ta='center'
+                  py='xl'
+                >
+                  <Text c='dimmed'>
+                    {searchQuery
+                      ? 'Keine passenden Items gefunden.'
+                      : 'Keine Kleidung im Inventar.'}
+                  </Text>
+                </Table.Td>
+              </Table.Tr>
+            )}
+          </Table.Tbody>
+        </Table>
+      </Card>
+      <ItemInfoModal
+        opened={selectedItem !== null}
+        onClose={() => setSelectedItem(null)}
+        itemData={getModalData(selectedItem)}
+        isActive={isActive}
+        onEquip={id => console.log('Ausrüsten von Item', id)}
+        onUnequip={id => console.log('Ablegen von Item', id)}
+        onDrop={id => console.log('Löschen von Item', id)}
+      />
+    </>
   );
 };
