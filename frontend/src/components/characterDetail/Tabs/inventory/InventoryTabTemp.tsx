@@ -20,6 +20,7 @@ import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
+import styles from './InventoryTabTemp.module.css';
 
 export const InventoryTabTemp = () => {
   const [inventoryState, setInventoryState] = useState<'active' | 'inactive'>('active');
@@ -42,7 +43,11 @@ export const InventoryTabTemp = () => {
           ]}
           radius='xs'
           size='sm'
-          color='darkblue.9'
+          classNames={{
+            root: styles.segmentedRoot,
+            indicator: styles.segmentedIndicator,
+            label: styles.segmentedLabel,
+          }}
         />
       </Group>
 
@@ -67,6 +72,11 @@ export const InventoryTabTemp = () => {
       <Tabs
         defaultValue='inventory'
         variant='default'
+        classNames={{
+          root: styles.tabsRoot,
+          list: styles.tabsList,
+          tab: styles.tab,
+        }}
       >
         <Tabs.List>
           <Tabs.Tab
