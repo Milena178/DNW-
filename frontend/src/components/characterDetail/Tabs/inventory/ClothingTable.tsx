@@ -188,6 +188,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
           value: item.magicArmor,
         },
         { label: 'Abgedeckter Bereich', value: item.armorArea },
+        { label: 'Blockiert Rüstung', value: item.preventsArmorSlot || '-' },
         { label: 'Benötigter Platz', value: item.space ?? 0 },
       ],
       description: finalDescription,

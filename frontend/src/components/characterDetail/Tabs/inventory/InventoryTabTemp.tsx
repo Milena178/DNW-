@@ -53,19 +53,37 @@ export const InventoryTabTemp = () => {
 
       {/* Verfügbarer Platz */}
       <Group px='xs'>
-        <Text
-          size='sm'
-          fw={500}
-        >
-          Verfügbarer Platz:{' '}
+        {isActive ? (
           <Text
-            span
-            fw={700}
+            size='sm'
+            fw={500}
           >
-            10
-          </Text>{' '}
-          von 30
-        </Text>
+            Verfügbarer Platz:{' '}
+            <Text
+              span
+              fw={700}
+              c='var(--mantine-color-gold-4)'
+            >
+              20
+            </Text>{' '}
+            von 30
+          </Text>
+        ) : (
+          <Text
+            size='sm'
+            fw={500}
+          >
+            Verfügbarer Platz:{' '}
+            <Text
+              span
+              fw={700}
+              c='var(--mantine-color-gold-4)'
+            >
+              1046
+            </Text>{' '}
+            von 3700
+          </Text>
+        )}
       </Group>
 
       {/* Tabs: Kategorien */}
