@@ -24,6 +24,8 @@ type ClothingTableProps = {
   searchQuery?: string;
 };
 
+const activeBodyParts: BodyPart[] = ['Kopf', 'Oberkörper', 'Hände', 'Beine', 'Füße'];
+
 export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps) => {
   const [selectedItem, setSelectedItem] = useState<ClothingItemType | null>(null);
   // DUMMY DATEN
@@ -77,10 +79,8 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
         },
       ];
 
-  const activeBodyParts: BodyPart[] = ['Kopf', 'Oberkörper', 'Hände', 'Beine', 'Füße'];
-
+  const query = searchQuery.toLowerCase();
   const filteredData = dummyData.filter(item => {
-    const query = searchQuery.toLowerCase();
     return (
       item.name.toLowerCase().includes(query) ||
       item.bodyPart.toLowerCase().includes(query) ||

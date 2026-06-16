@@ -80,8 +80,8 @@ export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) =>
         },
       ];
 
+  const query = searchQuery.toLowerCase();
   const filteredData = dummyData.filter(item => {
-    const query = searchQuery.toLowerCase();
     return (
       item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query)
     );

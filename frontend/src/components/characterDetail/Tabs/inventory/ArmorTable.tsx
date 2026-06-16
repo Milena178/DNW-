@@ -88,8 +88,8 @@ export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
         },
       ];
 
+  const query = searchQuery.toLowerCase();
   const filteredData = dummyData.filter(item => {
-    const query = searchQuery.toLowerCase();
     return (
       item.name.toLowerCase().includes(query) ||
       item.armorSlot.toLowerCase().includes(query)
