@@ -125,6 +125,11 @@
   }
 }
 
+.mantine-AppShell-main {
+  background-color: var(--mantine-color-navy-9);
+  overflow: visible;
+}
+
 html,
 body,
 #root {
@@ -147,9 +152,6 @@ body {
   background-color: var(--mantine-color-navy-9);
   border: none;
   box-shadow: none;
-}
-.mantine-AppShell-main {
-  background-color: var(--mantine-color-navy-9);
 }
 
 .mantine-Modal-inner {

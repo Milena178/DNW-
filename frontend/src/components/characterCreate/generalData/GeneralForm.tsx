@@ -100,7 +100,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         className={styles['sex-radio']}
         name='sex'
         label='Dein Geschlecht'
-        required
+        // required
         key={form.key('generalData.sex')}
         {...form.getInputProps('generalData.sex')}
       >
@@ -184,6 +184,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         label='Sprachen'
         leftSection={<TranslateIcon size={18} />}
         data={languageEnumLabels}
+        required
         clearable
         placeholder='Wähle deine Sprachen'
         key={form.key('generalData.languages')}
