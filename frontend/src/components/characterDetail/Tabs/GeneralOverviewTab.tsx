@@ -3,6 +3,7 @@ import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttributesTable';
+
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
 import { StyledCard } from '../../global/styledCard/StyledCard';

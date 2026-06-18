@@ -11,6 +11,7 @@ export const campaigns = pgTable('campaigns', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   title: varchar('title').notNull(),
   description: text('description'),
+  image: text('image'),
   isArchived: boolean('is_archived').default(false).notNull(),
 
   ...timestamps,
@@ -25,6 +26,7 @@ export type CampaignType = {
   id: number;
   title: string;
   description?: string | null;
+  image?: string | null;
   isArchived: boolean;
   createdAt: Date;
   updatedAt?: Date;
@@ -35,7 +37,9 @@ const { createSelectSchema, createInsertSchema, createUpdateSchema } =
     coerce: { date: true },
   });
 
-export const campaignSelectSchema = createSelectSchema(campaigns);
+export const campaignSelectSchema = createSelectSchema(campaigns, {
+  image: z.string().nullable().optional(),
+});
 
 export const campaignWithRoleSchema = campaignSelectSchema.extend({
   userRole: z.enum(['player', 'dm']).optional(),
@@ -64,6 +68,12 @@ export const campaignUpdateSchema = createUpdateSchema(campaigns)
 export type CreateCampaignPayload = {
   title: string;
   description?: string;
+  image?: File;
+};
+export type UpdateCampaignPayload = {
+  title: string;
+  description?: string;
+  image?: File | null;
 };
 
 export type CreateCampaignResult =

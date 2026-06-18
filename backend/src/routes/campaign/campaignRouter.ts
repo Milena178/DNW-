@@ -3,9 +3,6 @@ import {
   getAllCampaigns,
   getCampaignById,
   getArchivedCampaigns,
-  patchCampaignArchiveStatus,
-  deleteCampaign,
-  createCampaign,
   joinCampaign,
   leaveCampaign,
   getCampaignPlayers,
@@ -18,9 +15,21 @@ import { StatusCodes } from 'http-status-codes';
 import { campaignSelectSchema } from '@shared/db/schema/campaigns';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { userCampaignSelectSchema } from '@shared/index';
+import multer from 'multer';
+import {
+  createCampaign,
+  deleteCampaign,
+  patchCampaignArchiveStatus,
+  updateCampaign,
+} from './campaignManageHandler';
 
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
 
 campaignRegistry.registerPath({
   method: 'get',
@@ -150,10 +159,11 @@ campaignRegistry.registerPath({
   request: {
     body: {
       content: {
-        'application/json': {
+        'multipart/form-data': {
           schema: z.object({
             title: z.string().min(3),
             description: z.string().optional(),
+            image: z.any().optional(),
           }),
         },
       },
@@ -226,6 +236,61 @@ campaignRegistry.registerPath({
       schema: z.object({ error: z.string(), msg: z.string() }),
       description: 'User is already a member of this campaign',
       statusCode: StatusCodes.CONFLICT,
+    },
+    {
+      schema: z.object({ error: z.string(), msg: z.string() }),
+      description: 'Internal server error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
+campaignRegistry.registerPath({
+  method: 'patch',
+  path: '/:id',
+  tags: ['Campaign'],
+  request: {
+    body: {
+      content: {
+        'multipart/form-data': {
+          schema: z.object({
+            title: z.string().optional(),
+            description: z.string().optional(),
+            removeImage: z.string().optional(),
+            image: z.any().optional(),
+          }),
+        },
+      },
+    },
+  },
+  responses: createApiResponses([
+    {
+      schema: z.object({
+        success: z.boolean(),
+        data: campaignSelectSchema,
+      }),
+      description: 'Campaign successfully updated',
+      statusCode: StatusCodes.OK,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Invalid Request Body or ID',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: z.object({ error: z.string(), msg: z.string() }),
+      description: 'Forbidden - Only the DM can edit the campaign',
+      statusCode: StatusCodes.FORBIDDEN,
+    },
+    {
+      schema: z.object({ error: z.string() }),
+      description: 'Campaign not found',
+      statusCode: StatusCodes.NOT_FOUND,
     },
     {
       schema: z.object({ error: z.string(), msg: z.string() }),
@@ -352,7 +417,8 @@ campaignRouter.get('/archive', requireAuth, getArchivedCampaigns);
 campaignRouter.get('/:id/players', requireAuth, getCampaignPlayers);
 campaignRouter.get('/:id', requireAuth, getCampaignById);
 campaignRouter.post('/join', requireAuth, joinCampaign);
-campaignRouter.post('/', requireAuth, createCampaign);
+campaignRouter.post('/', requireAuth, upload.single('image'), createCampaign);
+campaignRouter.patch('/:id', requireAuth, upload.single('image'), updateCampaign);
 campaignRouter.patch('/:id/archive', requireAuth, patchCampaignArchiveStatus);
 campaignRouter.delete('/:id', requireAuth, deleteCampaign);
 campaignRouter.delete('/:id/leave', requireAuth, leaveCampaign);
