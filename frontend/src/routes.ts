@@ -1,7 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import App from './App';
 import { StartPage } from './pages/index/StartPage';
-import { CharacterOverviewPage } from './pages/character/CharacterOverviewPage';
 import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleViewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
@@ -13,6 +12,7 @@ import { CreateCampaignPage } from './pages/campaign/create/CreateCampaignPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { MyCharactersPage } from './pages/character/MyCharactersPage';
 import { ProfilePage } from './pages/auth/ProfilePage';
+import { RulesPage } from './pages/rules/RulesPage';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +21,7 @@ const router = createBrowserRouter([
       // --- ÖFFENTLICHE ROUTEN ---
       { index: true, Component: StartPage },
       { path: 'login', Component: AuthPage },
+      { path: 'rules', Component: RulesPage },
       { path: 'testpage', Component: TestPage },
 
       // --- GESCHÜTZTE ROUTEN (Nur mit Login) ---
@@ -33,7 +34,6 @@ const router = createBrowserRouter([
           {
             path: 'character',
             children: [
-              { index: true, Component: CharacterOverviewPage },
               { path: ':id', Component: CharacterSingleViewPage },
               { path: 'create', Component: CharacterCreatePage },
             ],

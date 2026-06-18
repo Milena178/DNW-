@@ -3,12 +3,12 @@ import styles from './GeneralOverviewTab.module.css';
 import hero from '../../../assets/hero-fallback.jpg';
 import { ShieldChevronIcon, StarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttributesTable';
-import { GeneralTabTemp } from './GeneralTabTemp';
-import { InventoryTabTemp } from './InventoryTabTemp';
-import { CraftTabTemp } from './CraftTabTemp';
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
+import { InventoryTabTemp } from './InventoryTabTemp';
+import { CraftTabTemp } from './CraftTabTemp';
+import { GeneralTabTemp } from './GeneralTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterWithBasicStatsType;

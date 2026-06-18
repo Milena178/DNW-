@@ -87,6 +87,16 @@
   background-color: var(--mantine-color-gold-5) !important;
 }
 
+.navLink {
+  font-weight: 600;
+  color: var(--mantine-color-navy-9);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--mantine-color-darkblue-9);
+}
+
 /* Tablet */
 @media (max-width: 768px) {
   .logo,

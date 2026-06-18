@@ -1,4 +1,4 @@
-import { Anchor, Checkbox, Group, PasswordInput, Stack, TextInput } from '@mantine/core';
+import { Anchor, Group, PasswordInput, Stack, TextInput } from '@mantine/core';
 import { useToggle, useDisclosure } from '@mantine/hooks';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
@@ -50,10 +50,9 @@ export const AuthPage = () => {
               <PasswordInput
                 className={classes.input}
                 label='Passwort wiederholen'
-                placeholder='passwort wiederholen'
+                placeholder='Passwort wiederholen'
                 radius='md'
               />
-              <Checkbox label='Ich akzeptiere die AGB' />
             </>
           )}
         </Stack>
