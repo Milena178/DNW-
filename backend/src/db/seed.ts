@@ -29,6 +29,8 @@ import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import { basicStatsData } from './seedData/characterBasicStats';
+import { materials } from '@shared/db/schema/materials';
+import { materialsData } from './seedData/materials';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -279,6 +281,13 @@ const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
   console.log(`✓ Inserted ${insertedCharacterBasicStats.length} character abilities`);
 };
 
+const seedMaterials = async () => {
+  console.log('🌱 Seeding materials...');
+
+  const insertedMaterials = await db.insert(materials).values(materialsData).returning();
+  console.log(`✓ Inserted ${insertedMaterials.length} materials`);
+};
+
 //Nur für den Playtest
 // const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
 //   console.log('\n🎮 Seeding Playtest Environment...');
@@ -348,6 +357,7 @@ const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
+  await db.delete(materials);
   await db.delete(usersCampaigns);
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
@@ -385,6 +395,8 @@ const seed = async () => {
 
     await seedInitialRaceStats();
     await seedCharacterAbilities(charactersData, abilitiesData);
+
+    await seedMaterials();
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);
