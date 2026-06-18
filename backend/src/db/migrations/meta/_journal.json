@@ -127,6 +127,13 @@
       "when": 1780946692465,
       "tag": "0017_wealthy_jocasta",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1781172536082,
+      "tag": "0018_worthless_black_crow",
+      "breakpoints": true
     }
   ]
 }

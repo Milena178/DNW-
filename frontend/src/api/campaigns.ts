@@ -3,6 +3,7 @@ import {
   type CampaignSelectType,
   type CreateCampaignPayload,
   type CreateCampaignResult,
+  type UpdateCampaignPayload,
 } from '@shared/db/schema/campaigns';
 import { buildUrl } from './helper';
 
@@ -106,17 +107,18 @@ export const deleteCampaign = async (id: number) => {
 };
 
 export const createCampaign = async (
-  payload: CreateCampaignPayload
+  payload: CreateCampaignPayload & { image?: File }
 ): Promise<CreateCampaignResult> => {
   try {
+    const formData = new FormData();
+    formData.append('title', payload.title);
+    if (payload.description) formData.append('description', payload.description);
+    if (payload.image) formData.append('image', payload.image);
+
     const response = await fetch(buildUrl('/campaign'), {
       method: 'POST',
       credentials: 'include',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
+      body: formData,
     });
 
     const data = await response.json();
@@ -195,4 +197,50 @@ export const kickPlayerFromCampaign = async (campaignId: number, playerId: strin
   }
 
   return response.json();
+};
+
+export const updateCampaign = async ({
+  id,
+  payload,
+}: {
+  id: number;
+  payload: UpdateCampaignPayload;
+}): Promise<CreateCampaignResult> => {
+  try {
+    const formData = new FormData();
+    formData.append('title', payload.title);
+
+    if (payload.description) {
+      formData.append('description', payload.description);
+    }
+
+    if (payload.image) {
+      formData.append('image', payload.image);
+    } else if (payload.image === null) {
+      formData.append('removeImage', 'true');
+    }
+
+    const response = await fetch(buildUrl(`/campaign/${id}`), {
+      method: 'PATCH',
+      credentials: 'include',
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data?.msg ?? data?.error ?? 'Fehler beim Speichern der Kampagne.',
+      };
+    }
+
+    return { success: true, data };
+  } catch (err) {
+    console.error(err);
+    return {
+      success: false,
+      message: 'Es ist ein unerwarteter Fehler beim Speichern aufgetreten.',
+    };
+  }
 };
