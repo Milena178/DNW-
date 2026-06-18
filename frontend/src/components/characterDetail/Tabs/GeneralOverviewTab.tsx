@@ -6,9 +6,10 @@ import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttribu
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
+import { GeneralTabTemp } from './GeneralTabTemp';
 import { InventoryTabTemp } from './InventoryTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
-import { GeneralTabTemp } from './GeneralTabTemp';
+import { TalentsTabTemp } from './TalentsTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterWithBasicStatsType;
@@ -136,8 +137,15 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
         <div className={styles['right-panel']}>
           <Tabs
+            variant='default'
             defaultValue='general'
             className={styles['stats-tabs']}
+            styles={{
+              tab: {
+                border: 'none',
+                borderRadius: 0,
+              },
+            }}
           >
             <Tabs.List className={styles['stats-tabs-list']}>
               <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
@@ -159,7 +167,9 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                 showSearchbar
               />
             </Tabs.Panel>
-            <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
+            <Tabs.Panel value='talents'>
+              <TalentsTabTemp />
+            </Tabs.Panel>
             <Tabs.Panel value='inventory'>
               <InventoryTabTemp />
             </Tabs.Panel>

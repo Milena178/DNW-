@@ -46,7 +46,7 @@
           padding: 0;
           cursor: pointer;
           background-color: var(--mantine-color-gold-6);
-          border: 1px solid var(--mantine-color-navy-9);
+          border: none;
           border-radius: 0;
 
           > svg {
@@ -71,16 +71,17 @@
         flex-wrap: nowrap;
         white-space: nowrap;
         overflow-x: auto;
-        border-bottom: 2px solid var(--mantine-color-gold-9) !important;
+        border-bottom: none !important;
 
         > button {
           width: calc(100% / 4);
           border-radius: 0;
+          border: none !important;
 
           &:hover,
           &[data-active] {
             background-color: var(--mantine-color-darkblue-9);
-            border: 1px solid var(--mantine-color-gold-4);
+            border: 2px solid var(--mantine-color-gold-4);
             border-radius: 0;
           }
         }
