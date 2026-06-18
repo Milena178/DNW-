@@ -47,10 +47,11 @@ export function CampaignCarousel({
     >
       <StyledDivider />
       <Image
-        src={getCampaignImage(campaign.id)}
+        src={campaign.image || undefined}
         alt={campaign.title}
         height={140}
         mb='sm'
+        fallbackSrc={getCampaignImage(campaign.id)}
       />
       <StyledDivider />
       <Text
