@@ -5,7 +5,7 @@ import { timestamps } from './helpers';
 import { relations } from 'drizzle-orm';
 import { createSchemaFactory, createUpdateSchema } from 'drizzle-zod';
 
-export const characterInventory = pgTable('characterInventory', {
+export const characterInventory = pgTable('character_inventory', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   characterId: integer('character_id')
     .notNull()
@@ -36,10 +36,10 @@ export const characterInventoryRelations = relations(characterInventory, ({ one 
 type CharacterInventoryType = {
   id: number;
   characterId: number;
-  materialId: number | null;
-  baseItemId: number | null;
-  quantity: number;
-  isActive: boolean;
+  materialId?: number | null;
+  baseItemId?: number | null;
+  quantity?: number;
+  isActive?: boolean;
   createdAt: Date;
   updatedAt: Date | null;
 };

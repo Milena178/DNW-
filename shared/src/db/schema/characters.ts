@@ -20,7 +20,6 @@ import { charactersToCampaigns } from './charactersToCampaigns';
 import { characterAbilities } from './characterAbilities';
 import { characterBasicStats } from './characterBasicStats';
 import { user } from './auth';
-import { characterInventory } from './characterInventory';
 
 export const characters = pgTable('characters', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -51,7 +50,6 @@ export const relation = relations(characters, ({ many, one }) => ({
   characterAbilities: many(characterAbilities),
   characterBasicStats: one(characterBasicStats),
   user: one(user),
-  characterInventory: many(characterInventory),
 }));
 
 type CharacterType = {
