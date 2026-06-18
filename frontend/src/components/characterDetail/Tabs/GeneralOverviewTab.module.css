@@ -64,24 +64,24 @@
 
     .stats-tabs {
       height: 100%;
-      border-bottom: 2px solid var(--mantine-color-gold-9) !important; /* gelbe Leiste */
+      border-bottom: 1px solid var(--mantine-color-gold-9);
 
       .stats-tabs-list {
         width: 100%;
         flex-wrap: nowrap;
         white-space: nowrap;
         overflow-x: auto;
-        border-bottom: none !important;
+        border-bottom: 1px solid var(--mantine-color-gold-4);
+        --tab-border-color: transparent; /* Entfernt die Standardborder der Tabs (weiße Linie) */
 
         > button {
           width: calc(100% / 4);
           border-radius: 0;
-          border: none !important;
 
           &:hover,
           &[data-active] {
             background-color: var(--mantine-color-darkblue-9);
-            border: 2px solid var(--mantine-color-gold-4);
+            border: 1px solid var(--mantine-color-gold-4);
             border-radius: 0;
           }
         }

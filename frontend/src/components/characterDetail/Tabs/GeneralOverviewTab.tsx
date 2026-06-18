@@ -6,10 +6,12 @@ import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttribu
 
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
+import { InventoryTabTemp } from './inventory/InventoryTabTemp';
+import { TalentsTabTemp } from './TalentsTabTemp';
+
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
-import { InventoryTabTemp } from './inventory/InventoryTabTemp';
 
 type GeneralOverviewTabProps = {
   character: CharacterWithBasicStatsType;
@@ -140,12 +142,6 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
             variant='default'
             defaultValue='general'
             className={styles['stats-tabs']}
-            styles={{
-              tab: {
-                border: 'none',
-                borderRadius: 0,
-              },
-            }}
           >
             <Tabs.List className={styles['stats-tabs-list']}>
               <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
