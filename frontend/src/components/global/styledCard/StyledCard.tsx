@@ -6,7 +6,12 @@ interface StyledCardProps extends MantineCardProps {
   className?: string;
 }
 
-export function StyledCard({ variant = 'normal', children, className, ...props }: StyledCardProps) {
+export function StyledCard({
+  variant = 'normal',
+  children,
+  className,
+  ...props
+}: StyledCardProps) {
   return (
     <Card
       className={`${styles.card} ${styles[`card--${variant}`]} ${className ?? ''}`}

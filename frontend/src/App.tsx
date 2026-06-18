@@ -23,7 +23,7 @@ function App() {
         />
 
         <QueryClientProvider client={queryClient}>
-          <AppShell header={{ height: 70 }} >
+          <AppShell header={{ height: 70 }}>
             <AppShell.Header>
               <Header />
             </AppShell.Header>
