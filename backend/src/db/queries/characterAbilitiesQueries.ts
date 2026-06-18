@@ -28,9 +28,11 @@ export const insertCharacterAbilities = async (
 export const selectCharacterAbilitiesByCharacterId = async (characterId: number) => {
   const result = await db
     .select({
-      abilities: {
+      character_abilities: {
         ...characterAbilities,
-        abilityName: abilities.name,
+      },
+      abilities: {
+        name: abilities.name,
         abilityType: abilities.abilityType,
         parentAbility: abilities.parentAbility,
       },
@@ -66,4 +68,19 @@ export const selectCharacterAbiltiesForMultipleCharacterIds = async (
     .where(inArray(characterAbilities.characterId, characterIds));
 
   return result as unknown as CharacterAbiltiesReturnType[];
+};
+
+export const updateCharacterAbilities = async (
+  id: number,
+  initialValue: number,
+  increment: number,
+  temporaryModifier: number,
+  totalValue: number
+) => {
+  const result = await db
+    .update(characterAbilities)
+    .set({ initialValue, increment, temporaryModifier, totalValue })
+    .where(eq(characterAbilities.id, id))
+    .returning();
+  return result[0];
 };

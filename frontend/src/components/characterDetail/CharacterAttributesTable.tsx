@@ -19,8 +19,10 @@ import {
   PlusCircleIcon,
 } from '@phosphor-icons/react';
 import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
+import { updateCharacterAbility } from '../../api/characterAbilities';
 
 export type AbilitiesType = Array<{
+  id: number;
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
@@ -85,6 +87,8 @@ export const BasicStatPopover = ({ currentValue, onChange }: BasicStatPopoverPro
   );
 };
 
+
+
 const initStartValues = (abilities: AbilitiesType): Record<string, number> => {
   const result: Record<string, number> = {};
 
@@ -144,17 +148,49 @@ export const CharacterAbilitiesTable = ({
     initTemporaryValues(data ?? [])
   );
 
-  const handleStartChange = (abilityName: string, newValue: number) => {
-    setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
-  };
+  // const handleStartChange = (abilityName: string, newValue: number) => {
+  //   setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+  const handleStartChange = (id: number, abilityName: string, newValue: number) => {
+  setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
+  updateCharacterAbility(
+    id,
+    newValue,
+    increaseValues[abilityName] ?? 0,
+    temporaryValues[abilityName] ?? 0,
+    newValue + (increaseValues[abilityName] ?? 0) + (temporaryValues[abilityName] ?? 0)
+  );
+};
 
-  const handleIncreaseChange = (abilityName: string, newValue: number) => {
-    setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
-  };
+  // const handleIncreaseChange = (abilityName: string, newValue: number) => {
+  //   setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+const handleIncreaseChange = (id: number, abilityName: string, newValue: number) => {
+  setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
+  updateCharacterAbility(
+    id,
+    startValues[abilityName] ?? 0,
+    newValue,
+    temporaryValues[abilityName] ?? 0,
+    (startValues[abilityName] ?? 0) + newValue + (temporaryValues[abilityName] ?? 0)
+  );
+};
 
-  const handleTemporaryChange = (abilityName: string, newValue: number) => {
-    setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
-  };
+
+  // const handleTemporaryChange = (abilityName: string, newValue: number) => {
+  //   setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+const handleTemporaryChange = (id: number, abilityName: string, newValue: number) => {
+  console.log('handleTemporaryChange id:', id);
+  setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
+  updateCharacterAbility(
+    id,
+    startValues[abilityName] ?? 0,
+    increaseValues[abilityName] ?? 0,
+    newValue,
+    (startValues[abilityName] ?? 0) + (increaseValues[abilityName] ?? 0) + newValue
+  );
+};
 
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
@@ -191,46 +227,37 @@ export const CharacterAbilitiesTable = ({
   }, [searchQuery, data]);
 
   // These functions also add the main ability values to their sub abilities
-  const calculateStart = (abilityName: string, parentAbilityName?: string) => {
+  const calculateStart = (abilityName: string) => {
     const ownStart = startValues[abilityName] ?? 0;
 
-    const parentStart =
-      parentAbilityName !== undefined ? (startValues[parentAbilityName] ?? 0) : 0;
-
-    return ownStart + parentStart;
+    return ownStart;
   };
 
-  const calculateIncrease = (abilityName: string, parentAbilityName?: string) => {
+  const calculateIncrease = (abilityName: string) => {
     const ownIncrease = increaseValues[abilityName] ?? 0;
 
-    const parentIncrease =
-      parentAbilityName !== undefined ? (increaseValues[parentAbilityName] ?? 0) : 0;
-
-    return ownIncrease + parentIncrease;
+    return ownIncrease;
   };
 
-  const calculateTemporary = (abilityName: string, parentAbilityName?: string) => {
+  const calculateTemporary = (abilityName: string) => {
     const ownTemporary = temporaryValues[abilityName] ?? 0;
 
-    const parentTemporary =
-      parentAbilityName !== undefined ? (temporaryValues[parentAbilityName] ?? 0) : 0;
-
-    return ownTemporary + parentTemporary;
+    return ownTemporary;
   };
 
-  const calculateTotal = (abilityName: string, parentAbilityName?: string) => {
+  const calculateTotal = (abilityName: string) => {
     return (
-      calculateStart(abilityName, parentAbilityName) +
-      calculateIncrease(abilityName, parentAbilityName) +
-      calculateTemporary(abilityName, parentAbilityName)
+      calculateStart(abilityName) +
+      calculateIncrease(abilityName) +
+      calculateTemporary(abilityName)
     );
   };
 
   const renderAbilityRows = (
     ability: AbilitiesType[number],
     isSubAbility: boolean = false,
-    parentAbilityName?: string
   ): ReactNode[] => {
+    console.log('ability.id:', ability.id, 'name:', ability.name);
     const translatedName = isSubAbility
       ? mapSubAbilitiesToGerman(ability.name)
       : mapMainAbilitiesToGerman(ability.name);
@@ -280,7 +307,7 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={startValues[ability.name] ?? 0}
-            onChange={newValue => handleStartChange(ability.name, newValue)}
+            onChange={newValue => handleStartChange(ability.id, ability.name, newValue)}
           />
         </Table.Td>
 
@@ -290,7 +317,7 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={increaseValues[ability.name] ?? 0}
-            onChange={newValue => handleIncreaseChange(ability.name, newValue)}
+            onChange={newValue => handleIncreaseChange(ability.id, ability.name, newValue)}
           />
         </Table.Td>
 
@@ -298,7 +325,7 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          <Badge variant='light'>{calculateTotal(ability.name, parentAbilityName)}</Badge>
+          <Badge variant='light'>{calculateTotal(ability.name)}</Badge>
         </Table.Td>
         <Table.Td
           align='center'
@@ -306,7 +333,7 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={temporaryValues[ability.name] ?? 0}
-            onChange={newValue => handleTemporaryChange(ability.name, newValue)}
+            onChange={newValue => handleTemporaryChange(ability.id, ability.name, newValue)}
           />
         </Table.Td>
       </Table.Tr>,
@@ -314,7 +341,7 @@ export const CharacterAbilitiesTable = ({
 
     if (ability.subAbilities) {
       ability.subAbilities.forEach(subAbility => {
-        rows.push(...renderAbilityRows(subAbility, true, ability.name));
+        rows.push(...renderAbilityRows(subAbility, true));
       });
     }
 

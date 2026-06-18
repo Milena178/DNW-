@@ -6,6 +6,7 @@ import {
 } from '../../db/schema/characterBasicStats';
 
 export type AbilitiesType = Array<{
+  id: number,
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
@@ -21,6 +22,7 @@ const abilitiesSchema = z.array(
     }),
     subAbilities: z.array(
       z.object({
+        id: z.number(),
         name: z.string().nonempty(),
         stats: z.object({
           start: z.number().gte(0),
