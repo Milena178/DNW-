@@ -1593,35 +1593,35 @@
           "notNull": true,
           "default": 0
         },
-        "occurance_type": {
-          "name": "occurance_type",
-          "type": "material_occurance[]",
+        "occurrance_type": {
+          "name": "occurrance_type",
+          "type": "material_occurrance[]",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "occurance_temperature": {
-          "name": "occurance_temperature",
+        "occurrance_temperature": {
+          "name": "occurrance_temperature",
           "type": "temperature[]",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
         },
-        "occurance_locations": {
-          "name": "occurance_locations",
+        "occurrance_locations": {
+          "name": "occurrance_locations",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true,
           "default": "'Überall'"
         },
-        "weapon_strength_meele": {
-          "name": "weapon_strength_meele",
+        "weapon_strength_melee": {
+          "name": "weapon_strength_melee",
           "type": "numeric(4, 3)",
           "primaryKey": false,
           "notNull": false
         },
-        "weapon_effect_meele": {
-          "name": "weapon_effect_meele",
+        "weapon_effect_melee": {
+          "name": "weapon_effect_melee",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -1963,11 +1963,11 @@
         "spell casting"
       ]
     },
-    "public.material_occurance": {
-      "name": "material_occurance",
+    "public.material_occurrance": {
+      "name": "material_occurrance",
       "schema": "public",
       "values": [
-        "terestrial",
+        "terrestrial",
         "water",
         "underground",
         "air"

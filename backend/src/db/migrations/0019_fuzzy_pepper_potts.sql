@@ -1,4 +1,4 @@
-CREATE TYPE "public"."material_occurance" AS ENUM('terestrial', 'water', 'underground', 'air');--> statement-breakpoint
+CREATE TYPE "public"."material_occurrance" AS ENUM('terrestrial', 'water', 'underground', 'air');--> statement-breakpoint
 CREATE TYPE "public"."materialType" AS ENUM('metal', 'wood', 'crystal', 'magic crystal', 'plant', 'monster loot', 'leather', 'fabric', 'liquid', 'stone', 'food');--> statement-breakpoint
 CREATE TYPE "public"."rarity" AS ENUM('common', 'uncommon', 'rare', 'scant', 'exquisite', 'extremely rare', 'sublime', 'epic', 'legendary', 'mythical');--> statement-breakpoint
 CREATE TYPE "public"."temperature" AS ENUM('cold', 'moderate', 'warm');--> statement-breakpoint
@@ -10,11 +10,11 @@ CREATE TABLE "materials" (
 	"is_magic" boolean DEFAULT false NOT NULL,
 	"price" varchar DEFAULT '0' NOT NULL,
 	"inventory_space" integer DEFAULT 0 NOT NULL,
-	"occurance_type" "material_occurance"[] NOT NULL,
-	"occurance_temperature" "temperature"[] NOT NULL,
-	"occurance_locations" varchar DEFAULT 'Überall' NOT NULL,
-	"weapon_strength_meele" numeric(4, 3),
-	"weapon_effect_meele" text,
+	"occurrance_type" "material_occurrance"[] NOT NULL,
+	"occurrance_temperature" "temperature"[] NOT NULL,
+	"occurrance_locations" varchar DEFAULT 'Überall' NOT NULL,
+	"weapon_strength_melee" numeric(4, 3),
+	"weapon_effect_melee" text,
 	"weapon_strength_range" numeric(4, 3),
 	"weapon_effect_range" text,
 	"defence_strength" numeric(4, 3),

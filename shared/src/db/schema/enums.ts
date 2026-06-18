@@ -670,15 +670,15 @@ export const rarityEnum = pgEnum('rarity', [
   'mythical',
 ]);
 
-export const materialOccuranceEnumSchema = z.enum([
-  'terestrial',
+export const materialoccurranceEnumSchema = z.enum([
+  'terrestrial',
   'water',
   'underground',
   'air',
 ]);
-export type MaterialOccuranceEnumType = z.infer<typeof materialOccuranceEnumSchema>;
-export const materialOccuranceEnum = pgEnum('material_occurance', [
-  'terestrial',
+export type MaterialoccurranceEnumType = z.infer<typeof materialoccurranceEnumSchema>;
+export const materialoccurranceEnum = pgEnum('material_occurrance', [
+  'terrestrial',
   'water',
   'underground',
   'air',
