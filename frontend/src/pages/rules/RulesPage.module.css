@@ -23,3 +23,14 @@
   object-fit: contain;
   margin: 1rem 0;
 }
+
+:target {
+  scroll-margin-top: calc(var(--app-shell-header-height) + 1rem);
+}
+
+.tocCard {
+  align-self: flex-start;
+  position: sticky;
+  top: calc(var(--app-shell-header-height) + 1rem);
+  min-width: 200px;
+}

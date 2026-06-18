@@ -1,6 +1,8 @@
-import { Card, Stack, Title, Divider } from '@mantine/core';
+import { Stack, Title } from '@mantine/core';
 import styles from './GeneralCharacterForm.module.css';
 import { GeneralForm } from './GeneralForm';
+import { StyledCard } from '../../global/styledCard/StyledCard';
+import { StyledDivider } from '../../global/styledDivider/StyledDivider';
 
 type GeneralCharacterFormProps = {
   nextFunc: () => void;
@@ -8,24 +10,21 @@ type GeneralCharacterFormProps = {
 
 export const GeneralCharacterForm = ({ nextFunc }: GeneralCharacterFormProps) => {
   return (
-    <Card
-      withBorder
-      shadow='sm'
-      radius='md'
+    <StyledCard
+      variant='normal'
       p='xl'
-      className={styles['form-card']}
     >
       <Stack gap='lg'>
         <Title
-          order={3}
+          order={2}
           className={styles['form-title']}
         >
-          General Character Info
+          Allgemeine Informationen
         </Title>
-        <Divider my='xs' />
+        <StyledDivider />
 
         <GeneralForm nextFunc={nextFunc} />
       </Stack>
-    </Card>
+    </StyledCard>
   );
 };
