@@ -1,7 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import App from './App';
 import { StartPage } from './pages/index/StartPage';
-import { CharacterOverviewPage } from './pages/character/CharacterOverviewPage';
 import { CharacterSingleViewPage } from './pages/character/[id]/CharacterSingleViewPage';
 import { CampaignDetailPage } from './pages/campaign/CampaignDetailPage';
 import { CampaignOverviewPage } from './pages/dashboard/CampaignOverviewPage';
@@ -35,7 +34,6 @@ const router = createBrowserRouter([
           {
             path: 'character',
             children: [
-              { index: true, Component: CharacterOverviewPage },
               { path: ':id', Component: CharacterSingleViewPage },
               { path: 'create', Component: CharacterCreatePage },
             ],

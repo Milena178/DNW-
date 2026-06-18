@@ -5,6 +5,7 @@
 .description-text {
   white-space: pre-wrap;
   word-break: break-word;
+  text-align: justify;
 }
 
 .player-info-stack {
@@ -21,4 +22,8 @@
   height: 100%;
   object-fit: cover;
   margin-bottom: 2rem;
+}
+
+.hero-title {
+  text-align: center;
 }

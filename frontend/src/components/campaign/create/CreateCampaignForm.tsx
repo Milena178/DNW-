@@ -1,14 +1,24 @@
-// frontend/src/components/dashboard/CreateCampaignForm.tsx
-
-import { Stack, TextInput, Textarea, Text, Center, Group } from '@mantine/core';
+import {
+  Stack,
+  TextInput,
+  Textarea,
+  Text,
+  Center,
+  Group,
+  FileButton,
+  Box,
+  ActionIcon,
+  Image,
+} from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { ImageSquareIcon, ScrollIcon } from '@phosphor-icons/react';
+import { ImageSquareIcon, ScrollIcon, X } from '@phosphor-icons/react';
 import { createCampaign } from '../../../api/campaigns';
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { StyledDividerWithLabel } from '../../global/styledDivider/StyledDivider';
 import { Button } from '../../global/button/Button';
+import { useEffect, useState } from 'react';
 
 type CreateCampaignFormValues = {
   title: string;
@@ -18,6 +28,8 @@ type CreateCampaignFormValues = {
 export const CreateCampaignForm = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const form = useForm<CreateCampaignFormValues>({
     initialValues: {
@@ -48,10 +60,29 @@ export const CreateCampaignForm = () => {
     },
   });
 
+  const handleImageChange = (file: File | null) => {
+    setImageFile(file);
+    if (file) {
+      const url = URL.createObjectURL(file); // für das Preview
+      setImagePreview(url);
+    } else {
+      setImagePreview(null);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   const handleSubmit = (values: CreateCampaignFormValues) => {
     mutate({
       title: values.title.trim(),
       description: values.description.trim() || undefined,
+      image: imageFile || undefined,
     });
   };
 
@@ -76,31 +107,61 @@ export const CreateCampaignForm = () => {
 
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack gap='md'>
-            {/* Placeholder Image*/}
-            <StyledCard
-              variant='simple'
-              p='xl'
-              bg='var(--mantine-color-navy-9)'
-              style={{ border: '1px dashed var(--mantine-color-gold-6)' }}
-            >
-              <Center>
-                <Stack
-                  align='center'
-                  gap='xs'
+            {imagePreview ? (
+              <Box pos='relative'>
+                <Image
+                  src={imagePreview}
+                  radius='md'
+                  h={200}
+                  fit='cover'
+                />
+                <ActionIcon
+                  variant='filled'
+                  color='error.6'
+                  radius='xl'
+                  pos='absolute'
+                  top={10}
+                  right={10}
+                  onClick={() => handleImageChange(null)}
                 >
-                  <ImageSquareIcon
-                    size={48}
-                    color='var(--mantine-color-gold-5)'
+                  <X
+                    size={16}
+                    weight='bold'
                   />
-                  <Text
-                    fw={500}
-                    c='var(--mantine-color-gold-4)'
+                </ActionIcon>
+              </Box>
+            ) : (
+              <FileButton
+                onChange={handleImageChange}
+                accept='image/png,image/jpeg'
+              >
+                {props => (
+                  <StyledCard
+                    {...props}
+                    variant='simple'
+                    p='xl'
+                    bg='navy.9'
+                    style={{
+                      border: '1px dashed var(--mantine-color-gold-6)',
+                      cursor: 'pointer',
+                    }}
                   >
-                    Kampagnen-Bild hinzufügen
-                  </Text>
-                </Stack>
-              </Center>
-            </StyledCard>
+                    <Center>
+                      <Stack
+                        align='center'
+                        gap='xs'
+                      >
+                        <ImageSquareIcon
+                          size={48}
+                          color='var(--mantine-color-gold-5)'
+                        />
+                        <Text fw={500}>Kampagnen-Bild hinzufügen</Text>
+                      </Stack>
+                    </Center>
+                  </StyledCard>
+                )}
+              </FileButton>
+            )}
 
             <TextInput
               className='textInput'

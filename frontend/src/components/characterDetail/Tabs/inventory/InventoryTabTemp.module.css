@@ -1,0 +1,65 @@
+.tabsRoot {
+  width: 100%;
+}
+
+.tabsList {
+  flex-wrap: nowrap;
+  min-width: 100%;
+  border-bottom: 1px solid var(--mantine-color-gold-9) !important;
+  align-items: flex-end;
+  --tabs-list-border-size: 0px;
+  --tab-border-color: transparent;
+  overflow-x: auto;
+}
+
+.tab {
+  color: var(--mantine-color-gold-4);
+  border-radius: 0;
+  border: 1px solid transparent;
+  margin-bottom: 0 !important;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.tab:hover {
+  background-color: var(--mantine-color-navy-9);
+  border-color: var(--mantine-color-gold-9);
+  border-bottom-color: transparent;
+}
+
+.tab[data-active] {
+  background-color: var(--mantine-color-darkblue-9);
+  border-color: var(--mantine-color-gold-9);
+  border-bottom-color: transparent;
+  color: var(--mantine-color-gold-4);
+}
+
+.segmentedRoot {
+  background-color: var(--mantine-color-navy-9);
+  border: 1px solid var(--mantine-color-gold-9);
+  border-radius: 0;
+  padding: 4px;
+}
+
+.segmentedIndicator {
+  background-color: var(--mantine-color-darkblue-9);
+  border: 1px solid var(--mantine-color-gold-9);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.segmentedLabel {
+  color: var(--mantine-color-gold-4);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.segmentedLabel:hover {
+  color: var(--mantine-color-gold-2);
+}
+
+.segmentedLabel[data-active] {
+  color: var(--mantine-color-gold-4);
+  font-weight: 600;
+}

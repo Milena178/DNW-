@@ -1,4 +1,4 @@
-import { type CampaignInsertType, campaigns } from '@shared/db/schema/campaigns';
+import { campaigns } from '@shared/db/schema/campaigns';
 import { usersCampaigns } from '@shared/db/schema/usersCampaigns';
 import { db } from '..';
 import { eq, and, inArray } from 'drizzle-orm';
@@ -11,6 +11,7 @@ export const selectAllCampaigns = async () => {
       id: campaigns.id,
       title: campaigns.title,
       description: campaigns.description,
+      image: campaigns.image,
       isArchived: campaigns.isArchived,
       createdAt: campaigns.createdAt,
       updatedAt: campaigns.updatedAt,
@@ -30,6 +31,7 @@ export const selectCampaignById = async (id: number, userId?: string) => {
         id: campaigns.id,
         title: campaigns.title,
         description: campaigns.description,
+        image: campaigns.image,
         isArchived: campaigns.isArchived,
         createdAt: campaigns.createdAt,
         updatedAt: campaigns.updatedAt,
@@ -59,6 +61,7 @@ export const selectCampaignsByUserId = async (userId: string) => {
       id: campaigns.id,
       title: campaigns.title,
       description: campaigns.description,
+      image: campaigns.image,
       isArchived: campaigns.isArchived,
       createdAt: campaigns.createdAt,
       updatedAt: campaigns.updatedAt,
@@ -83,6 +86,7 @@ export const selectArchivedCampaignsByUserId = async (userId: string) => {
       id: campaigns.id,
       title: campaigns.title,
       description: campaigns.description,
+      image: campaigns.image,
       isArchived: campaigns.isArchived,
       createdAt: campaigns.createdAt,
       updatedAt: campaigns.updatedAt,
@@ -93,63 +97,6 @@ export const selectArchivedCampaignsByUserId = async (userId: string) => {
     .where(and(eq(usersCampaigns.userId, userId), eq(campaigns.isArchived, true)));
 
   return result;
-};
-
-export const updateCampaignArchiveStatus = async (id: number, isArchived: boolean) => {
-  const result = await db
-    .update(campaigns)
-    .set({ isArchived })
-    .where(eq(campaigns.id, id))
-    .returning();
-
-  return result[0] ?? null;
-};
-
-export const deleteCampaignById = async (id: number) => {
-  return await db.transaction(async tx => {
-    const charsInCampaign = await tx
-      .select({ id: characters.id })
-      .from(characters)
-      .innerJoin(
-        charactersToCampaigns,
-        eq(charactersToCampaigns.characterId, characters.id)
-      )
-      .where(eq(charactersToCampaigns.campaignId, id));
-
-    const charIds = charsInCampaign.map(c => c.id);
-
-    if (charIds.length > 0) {
-      await tx.delete(characters).where(inArray(characters.id, charIds));
-    }
-
-    const result = await tx.delete(campaigns).where(eq(campaigns.id, id)).returning();
-
-    return result[0] ?? null;
-  });
-};
-
-export const insertCampaignWithDM = async (
-  campaignData: Pick<CampaignInsertType, 'title' | 'description'>,
-  userId: string
-) => {
-  return await db.transaction(async tx => {
-    const [newCampaign] = await tx
-      .insert(campaigns)
-      .values({
-        title: campaignData.title,
-        description: campaignData.description,
-        isArchived: false,
-      })
-      .returning();
-
-    await tx.insert(usersCampaigns).values({
-      userId: userId,
-      campaignId: newCampaign.id,
-      role: 'dm',
-    });
-
-    return newCampaign;
-  });
 };
 
 export const checkUserInCampaign = async (campaignId: number, userId: string) => {
