@@ -24,3 +24,25 @@ export async function fetchInventoryByCharacterId(
     return null;
   }
 }
+
+export async function updateInventoryItemStatus(
+  inventoryId: number,
+  characterId: number,
+  isActive: boolean
+) {
+  const response = await fetch(
+    buildUrl(`/inventory/${inventoryId}/character/${characterId}`),
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ isActive }),
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error || 'Fehler beim Aktualisieren des Items');
+  }
+  return response.json();
+}

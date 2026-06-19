@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   SegmentedControl,
   Tabs,
@@ -37,20 +37,17 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const isActive = inventoryState === 'active';
 
-  console.log('Mounting InventoryTab mit characterId:', characterId);
+  const loadInventory = useCallback(async () => {
+    if (!characterId) return;
+    setIsLoading(true);
+    const data = await fetchInventoryByCharacterId(characterId);
+    setInventoryData(data || []);
+    setIsLoading(false);
+  }, [characterId]);
 
   useEffect(() => {
-    const loadInventory = async () => {
-      setIsLoading(true);
-      const data = await fetchInventoryByCharacterId(characterId);
-      setInventoryData(data || []);
-      setIsLoading(false);
-    };
-
-    if (characterId) {
-      loadInventory();
-    }
-  }, [characterId]);
+    loadInventory();
+  }, [loadInventory]);
 
   const inventorySpaceInfo = useMemo(() => {
     return calculateInventorySpace(inventoryData);
@@ -181,6 +178,8 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
             isActive={isActive}
             searchQuery={searchQuery}
             inventoryData={materialItems}
+            characterId={characterId}
+            onInventoryChanged={loadInventory}
           />
         </Tabs.Panel>
 

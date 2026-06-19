@@ -7,9 +7,29 @@ import {
   updateInventoryItemById,
 } from '../../db/queries/inventoryQueries';
 import {
+  AnyInventoryItemType,
+  canMoveItemToState,
   characterInventoryInsertSchema,
   characterInventoryUpdateSchema,
 } from '@shared/index';
+
+const formatInventoryData = (inventoryFromDb: any[]) => {
+  return inventoryFromDb
+    .map(entry => {
+      if (entry.material) {
+        return {
+          inventoryId: entry.id,
+          category: 'material',
+          quantity: entry.quantity ?? 1,
+          isActive: entry.isActive ?? false,
+          ...entry.material,
+        };
+      }
+      // TODO für baseItem noch das gleiche
+      return null;
+    })
+    .filter(Boolean) as AnyInventoryItemType[];
+};
 
 export const getInventoryByCharacter = async (req: Request, res: Response) => {
   try {
@@ -20,22 +40,8 @@ export const getInventoryByCharacter = async (req: Request, res: Response) => {
     }
 
     const inventory = await selectInventoryByCharacterId(characterId);
+    const formattedInventory = formatInventoryData(inventory);
 
-    const formattedInventory = inventory
-      .map(entry => {
-        if (entry.material) {
-          return {
-            inventoryId: entry.id,
-            category: 'material',
-            quanity: entry.quantity ?? 1,
-            isActive: entry.isActive ?? false,
-            ...entry.material,
-          };
-        }
-        //TODO für baseItem noch das gleiche
-        return null;
-      })
-      .filter(Boolean);
     res.json(formattedInventory);
   } catch (err) {
     req.log.error('Error fetching inventory: ' + (err as Error).message);
@@ -64,6 +70,19 @@ export const updateInventoryItem = async (req: Request, res: Response) => {
     const characterId = Number(req.params.characterId);
 
     const body = characterInventoryUpdateSchema.parse(req.body);
+
+    if (body.isActive !== undefined) {
+      const currentInventoryDb = await selectInventoryByCharacterId(characterId);
+      const formattedInventory = formatInventoryData(currentInventoryDb);
+
+      const validation = canMoveItemToState(formattedInventory, id, body.isActive);
+
+      if (!validation.allowed) {
+        res.status(StatusCodes.BAD_REQUEST).json({ error: validation.reason });
+        return;
+      }
+    }
+
     const result = await updateInventoryItemById(id, characterId, body);
 
     if (!result) {

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Button } from '../../../global/button/Button';
 
 export type ModalDataType = {
-  id: string;
+  id: number;
   name: string;
   itemType: string;
   rarity?: string;
@@ -18,9 +18,9 @@ type ItemInfoModalProps = {
   itemData: ModalDataType | null;
   isActive: boolean;
   /* eslint-disable no-unused-vars*/
-  onEquip: (id: string) => void;
-  onUnequip: (id: string) => void;
-  onDrop: (id: string) => void;
+  onEquip: (id: number) => void;
+  onUnequip: (id: number) => void;
+  onDrop: (id: number) => void;
   /* eslint-enable no-unused-vars*/
 };
 

@@ -1,20 +1,26 @@
 import { Card, Table, ActionIcon, Badge, Text } from '@mantine/core';
-import { Info } from '@phosphor-icons/react';
+import { Check, Info, X } from '@phosphor-icons/react';
 import styles from './SharedInventoryTable.module.css';
 import { useMemo, useState } from 'react';
 import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
-import type { AnyInventoryItemType } from '@shared/index';
+import { canMoveItemToState, type AnyInventoryItemType } from '@shared/index';
+import { updateInventoryItemStatus } from '../../../../api/inventory';
+import { notifications } from '@mantine/notifications';
 
 type GeneralInventoryTableProps = {
   isActive: boolean;
   searchQuery?: string;
   inventoryData: AnyInventoryItemType[];
+  characterId: number;
+  onInventoryChanged: () => void;
 };
 
 export const GeneralInventoryTable = ({
   isActive,
   searchQuery = '',
   inventoryData,
+  characterId,
+  onInventoryChanged,
 }: GeneralInventoryTableProps) => {
   const [selectedItem, setSelectedItem] = useState<AnyInventoryItemType | null>(null);
 
@@ -26,6 +32,56 @@ export const GeneralInventoryTable = ({
       return nameMatch || categoryMatch;
     });
   }, [inventoryData, query]);
+
+  const handleToggleActive = async (inventoryId: number, targetIsActive: boolean) => {
+    const validation = canMoveItemToState(inventoryData, inventoryId, targetIsActive);
+
+    if (!validation.allowed) {
+      notifications.show({
+        title: 'Aktion nicht möglich',
+        message: validation.reason,
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+      return;
+    }
+
+    try {
+      await updateInventoryItemStatus(inventoryId, characterId, targetIsActive);
+      onInventoryChanged();
+
+      notifications.show({
+        title: targetIsActive ? 'Item ausgerüstet' : 'Item abgelegt',
+        message: `Das Item wurde erfolgreich ins ${targetIsActive ? 'aktive' : 'inaktive'} Inventar verschoben.`,
+        color: 'gold.4',
+        icon: (
+          <Check
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+    } catch (error) {
+      console.error(error);
+
+      notifications.show({
+        title: 'Fehler aufgetreten',
+        message: 'Fehler beim Verschieben des Items.',
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+    }
+  };
 
   const rows = filteredData.map(item => (
     <Table.Tr key={item.inventoryId}>
@@ -70,7 +126,7 @@ export const GeneralInventoryTable = ({
     if (!item) return null;
 
     return {
-      id: item.id,
+      id: item.inventoryId,
       name: item.name,
       itemType: item.type,
       rarity: item.rarity,
@@ -133,8 +189,8 @@ export const GeneralInventoryTable = ({
         onClose={() => setSelectedItem(null)}
         itemData={getModalData(selectedItem)}
         isActive={isActive}
-        onEquip={id => console.log('Ausrüsten von Item', id)}
-        onUnequip={id => console.log('Ablegen von Item', id)}
+        onEquip={id => handleToggleActive(id, true)}
+        onUnequip={id => handleToggleActive(id, false)}
         onDrop={id => console.log('Löschen von Item', id)}
       />
     </>

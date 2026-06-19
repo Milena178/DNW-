@@ -39,3 +39,34 @@ export const calculateInventorySpace = (inventory: AnyInventoryItemType[]) => {
     inactive: { used: inactiveUsed, total: inactiveTotal },
   };
 };
+
+export const canMoveItemToState = (
+  inventory: AnyInventoryItemType[],
+  inventoryIdToMove: number,
+  targetIsActive: boolean
+): { allowed: boolean; reason?: string } => {
+  const itemToMove = inventory.find(item => item.inventoryId === inventoryIdToMove);
+
+  if (!itemToMove) {
+    return { allowed: false, reason: 'Item nicht im Inventar gefunden.' };
+  }
+  const simulatedInventory = inventory.map(item => {
+    if (item.inventoryId === inventoryIdToMove) {
+      return { ...item, isActive: targetIsActive };
+    }
+    return item;
+  });
+
+  const spaceAfterMove = calculateInventorySpace(simulatedInventory);
+
+  const targetSpace = targetIsActive ? spaceAfterMove.active : spaceAfterMove.inactive;
+
+  if (targetSpace.used > targetSpace.total) {
+    return {
+      allowed: false,
+      reason: `Nicht genug Platz.`,
+    };
+  }
+
+  return { allowed: true };
+};
