@@ -23,7 +23,7 @@ import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
 import styles from './InventoryTabTemp.module.css';
-import type { AnyInventoryItemType } from '@shared/index';
+import { calculateInventorySpace, type AnyInventoryItemType } from '@shared/index';
 import { fetchInventoryByCharacterId } from '../../../../api/inventory';
 
 type InventoryTabProps = {
@@ -52,6 +52,10 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
     }
   }, [characterId]);
 
+  const inventorySpaceInfo = useMemo(() => {
+    return calculateInventorySpace(inventoryData);
+  }, [inventoryData]);
+
   const currentInventory = useMemo(() => {
     return inventoryData.filter(item => item.isActive === isActive);
   }, [inventoryData, isActive]);
@@ -67,6 +71,8 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
       </Center>
     );
   }
+
+  const currentSpace = isActive ? inventorySpaceInfo.active : inventorySpaceInfo.inactive;
 
   return (
     <Stack
@@ -94,37 +100,24 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
 
       {/* Verfügbarer Platz */}
       <Group px='xs'>
-        {isActive ? (
+        <Text
+          size='sm'
+          fw={500}
+        >
+          Verbrauchter Platz:{' '}
           <Text
-            size='sm'
-            fw={500}
+            span
+            fw={700}
+            c={
+              currentSpace.used >= currentSpace.total
+                ? 'red.5'
+                : 'var(--mantine-color-gold-4)'
+            }
           >
-            Verfügbarer Platz:{' '}
-            <Text
-              span
-              fw={700}
-              c='var(--mantine-color-gold-4)'
-            >
-              20
-            </Text>{' '}
-            von 30
-          </Text>
-        ) : (
-          <Text
-            size='sm'
-            fw={500}
-          >
-            Verfügbarer Platz:{' '}
-            <Text
-              span
-              fw={700}
-              c='var(--mantine-color-gold-4)'
-            >
-              1046
-            </Text>{' '}
-            von 3700
-          </Text>
-        )}
+            {currentSpace.used}
+          </Text>{' '}
+          von {currentSpace.total}
+        </Text>
       </Group>
 
       {/* Tabs: Kategorien */}
