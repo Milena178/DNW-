@@ -12,6 +12,7 @@ import {
   type CampaignSelectType,
   characterAbilities,
   CharacterInsertType,
+  characterInventory,
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
@@ -286,6 +287,53 @@ const seedMaterials = async () => {
 
   const insertedMaterials = await db.insert(materials).values(materialsData).returning();
   console.log(`✓ Inserted ${insertedMaterials.length} materials`);
+  return insertedMaterials;
+};
+
+const seedCharacterInventory = async (
+  characters: CharacterSelectType[],
+  insertedMaterials: Awaited<ReturnType<typeof seedMaterials>>
+) => {
+  console.log('🌱 Seeding character inventory...');
+  const player1Character = characters[0];
+
+  const ruhekraut = insertedMaterials.find(m => m.name === 'Ruhekraut');
+  const bronze = insertedMaterials.find(m => m.name === 'Bronze');
+  const perlenschleim = insertedMaterials.find(m => m.name === 'Perlenschleim');
+
+  if (!player1Character || !ruhekraut || !bronze || !perlenschleim) {
+    return;
+  }
+
+  const inventoryData = [
+    {
+      characterId: player1Character.id,
+      materialId: ruhekraut.id,
+      quantity: 5,
+      isActive: false,
+    },
+    {
+      characterId: player1Character.id,
+      materialId: bronze.id,
+      quantity: 2,
+      isActive: false,
+    },
+    {
+      characterId: player1Character.id,
+      materialId: perlenschleim.id,
+      quantity: 1,
+      isActive: true,
+    },
+  ];
+
+  const insertedInventory = await db
+    .insert(characterInventory)
+    .values(inventoryData)
+    .returning();
+
+  console.log(
+    `✓ Inserted ${insertedInventory.length} inventory items for ${player1Character.name}`
+  );
 };
 
 //Nur für den Playtest
@@ -357,6 +405,7 @@ const seedMaterials = async () => {
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
+  await db.delete(characterInventory);
   await db.delete(materials);
   await db.delete(usersCampaigns);
   await db.delete(characterAbilities);
@@ -396,7 +445,8 @@ const seed = async () => {
     await seedInitialRaceStats();
     await seedCharacterAbilities(charactersData, abilitiesData);
 
-    await seedMaterials();
+    const insertedMaterials = await seedMaterials();
+    await seedCharacterInventory(charactersData, insertedMaterials);
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);

@@ -1,82 +1,41 @@
 import { Card, Table, ActionIcon, Badge, Text } from '@mantine/core';
 import { Info } from '@phosphor-icons/react';
 import styles from './SharedInventoryTable.module.css';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
-
-export type InventoryItemType = {
-  id: string;
-  name: string;
-  type: string;
-  isMagic: boolean;
-  rarity: string;
-  quantity: number;
-  space: number;
-  description?: string;
-};
+import type { AnyInventoryItemType } from '@shared/index';
 
 type GeneralInventoryTableProps = {
   isActive: boolean;
   searchQuery?: string;
+  inventoryData: AnyInventoryItemType[];
 };
 
 export const GeneralInventoryTable = ({
   isActive,
   searchQuery = '',
+  inventoryData,
 }: GeneralInventoryTableProps) => {
-  const [selectedItem, setSelectedItem] = useState<InventoryItemType | null>(null);
+  const [selectedItem, setSelectedItem] = useState<AnyInventoryItemType | null>(null);
 
-  // DUMMY DATEN
-  const dummyData: InventoryItemType[] = isActive
-    ? [
-        {
-          id: '1',
-          name: 'Bauchtasche',
-          type: 'Transport',
-          isMagic: true,
-          rarity: 'Rar',
-          quantity: 1,
-          space: -30,
-          description:
-            'Ermöglicht das Nutzen ihres Inhaltes als Bonusaktion. Gibt 45 Platz. Ermöglicht das halten von 3 unterschiedlichen Items',
-        },
-        {
-          id: '2',
-          name: 'Mittlerer Heiltrank',
-          type: 'Trank',
-          isMagic: false,
-          rarity: 'Gewöhnlich',
-          quantity: 10,
-          space: 1,
-        },
-      ]
-    : [
-        {
-          id: '3',
-          name: 'Schlafsack',
-          type: 'Ausrüstung',
-          isMagic: false,
-          rarity: 'Gewöhnlich',
-          quantity: 1,
-          space: 5,
-        },
-      ];
   const query = searchQuery.toLowerCase();
-  const filteredData = dummyData.filter(item => {
-    return (
-      item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query)
-    );
-  });
+  const filteredData = useMemo(() => {
+    return inventoryData.filter(item => {
+      const nameMatch = item.name?.toLowerCase().includes(query) ?? false;
+      const categoryMatch = item.category?.toLowerCase().includes(query) ?? false;
+      return nameMatch || categoryMatch;
+    });
+  }, [inventoryData, query]);
 
   const rows = filteredData.map(item => (
-    <Table.Tr key={item.id}>
+    <Table.Tr key={item.inventoryId}>
       <Table.Td
         align='left'
         fw={500}
       >
         {item.name}
       </Table.Td>
-      <Table.Td>{item.type}</Table.Td>
+      <Table.Td>{item.category}</Table.Td>
       <Table.Td>
         <Badge
           variant='light'
@@ -94,7 +53,7 @@ export const GeneralInventoryTable = ({
         </Badge>
       </Table.Td>
       <Table.Td align='center'>{item.quantity}</Table.Td>
-      <Table.Td align='center'>{item.space}</Table.Td>
+      <Table.Td align='center'>{item.inventorySpace}</Table.Td>
       <Table.Td align='right'>
         <ActionIcon
           variant='subtle'
@@ -107,7 +66,7 @@ export const GeneralInventoryTable = ({
     </Table.Tr>
   ));
 
-  const getModalData = (item: InventoryItemType | null): ModalDataType | null => {
+  const getModalData = (item: AnyInventoryItemType | null): ModalDataType | null => {
     if (!item) return null;
 
     return {
@@ -117,7 +76,7 @@ export const GeneralInventoryTable = ({
       rarity: item.rarity,
       attributes: [
         { label: 'Menge', value: item.quantity },
-        { label: 'Benötigter Platz', value: item.space },
+        { label: 'Benötigter Platz', value: item.inventorySpace },
         { label: 'Magisch', value: item.isMagic ? 'Ja' : 'Nein' },
       ],
       description: item.description,
@@ -142,7 +101,7 @@ export const GeneralInventoryTable = ({
               <Table.Th
                 align='right'
                 w={60}
-              />{' '}
+              />
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
@@ -159,8 +118,8 @@ export const GeneralInventoryTable = ({
                     {searchQuery
                       ? 'Keine passenden Items gefunden.'
                       : isActive
-                        ? 'Keine Ausrüstung getragen.'
-                        : 'Keine Ausrüstung im inaktiven Inventar.'}
+                        ? 'Keine aktiven Items.'
+                        : 'Keine Items im inaktiven Inventar.'}
                   </Text>
                 </Table.Td>
               </Table.Tr>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   SegmentedControl,
   Tabs,
@@ -7,6 +7,8 @@ import {
   Stack,
   Box,
   TextInput,
+  Center,
+  Loader,
 } from '@mantine/core';
 import {
   Cube,
@@ -21,11 +23,50 @@ import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
 import styles from './InventoryTabTemp.module.css';
+import type { AnyInventoryItemType } from '@shared/index';
+import { fetchInventoryByCharacterId } from '../../../../api/inventory';
 
-export const InventoryTabTemp = () => {
+type InventoryTabProps = {
+  characterId: number;
+};
+
+export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
   const [inventoryState, setInventoryState] = useState<'active' | 'inactive'>('active');
   const [searchQuery, setSearchQuery] = useState('');
+  const [inventoryData, setInventoryData] = useState<AnyInventoryItemType[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const isActive = inventoryState === 'active';
+
+  console.log('Mounting InventoryTab mit characterId:', characterId);
+
+  useEffect(() => {
+    const loadInventory = async () => {
+      setIsLoading(true);
+      const data = await fetchInventoryByCharacterId(characterId);
+      setInventoryData(data || []);
+      setIsLoading(false);
+    };
+
+    if (characterId) {
+      loadInventory();
+    }
+  }, [characterId]);
+
+  const currentInventory = useMemo(() => {
+    return inventoryData.filter(item => item.isActive === isActive);
+  }, [inventoryData, isActive]);
+
+  const materialItems = useMemo(() => {
+    return currentInventory.filter(item => item.category === 'material');
+  }, [currentInventory]);
+
+  if (isLoading) {
+    return (
+      <Center mt='xl'>
+        <Loader color='gold' />
+      </Center>
+    );
+  }
 
   return (
     <Stack
@@ -146,6 +187,7 @@ export const InventoryTabTemp = () => {
           <GeneralInventoryTable
             isActive={isActive}
             searchQuery={searchQuery}
+            inventoryData={materialItems}
           />
         </Tabs.Panel>
 
