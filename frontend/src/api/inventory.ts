@@ -46,3 +46,18 @@ export async function updateInventoryItemStatus(
   }
   return response.json();
 }
+
+export async function deleteInventoryItem(inventoryId: number, characterId: number) {
+  const response = await fetch(
+    buildUrl(`/inventory/${inventoryId}/character/${characterId}`),
+    {
+      method: 'DELETE',
+      credentials: 'include',
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Fehler beim Löschen des Items');
+  }
+  return true;
+}

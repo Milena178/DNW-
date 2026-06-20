@@ -4,7 +4,10 @@ import styles from './SharedInventoryTable.module.css';
 import { useMemo, useState } from 'react';
 import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 import { canMoveItemToState, type AnyInventoryItemType } from '@shared/index';
-import { updateInventoryItemStatus } from '../../../../api/inventory';
+import {
+  deleteInventoryItem,
+  updateInventoryItemStatus,
+} from '../../../../api/inventory';
 import { notifications } from '@mantine/notifications';
 
 type GeneralInventoryTableProps = {
@@ -72,6 +75,37 @@ export const GeneralInventoryTable = ({
       notifications.show({
         title: 'Fehler aufgetreten',
         message: 'Fehler beim Verschieben des Items.',
+        color: 'error.5',
+        icon: (
+          <X
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+    }
+  };
+
+  const handleDropItem = async (inventoryId: number) => {
+    try {
+      await deleteInventoryItem(inventoryId, characterId);
+      onInventoryChanged();
+      notifications.show({
+        title: 'Item weggeworfen',
+        message: `Das Item wurde erfolgreich aus dem Inventar gelöscht`,
+        color: 'gold.4',
+        icon: (
+          <Check
+            size={18}
+            weight='bold'
+          />
+        ),
+      });
+    } catch (error) {
+      console.error(error);
+      notifications.show({
+        title: 'Fehler aufgetreten',
+        message: 'Fehler beim Wegwerfen des Items.',
         color: 'error.5',
         icon: (
           <X
@@ -191,7 +225,7 @@ export const GeneralInventoryTable = ({
         isActive={isActive}
         onEquip={id => handleToggleActive(id, true)}
         onUnequip={id => handleToggleActive(id, false)}
-        onDrop={id => console.log('Löschen von Item', id)}
+        onDrop={id => handleDropItem(id)}
       />
     </>
   );
