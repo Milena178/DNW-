@@ -16,6 +16,7 @@ export type ModalDataType = {
   name: string;
   itemType: string;
   rarity?: string;
+  rarityColor?: string;
   attributes: Array<{ label: string; value: ReactNode }>;
   description?: string;
   quantity: number;
@@ -75,8 +76,8 @@ export const ItemInfoModal = ({
             </Text>
             {itemData.rarity && (
               <Badge
-                variant='light'
-                color='darkblue'
+                autoContrast
+                color={itemData.rarityColor || 'grey'}
               >
                 {itemData.rarity}
               </Badge>

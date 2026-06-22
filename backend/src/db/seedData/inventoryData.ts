@@ -7,7 +7,7 @@ export const inventoryData = [
   },
   {
     characterIndex: 0,
-    materialName: 'Bronze',
+    materialName: 'Sonnenstahl',
     quantity: 5,
     isActive: false,
   },
@@ -15,7 +15,49 @@ export const inventoryData = [
     characterIndex: 0,
     materialName: 'Perlenschleim',
     quantity: 6,
-    isActive: true,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Kiefer',
+    quantity: 3,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Durrungil',
+    quantity: 6,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Vharzith',
+    quantity: 5,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Lotharil',
+    quantity: 4,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Elarianith',
+    quantity: 2,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Solarium',
+    quantity: 5,
+    isActive: false,
+  },
+  {
+    characterIndex: 0,
+    materialName: 'Rhodium',
+    quantity: 1,
+    isActive: false,
   },
 
   {

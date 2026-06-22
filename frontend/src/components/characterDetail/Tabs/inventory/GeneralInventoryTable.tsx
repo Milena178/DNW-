@@ -3,7 +3,14 @@ import { Check, Info, X } from '@phosphor-icons/react';
 import styles from './SharedInventoryTable.module.css';
 import { useMemo, useState } from 'react';
 import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
-import { canMoveItemToState, type AnyInventoryItemType } from '@shared/index';
+import {
+  canMoveItemToState,
+  mapMaterialTypeEnumToGerman,
+  mapRarityEnumToColor,
+  mapRarityEnumToGerman,
+  type AnyInventoryItemType,
+  type RarityEnumType,
+} from '@shared/index';
 import {
   deleteInventoryItem,
   updateInventoryItemStatus,
@@ -126,53 +133,58 @@ export const GeneralInventoryTable = ({
     }
   };
 
-  const rows = filteredData.map(item => (
-    <Table.Tr key={item.inventoryId}>
-      <Table.Td
-        align='left'
-        fw={500}
-      >
-        {item.name}
-      </Table.Td>
-      <Table.Td>{item.category}</Table.Td>
-      <Table.Td>
-        <Badge
-          variant='light'
-          color={item.isMagic ? 'gold' : 'navy'}
+  const rows = filteredData.map(item => {
+    const rarityValue = item.rarity as RarityEnumType;
+    return (
+      <Table.Tr key={item.inventoryId}>
+        <Table.Td
+          align='left'
+          fw={500}
         >
-          {item.isMagic ? 'Ja' : 'Nein'}
-        </Badge>
-      </Table.Td>
-      <Table.Td>
-        <Badge
-          variant='light'
-          color='darkblue'
-        >
-          {item.rarity}
-        </Badge>
-      </Table.Td>
-      <Table.Td align='center'>{item.quantity}</Table.Td>
-      <Table.Td align='center'>{item.inventorySpace}</Table.Td>
-      <Table.Td align='right'>
-        <ActionIcon
-          variant='subtle'
-          color='gold.4'
-          onClick={() => setSelectedItem(item)}
-        >
-          <Info size={20} />
-        </ActionIcon>
-      </Table.Td>
-    </Table.Tr>
-  ));
+          {item.name}
+        </Table.Td>
+        <Table.Td>{item.category}</Table.Td>
+        <Table.Td>
+          <Badge
+            variant='light'
+            color={item.isMagic ? 'gold' : 'navy'}
+          >
+            {item.isMagic ? 'Ja' : 'Nein'}
+          </Badge>
+        </Table.Td>
+        <Table.Td>
+          <Badge
+            autoContrast
+            color={mapRarityEnumToColor(rarityValue)}
+          >
+            {mapRarityEnumToGerman(rarityValue) || item.rarity}
+          </Badge>
+        </Table.Td>
+        <Table.Td align='center'>{item.quantity}</Table.Td>
+        <Table.Td align='center'>{item.inventorySpace}</Table.Td>
+        <Table.Td align='right'>
+          <ActionIcon
+            variant='subtle'
+            color='gold.4'
+            onClick={() => setSelectedItem(item)}
+          >
+            <Info size={20} />
+          </ActionIcon>
+        </Table.Td>
+      </Table.Tr>
+    );
+  });
 
   const getModalData = (item: AnyInventoryItemType | null): ModalDataType | null => {
     if (!item) return null;
+    const rarityValue = item.rarity as RarityEnumType;
 
     return {
       id: item.inventoryId,
       name: item.name,
-      itemType: item.type,
-      rarity: item.rarity,
+      itemType: mapMaterialTypeEnumToGerman(item.type as any) || item.type,
+      rarity: mapRarityEnumToGerman(rarityValue) || item.rarity,
+      rarityColor: mapRarityEnumToColor(rarityValue),
       quantity: item.quantity,
       attributes: [
         { label: 'Menge', value: item.quantity },
