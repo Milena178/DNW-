@@ -8,6 +8,7 @@ import {
   abilities,
   type AbilitiesSelectType,
   abilityRequirements,
+  calculateDamageForWeapon,
   campaigns,
   type CampaignSelectType,
   characterAbilities,
@@ -323,8 +324,8 @@ const seedMeeleWeapons = async (
         description: `${weapon.description} aus ${material.name} (${material.description})`,
         name: `${material.name} - ${weapon.name}`,
         price: '100 G', // todo: implement calculation
-        damage: '25d6 + 100', // todo: implement calculation
-        magicalDamage: material.isMagic ? '30d6 + 200' : null,
+        damage: calculateDamageForWeapon(material, weapon),
+        magicalDamage: null,
         range: weapon.baseRange,
         rarity: material.rarity,
         weaponEffects: `Waffenfähigkeit: ${weapon.weaponEffect}, Materialeffekt: ${material.weaponEffectMeele}`,
@@ -370,8 +371,8 @@ const seedRangeWeapons = async (
         description: `${weapon.description} aus ${material.name} (${material.description})`,
         name: `${material.name} - ${weapon.name}`,
         price: '100 G', // todo: implement calculation
-        damage: '25d6 + 100', // todo: implement calculation
-        magicalDamage: material.isMagic ? '30d6 + 200' : null,
+        damage: calculateDamageForWeapon(material, weapon),
+        magicalDamage: null,
         range: weapon.baseRange,
         rarity: material.rarity,
         weaponEffects: `Waffenfähigkeit: ${weapon.weaponEffect}, Materialeffekt: ${material.weaponEffectMeele}`,
