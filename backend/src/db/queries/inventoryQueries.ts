@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '..';
 import {
   characterInventory,
@@ -11,9 +11,41 @@ export const selectInventoryByCharacterId = async (characterId: number) => {
     where: eq(characterInventory.characterId, characterId),
     with: {
       material: true,
+      //baseItem: true
     },
   });
   return result;
+};
+
+export const selectInventoryItemById = async (id: number, characterId: number) => {
+  const result = await db.query.characterInventory.findFirst({
+    where: and(
+      eq(characterInventory.id, id),
+      eq(characterInventory.characterId, characterId)
+    ),
+  });
+  return result;
+};
+
+export const selectItemStack = async (
+  characterId: number,
+  materialId: number | null | undefined,
+  baseItemId: number | null | undefined,
+  isActive: boolean,
+  tx: any = db
+) => {
+  return await tx.query.characterInventory.findFirst({
+    where: and(
+      eq(characterInventory.characterId, characterId),
+      eq(characterInventory.isActive, isActive),
+      materialId
+        ? eq(characterInventory.materialId, materialId)
+        : isNull(characterInventory.materialId),
+      baseItemId
+        ? eq(characterInventory.baseItemId, baseItemId)
+        : isNull(characterInventory.baseItemId)
+    ),
+  });
 };
 
 export const insertInventoryItem = async (item: CharacterInventoryInsertType) => {

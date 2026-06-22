@@ -4,6 +4,7 @@ import {
   deleteInventoryItemById,
   insertInventoryItem,
   selectInventoryByCharacterId,
+  selectInventoryItemById,
   updateInventoryItemById,
 } from '../../db/queries/inventoryQueries';
 import {
@@ -12,6 +13,7 @@ import {
   characterInventoryInsertSchema,
   characterInventoryUpdateSchema,
 } from '@shared/index';
+import { moveOrUpdateItem } from '../../services/inventoryService';
 
 const formatInventoryData = (inventoryFromDb: any[]) => {
   return inventoryFromDb
@@ -69,32 +71,52 @@ export const updateInventoryItem = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const characterId = Number(req.params.characterId);
 
+    const rawAmount = req.body.amount;
+    const amountToMove = rawAmount !== undefined ? Number(rawAmount) : undefined;
+
+    if (amountToMove !== undefined && (isNaN(amountToMove) || amountToMove <= 0)) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid amount provided' });
+      return;
+    }
     const body = characterInventoryUpdateSchema.parse(req.body);
 
     if (body.isActive !== undefined) {
       const currentInventoryDb = await selectInventoryByCharacterId(characterId);
       const formattedInventory = formatInventoryData(currentInventoryDb);
 
-      const validation = canMoveItemToState(formattedInventory, id, body.isActive);
+      const itemToMove = formattedInventory.find(item => item.inventoryId === id);
 
-      if (!validation.allowed) {
-        res.status(StatusCodes.BAD_REQUEST).json({ error: validation.reason });
-        return;
+      if (itemToMove && itemToMove.isActive !== body.isActive) {
+        const quantityToSimulate = amountToMove ?? itemToMove.quantity ?? 1;
+
+        const validation = canMoveItemToState(
+          formattedInventory,
+          id,
+          body.isActive,
+          quantityToSimulate
+        );
+
+        if (!validation.allowed) {
+          res.status(StatusCodes.BAD_REQUEST).json({ error: validation.reason });
+          return;
+        }
       }
     }
 
-    const result = await updateInventoryItemById(id, characterId, body);
-
-    if (!result) {
-      res
-        .status(StatusCodes.NOT_FOUND)
-        .json({ error: 'Inventory item not found or unauthorized' });
+    const result = await moveOrUpdateItem(id, characterId, amountToMove, body.isActive);
+    res.json(result);
+  } catch (err: any) {
+    if (err.message === 'ITEM_NOT_FOUND') {
+      res.status(StatusCodes.NOT_FOUND).json({ error: 'Inventory item not found' });
       return;
     }
-
-    res.json(result);
-  } catch (err) {
-    req.log.error('Error updating inventory item: ' + (err as Error).message);
+    if (err.message === 'INVALID_AMOUNT') {
+      res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: 'Amount exceeds current quantity' });
+      return;
+    }
+    req.log.error('Error updating inventory item: ' + err.message);
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ error: 'Internal Server Error' });
@@ -105,6 +127,39 @@ export const deleteInventoryItem = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
     const characterId = Number(req.params.characterId);
+
+    const rawAmount = req.query.amount;
+    const amountToDelete = rawAmount !== undefined ? Number(rawAmount) : undefined;
+
+    if (amountToDelete !== undefined && (isNaN(amountToDelete) || amountToDelete <= 0)) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid amount provided' });
+      return;
+    }
+
+    const currentItem = await selectInventoryItemById(id, characterId);
+    if (!currentItem) {
+      res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: 'Inventory item not found or unauthorized' });
+      return;
+    }
+
+    const currentQuantity = currentItem.quantity ?? 1;
+
+    if (amountToDelete !== undefined && amountToDelete > currentQuantity) {
+      res.status(StatusCodes.BAD_REQUEST).json({
+        error: `Quantity (${amountToDelete}) greater than item amount: (${currentQuantity}).`,
+      });
+      return;
+    }
+
+    if (amountToDelete && amountToDelete < currentQuantity) {
+      await updateInventoryItemById(id, characterId, {
+        quantity: currentQuantity - amountToDelete,
+      });
+      res.status(StatusCodes.NO_CONTENT).send();
+      return;
+    }
 
     const deleted = await deleteInventoryItemById(id, characterId);
     if (deleted.length === 0) {

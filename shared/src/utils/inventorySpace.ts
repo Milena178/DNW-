@@ -43,28 +43,39 @@ export const calculateInventorySpace = (inventory: AnyInventoryItemType[]) => {
 export const canMoveItemToState = (
   inventory: AnyInventoryItemType[],
   inventoryIdToMove: number,
-  targetIsActive: boolean
+  targetIsActive: boolean,
+  amountToMove: number
 ): { allowed: boolean; reason?: string } => {
-  const itemToMove = inventory.find(item => item.inventoryId === inventoryIdToMove);
+  const itemIndex = inventory.findIndex(item => item.inventoryId === inventoryIdToMove);
 
-  if (!itemToMove) {
+  if (itemIndex === -1) {
     return { allowed: false, reason: 'Item nicht im Inventar gefunden.' };
   }
-  const simulatedInventory = inventory.map(item => {
-    if (item.inventoryId === inventoryIdToMove) {
-      return { ...item, isActive: targetIsActive };
-    }
-    return item;
-  });
+
+  const originalItem = inventory[itemIndex];
+  const simulatedInventory = [...inventory];
+
+  if (amountToMove >= (originalItem.quantity || 1)) {
+    simulatedInventory[itemIndex] = { ...originalItem, isActive: targetIsActive };
+  } else {
+    simulatedInventory[itemIndex] = {
+      ...originalItem,
+      quantity: (originalItem.quantity || 1) - amountToMove,
+    };
+    simulatedInventory.push({
+      ...originalItem,
+      quantity: amountToMove,
+      isActive: targetIsActive,
+    });
+  }
 
   const spaceAfterMove = calculateInventorySpace(simulatedInventory);
-
   const targetSpace = targetIsActive ? spaceAfterMove.active : spaceAfterMove.inactive;
 
   if (targetSpace.used > targetSpace.total) {
     return {
       allowed: false,
-      reason: `Nicht genug Platz.`,
+      reason: `Nicht genug Platz. Benötigt wird mehr Platz als die verfügbaren ${targetSpace.total} Einheiten.`,
     };
   }
 

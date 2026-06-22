@@ -321,7 +321,7 @@ const seedCharacterInventory = async (
     {
       characterId: player1Character.id,
       materialId: perlenschleim.id,
-      quantity: 1,
+      quantity: 6,
       isActive: true,
     },
   ];

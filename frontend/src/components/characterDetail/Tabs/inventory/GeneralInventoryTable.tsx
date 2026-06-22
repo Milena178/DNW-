@@ -36,8 +36,17 @@ export const GeneralInventoryTable = ({
     });
   }, [inventoryData, query]);
 
-  const handleToggleActive = async (inventoryId: number, targetIsActive: boolean) => {
-    const validation = canMoveItemToState(inventoryData, inventoryId, targetIsActive);
+  const handleToggleActive = async (
+    inventoryId: number,
+    targetIsActive: boolean,
+    amount: number
+  ) => {
+    const validation = canMoveItemToState(
+      inventoryData,
+      inventoryId,
+      targetIsActive,
+      amount
+    );
 
     if (!validation.allowed) {
       notifications.show({
@@ -55,7 +64,7 @@ export const GeneralInventoryTable = ({
     }
 
     try {
-      await updateInventoryItemStatus(inventoryId, characterId, targetIsActive);
+      await updateInventoryItemStatus(inventoryId, characterId, targetIsActive, amount);
       onInventoryChanged();
 
       notifications.show({
@@ -86,9 +95,9 @@ export const GeneralInventoryTable = ({
     }
   };
 
-  const handleDropItem = async (inventoryId: number) => {
+  const handleDropItem = async (inventoryId: number, amount: number) => {
     try {
-      await deleteInventoryItem(inventoryId, characterId);
+      await deleteInventoryItem(inventoryId, characterId, amount);
       onInventoryChanged();
       notifications.show({
         title: 'Item weggeworfen',
@@ -164,6 +173,7 @@ export const GeneralInventoryTable = ({
       name: item.name,
       itemType: item.type,
       rarity: item.rarity,
+      quantity: item.quantity,
       attributes: [
         { label: 'Menge', value: item.quantity },
         { label: 'Benötigter Platz', value: item.inventorySpace },
@@ -223,9 +233,9 @@ export const GeneralInventoryTable = ({
         onClose={() => setSelectedItem(null)}
         itemData={getModalData(selectedItem)}
         isActive={isActive}
-        onEquip={id => handleToggleActive(id, true)}
-        onUnequip={id => handleToggleActive(id, false)}
-        onDrop={id => handleDropItem(id)}
+        onEquip={(id, amount) => handleToggleActive(id, true, amount)}
+        onUnequip={(id, amount) => handleToggleActive(id, false, amount)}
+        onDrop={(id, amount) => handleDropItem(id, amount)}
       />
     </>
   );

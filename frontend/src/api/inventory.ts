@@ -28,7 +28,8 @@ export async function fetchInventoryByCharacterId(
 export async function updateInventoryItemStatus(
   inventoryId: number,
   characterId: number,
-  isActive: boolean
+  isActive: boolean,
+  amount: number
 ) {
   const response = await fetch(
     buildUrl(`/inventory/${inventoryId}/character/${characterId}`),
@@ -36,7 +37,7 @@ export async function updateInventoryItemStatus(
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ isActive }),
+      body: JSON.stringify({ isActive, amount }),
     }
   );
 
@@ -47,9 +48,13 @@ export async function updateInventoryItemStatus(
   return response.json();
 }
 
-export async function deleteInventoryItem(inventoryId: number, characterId: number) {
+export async function deleteInventoryItem(
+  inventoryId: number,
+  characterId: number,
+  amount: number
+) {
   const response = await fetch(
-    buildUrl(`/inventory/${inventoryId}/character/${characterId}`),
+    buildUrl(`/inventory/${inventoryId}/character/${characterId}?amount=${amount}`),
     {
       method: 'DELETE',
       credentials: 'include',
