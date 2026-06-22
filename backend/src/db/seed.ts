@@ -32,6 +32,7 @@ import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import { basicStatsData } from './seedData/characterBasicStats';
 import { materials } from '@shared/db/schema/materials';
 import { materialsData } from './seedData/materials';
+import { inventoryData } from './seedData/inventoryData';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -295,45 +296,31 @@ const seedCharacterInventory = async (
   insertedMaterials: Awaited<ReturnType<typeof seedMaterials>>
 ) => {
   console.log('🌱 Seeding character inventory...');
-  const player1Character = characters[0];
 
-  const ruhekraut = insertedMaterials.find(m => m.name === 'Ruhekraut');
-  const bronze = insertedMaterials.find(m => m.name === 'Bronze');
-  const perlenschleim = insertedMaterials.find(m => m.name === 'Perlenschleim');
+  const inventoryDataToInsert = [];
+  for (const item of inventoryData) {
+    const character = characters[item.characterIndex];
+    const material = insertedMaterials.find(m => m.name === item.materialName);
 
-  if (!player1Character || !ruhekraut || !bronze || !perlenschleim) {
-    return;
+    if (!material) {
+      console.warn(`Material '${item.materialName}' nicht gefunden.`);
+      continue;
+    }
+
+    inventoryDataToInsert.push({
+      characterId: character.id,
+      materialId: material.id,
+      quantity: item.quantity,
+      isActive: item.isActive,
+    });
   }
-
-  const inventoryData = [
-    {
-      characterId: player1Character.id,
-      materialId: ruhekraut.id,
-      quantity: 5,
-      isActive: false,
-    },
-    {
-      characterId: player1Character.id,
-      materialId: bronze.id,
-      quantity: 2,
-      isActive: false,
-    },
-    {
-      characterId: player1Character.id,
-      materialId: perlenschleim.id,
-      quantity: 6,
-      isActive: true,
-    },
-  ];
 
   const insertedInventory = await db
     .insert(characterInventory)
-    .values(inventoryData)
+    .values(inventoryDataToInsert)
     .returning();
 
-  console.log(
-    `✓ Inserted ${insertedInventory.length} inventory items for ${player1Character.name}`
-  );
+  console.log(`✓ Inserted ${insertedInventory.length} inventory items`);
 };
 
 //Nur für den Playtest

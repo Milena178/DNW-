@@ -62,7 +62,8 @@ export async function deleteInventoryItem(
   );
 
   if (!response.ok) {
-    throw new Error('Fehler beim Löschen des Items');
+    const err = await response.json().catch(() => null);
+    throw new Error(err?.error || 'Fehler beim Löschen des Items');
   }
   return true;
 }
