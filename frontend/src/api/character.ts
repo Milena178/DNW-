@@ -12,7 +12,6 @@ import {
   type MyCharacterResponseType,
 } from '@shared/index';
 import type { AbilitiesType } from '../components/characterDetail/CharacterAttributesTable';
-import { sortAbilitiesIntoHierarchy } from './characterAbilities';
 
 export async function fetchAllCharacters(): Promise<CharacterSelectType[] | null> {
   try {
@@ -103,7 +102,7 @@ export async function fetchCharacterByCampaignIdAndPlayerName(
 
     return {
       character: characterData.character,
-      characterAbilities: sortAbilitiesIntoHierarchy(characterData.characterAbilities), 
+      characterAbilities: characterData.characterAbilities,
     };
   } catch (err) {
     console.error(err);

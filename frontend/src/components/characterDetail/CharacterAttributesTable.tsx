@@ -87,8 +87,6 @@ export const BasicStatPopover = ({ currentValue, onChange }: BasicStatPopoverPro
   );
 };
 
-
-
 const initStartValues = (abilities: AbilitiesType): Record<string, number> => {
   const result: Record<string, number> = {};
 
@@ -152,45 +150,44 @@ export const CharacterAbilitiesTable = ({
   //   setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
   // };
   const handleStartChange = (id: number, abilityName: string, newValue: number) => {
-  setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
-  updateCharacterAbility(
-    id,
-    newValue,
-    increaseValues[abilityName] ?? 0,
-    temporaryValues[abilityName] ?? 0,
-    newValue + (increaseValues[abilityName] ?? 0) + (temporaryValues[abilityName] ?? 0)
-  );
-};
+    setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      newValue,
+      increaseValues[abilityName] ?? 0,
+      temporaryValues[abilityName] ?? 0,
+      newValue + (increaseValues[abilityName] ?? 0) + (temporaryValues[abilityName] ?? 0)
+    );
+  };
 
   // const handleIncreaseChange = (abilityName: string, newValue: number) => {
   //   setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
   // };
-const handleIncreaseChange = (id: number, abilityName: string, newValue: number) => {
-  setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
-  updateCharacterAbility(
-    id,
-    startValues[abilityName] ?? 0,
-    newValue,
-    temporaryValues[abilityName] ?? 0,
-    (startValues[abilityName] ?? 0) + newValue + (temporaryValues[abilityName] ?? 0)
-  );
-};
-
+  const handleIncreaseChange = (id: number, abilityName: string, newValue: number) => {
+    setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      startValues[abilityName] ?? 0,
+      newValue,
+      temporaryValues[abilityName] ?? 0,
+      (startValues[abilityName] ?? 0) + newValue + (temporaryValues[abilityName] ?? 0)
+    );
+  };
 
   // const handleTemporaryChange = (abilityName: string, newValue: number) => {
   //   setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
   // };
-const handleTemporaryChange = (id: number, abilityName: string, newValue: number) => {
-  console.log('handleTemporaryChange id:', id);
-  setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
-  updateCharacterAbility(
-    id,
-    startValues[abilityName] ?? 0,
-    increaseValues[abilityName] ?? 0,
-    newValue,
-    (startValues[abilityName] ?? 0) + (increaseValues[abilityName] ?? 0) + newValue
-  );
-};
+  const handleTemporaryChange = (id: number, abilityName: string, newValue: number) => {
+    console.log('handleTemporaryChange id:', id);
+    setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      startValues[abilityName] ?? 0,
+      increaseValues[abilityName] ?? 0,
+      newValue,
+      (startValues[abilityName] ?? 0) + (increaseValues[abilityName] ?? 0) + newValue
+    );
+  };
 
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
@@ -255,7 +252,7 @@ const handleTemporaryChange = (id: number, abilityName: string, newValue: number
 
   const renderAbilityRows = (
     ability: AbilitiesType[number],
-    isSubAbility: boolean = false,
+    isSubAbility: boolean = false
   ): ReactNode[] => {
     console.log('ability.id:', ability.id, 'name:', ability.name);
     const translatedName = isSubAbility
@@ -317,7 +314,9 @@ const handleTemporaryChange = (id: number, abilityName: string, newValue: number
         >
           <BasicStatPopover
             currentValue={increaseValues[ability.name] ?? 0}
-            onChange={newValue => handleIncreaseChange(ability.id, ability.name, newValue)}
+            onChange={newValue =>
+              handleIncreaseChange(ability.id, ability.name, newValue)
+            }
           />
         </Table.Td>
 
@@ -333,7 +332,9 @@ const handleTemporaryChange = (id: number, abilityName: string, newValue: number
         >
           <BasicStatPopover
             currentValue={temporaryValues[ability.name] ?? 0}
-            onChange={newValue => handleTemporaryChange(ability.id, ability.name, newValue)}
+            onChange={newValue =>
+              handleTemporaryChange(ability.id, ability.name, newValue)
+            }
           />
         </Table.Td>
       </Table.Tr>,

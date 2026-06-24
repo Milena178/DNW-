@@ -6,7 +6,7 @@ import {
   CharacterAbilitiesSelectType,
 } from '@shared/index';
 import { db } from '..';
-import { eq, inArray } from 'drizzle-orm';
+import { eq, getTableColumns, inArray } from 'drizzle-orm';
 
 export const insertCharacterAbility = async (
   characterAbility: CharacterAbilitiesInsertType
@@ -28,9 +28,7 @@ export const insertCharacterAbilities = async (
 export const selectCharacterAbilitiesByCharacterId = async (characterId: number) => {
   const result = await db
     .select({
-      character_abilities: {
-        ...characterAbilities,
-      },
+      character_abilities: getTableColumns(characterAbilities),
       abilities: {
         name: abilities.name,
         abilityType: abilities.abilityType,

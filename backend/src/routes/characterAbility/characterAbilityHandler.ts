@@ -1,5 +1,8 @@
 import type { Response, Request } from 'express';
-import { selectCharacterAbilitiesByCharacterId, updateCharacterAbilities } from '../../db/queries/characterAbilitiesQueries';
+import {
+  selectCharacterAbilitiesByCharacterId,
+  updateCharacterAbilities,
+} from '../../db/queries/characterAbilitiesQueries';
 
 export const getCharacterAbilitiesByCharacterId = async (req: Request, res: Response) => {
   try {
