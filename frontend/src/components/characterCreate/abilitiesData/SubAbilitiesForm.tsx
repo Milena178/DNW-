@@ -58,7 +58,6 @@ export const SubAbilitiesForm = ({
       const mainExtraPoints = mainAbilityExtraPoints[main] ?? 0;
 
       const allSubAbilities = sub.map(element => ({
-        
         name: element,
         stats: {
           start: (total ?? 0) + mainExtraPoints,

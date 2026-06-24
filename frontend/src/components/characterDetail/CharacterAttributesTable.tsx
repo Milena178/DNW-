@@ -304,7 +304,10 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={startValues[ability.name] ?? 0}
-            onChange={newValue => {if (ability.id === undefined) return;handleStartChange(ability.id, ability.name, newValue)}}
+            onChange={newValue => {
+              if (ability.id === undefined) return;
+              handleStartChange(ability.id, ability.name, newValue);
+            }}
           />
         </Table.Td>
 
@@ -314,9 +317,9 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={increaseValues[ability.name] ?? 0}
-            onChange={newValue =>{
+            onChange={newValue => {
               if (ability.id === undefined) return;
-              handleIncreaseChange(ability.id, ability.name, newValue)
+              handleIncreaseChange(ability.id, ability.name, newValue);
             }}
           />
         </Table.Td>
@@ -333,9 +336,9 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={temporaryValues[ability.name] ?? 0}
-            onChange={newValue =>
-              {if (ability.id === undefined) return;
-              handleTemporaryChange(ability.id, ability.name, newValue)
+            onChange={newValue => {
+              if (ability.id === undefined) return;
+              handleTemporaryChange(ability.id, ability.name, newValue);
             }}
           />
         </Table.Td>
