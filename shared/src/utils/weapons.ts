@@ -1,6 +1,7 @@
 import { RarityEnumType } from '../db/schema/enums';
 import { MaterialSelectType } from '../db/schema/materials';
 import { WeaponsSelectType } from '../db/schema/weapons';
+import { Money, parseMoney } from './money';
 
 const mapRarityToPointsAndDices = (
   rarityType: RarityEnumType
@@ -35,13 +36,13 @@ export const calculateDamageForWeapon = (
   material: MaterialSelectType,
   weapon: WeaponsSelectType
 ) => {
-  const { rarity, weaponStrengthMeele, weaponStrengthRange } = material;
+  const { rarity, weaponStrengthmelee, weaponStrengthRange } = material;
   const { weaponType, hitModifier } = weapon;
 
   const { dice, points } = mapRarityToPointsAndDices(rarity);
 
   if (weaponType === 'meele') {
-    const baseValue = Math.round(points / (hitModifier / weaponStrengthMeele)) / 2;
+    const baseValue = Math.round(points / (hitModifier / weaponStrengthmelee)) / 2;
     const dicePart = `${Math.round(baseValue / (dice / 2) + 0.5)}d${dice}`;
     const modifierPart = Math.ceil(baseValue / 2);
 
@@ -53,4 +54,18 @@ export const calculateDamageForWeapon = (
 
 export const calculatePrice = (materialPrice: string, weapon: WeaponsSelectType) => {
   const { craftingModifier, amountMaterial } = weapon;
+  const materialPriceInBronze = parseMoney(materialPrice);
+
+  return new Money(materialPriceInBronze * amountMaterial * craftingModifier).display()
+    .formatted;
+};
+
+export const calculateAverageDamage = (damage: string) => {
+  const flatAddOn = Number(damage.split(' + ')[1]);
+  const diceAndAmount = damage.split(' + ')[0];
+
+  const amount = Number(diceAndAmount.split('d')[0]);
+  const dice = Number(diceAndAmount.split('d')[1]);
+
+  return `${amount * ((1 + dice) / 2) + flatAddOn}`;
 };

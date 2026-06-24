@@ -1,6 +1,6 @@
 import { boolean, integer, numeric, pgTable, text, varchar } from 'drizzle-orm/pg-core';
 import {
-  materialOccuranceEnum,
+  materialoccurranceEnum,
   materialTypeEnum,
   rarityEnum,
   temperatureEnum,
@@ -15,20 +15,20 @@ import { rangeWeapons } from './rangeWeapons';
 export const materials = pgTable('materials', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   name: varchar('name').notNull().unique(),
-  type: materialTypeEnum().notNull(),
-  rarity: rarityEnum().notNull().default('common'),
+  type: materialTypeEnum('type').notNull(),
+  rarity: rarityEnum('rarity').notNull().default('common'),
 
   isMagic: boolean('is_magic').notNull().default(false),
   price: varchar('price').notNull().default('0'),
   inventorySpace: integer('inventory_space').notNull().default(0),
 
-  occuranceType: materialOccuranceEnum('occurance_type').array().notNull(),
-  occuranceTemperature: temperatureEnum('occurance_temperature').array().notNull(),
-  occuranceLocations: varchar('occurance_locations').notNull().default('Überall'),
+  occurranceType: materialoccurranceEnum('occurrance_type').array().notNull(),
+  occurranceTemperature: temperatureEnum('occurrance_temperature').array().notNull(),
+  occurranceLocations: varchar('occurrance_locations').notNull().default('Überall'),
 
   // weapon stats
-  weaponStrengthMeele: numeric('weapon_strength_meele', { precision: 4, scale: 3 }),
-  weaponEffectMeele: text('weapon_effect_meele'),
+  weaponStrengthmelee: numeric('weapon_strength_melee', { precision: 4, scale: 3 }),
+  weaponEffectmelee: text('weapon_effect_melee'),
   weaponStrengthRange: numeric('weapon_strength_range', { precision: 4, scale: 3 }),
   weaponEffectRange: text('weapon_effect_range'),
 
