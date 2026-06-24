@@ -23,7 +23,6 @@ export const sortAbilitiesIntoHierarchy = (
 
   data.forEach(item => {
     const { abilities, character_abilities } = item;
-    console.log('character_abilities.id:', character_abilities.id);
 
     if (abilities.abilityType === 'main') {
       const ability: (typeof mainAbilities)[number] = {

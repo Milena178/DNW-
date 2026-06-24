@@ -22,7 +22,7 @@ import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index
 import { updateCharacterAbility } from '../../api/characterAbilities';
 
 export type AbilitiesType = Array<{
-  id: number;
+  id?: number;
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
@@ -304,7 +304,7 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={startValues[ability.name] ?? 0}
-            onChange={newValue => handleStartChange(ability.id, ability.name, newValue)}
+            onChange={newValue => {if (ability.id === undefined) return;handleStartChange(ability.id, ability.name, newValue)}}
           />
         </Table.Td>
 
@@ -314,9 +314,10 @@ export const CharacterAbilitiesTable = ({
         >
           <BasicStatPopover
             currentValue={increaseValues[ability.name] ?? 0}
-            onChange={newValue =>
+            onChange={newValue =>{
+              if (ability.id === undefined) return;
               handleIncreaseChange(ability.id, ability.name, newValue)
-            }
+            }}
           />
         </Table.Td>
 
@@ -333,8 +334,9 @@ export const CharacterAbilitiesTable = ({
           <BasicStatPopover
             currentValue={temporaryValues[ability.name] ?? 0}
             onChange={newValue =>
+              {if (ability.id === undefined) return;
               handleTemporaryChange(ability.id, ability.name, newValue)
-            }
+            }}
           />
         </Table.Td>
       </Table.Tr>,
