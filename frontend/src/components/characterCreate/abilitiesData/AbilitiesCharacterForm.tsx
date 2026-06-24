@@ -7,6 +7,7 @@ import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreate
 import { getInitialAbilitiesForCharacter } from '../../../api/characterCreation';
 import { useQuery } from '@tanstack/react-query';
 import { SubAbilitiesForm } from './SubAbilitiesForm';
+import { StyledCard } from '../../global/styledCard/StyledCard';
 
 type AbilityAssignment = {
   id: string;
@@ -61,7 +62,7 @@ export const AbilitiesCharacterForm = () => {
 
   return (
     <AbilitiesSelectionProvider initialValue={data!}>
-      <Card
+      <StyledCard
         withBorder
         shadow='sm'
         radius='md'
@@ -77,7 +78,7 @@ export const AbilitiesCharacterForm = () => {
         </Title>
 
         {getContent()}
-      </Card>
+      </StyledCard>
     </AbilitiesSelectionProvider>
   );
 };

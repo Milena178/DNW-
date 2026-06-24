@@ -17,9 +17,10 @@
   border-top: 1px solid var(--border);
   text-align: left;
 
-  & > div {
+  &>div {
     flex: 1 1 0;
     padding: 32px;
+
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
@@ -72,6 +73,7 @@
     &:hover {
       box-shadow: var(--shadow);
     }
+
     .button-icon {
       height: 18px;
       width: 18px;
@@ -98,6 +100,7 @@
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
+
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -119,6 +122,7 @@
     left: 0;
     border-left-color: var(--border);
   }
+
   &::after {
     right: 0;
     border-right-color: var(--border);
@@ -159,7 +163,11 @@ body {
 }
 
 .mantine-TextInput-input::placeholder,
-.mantine-Textarea-input::placeholder {
+.mantine-Textarea-input::placeholder,
+.mantine-Select-input::placeholder,
+.mantine-NumberInput-input::placeholder,
+.mantine-MultiSelect-input::placeholder,
+.mantine-MultiSelect-inputField::placeholder {
   color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
 }
@@ -170,7 +178,10 @@ body {
 }
 
 .mantine-TextInput-section,
-.mantine-PasswordInput-section {
+.mantine-PasswordInput-section,
+.mantine-NumberInput-section,
+.mantine-Select-section,
+.mantine-MultiSelect-section {
   color: var(--mantine-color-gold-4);
 }
 
@@ -181,3 +192,94 @@ body {
   --ai-color: var(--mantine-color-gold-4) !important;
   color: var(--mantine-color-gold-4) !important;
 }
+
+.mantine-Radio-radio {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Radio-radio:checked {
+  background-color: var(--mantine-color-gold-4) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Radio-label {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Pill-root,
+.mantine-InputClearButton-root {
+  background-color: var(--mantine-color-gold-4) !important;
+  border: 1px solid var(--mantine-color-navy-9) !important;
+  color: var(--mantine-color-navy-9) !important;
+}
+
+.mantine-NumberInput-control {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-NumberInput-control:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-Stepper-stepIcon {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Stepper-stepIcon[data-completed] {
+  background-color: var(--mantine-color-gold-4) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+}
+
+.mantine-Stepper-stepIcon[data-progress] {
+  border-color: var(--mantine-color-gold-3) !important;
+}
+
+.mantine-Stepper-stepLabel {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Stepper-separator {
+  background-color: var(--mantine-color-gold-7) !important;
+}
+
+.mantine-Select-dropdown {
+  background-color: var(--mantine-color-navy-9) !important;
+  border: 1px solid var(--mantine-color-gold-4) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-Select-option {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Select-option:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-MultiSelect-dropdown {
+  background-color: var(--mantine-color-navy-9) !important;
+  border: 1px solid var(--mantine-color-gold-4) !important;
+  border-radius: 0 !important;
+}
+.mantine-MultiSelect-option {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-MultiSelect-option:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
+}
+
+
+
