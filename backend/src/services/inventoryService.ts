@@ -10,7 +10,7 @@ export const moveOrUpdateItem = async (
   targetIsActive: boolean | undefined
 ) => {
   return await db.transaction(async tx => {
-    const currentItem = await selectInventoryItemById(id, characterId);
+    const currentItem = await selectInventoryItemById(id, characterId, tx);
     if (!currentItem) throw new Error('ITEM_NOT_FOUND');
 
     const currentQuantity = currentItem.quantity ?? 1;

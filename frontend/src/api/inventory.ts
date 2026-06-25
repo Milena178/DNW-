@@ -10,6 +10,11 @@ export async function fetchInventoryByCharacterId(
       credentials: 'include',
     });
 
+    if (!response.ok) {
+      const err = await response.json().catch(() => null);
+      throw new Error(err?.error || 'Fehler beim Laden des Inventars');
+    }
+
     const data = await response.json();
 
     const parsedData = inventoryResponseSchema.safeParse(data);

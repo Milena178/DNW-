@@ -134,6 +134,7 @@ export const ItemInfoModal = ({
                 mt='sm'
               />
               <NumberInput
+                className='textInput'
                 label='Menge auswählen'
                 description='Wie viele Items möchtest du bewegen/wegwerfen?'
                 value={amount}

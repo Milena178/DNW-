@@ -143,7 +143,7 @@ export const GeneralInventoryTable = ({
         >
           {item.name}
         </Table.Td>
-        <Table.Td>{item.category}</Table.Td>
+        <Table.Td>{mapMaterialTypeEnumToGerman(item.type as any) || item.type}</Table.Td>
         <Table.Td>
           <Badge
             variant='light'

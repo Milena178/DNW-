@@ -17,8 +17,12 @@ export const selectInventoryByCharacterId = async (characterId: number) => {
   return result;
 };
 
-export const selectInventoryItemById = async (id: number, characterId: number) => {
-  const result = await db.query.characterInventory.findFirst({
+export const selectInventoryItemById = async (
+  id: number,
+  characterId: number,
+  tx: any = db
+) => {
+  const result = await tx.query.characterInventory.findFirst({
     where: and(
       eq(characterInventory.id, id),
       eq(characterInventory.characterId, characterId)
