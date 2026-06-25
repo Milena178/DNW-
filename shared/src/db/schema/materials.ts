@@ -45,7 +45,7 @@ export const materials = pgTable('materials', {
   ...timestamps,
 });
 
-export const relation = relations(materials, ({ many }) => ({
+export const materialRelation = relations(materials, ({ many }) => ({
   meeleWeapons: many(meeleWeapons),
   rangeWeapons: many(rangeWeapons),
 }));

@@ -393,7 +393,6 @@ const seedRangeWeapons = async (
     .values(rangeWeaponData)
     .returning();
   console.log(`✓ Inserted ${insertedRangeWeapons.length} range weapons`);
-  return insertedMaterials;
 };
 
 const seedCharacterInventory = async (
@@ -539,11 +538,11 @@ const seed = async () => {
     await seedInitialRaceStats();
     await seedCharacterAbilities(charactersData, abilitiesData);
 
-    const materials = const insertedMaterials = await seedMaterials();
+    const materials = await seedMaterials();
     const weapons = await seedWeapons();
     await seedMeeleWeapons(materials, weapons);
     await seedRangeWeapons(materials, weapons);
-    await seedCharacterInventory(charactersData, insertedMaterials);
+    await seedCharacterInventory(charactersData, materials);
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);
