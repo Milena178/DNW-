@@ -6,7 +6,7 @@ import {
   CharacterAbilitiesSelectType,
 } from '@shared/index';
 import { db } from '..';
-import { eq, inArray } from 'drizzle-orm';
+import { eq, getTableColumns, inArray } from 'drizzle-orm';
 
 export const insertCharacterAbility = async (
   characterAbility: CharacterAbilitiesInsertType
@@ -28,9 +28,9 @@ export const insertCharacterAbilities = async (
 export const selectCharacterAbilitiesByCharacterId = async (characterId: number) => {
   const result = await db
     .select({
+      character_abilities: getTableColumns(characterAbilities),
       abilities: {
-        ...characterAbilities,
-        abilityName: abilities.name,
+        name: abilities.name,
         abilityType: abilities.abilityType,
         parentAbility: abilities.parentAbility,
       },
@@ -66,4 +66,19 @@ export const selectCharacterAbiltiesForMultipleCharacterIds = async (
     .where(inArray(characterAbilities.characterId, characterIds));
 
   return result as unknown as CharacterAbiltiesReturnType[];
+};
+
+export const updateCharacterAbilities = async (
+  id: number,
+  initialValue: number,
+  increment: number,
+  temporaryModifier: number,
+  totalValue: number
+) => {
+  const result = await db
+    .update(characterAbilities)
+    .set({ initialValue, increment, temporaryModifier, totalValue })
+    .where(eq(characterAbilities.id, id))
+    .returning();
+  return result[0];
 };
