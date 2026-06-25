@@ -251,7 +251,7 @@ body {
 }
 
 .mantine-Select-dropdown {
-  background-color: var(--mantine-color-navy-9) !important;
+  background-color: var(--mantine-color-darkblue-9) !important;
   border: 1px solid var(--mantine-color-gold-4) !important;
   border-radius: 0 !important;
 }
@@ -267,7 +267,7 @@ body {
 }
 
 .mantine-MultiSelect-dropdown {
-  background-color: var(--mantine-color-navy-9) !important;
+  background-color: var(--mantine-color-darkblue-9) !important;
   border: 1px solid var(--mantine-color-gold-4) !important;
   border-radius: 0 !important;
 }
