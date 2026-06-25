@@ -26,6 +26,7 @@ export const sortAbilitiesIntoHierarchy = (
 
     if (abilities.abilityType === 'main') {
       const ability: (typeof mainAbilities)[number] = {
+        id: character_abilities.id,
         name: abilities.name,
         stats: {
           start: character_abilities.initialValue,
@@ -38,6 +39,7 @@ export const sortAbilitiesIntoHierarchy = (
       const subAbilities = data
         .filter(item => item.abilities.parentAbility === abilities.name)
         .map(subItem => ({
+          id: subItem.character_abilities.id,
           name: subItem.abilities.name,
           stats: {
             start: subItem.character_abilities.initialValue,
@@ -76,5 +78,26 @@ export const fetchCharacterAbilitiesByCharacterId = async (
   } catch (err) {
     console.error(err);
     return null;
+  }
+};
+
+export const updateCharacterAbility = async (
+  id: number,
+  initialValue: number,
+  increment: number,
+  temporaryModifier: number,
+  totalValue: number
+) => {
+  try {
+    console.log('Calling PATCH:', buildUrl(`/character-ability/${id}`));
+    console.log('Body:', { initialValue, increment, temporaryModifier, totalValue });
+    const response = await fetch(buildUrl(`/character-ability/${id}`), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initialValue, increment, temporaryModifier, totalValue }),
+    });
+    console.log('Response status:', response.status);
+  } catch (err) {
+    console.error('Error updating character ability:', err);
   }
 };

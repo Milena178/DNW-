@@ -21,6 +21,8 @@ export * from './utils/ageConverter';
 export * from './utils/socialStatus';
 export * from './utils/basicStats';
 export * from './utils/audit';
+export * from './utils/weapons';
+export * from './utils/money';
 export * from './db/schema/characterInventory';
 export * from './requests/inventory/inventory';
 export * from './db/schema/materials';
