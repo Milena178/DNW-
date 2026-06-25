@@ -1,11 +1,14 @@
 .overview-wrapper {
   display: flex;
-  padding: 2rem 3.5rem;
-  height: calc(100vh - 5rem); /* 100% minus header height */
+  padding: 2rem 0;
 
   .left-panel {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
     width: 33%;
+    height: 100%;
 
     .character-name {
       color: var(--mantine-color-gold-5);
@@ -60,9 +63,12 @@
   }
 
   .right-panel {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
     width: 66%;
-
+    
     .stats-tabs {
       height: 100%;
 
@@ -95,4 +101,10 @@
       }
     }
   }
+}
+
+.character-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }

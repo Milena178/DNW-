@@ -12,6 +12,7 @@ import { TalentsTabTemp } from './TalentsTabTemp';
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
+import { StyledDivider } from '../../global/styledDivider/StyledDivider';
 
 type GeneralOverviewTabProps = {
   character: CharacterWithBasicStatsType;
@@ -24,15 +25,19 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
   return (
     <>
-      <Title
-        order={2}
-        style={{
-          fontFamily: 'var(--mantine-font-family-headings)',
-          margin: '1rem',
-        }}
-      >
-        {character.name}
-      </Title>
+      <div className={styles['character-name-wrapper']}>
+        <StyledDivider />
+        <Title
+          order={2}
+          style={{
+            fontFamily: 'var(--mantine-font-family-headings)',
+            margin: '1rem',
+          }}
+        >
+          {character.name}
+        </Title>
+        <StyledDivider />
+      </div>
 
       <section className={styles['overview-wrapper']}>
         <div className={styles['left-panel']}>

@@ -39,7 +39,7 @@ const DataField = ({ label, value }: { label: string; value: string | number }) 
       size='xs'
       tt='uppercase'
       fw={700}
-      c='dimmed'
+      c='var(--mantine-color-greyblue-8)'
       mb={2}
       style={{ letterSpacing: '0.5px' }}
     >
