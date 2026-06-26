@@ -1,3 +1,11 @@
+.character-name-wrapper {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
 .overview-wrapper {
   display: flex;
   padding: 2rem 0;
@@ -103,8 +111,3 @@
   }
 }
 
-.character-name-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
