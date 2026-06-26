@@ -9,7 +9,6 @@ import {
   Popover,
   NumberInput,
   Title,
-  Box,
 } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
 import styles from './CharacterAttributesTable.module.css';
