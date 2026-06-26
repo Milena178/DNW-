@@ -9,16 +9,11 @@ export function TalentsTabTemp() {
         mb='xl'
         align='center'
       >
-        <ActionIcon
-          variant='transparent'
-          color='gold'
-          size='xl'
-        >
-          <Trophy
-            size={32}
-            weight='duotone'
-          />
-        </ActionIcon>
+        <Trophy
+          size={32}
+          weight='duotone'
+          color='var(--mantine-color-gold-6)'
+        />
 
         <Title
           order={2}
@@ -49,7 +44,7 @@ export function TalentsTabTemp() {
           <Trophy
             size={64}
             weight='light'
-            color='var(--mantine-color-gray-6)'
+            color='var(--mantine-color-greyblue-9)'
           />
 
           <Title
@@ -61,7 +56,7 @@ export function TalentsTabTemp() {
           </Title>
 
           <Text
-            c='dimmed'
+            c='var(--mantine-color-greyblue-8)'
             ta='center'
             maw={400}
             lh={1.5}

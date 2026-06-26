@@ -10,21 +10,15 @@ import {
   ActionIcon,
   Paper,
 } from '@mantine/core';
-import {
-  GenderFemaleIcon,
-  GenderIntersexIcon,
-  GenderMaleIcon,
-  GenderNonbinaryIcon,
-  PencilSimpleIcon,
-  TranslateIcon,
-} from '@phosphor-icons/react';
-import type { CharacterSelectType, SexEnumType } from '@shared/index';
+import { PencilSimpleIcon, TranslateIcon } from '@phosphor-icons/react';
+import type { CharacterSelectType } from '@shared/index';
 import {
   languageEnumLabels,
   occupationEnumLabels,
   raceEnumLabels,
   religionEnumLabels,
 } from '../../../utils/enumHelper';
+import { GeneralGenderIcon } from '../../global/GeneralGenderIcon';
 
 const DataField = ({ label, value }: { label: string; value: string | number }) => (
   <Box
@@ -62,13 +56,7 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
         mb='xl'
         align='center'
       >
-        <ActionIcon
-          variant='transparent'
-          color='gold'
-          size='xl'
-        >
-          <GeneralGenderIcon gender={character.sex} />
-        </ActionIcon>
+        <GeneralGenderIcon gender={character.sex} />
 
         <Title
           order={2}
@@ -196,8 +184,8 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
           </Title>
           <Tooltip label='Hintergrundgeschichte bearbeiten'>
             <ActionIcon
-              variant='light'
-              color='gold'
+              variant='filled'
+              color='var(--mantine-color-gold-6)'
               radius='xl'
             >
               <PencilSimpleIcon size={18} />
@@ -235,41 +223,3 @@ export function GeneralTabTemp({ character }: { character: CharacterSelectType }
     </Box>
   );
 }
-
-type GeneralGenderIconProps = {
-  gender: SexEnumType;
-};
-
-const GeneralGenderIcon = ({ gender }: GeneralGenderIconProps) => {
-  switch (gender) {
-    case 'male':
-      return (
-        <GenderMaleIcon
-          size={32}
-          weight='duotone'
-        />
-      );
-    case 'female':
-      return (
-        <GenderFemaleIcon
-          size={32}
-          weight='duotone'
-        />
-      );
-    case 'agender':
-      return (
-        <GenderIntersexIcon
-          size={32}
-          weight='duotone'
-        />
-      );
-    case 'divers':
-    case 'non-binary':
-      return (
-        <GenderNonbinaryIcon
-          size={32}
-          weight='duotone'
-        />
-      );
-  }
-};
