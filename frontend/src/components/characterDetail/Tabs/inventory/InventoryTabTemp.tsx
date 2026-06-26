@@ -16,7 +16,6 @@ import {
   Sword,
   Diamond,
   MagnifyingGlass,
-  Hammer,
 } from '@phosphor-icons/react';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';

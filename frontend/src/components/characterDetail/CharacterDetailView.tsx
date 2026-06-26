@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
 import { GeneralOverviewTab } from './tabs/GeneralOverviewTab';
 
-
 export function CharacterDetailView({
   campaignId,
   playerId,

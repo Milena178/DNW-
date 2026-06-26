@@ -1,4 +1,4 @@
-import { Box, Group, Title, ActionIcon, Text, Stack, Card } from '@mantine/core';
+import { Box, Group, Title, Text, Stack, Card } from '@mantine/core';
 import { Trophy } from '@phosphor-icons/react';
 
 export function TalentsTabTemp() {
