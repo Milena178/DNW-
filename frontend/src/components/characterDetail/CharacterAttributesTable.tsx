@@ -356,10 +356,7 @@ export const CharacterAbilitiesTable = ({
 
   return (
     <>
-      <Group
-        mb='xl'
-        align='center'
-      >
+      <Group mb='xl'>
         <LightbulbFilamentIcon
           size={32}
           weight='duotone'
@@ -367,7 +364,7 @@ export const CharacterAbilitiesTable = ({
         />
         <Title
           order={2}
-          style={{ fontFamily: 'var(--mantine-font-family-headings)' }}
+          style={{ fontFamily: 'var(--mantine-font-family-headings)', fontSize: '2rem' }}
         >
           Fähigkeiten
         </Title>

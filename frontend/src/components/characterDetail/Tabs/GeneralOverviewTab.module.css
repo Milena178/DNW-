@@ -1,11 +1,22 @@
+.character-name-wrapper {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
 .overview-wrapper {
   display: flex;
-  padding: 2rem 3.5rem;
-  height: calc(100vh - 5rem); /* 100% minus header height */
+  padding: 2rem 0;
 
   .left-panel {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
     width: 33%;
+    height: 100%;
 
     .character-name {
       color: var(--mantine-color-gold-5);
@@ -45,8 +56,9 @@
           height: 5.5rem;
           padding: 0;
           cursor: pointer;
+          color: var(--mantine-color-navy-9);
           background-color: var(--mantine-color-gold-6);
-          border: 1px solid var(--mantine-color-navy-9);
+          border: none;
           border-radius: 0;
 
           > svg {
@@ -59,19 +71,22 @@
   }
 
   .right-panel {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
     width: 66%;
 
     .stats-tabs {
       height: 100%;
-      border-bottom: 2px solid var(--mantine-color-gold-9) !important; /* gelbe Leiste */
 
       .stats-tabs-list {
         width: 100%;
         flex-wrap: nowrap;
         white-space: nowrap;
         overflow-x: auto;
-        border-bottom: 2px solid var(--mantine-color-gold-9) !important;
+        border-bottom: 1px solid var(--mantine-color-gold-4);
+        --tab-border-color: transparent; /* Entfernt die Standardborder der Tabs (weiße Linie) */
 
         > button {
           width: calc(100% / 4);
