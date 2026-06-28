@@ -2,7 +2,6 @@ import { Card, Table, ActionIcon, Badge, Text } from '@mantine/core';
 import { Check, Info, X } from '@phosphor-icons/react';
 import styles from './SharedInventoryTable.module.css';
 import { useMemo, useState } from 'react';
-import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 import {
   canMoveItemToState,
   mapMaterialTypeEnumToGerman,
@@ -16,11 +15,13 @@ import {
   updateInventoryItemStatus,
 } from '../../../../api/inventory';
 import { notifications } from '@mantine/notifications';
+import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 
 type GeneralInventoryTableProps = {
   isActive: boolean;
   searchQuery?: string;
   inventoryData: AnyInventoryItemType[];
+  fullInventory: AnyInventoryItemType[];
   characterId: number;
   onInventoryChanged: () => void;
 };
@@ -29,6 +30,7 @@ export const GeneralInventoryTable = ({
   isActive,
   searchQuery = '',
   inventoryData,
+  fullInventory,
   characterId,
   onInventoryChanged,
 }: GeneralInventoryTableProps) => {
@@ -49,7 +51,7 @@ export const GeneralInventoryTable = ({
     amount: number
   ) => {
     const validation = canMoveItemToState(
-      inventoryData,
+      fullInventory,
       inventoryId,
       targetIsActive,
       amount

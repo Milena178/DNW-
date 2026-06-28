@@ -19,7 +19,7 @@ export type ModalDataType = {
   rarityColor?: string;
   attributes: Array<{ label: string; value: ReactNode }>;
   description?: string;
-  quantity: number;
+  quantity?: number;
 };
 
 type ItemInfoModalProps = {
@@ -45,9 +45,11 @@ export const ItemInfoModal = ({
 }: ItemInfoModalProps) => {
   const [amount, setAmount] = useState<number>(1);
 
+  const itemQuantity = itemData?.quantity ?? 1;
+
   useEffect(() => {
-    if (itemData) setAmount(itemData.quantity);
-  }, [itemData]);
+    if (itemData) setAmount(itemQuantity);
+  }, [itemData, itemQuantity]);
 
   if (!itemData) return null;
 
@@ -127,7 +129,7 @@ export const ItemInfoModal = ({
             </>
           )}
 
-          {itemData.quantity > 1 && (
+          {itemQuantity > 1 && (
             <>
               <Divider
                 color='var(--mantine-color-darkblue-9)'
@@ -140,7 +142,7 @@ export const ItemInfoModal = ({
                 value={amount}
                 onChange={val => setAmount(Number(val) || 1)}
                 min={1}
-                max={itemData.quantity}
+                max={itemQuantity}
                 allowDecimal={false}
                 allowNegative={false}
               />

@@ -7,7 +7,7 @@ import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 export type BodyPart = 'Kopf' | 'Oberkörper' | 'Hände' | 'Beine' | 'Füße';
 
 export type ClothingItemType = {
-  id: string;
+  id: number;
   bodyPart: BodyPart;
   name: string;
   armor: number;
@@ -32,7 +32,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
   const dummyData: ClothingItemType[] = isActive
     ? [
         {
-          id: '1',
+          id: 1,
           bodyPart: 'Oberkörper',
           name: 'Einfaches Hemd',
           armor: 0,
@@ -43,7 +43,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
           description: 'nichts besonders',
         },
         {
-          id: '2',
+          id: 2,
           bodyPart: 'Füße',
           name: 'Schwere Schuhe',
           armor: 1,
@@ -58,7 +58,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
       ]
     : [
         {
-          id: '3',
+          id: 3,
           bodyPart: 'Kopf',
           name: 'Schattenkapuze',
           armor: 1,
@@ -68,7 +68,7 @@ export const ClothingTable = ({ isActive, searchQuery = '' }: ClothingTableProps
           space: 2,
         },
         {
-          id: '4',
+          id: 4,
           bodyPart: 'Oberkörper',
           name: 'Einfaches Hemd',
           armor: 0,

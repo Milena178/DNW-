@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ItemInfoModal, type ModalDataType } from './ItemInfoModal';
 
 export type WeaponItemType = {
-  id: string;
+  id: number;
   name: string;
   type: 'Nahkampf' | 'Fernkampf' | 'Schild' | 'Munition' | 'Zubehör';
   combatValue: string;
@@ -29,7 +29,7 @@ export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) =>
   const dummyData: WeaponItemType[] = isActive
     ? [
         {
-          id: '1',
+          id: 1,
           name: 'Flammenschwert',
           type: 'Nahkampf',
           combatValue: '1d8 + 2',
@@ -42,7 +42,7 @@ export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) =>
           space: 5,
         },
         {
-          id: '2',
+          id: 2,
           name: 'Rundschild',
           type: 'Schild',
           combatValue: '+4 Blocken',
@@ -53,7 +53,7 @@ export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) =>
           space: 3,
         },
         {
-          id: '3',
+          id: 3,
           name: 'Eisenpfeile',
           type: 'Munition',
           combatValue: '8d50 + 202',
@@ -66,7 +66,7 @@ export const WeaponTable = ({ isActive, searchQuery = '' }: WeaponTableProps) =>
       ]
     : [
         {
-          id: '4',
+          id: 4,
           name: 'Runenbogen',
           type: 'Fernkampf',
           combatValue: '2',

@@ -18,13 +18,13 @@ import {
   Diamond,
   MagnifyingGlass,
 } from '@phosphor-icons/react';
+import styles from './InventoryTabTemp.module.css';
+import { calculateInventorySpace, type AnyInventoryItemType } from '@shared/index';
+import { fetchInventoryByCharacterId } from '../../../../api/inventory';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
-import styles from './InventoryTabTemp.module.css';
-import { calculateInventorySpace, type AnyInventoryItemType } from '@shared/index';
-import { fetchInventoryByCharacterId } from '../../../../api/inventory';
 
 type InventoryTabProps = {
   characterId: number;
@@ -60,6 +60,10 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
   const materialItems = useMemo(() => {
     return currentInventory.filter(item => item.category === 'material');
   }, [currentInventory]);
+
+  const allMaterialItems = useMemo(() => {
+    return inventoryData.filter(item => item.category === 'material');
+  }, [inventoryData]);
 
   if (isLoading) {
     return (
@@ -177,6 +181,7 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
             isActive={isActive}
             searchQuery={searchQuery}
             inventoryData={materialItems}
+            fullInventory={allMaterialItems}
             characterId={characterId}
             onInventoryChanged={loadInventory}
           />
