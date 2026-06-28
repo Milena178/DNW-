@@ -37,14 +37,15 @@
       justify-content: center;
       align-items: center;
       margin-bottom: 3rem;
+      padding: 0 1rem;
 
       img {
         max-height: 200px;
-        width: auto;
       }
 
       .floating-stats {
         position: absolute;
+        margin-top: 1rem;
         bottom: -1.5rem;
         left: 0;
         display: flex;

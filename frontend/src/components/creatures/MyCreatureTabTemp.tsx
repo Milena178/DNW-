@@ -207,10 +207,7 @@ export function MyCreatureTabTemp() {
 
       <section className={styles['overview-wrapper']}>
         <div className={styles['left-panel']}>
-          <Container
-            className={styles['image-wrapper']}
-            p='md'
-          >
+          <Container className={styles['image-wrapper']}>
             <StyledCard>
               <Image
                 src={currentCreature.imageUrl}

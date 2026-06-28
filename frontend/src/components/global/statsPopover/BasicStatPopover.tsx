@@ -70,7 +70,9 @@ export const BasicStatPopover = ({
     >
       <Popover.Target>
         <Stack className={styles['basic-stat-target']}>
-          <Text className={styles['stat-label']}>{statType ? statLabels[statType] : 'Stat'}</Text>
+          <Text className={styles['stat-label']}>
+            {statType ? statLabels[statType] : 'Stat'}
+          </Text>
           <Group className={styles['basic-stat']}>
             {totalValue && (
               <Progress
@@ -85,7 +87,7 @@ export const BasicStatPopover = ({
         </Stack>
       </Popover.Target>
 
-      <Popover.Dropdown 
+      <Popover.Dropdown
         className={styles['popover']}
         hidden={!characterId}
       >
