@@ -81,45 +81,50 @@ export const BasicStatPopover = ({
         </Stack>
       </Popover.Target>
 
-      <Popover.Dropdown>
-        <Group>
-          <NumberInput
-            allowNegative={false}
-            allowLeadingZeros={false}
-            min={0}
-            value={selectedNumber}
-            onChange={e => {
-              const val = e.valueOf();
-              setSelectedNumber(typeof val === 'string' ? 0 : val);
-            }}
-          />
+      <Popover.Dropdown className={styles['popover']}>
+        <NumberInput
+          styles={{
+            input: {
+              backgroundColor: 'var(--mantine-color-gold-4)',
+              borderRadius: 0,
+              color: 'var(--mantine-color-navy-9)',
+            },
+          }}
+          allowNegative={false}
+          allowLeadingZeros={false}
+          min={0}
+          value={selectedNumber}
+          onChange={e => {
+            const val = e.valueOf();
+            setSelectedNumber(typeof val === 'string' ? 0 : val);
+          }}
+        />
 
-          <ActionIcon
-            variant='subtle'
-            color='green'
-            onClick={() => {
-              if (selectedNumber === 0) return;
+        <ActionIcon
+          variant='subtle'
+          color='green'
+          onClick={() => {
+            if (selectedNumber === 0) return;
 
-              setValue(prev => prev + selectedNumber);
-              mutation.mutate({ type: 'increment', amount: selectedNumber });
-            }}
-          >
-            <PlusCircleIcon size='32px' />
-          </ActionIcon>
+            setValue(prev => prev + selectedNumber);
+            mutation.mutate({ type: 'increment', amount: selectedNumber });
+          }}
+        >
+          <PlusCircleIcon size='32px' />
+        </ActionIcon>
 
-          <ActionIcon
-            variant='subtle'
-            color='red'
-            onClick={() => {
-              if (selectedNumber === 0) return;
+        <ActionIcon
+          variant='subtle'
+          color='red'
+          onClick={() => {
+            if (selectedNumber === 0) return;
 
-              setValue(prev => prev - selectedNumber);
-              mutation.mutate({ type: 'decrement', amount: selectedNumber });
-            }}
-          >
-            <MinusCircleIcon size='32px' />
-          </ActionIcon>
-        </Group>
+            setValue(prev => prev - selectedNumber);
+            mutation.mutate({ type: 'decrement', amount: selectedNumber });
+          }}
+        >
+          <MinusCircleIcon size='32px' />
+        </ActionIcon>
       </Popover.Dropdown>
     </Popover>
   );

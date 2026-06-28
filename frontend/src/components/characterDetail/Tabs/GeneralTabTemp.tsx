@@ -51,7 +51,7 @@ const DataField = ({ label, value }: { label: string; value: string | number }) 
 
 export function GeneralTabTemp({ character }: { character: CharacterSelectType }) {
   return (
-    <Box p='md'>
+    <Box mt='xl'>
       <Group
         mb='xl'
         align='center'

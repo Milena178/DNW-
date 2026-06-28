@@ -3,7 +3,7 @@ import { Hammer } from '@phosphor-icons/react';
 
 export function CraftTabTemp() {
   return (
-    <Box p='md'>
+    <Box mt='xl'>
       {/* --- HEADER --- */}
       <Group
         mb='xl'

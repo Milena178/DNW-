@@ -3,7 +3,7 @@ import { Trophy } from '@phosphor-icons/react';
 
 export function TalentsTabTemp() {
   return (
-    <Box p='md'>
+    <Box mt='xl'>
       {/* --- HEADER --- */}
       <Group
         mb='xl'
