@@ -6,8 +6,6 @@ import {
   Badge,
   Group,
   ActionIcon,
-  Popover,
-  NumberInput,
   Title,
 } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
