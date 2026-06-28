@@ -1,10 +1,11 @@
-import { Avatar, Button, Divider, Grid, Group, Loader, Stack, Text } from '@mantine/core';
+import { Avatar, Box, Button, Grid, Group, Loader, Stack, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { fetchPlayersByCampaignId } from '../../api/campaigns';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import styles from './CampaignDetailTab.module.css';
+import { StyledDividerWithLabel } from '../global/styledDivider/StyledDivider';
 
 type PlayerType = {
   id: string;
@@ -34,21 +35,12 @@ export function CampaignPlayersSection({
 
   return (
     <>
-      <Divider
-        my='xl'
-        color='var(--mantine-color-greyblue-3)'
-        label={
-          <Text
-            fw={500}
-            size='md'
-            c='var(--mantine-color-greyblue-3)'
-          >
-            Deine Mitspieler{' '}
-          </Text>
-        }
-        labelPosition='center'
-      />
-
+      <Box
+        mb='lg'
+        mt='xl'
+      >
+        <StyledDividerWithLabel label='Deine Mitspieler' />
+      </Box>
       <Group
         justify='flex-end'
         mb='md'

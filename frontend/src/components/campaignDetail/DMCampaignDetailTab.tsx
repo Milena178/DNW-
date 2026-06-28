@@ -1,6 +1,6 @@
 import {
+  Box,
   Button,
-  Divider,
   Grid,
   Group,
   Image,
@@ -19,7 +19,10 @@ import { CharacterCard } from '../character/CharacterCard';
 import { CharacterDetailModal } from '../character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
-import { StyledDivider } from '../global/styledDivider/StyledDivider';
+import {
+  StyledDivider,
+  StyledDividerWithLabel,
+} from '../global/styledDivider/StyledDivider';
 import { InvitePlayerModal } from './InvitePlayerModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
 import { ManagePlayersModal } from './ManagePlayersModal';
@@ -128,20 +131,9 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       />
 
       {/* Characters Section */}
-      <Divider
-        my='xl'
-        color='var(--mantine-color-greyblue-3)'
-        label={
-          <Text
-            fw={500}
-            size='md'
-            c='var(--mantine-color-greyblue-3)'
-          >
-            Charaktere in der Kampagne{' '}
-          </Text>
-        }
-        labelPosition='center'
-      />
+      <Box mt='xl'>
+        <StyledDividerWithLabel label='Charaktere in der Kampagne' />
+      </Box>
       <Group
         justify='flex-end'
         align='center'

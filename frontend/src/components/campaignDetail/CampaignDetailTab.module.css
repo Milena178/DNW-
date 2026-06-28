@@ -21,9 +21,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  margin-bottom: 2rem;
 }
 
 .hero-title {
-  text-align: center;
+  text-align: left;
 }
