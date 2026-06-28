@@ -17,12 +17,12 @@ import {
   ChartBar,
 } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable } from '../characterDetail/CharacterAttributesTable';
-import creature1 from '../../assets/placeholder/Creature1.png';
-import creature2 from '../../assets/placeholder/Creature2.png';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import styles from './MyCreatureTabTemp.module.css';
 import { BasicStatPopover } from '../global/statsPopover/BasicStatPopover';
+import { DUMMY_CREATURES, type CreatureResourceKey } from './creatureDummyData';
+import { GeneralTabTemp } from './tabs/GeneralTabTemp';
 
 type FloatingStatType = {
   key: string;
@@ -32,29 +32,9 @@ type FloatingStatType = {
 };
 
 type ResourceType = {
-  key: string;
-  label: string;
+  key: CreatureResourceKey;
   current: number;
   max: number;
-};
-
-type CreatureType = {
-  id: string;
-  name: string;
-  imageUrl: string;
-  stats: {
-    floating: {
-      speed: number;
-      rank: number;
-      threat: number;
-    };
-    resources: {
-      health: { current: number; max: number };
-      mana: { current: number; max: number };
-      focus: { current: number; max: number };
-      wrath: { current: number; max: number };
-    };
-  };
 };
 
 type PlaceholderTabType = {
@@ -62,49 +42,19 @@ type PlaceholderTabType = {
   text: string;
 };
 
-const DUMMY_CREATURES: CreatureType[] = [
-  {
-    id: '1',
-    name: 'Feuerkralle',
-    imageUrl: creature1,
-    stats: {
-      floating: { speed: 9, rank: 28, threat: 3 },
-      resources: {
-        health: { current: 1337, max: 1500 },
-        mana: { current: 37, max: 100 },
-        focus: { current: 21, max: 50 },
-        wrath: { current: 9, max: 10 },
-      },
-    },
-  },
-  {
-    id: '2',
-    name: 'Schattenweber',
-    imageUrl: creature2,
-    stats: {
-      floating: { speed: 12, rank: 15, threat: 5 },
-      resources: {
-        health: { current: 850, max: 850 },
-        mana: { current: 120, max: 200 },
-        focus: { current: 40, max: 50 },
-        wrath: { current: 2, max: 10 },
-      },
-    },
-  },
-];
-
 const PLACEHOLDER_TABS: PlaceholderTabType[] = [
   { value: 'talents', text: 'Noch keine Talente vorhanden.' },
   { value: 'inventory', text: 'Inventar ist leer.' },
 ];
 
 // Mapping von Creature resource keys zu BasicStatPopover statTypes
-const STAT_TYPE_MAP: Record<string, 'health' | 'mana' | 'focus' | 'anger'> = {
-  health: 'health',
-  mana: 'mana',
-  focus: 'focus',
-  wrath: 'anger',
-};
+const STAT_TYPE_MAP: Record<CreatureResourceKey, 'health' | 'mana' | 'focus' | 'anger'> =
+  {
+    health: 'health',
+    mana: 'mana',
+    focus: 'focus',
+    wrath: 'anger',
+  };
 
 export function MyCreatureTabTemp() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -142,25 +92,21 @@ export function MyCreatureTabTemp() {
   const resources: ResourceType[] = [
     {
       key: 'health',
-      label: 'Leben',
       current: currentCreature.stats.resources.health.current,
       max: currentCreature.stats.resources.health.max,
     },
     {
       key: 'mana',
-      label: 'Mana',
       current: currentCreature.stats.resources.mana.current,
       max: currentCreature.stats.resources.mana.max,
     },
     {
       key: 'focus',
-      label: 'Fokus',
       current: currentCreature.stats.resources.focus.current,
       max: currentCreature.stats.resources.focus.max,
     },
     {
       key: 'wrath',
-      label: 'Zorn',
       current: currentCreature.stats.resources.wrath.current,
       max: currentCreature.stats.resources.wrath.max,
     },
@@ -227,10 +173,7 @@ export function MyCreatureTabTemp() {
                     shadow='xl'
                     className={styles['floating-card']}
                   >
-                    <Icon
-                      size={30}
-                      weight='bold'
-                    />
+                    <Icon size={30} />
                     <Text
                       size='xl'
                       fw='bold'
@@ -277,13 +220,7 @@ export function MyCreatureTabTemp() {
             </Tabs.List>
 
             <Tabs.Panel value='general'>
-              <Text
-                c='dimmed'
-                ta='center'
-                mt='xl'
-              >
-                Allgemeine Infos folgen hier.
-              </Text>
+              <GeneralTabTemp creature={currentCreature} />
             </Tabs.Panel>
 
             <Tabs.Panel

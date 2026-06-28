@@ -1,9 +1,6 @@
 .creature-name-wrapper {
   display: flex;
-  width: 100%;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
 }
 
 .creature-name-controls {
@@ -137,4 +134,21 @@
 .resource-value {
   width: 70px;
   text-align: right;
+}
+
+@media (max-width: 64em) {
+  .creature-name-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .overview-wrapper {
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .left-panel,
+    .right-panel {
+      width: 100%;
+    }
+  }
 }
