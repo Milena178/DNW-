@@ -67,24 +67,23 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         </Grid.Col>
 
         {/* Description */}
-        {campaign.description && (
-          <Grid.Col span={{ base: 12, md: 6 }}>
-            <Group justify='center'>
-              <Title
-                order={1}
-                className={styles['hero-title']}
-              >
-                {campaign.title}
-              </Title>
-              <Button
-                onClick={openEdit}
-                radius={2}
-                variant='outline'
-              >
-                <PencilSimple size={20} />
-              </Button>
-            </Group>
-
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <Group justify='center'>
+            <Title
+              order={1}
+              className={styles['hero-title']}
+            >
+              {campaign.title}
+            </Title>
+            <Button
+              onClick={openEdit}
+              radius={2}
+              variant='outline'
+            >
+              <PencilSimple size={20} />
+            </Button>
+          </Group>
+          {campaign.description && (
             <StyledCard p='xl'>
               <Spoiler
                 maxHeight={230}
@@ -100,8 +99,8 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                 </Text>
               </Spoiler>
             </StyledCard>
-          </Grid.Col>
-        )}
+          )}
+        </Grid.Col>
       </Grid>
 
       {/* Players Section */}
