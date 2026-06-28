@@ -7,11 +7,27 @@ import {
   getInventoryByCharacter,
   updateInventoryItem,
 } from './inventoryHandler';
+import { requireCharacterOwnership } from '../../middlewares/requireCharacterOwnership';
 
 export const inventoryRouter = Router();
 export const inventoryRegistry = new OpenAPIRegistry();
 
-inventoryRouter.get('/character/:characterId', requireAuth, getInventoryByCharacter);
-inventoryRouter.post('/', requireAuth, addInventoryItem);
-inventoryRouter.patch('/:id/character/:characterId', requireAuth, updateInventoryItem);
-inventoryRouter.delete('/:id/character/:characterId', requireAuth, deleteInventoryItem);
+inventoryRouter.get(
+  '/character/:characterId',
+  requireAuth,
+  requireCharacterOwnership,
+  getInventoryByCharacter
+);
+inventoryRouter.post('/', requireAuth, requireCharacterOwnership, addInventoryItem);
+inventoryRouter.patch(
+  '/:id/character/:characterId',
+  requireAuth,
+  requireCharacterOwnership,
+  updateInventoryItem
+);
+inventoryRouter.delete(
+  '/:id/character/:characterId',
+  requireAuth,
+  requireCharacterOwnership,
+  deleteInventoryItem
+);
