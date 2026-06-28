@@ -59,6 +59,9 @@ const STAT_TYPE_MAP: Record<CreatureResourceKey, 'health' | 'mana' | 'focus' | '
 export function MyCreatureTabTemp() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentCreature = DUMMY_CREATURES[currentIndex];
+  const totalCreatures = DUMMY_CREATURES.length;
+  const hasMultipleCreatures = totalCreatures > 1;
+  const creaturePositionLabel = `${currentIndex + 1} von ${totalCreatures}`;
 
   const handleNext = () => {
     setCurrentIndex(prev => (prev + 1) % DUMMY_CREATURES.length);
@@ -116,38 +119,54 @@ export function MyCreatureTabTemp() {
     <>
       <div className={styles['creature-name-wrapper']}>
         <div className={styles['creature-name-controls']}>
-          <ActionIcon
-            variant='subtle'
-            color='var(--mantine-color-gold-6)'
-            size='lg'
-            onClick={handlePrev}
-          >
-            <CaretLeft
-              size={24}
-              weight='bold'
-            />
-          </ActionIcon>
+          {hasMultipleCreatures ? (
+            <ActionIcon
+              variant='subtle'
+              color='var(--mantine-color-gold-6)'
+              size='lg'
+              onClick={handlePrev}
+              aria-label='Vorherige Kreatur'
+            >
+              <CaretLeft
+                size={24}
+                weight='bold'
+              />
+            </ActionIcon>
+          ) : null}
           <div style={{ width: '100%' }}>
             <StyledDivider />
+
             <Title
               order={2}
               className={styles['creature-name']}
             >
               {currentCreature.name}
             </Title>
+            <Text
+              ta='center'
+              size='sm'
+              c='var(--mantine-color-greyblue-6)'
+              m='xs'
+            >
+              {creaturePositionLabel}
+            </Text>
             <StyledDivider />
           </div>
-          <ActionIcon
-            variant='subtle'
-            color='var(--mantine-color-gold-6)'
-            size='lg'
-            onClick={handleNext}
-          >
-            <CaretRight
-              size={24}
-              weight='bold'
-            />
-          </ActionIcon>
+
+          {hasMultipleCreatures ? (
+            <ActionIcon
+              variant='subtle'
+              color='var(--mantine-color-gold-6)'
+              size='lg'
+              onClick={handleNext}
+              aria-label='Nächste Kreatur'
+            >
+              <CaretRight
+                size={24}
+                weight='bold'
+              />
+            </ActionIcon>
+          ) : null}
         </div>
       </div>
 
@@ -236,7 +255,7 @@ export function MyCreatureTabTemp() {
                 value={tab.value}
               >
                 <Text
-                  c='dimmed'
+                  c='var(--mantine-color-greyblue-6)'
                   ta='center'
                   mt='xl'
                 >

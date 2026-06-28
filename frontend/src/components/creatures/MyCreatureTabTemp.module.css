@@ -1,6 +1,7 @@
 .creature-name-wrapper {
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .creature-name-controls {
@@ -8,12 +9,11 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 0.5rem;
 }
 
 .creature-name {
   font-family: var(--mantine-font-family-headings);
-  margin: 1rem;
+  margin-top: 0.5rem;
 }
 
 .overview-wrapper {
