@@ -1,4 +1,4 @@
-import { Card, Loader, Title } from '@mantine/core';
+import { Loader, Title } from '@mantine/core';
 import { MainAbilitiesForm } from './MainAbilitiesForm';
 import styles from './AbilitiesCharacterForm.module.css';
 import { useState } from 'react';

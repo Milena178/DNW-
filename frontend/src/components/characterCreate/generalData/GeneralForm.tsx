@@ -71,7 +71,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
 
       <Group
         wrap='nowrap'
-        grow gap='xl'
+        grow
+        gap='xl'
       >
         <TextInput
           className={styles['name-input']}
@@ -117,7 +118,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
 
       <Group
         wrap='nowrap'
-        grow gap='xl'
+        grow
+        gap='xl'
       >
         <NumberInput
           className={styles['height-input']}

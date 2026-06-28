@@ -1,4 +1,4 @@
-import { ActionIcon, Card, Divider, Stack, Text, Title } from '@mantine/core';
+import { ActionIcon, Divider, Stack, Text, Title } from '@mantine/core';
 import styles from './TalentsCharacterForm.module.css';
 import { ArrowRightIcon } from '@phosphor-icons/react';
 import { StyledCard } from '../../global/styledCard/StyledCard';
