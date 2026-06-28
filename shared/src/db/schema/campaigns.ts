@@ -77,5 +77,4 @@ export type UpdateCampaignPayload = {
 };
 
 export type CreateCampaignResult =
-  | { success: true; data: CampaignSelectType }
-  | { success: false; message: string };
+  { success: true; data: CampaignSelectType } | { success: false; message: string };
