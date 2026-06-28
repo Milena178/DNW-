@@ -36,7 +36,7 @@
 .stat-progress {
   flex: 1;
   max-width: 65%;
-  background-color: var(--mantine-color-navy-2);
+  background-color: var(--mantine-color-greyblue-9);
 }
 
 .stat-score {

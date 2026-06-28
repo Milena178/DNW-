@@ -8,7 +8,7 @@
   border-bottom: none !important;
   align-items: flex-end;
   --tabs-list-border-size: 0px;
-  --tab-border-color: transparent;
+  --tab-border-color: transparent; /* Entfernt die Standardborder der Tabs (weiße Linie) */
 }
 
 .tab {
