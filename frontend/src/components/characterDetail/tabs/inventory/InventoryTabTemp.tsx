@@ -104,23 +104,22 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
         mt='md'
       >
         {/* Toggle zwischen aktiven und inaktiven Inventar */}
-        <Group justify='left'>
-          <SegmentedControl
-            value={inventoryState}
-            onChange={val => setInventoryState(val as 'active' | 'inactive')}
-            data={[
-              { label: 'aktives Inventar', value: 'active' },
-              { label: 'inaktives Inventar', value: 'inactive' },
-            ]}
-            radius='xs'
-            size='sm'
-            classNames={{
-              root: styles.segmentedRoot,
-              indicator: styles.segmentedIndicator,
-              label: styles.segmentedLabel,
-            }}
-          />
-        </Group>
+        <SegmentedControl
+          fullWidth
+          value={inventoryState}
+          onChange={val => setInventoryState(val as 'active' | 'inactive')}
+          data={[
+            { label: 'aktives Inventar', value: 'active' },
+            { label: 'inaktives Inventar', value: 'inactive' },
+          ]}
+          radius='xs'
+          size='sm'
+          classNames={{
+            root: styles.segmentedRoot,
+            indicator: styles.segmentedIndicator,
+            label: styles.segmentedLabel,
+          }}
+        />
 
         {/* Verfügbarer Platz */}
         <Group px='xs'>
