@@ -629,6 +629,7 @@ export const materialTypeEnumSchema = z.enum([
   'stone',
   'food',
 ]);
+
 export type MaterialTypeEnumType = z.infer<typeof materialTypeEnumSchema>;
 export const materialTypeEnum = pgEnum('materialType', [
   'metal',
@@ -643,6 +644,35 @@ export const materialTypeEnum = pgEnum('materialType', [
   'stone',
   'food',
 ]);
+
+export const mapMaterialTypeEnumToGerman = (value: MaterialTypeEnumType) => {
+  switch (value) {
+    case 'metal':
+      return 'Metall';
+    case 'wood':
+      return 'Holz';
+    case 'crystal':
+      return 'Kristall';
+    case 'magic crystal':
+      return 'Magiekristall';
+    case 'plant':
+      return 'Pflanze';
+    case 'monster loot':
+      return 'Monsterloot';
+    case 'leather':
+      return 'Leder';
+    case 'fabric':
+      return 'Stoff';
+    case 'liquid':
+      return 'Flüssigkeit';
+    case 'stone':
+      return 'Stein';
+    case 'food':
+      return 'Nahrung';
+    default:
+      return '';
+  }
+};
 
 export const rarityEnumSchema = z.enum([
   'common',
@@ -670,6 +700,60 @@ export const rarityEnum = pgEnum('rarity', [
   'mythical',
 ]);
 
+export const mapRarityEnumToGerman = (value: RarityEnumType) => {
+  switch (value) {
+    case 'common':
+      return 'Gewöhnlich';
+    case 'uncommon':
+      return 'Ungewöhnlich';
+    case 'rare':
+      return 'Rar';
+    case 'scant':
+      return 'Selten';
+    case 'exquisite':
+      return 'Erlesen';
+    case 'extremely rare':
+      return 'Sehr selten';
+    case 'sublime':
+      return 'Erhaben';
+    case 'epic':
+      return 'Episch';
+    case 'legendary':
+      return 'Legendär';
+    case 'mythical':
+      return 'Mythisch';
+    default:
+      return '';
+  }
+};
+
+export const mapRarityEnumToColor = (value: RarityEnumType): string => {
+  switch (value) {
+    case 'common':
+      return 'gray';
+    case 'uncommon':
+      return 'lime.5';
+    case 'rare':
+      return 'teal.6';
+    case 'scant':
+      return 'blue.6';
+    case 'exquisite':
+      return 'violet.7';
+    case 'extremely rare':
+      return 'pink.9';
+    case 'sublime':
+      return 'pink.5';
+    case 'epic':
+      return 'yellow.5';
+    case 'legendary':
+      return 'orange.6';
+    case 'mythical':
+      return 'red.7';
+    default:
+      return 'gray';
+  }
+};
+
 export const materialoccurranceEnumSchema = z.enum([
   'terrestrial',
   'water',
@@ -684,6 +768,41 @@ export const materialoccurranceEnum = pgEnum('material_occurrance', [
   'air',
 ]);
 
+export const mapMaterialoccurranceEnumToGerman = (value: MaterialoccurranceEnumType) => {
+  switch (value) {
+    case 'terrestrial':
+      return 'Land';
+    case 'water':
+      return 'Wasser';
+    case 'underground':
+      return 'Im Boden';
+    case 'air':
+      return 'Luft';
+    default:
+      return '';
+  }
+};
+
 export const temperatureEnumSchema = z.enum(['cold', 'moderate', 'warm']);
 export type TemperatureEnumType = z.infer<typeof temperatureEnumSchema>;
 export const temperatureEnum = pgEnum('temperature', ['cold', 'moderate', 'warm']);
+
+export const weaponHandlingEnumSchema = z.enum(['single', 'dual']);
+export type WeaponHandlingEnumType = z.infer<typeof weaponHandlingEnumSchema>;
+export const weaponHandlingEnum = pgEnum('weapon_handling_enum', ['single', 'dual']);
+
+export const baseWeaponTypeEnumSchema = z.enum(['meele', 'range', 'magic']);
+export type BaseWeaponTypeEnumType = z.infer<typeof baseWeaponTypeEnumSchema>;
+export const baseWeaponTypeEnum = pgEnum('base_weapon_type', ['meele', 'range', 'magic']);
+export const mapTemperatureEnumToGerman = (value: TemperatureEnumType) => {
+  switch (value) {
+    case 'cold':
+      return 'Kalt';
+    case 'moderate':
+      return 'Gemäßigt';
+    case 'warm':
+      return 'Warm';
+    default:
+      return '';
+  }
+};

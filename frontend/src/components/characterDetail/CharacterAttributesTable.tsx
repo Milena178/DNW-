@@ -7,7 +7,6 @@ import {
   Group,
   ActionIcon,
   Popover,
-  Stack,
   NumberInput,
   Title,
 } from '@mantine/core';
@@ -20,8 +19,10 @@ import {
   PlusCircleIcon,
 } from '@phosphor-icons/react';
 import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
+import { updateCharacterAbility } from '../../api/characterAbilities';
 
 export type AbilitiesType = Array<{
+  id?: number;
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
@@ -40,13 +41,153 @@ type CharacterAbilitiesTableProps = {
   };
 };
 
+type BasicStatPopoverProps = {
+  currentValue: number;
+  // eslint-disable-next-line no-unused-vars
+  onChange: (newValue: number) => void;
+};
+
+export const BasicStatPopover = ({ currentValue, onChange }: BasicStatPopoverProps) => {
+  const [selectedNumber, setSelectedNumber] = useState(0);
+
+  return (
+    <Popover
+      position='top'
+      withArrow
+    >
+      <Popover.Target>
+        <Text style={{ cursor: 'pointer' }}>{currentValue}</Text>
+      </Popover.Target>
+      <Popover.Dropdown>
+        <Group>
+          <NumberInput
+            allowNegative={false}
+            allowLeadingZeros={false}
+            min={0}
+            value={selectedNumber}
+            onChange={e => setSelectedNumber(typeof e === 'string' ? 0 : e)}
+          />
+          <ActionIcon
+            variant='subtle'
+            color='green'
+            onClick={() => onChange(currentValue + selectedNumber)}
+          >
+            <PlusCircleIcon size='32px' />
+          </ActionIcon>
+          <ActionIcon
+            variant='subtle'
+            color='red'
+            onClick={() => onChange(currentValue - selectedNumber)}
+          >
+            <MinusCircleIcon size='32px' />
+          </ActionIcon>
+        </Group>
+      </Popover.Dropdown>
+    </Popover>
+  );
+};
+
+const initStartValues = (abilities: AbilitiesType): Record<string, number> => {
+  const result: Record<string, number> = {};
+
+  const traverse = (list: AbilitiesType) => {
+    list.forEach(ability => {
+      result[ability.name] = ability.stats.start;
+      if (ability.subAbilities) traverse(ability.subAbilities);
+    });
+  };
+
+  traverse(abilities);
+  return result;
+};
+
+const initIncreaseValues = (abilities: AbilitiesType): Record<string, number> => {
+  const result: Record<string, number> = {};
+
+  const traverse = (list: AbilitiesType) => {
+    list.forEach(ability => {
+      result[ability.name] = ability.stats.increase ?? 0;
+      if (ability.subAbilities) traverse(ability.subAbilities);
+    });
+  };
+
+  traverse(abilities);
+  return result;
+};
+
+const initTemporaryValues = (abilities: AbilitiesType): Record<string, number> => {
+  const result: Record<string, number> = {};
+  const traverse = (list: AbilitiesType) => {
+    list.forEach(ability => {
+      result[ability.name] = ability.stats.temporary ?? 0;
+      if (ability.subAbilities) traverse(ability.subAbilities);
+    });
+  };
+  traverse(abilities);
+  return result;
+};
+
 export const CharacterAbilitiesTable = ({
   data,
   showSearchbar = false,
   extraButtons,
 }: CharacterAbilitiesTableProps) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [value, setValue] = useState<number>(0);
+
+  const [startValues, setStartValues] = useState<Record<string, number>>(() =>
+    initStartValues(data ?? [])
+  );
+
+  const [increaseValues, setIncreaseValues] = useState<Record<string, number>>(() =>
+    initIncreaseValues(data ?? [])
+  );
+
+  const [temporaryValues, setTemporaryValues] = useState<Record<string, number>>(() =>
+    initTemporaryValues(data ?? [])
+  );
+
+  // const handleStartChange = (abilityName: string, newValue: number) => {
+  //   setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+  const handleStartChange = (id: number, abilityName: string, newValue: number) => {
+    setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      newValue,
+      increaseValues[abilityName] ?? 0,
+      temporaryValues[abilityName] ?? 0,
+      newValue + (increaseValues[abilityName] ?? 0) + (temporaryValues[abilityName] ?? 0)
+    );
+  };
+
+  // const handleIncreaseChange = (abilityName: string, newValue: number) => {
+  //   setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+  const handleIncreaseChange = (id: number, abilityName: string, newValue: number) => {
+    setIncreaseValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      startValues[abilityName] ?? 0,
+      newValue,
+      temporaryValues[abilityName] ?? 0,
+      (startValues[abilityName] ?? 0) + newValue + (temporaryValues[abilityName] ?? 0)
+    );
+  };
+
+  // const handleTemporaryChange = (abilityName: string, newValue: number) => {
+  //   setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
+  // };
+  const handleTemporaryChange = (id: number, abilityName: string, newValue: number) => {
+    console.log('handleTemporaryChange id:', id);
+    setTemporaryValues(prev => ({ ...prev, [abilityName]: newValue }));
+    updateCharacterAbility(
+      id,
+      startValues[abilityName] ?? 0,
+      increaseValues[abilityName] ?? 0,
+      newValue,
+      (startValues[abilityName] ?? 0) + (increaseValues[abilityName] ?? 0) + newValue
+    );
+  };
 
   const filteredAbilities = useMemo(() => {
     const query = searchQuery.toLowerCase();
@@ -82,18 +223,38 @@ export const CharacterAbilitiesTable = ({
     return filterAbilities(data!);
   }, [searchQuery, data]);
 
-  const calculateTotal = (stats: {
-    start: number;
-    increase?: number;
-    temporary?: number;
-  }) => {
-    return stats.start + (stats.increase || 0) + (stats.temporary || 0) + value;
+  // These functions also add the main ability values to their sub abilities
+  const calculateStart = (abilityName: string) => {
+    const ownStart = startValues[abilityName] ?? 0;
+
+    return ownStart;
+  };
+
+  const calculateIncrease = (abilityName: string) => {
+    const ownIncrease = increaseValues[abilityName] ?? 0;
+
+    return ownIncrease;
+  };
+
+  const calculateTemporary = (abilityName: string) => {
+    const ownTemporary = temporaryValues[abilityName] ?? 0;
+
+    return ownTemporary;
+  };
+
+  const calculateTotal = (abilityName: string) => {
+    return (
+      calculateStart(abilityName) +
+      calculateIncrease(abilityName) +
+      calculateTemporary(abilityName)
+    );
   };
 
   const renderAbilityRows = (
     ability: AbilitiesType[number],
     isSubAbility: boolean = false
   ): ReactNode[] => {
+    console.log('ability.id:', ability.id, 'name:', ability.name);
     const translatedName = isSubAbility
       ? mapSubAbilitiesToGerman(ability.name)
       : mapMainAbilitiesToGerman(ability.name);
@@ -111,7 +272,6 @@ export const CharacterAbilitiesTable = ({
           {extraButtons ? (
             <Group justify='space-between'>
               {translatedName}
-
               <Group gap='xs'>
                 <ActionIcon
                   variant='subtle'
@@ -122,7 +282,6 @@ export const CharacterAbilitiesTable = ({
                 >
                   <PlusCircleIcon size='16px' />
                 </ActionIcon>
-
                 <ActionIcon
                   variant='subtle'
                   color='red'
@@ -143,37 +302,44 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          {ability.stats.start}
+          <BasicStatPopover
+            currentValue={startValues[ability.name] ?? 0}
+            onChange={newValue => {
+              if (ability.id === undefined) return;
+              handleStartChange(ability.id, ability.name, newValue);
+            }}
+          />
         </Table.Td>
 
         <Table.Td
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          {ability.stats.increase ? ability.stats.increase : '-'}
+          <BasicStatPopover
+            currentValue={increaseValues[ability.name] ?? 0}
+            onChange={newValue => {
+              if (ability.id === undefined) return;
+              handleIncreaseChange(ability.id, ability.name, newValue);
+            }}
+          />
         </Table.Td>
 
         <Table.Td
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          <Badge variant='light'>{calculateTotal(ability.stats)}</Badge>
+          <Badge variant='light'>{calculateTotal(ability.name)}</Badge>
         </Table.Td>
-
-        {/* <Table.Td
-          align='center'
-          className={isSubAbility ? '' : styles.parentCell}
-        >
-          {ability.stats.temporary ?? '-'}
-        </Table.Td> */}
         <Table.Td
           align='center'
           className={isSubAbility ? '' : styles.parentCell}
         >
           <BasicStatPopover
-            value={value}
-            abilityName={ability.name}
-            initialValue={ability.stats.temporary ?? 0}
+            currentValue={temporaryValues[ability.name] ?? 0}
+            onChange={newValue => {
+              if (ability.id === undefined) return;
+              handleTemporaryChange(ability.id, ability.name, newValue);
+            }}
           />
         </Table.Td>
       </Table.Tr>,
@@ -188,83 +354,17 @@ export const CharacterAbilitiesTable = ({
     return rows;
   };
 
-  type BasicStatPopoverProps = {
-    value: number;
-    abilityName: string;
-    initialValue: number;
-  };
-
-  const BasicStatPopover = ({ value, abilityName }: BasicStatPopoverProps) => {
-    const [selectedNumber, setSelectedNumber] = useState(0);
-
-    return (
-      <Popover
-        position='top'
-        withArrow
-      >
-        <Popover.Target>
-          <Stack className={styles['basic-stat-target']}>
-            <Text className={styles['stat-label']}>
-              {abilityName === 'spell casting' ? value : 0}
-            </Text>
-          </Stack>
-        </Popover.Target>
-
-        <Popover.Dropdown>
-          <Group>
-            <NumberInput
-              allowNegative={false}
-              allowLeadingZeros={false}
-              min={0}
-              value={selectedNumber}
-              onChange={e => {
-                const val = e.valueOf();
-                setSelectedNumber(typeof val === 'string' ? 0 : val);
-              }}
-            />
-
-            <ActionIcon
-              variant='subtle'
-              color='green'
-              onClick={() => {
-                setValue(prev => prev + selectedNumber);
-              }}
-            >
-              <PlusCircleIcon size='32px' />
-            </ActionIcon>
-
-            <ActionIcon
-              variant='subtle'
-              color='red'
-              onClick={() => {
-                setValue(prev => prev - selectedNumber);
-              }}
-            >
-              <MinusCircleIcon size='32px' />
-            </ActionIcon>
-          </Group>
-        </Popover.Dropdown>
-      </Popover>
-    );
-  };
-
   return (
     <>
-      <Group
-        mb='xl'
-        align='center'
-      >
+      <Group mb='xl'>
         <LightbulbFilamentIcon
           size={32}
           weight='duotone'
           color='var(--mantine-color-gold-6)'
         />
-
         <Title
           order={2}
-          style={{
-            fontFamily: 'var(--mantine-font-family-headings)',
-          }}
+          style={{ fontFamily: 'var(--mantine-font-family-headings)', fontSize: '2rem' }}
         >
           Fähigkeiten
         </Title>
@@ -305,7 +405,7 @@ export const CharacterAbilitiesTable = ({
                   colSpan={5}
                   align='center'
                 >
-                  <Text c='dimmed'>No abilities found</Text>
+                  <Text c='dimmed'>Keine Fähigkeiten gefunden</Text>
                 </Table.Td>
               </Table.Tr>
             )}
