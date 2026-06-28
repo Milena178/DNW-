@@ -185,12 +185,10 @@ export function MyCreatureTabTemp() {
   return (
     <>
       <div className={styles['creature-name-wrapper']}>
-        <StyledDivider />
-
         <div className={styles['creature-name-controls']}>
           <ActionIcon
             variant='subtle'
-            color='gold'
+            color='var(--mantine-color-gold-6)'
             size='lg'
             onClick={handlePrev}
           >
@@ -199,17 +197,19 @@ export function MyCreatureTabTemp() {
               weight='bold'
             />
           </ActionIcon>
-
-          <Title
-            order={2}
-            className={styles['creature-name']}
-          >
-            {currentCreature.name}
-          </Title>
-
+          <div style={{ width: '100%' }}>
+            <StyledDivider />
+            <Title
+              order={2}
+              className={styles['creature-name']}
+            >
+              {currentCreature.name}
+            </Title>
+            <StyledDivider />
+          </div>
           <ActionIcon
             variant='subtle'
-            color='gold'
+            color='var(--mantine-color-gold-6)'
             size='lg'
             onClick={handleNext}
           >
@@ -219,8 +219,6 @@ export function MyCreatureTabTemp() {
             />
           </ActionIcon>
         </div>
-
-        <StyledDivider />
       </div>
 
       <section className={styles['overview-wrapper']}>

@@ -9,6 +9,8 @@
 .creature-name-controls {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 0.5rem;
 }
 
@@ -31,16 +33,14 @@
 
     .image-wrapper {
       position: relative;
-      max-height: 500px;
       display: flex;
       justify-content: center;
       align-items: center;
       margin-bottom: 3rem;
 
       img {
-        height: 450px;
+        max-height: 200px;
         width: auto;
-        aspect-ratio: 9 / 16;
       }
 
       .floating-stats {
