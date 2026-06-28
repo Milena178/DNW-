@@ -4,7 +4,6 @@ import {
   Container,
   Divider,
   Image,
-  Progress,
   Tabs,
   Text,
   Title,
@@ -23,6 +22,7 @@ import creature2 from '../../assets/placeholder/Creature2.png';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
 import styles from './MyCreatureTabTemp.module.css';
+import { BasicStatPopover } from '../global/statsPopover/BasicStatPopover';
 
 type FloatingStatType = {
   key: string;
@@ -98,29 +98,13 @@ const PLACEHOLDER_TABS: PlaceholderTabType[] = [
   { value: 'inventory', text: 'Inventar ist leer.' },
 ];
 
-const ResourceBar = ({ label, current, max }: Omit<ResourceType, 'key'>) => (
-  <div className={styles['resource-row']}>
-    <Text
-      fw='bold'
-      className={styles['resource-label']}
-    >
-      {label}
-    </Text>
-    <Progress
-      value={Math.min(100, (current / max) * 100)}
-      color='gold'
-      className={styles['resource-progress']}
-      size='md'
-      radius='xl'
-    />
-    <Text
-      c='dimmed'
-      className={styles['resource-value']}
-    >
-      {`${current}/${max}`}
-    </Text>
-  </div>
-);
+// Mapping von Creature resource keys zu BasicStatPopover statTypes
+const STAT_TYPE_MAP: Record<string, 'health' | 'mana' | 'focus' | 'anger'> = {
+  health: 'health',
+  mana: 'mana',
+  focus: 'focus',
+  wrath: 'anger',
+};
 
 export function MyCreatureTabTemp() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -264,11 +248,11 @@ export function MyCreatureTabTemp() {
 
           <StyledCard variant='simple'>
             {resources.map(resource => (
-              <ResourceBar
+              <BasicStatPopover
                 key={resource.key}
-                label={resource.label}
-                current={resource.current}
-                max={resource.max}
+                statType={STAT_TYPE_MAP[resource.key]}
+                initialValue={resource.current}
+                totalValue={resource.max}
               />
             ))}
           </StyledCard>
