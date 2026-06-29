@@ -26,7 +26,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
   return (
     <>
       <div className={styles['character-name-wrapper']}>
-        <div style={{ width: '100%' }}>
+        <div style={{ width: '100%', marginLeft: '2rem' }}>
           <StyledDivider />
           <Title
             order={2}

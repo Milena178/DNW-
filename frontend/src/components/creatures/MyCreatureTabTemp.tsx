@@ -146,7 +146,7 @@ export function MyCreatureTabTemp() {
               ta='center'
               size='sm'
               c='var(--mantine-color-greyblue-6)'
-              m='xs'
+              mb='xs'
             >
               {creaturePositionLabel}
             </Text>
