@@ -6,10 +6,13 @@ import { CharacterAbilitiesTable, type AbilitiesType } from '../CharacterAttribu
 
 import { GeneralTabTemp } from './GeneralTabTemp';
 import { CraftTabTemp } from './CraftTabTemp';
+import { InventoryTabTemp } from './inventory/InventoryTabTemp';
+import { TalentsTabTemp } from './TalentsTabTemp';
+
 import { StyledCard } from '../../global/styledCard/StyledCard';
 import { BasicStatPopover } from '../../global/statsPopover/BasicStatPopover';
 import type { CharacterWithBasicStatsType } from '../../../api/character';
-import { InventoryTabTemp } from './inventory/InventoryTabTemp';
+import { StyledDivider } from '../../global/styledDivider/StyledDivider';
 
 type GeneralOverviewTabProps = {
   character: CharacterWithBasicStatsType;
@@ -22,15 +25,21 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
   return (
     <>
-      <Title
-        order={2}
-        style={{
-          fontFamily: 'var(--mantine-font-family-headings)',
-          margin: '1rem',
-        }}
-      >
-        {character.name}
-      </Title>
+      <div className={styles['character-name-wrapper']}>
+        <div style={{ width: '100%', marginLeft: '2rem' }}>
+          <StyledDivider />
+          <Title
+            order={2}
+            style={{
+              fontFamily: 'var(--mantine-font-family-headings)',
+              margin: '1rem',
+            }}
+          >
+            {character.name}
+          </Title>
+          <StyledDivider />
+        </div>
+      </div>
 
       <section className={styles['overview-wrapper']}>
         <div className={styles['left-panel']}>
@@ -137,6 +146,7 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
 
         <div className={styles['right-panel']}>
           <Tabs
+            variant='default'
             defaultValue='general'
             className={styles['stats-tabs']}
           >
@@ -160,7 +170,9 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
                 showSearchbar
               />
             </Tabs.Panel>
-            <Tabs.Panel value='talents'>EMPTY</Tabs.Panel>
+            <Tabs.Panel value='talents'>
+              <TalentsTabTemp />
+            </Tabs.Panel>
             <Tabs.Panel value='inventory'>
               <InventoryTabTemp />
             </Tabs.Panel>

@@ -2,8 +2,7 @@ import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
-
-import { GeneralOverviewTab } from './Tabs/GeneralOverviewTab';
+import { GeneralOverviewTab } from './tabs/GeneralOverviewTab';
 
 export function CharacterDetailView({
   campaignId,

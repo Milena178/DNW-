@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
-import { Stack, Text } from '@mantine/core';
+import { Stack, Text, Image } from '@mantine/core';
 import { StyledModal } from '../global/styledModal/StyledModal';
 import { Button } from '../global/button/Button';
+import { getCampaignImage } from '../../utils/campaignImage';
+import { StyledDivider } from '../global/styledDivider/StyledDivider';
 
 type Props = {
   opened: boolean;
@@ -110,13 +112,19 @@ export function CampaignManageModal({
       onClose={handleClose}
       title={campaign.title}
     >
-      <Text
-        c='dimmed'
-        mb='md'
-      >
-        {campaign.description ?? 'Keine Beschreibung vorhanden'}
-      </Text>
-      <Stack>
+      <StyledDivider />
+      <Image
+        src={campaign.image || undefined}
+        alt={campaign.title}
+        fallbackSrc={getCampaignImage(campaign.id)}
+        radius={0}
+        mt='sm'
+        mb='sm'
+        mah={200}
+        fit='cover'
+      />
+      <StyledDivider />
+      <Stack mt='sm'>
         <Button
           variant='filled'
           onClick={() => setConfirm('archive')}

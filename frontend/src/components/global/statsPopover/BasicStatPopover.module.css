@@ -36,10 +36,27 @@
 .stat-progress {
   flex: 1;
   max-width: 65%;
-  background-color: var(--mantine-color-navy-2);
+  background-color: var(--mantine-color-greyblue-9);
 }
 
 .stat-score {
   color: var(--mantine-color-gold-5);
   text-align: right;
+}
+
+.number-input {
+  background-color: var(--mantine-color-gold-6);
+  border: none;
+  border-radius: 0;
+  color: var(--mantine-color-navy-9);
+}
+
+.popover {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--mantine-color-navy-9);
+  border: 1px solid var(--mantine-color-gold-6);
+  border-radius: 0;
 }

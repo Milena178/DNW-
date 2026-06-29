@@ -6,8 +6,6 @@ import {
   Badge,
   Group,
   ActionIcon,
-  Popover,
-  NumberInput,
   Title,
 } from '@mantine/core';
 import { useState, useMemo, type ReactNode } from 'react';
@@ -20,6 +18,7 @@ import {
 } from '@phosphor-icons/react';
 import { mapMainAbilitiesToGerman, mapSubAbilitiesToGerman } from '@shared/index';
 import { updateCharacterAbility } from '../../api/characterAbilities';
+import { GeneralPopover } from '../global/statsPopover/GeneralPopover';
 
 export type AbilitiesType = Array<{
   id?: number;
@@ -39,52 +38,6 @@ type CharacterAbilitiesTableProps = {
     mainExtraPoints: Record<string, number>;
     subExtraPoints: Record<string, number>;
   };
-};
-
-type BasicStatPopoverProps = {
-  currentValue: number;
-  // eslint-disable-next-line no-unused-vars
-  onChange: (newValue: number) => void;
-};
-
-export const BasicStatPopover = ({ currentValue, onChange }: BasicStatPopoverProps) => {
-  const [selectedNumber, setSelectedNumber] = useState(0);
-
-  return (
-    <Popover
-      position='top'
-      withArrow
-    >
-      <Popover.Target>
-        <Text style={{ cursor: 'pointer' }}>{currentValue}</Text>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <Group>
-          <NumberInput
-            allowNegative={false}
-            allowLeadingZeros={false}
-            min={0}
-            value={selectedNumber}
-            onChange={e => setSelectedNumber(typeof e === 'string' ? 0 : e)}
-          />
-          <ActionIcon
-            variant='subtle'
-            color='green'
-            onClick={() => onChange(currentValue + selectedNumber)}
-          >
-            <PlusCircleIcon size='32px' />
-          </ActionIcon>
-          <ActionIcon
-            variant='subtle'
-            color='red'
-            onClick={() => onChange(currentValue - selectedNumber)}
-          >
-            <MinusCircleIcon size='32px' />
-          </ActionIcon>
-        </Group>
-      </Popover.Dropdown>
-    </Popover>
-  );
 };
 
 const initStartValues = (abilities: AbilitiesType): Record<string, number> => {
@@ -302,7 +255,7 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          <BasicStatPopover
+          <GeneralPopover
             currentValue={startValues[ability.name] ?? 0}
             onChange={newValue => {
               if (ability.id === undefined) return;
@@ -315,7 +268,7 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          <BasicStatPopover
+          <GeneralPopover
             currentValue={increaseValues[ability.name] ?? 0}
             onChange={newValue => {
               if (ability.id === undefined) return;
@@ -334,7 +287,7 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles.parentCell}
         >
-          <BasicStatPopover
+          <GeneralPopover
             currentValue={temporaryValues[ability.name] ?? 0}
             onChange={newValue => {
               if (ability.id === undefined) return;
@@ -356,10 +309,7 @@ export const CharacterAbilitiesTable = ({
 
   return (
     <>
-      <Group
-        mb='xl'
-        align='center'
-      >
+      <Group mb='xl'>
         <LightbulbFilamentIcon
           size={32}
           weight='duotone'
@@ -367,7 +317,7 @@ export const CharacterAbilitiesTable = ({
         />
         <Title
           order={2}
-          style={{ fontFamily: 'var(--mantine-font-family-headings)' }}
+          style={{ fontFamily: 'var(--mantine-font-family-headings)', fontSize: '2rem' }}
         >
           Fähigkeiten
         </Title>
