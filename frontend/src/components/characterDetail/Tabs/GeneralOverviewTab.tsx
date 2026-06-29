@@ -26,17 +26,19 @@ export const GeneralOverviewTab = ({ character, abilities }: GeneralOverviewTabP
   return (
     <>
       <div className={styles['character-name-wrapper']}>
-        <StyledDivider />
-        <Title
-          order={2}
-          style={{
-            fontFamily: 'var(--mantine-font-family-headings)',
-            margin: '1rem',
-          }}
-        >
-          {character.name}
-        </Title>
-        <StyledDivider />
+        <div style={{ width: '100%', marginLeft: '2rem' }}>
+          <StyledDivider />
+          <Title
+            order={2}
+            style={{
+              fontFamily: 'var(--mantine-font-family-headings)',
+              margin: '1rem',
+            }}
+          >
+            {character.name}
+          </Title>
+          <StyledDivider />
+        </div>
       </div>
 
       <section className={styles['overview-wrapper']}>
