@@ -56,8 +56,11 @@ export const calculatePrice = (materialPrice: string, weapon: WeaponsSelectType)
   const { craftingModifier, amountMaterial } = weapon;
   const materialPriceInBronze = parseMoney(materialPrice);
 
-  return new Money(materialPriceInBronze * amountMaterial * craftingModifier).display()
-    .formatted;
+  const finalPrice = Math.round(
+    materialPriceInBronze * amountMaterial * craftingModifier
+  );
+
+  return new Money(finalPrice).display().formatted;
 };
 
 export const calculateAverageDamage = (damage: string) => {
