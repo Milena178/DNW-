@@ -71,7 +71,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       '#5c60b7',
       '#5156b4',
       '#42479e',
-      '#3a3f8e',
+      'rgb(58, 63, 142)',
       '#171a3d',
     ],
 
@@ -310,6 +310,93 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       },
     },
     PasswordInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    NumberInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    Select: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    MultiSelect: {
       styles: {
         input: {
           backgroundColor: 'var(--mantine-color-navy-9)',
