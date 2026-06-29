@@ -29,7 +29,7 @@ export const InventoryTabTemp = () => {
   const isActive = inventoryState === 'active';
 
   return (
-    <Box p='md'>
+    <Box mt='xl'>
       {/* --- HEADER --- */}
       <Group
         mb='xl'

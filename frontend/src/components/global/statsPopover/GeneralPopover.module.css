@@ -1,0 +1,16 @@
+.number-input {
+  background-color: var(--mantine-color-gold-6);
+  border: none;
+  border-radius: 0;
+  color: var(--mantine-color-navy-9);
+}
+
+.popover {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--mantine-color-navy-9);
+  border: 1px solid var(--mantine-color-gold-6);
+  border-radius: 0;
+}

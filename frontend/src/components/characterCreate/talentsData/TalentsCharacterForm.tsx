@@ -1,6 +1,7 @@
-import { ActionIcon, Card, Divider, Stack, Text, Title } from '@mantine/core';
+import { ActionIcon, Divider, Stack, Text, Title } from '@mantine/core';
 import styles from './TalentsCharacterForm.module.css';
 import { ArrowRightIcon } from '@phosphor-icons/react';
+import { StyledCard } from '../../global/styledCard/StyledCard';
 
 type TalentsCharacterFormProps = {
   nextFunc: () => void;
@@ -8,7 +9,7 @@ type TalentsCharacterFormProps = {
 
 export const TalentsCharacterForm = ({ nextFunc }: TalentsCharacterFormProps) => {
   return (
-    <Card
+    <StyledCard
       withBorder
       shadow='sm'
       radius='md'
@@ -34,6 +35,6 @@ export const TalentsCharacterForm = ({ nextFunc }: TalentsCharacterFormProps) =>
           <ArrowRightIcon size={32} />
         </ActionIcon>
       </Stack>
-    </Card>
+    </StyledCard>
   );
 };
