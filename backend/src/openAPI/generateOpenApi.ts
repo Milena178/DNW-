@@ -4,6 +4,10 @@ import { characterRegistry } from '../routes/character/characterRouter';
 import { campaignRegistry } from '../routes/campaign/campaignRouter';
 import { inventoryRegistry } from '../routes/inventory/inventoryRouter';
 import { basicStatsRegistry } from '../routes/basicStats/basicStatsRouter';
+import { characterCreateRegistry } from '../routes/characterCreation/characterCreationRouter';
+import z from 'zod';
+
+export const openApiErrorResponseSchema = z.object({ error: z.string() });
 
 export type OpenAPIDocument = ReturnType<OpenApiGeneratorV3['generateDocument']>;
 
@@ -15,6 +19,7 @@ export function generateOpenAPIDocument(): OpenAPIDocument {
     campaignRegistry,
     inventoryRegistry,
     basicStatsRegistry,
+    characterCreateRegistry,
   ]);
   const generator = new OpenApiGeneratorV3(registry.definitions);
 

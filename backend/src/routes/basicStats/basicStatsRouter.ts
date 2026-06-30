@@ -1,7 +1,6 @@
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { Router } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import z from 'zod';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import { requireAuth } from '../../middlewares/requireAuth';
 import {
@@ -12,6 +11,7 @@ import {
 } from './basicStatsHandler';
 import { basicStatsUpdateSchema } from '@shared/index';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
+import { openApiErrorResponseSchema } from '../../openAPI/generateOpenApi';
 
 export const basicStatsRouter = Router();
 export const basicStatsRegistry = new OpenAPIRegistry();
@@ -32,12 +32,12 @@ const registerBasicStatsPath = (path: string) => {
     },
     responses: createApiResponses([
       {
-        schema: z.object({ error: z.string() }),
+        schema: openApiErrorResponseSchema,
         description: 'Unauthorized',
         statusCode: StatusCodes.UNAUTHORIZED,
       },
       {
-        schema: z.object({ error: z.string() }),
+        schema: openApiErrorResponseSchema,
         description: 'Internal Server Error',
         statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       },
