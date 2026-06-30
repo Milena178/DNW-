@@ -4,12 +4,22 @@ import {
   deleteCampaign,
   patchArchiveStatus,
 } from '../../api/campaigns';
-import { CampaignCarousel } from '../../components/dashboard/CampaignCarousel';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../components/global/button/Button';
 import { useNavigate } from 'react-router';
-import { Title } from '@mantine/core';
+import { Box, Text, Title } from '@mantine/core';
+import styles from './CampaignOverviewPage.module.css';
+import { CampaignCard } from '../../components/campaign/CampaignCard';
+
+type CampaignSection = {
+  key: 'dm' | 'player';
+  title: string;
+  showTitle: boolean;
+  campaigns: NonNullable<Awaited<ReturnType<typeof fetchAllCampaigns>>>;
+  isDM: boolean;
+  onDelete?: (id: number) => void;
+};
 
 export const CampaignOverviewPage = () => {
   const { data } = useQuery({
@@ -18,7 +28,6 @@ export const CampaignOverviewPage = () => {
   });
 
   const navigate = useNavigate();
-
   const [opened, { open, close }] = useDisclosure(false);
 
   const queryClient = useQueryClient();
@@ -34,72 +43,111 @@ export const CampaignOverviewPage = () => {
     },
   });
 
-  if (!data || data.length === 0) return <>KEINE KAMPAGNEN GEFUNDEN</>;
+  const actionButton = (
+    <div className={styles.actionButton}>
+      <Button
+        variant='filled'
+        onClick={() => navigate('/campaign/create')}
+      >
+        Neue Kampagne erstellen
+      </Button>
+      <Button
+        onClick={open}
+        variant='filled'
+      >
+        Einer Kampagne beitreten
+      </Button>
+    </div>
+  );
+
+  if (!data || data.length === 0) {
+    return (
+      <Box className={styles.emptyState}>
+        <Title order={2}>Keine Kampagnen gefunden</Title>
+        <Text c='dimmed'>
+          Erstelle eine neue Kampagne oder tritt einer bestehenden Kampagne bei.
+        </Text>
+        {actionButton}
+        <JoinCampaignModal
+          opened={opened}
+          onClose={close}
+        />
+      </Box>
+    );
+  }
 
   const dmCampaigns = data.filter(c => c.userRole === 'dm');
   const playerCampaigns = data.filter(c => c.userRole === 'player');
 
+  const hasDmCampaigns = dmCampaigns.length > 0;
+  const hasPlayerCampaigns = playerCampaigns.length > 0;
+  const dualView = hasDmCampaigns && hasPlayerCampaigns;
+
+  const sections: CampaignSection[] = [];
+
+  if (hasDmCampaigns) {
+    sections.push({
+      key: 'dm',
+      title: 'Hier bist du Dungeon-Master',
+      showTitle: true,
+      campaigns: dmCampaigns,
+      isDM: true,
+      onDelete: (id: number) => deleteMutation.mutate(id),
+    });
+  }
+
+  if (hasPlayerCampaigns) {
+    sections.push({
+      key: 'player',
+      title: 'Hier bist du Spieler',
+      showTitle: dualView,
+      campaigns: playerCampaigns,
+      isDM: false,
+    });
+  }
+
   return (
-    <>
-      {/* Buttons */}
+    <Box className={styles.page}>
       <Title
         order={1}
-        mb='md'
+        className={styles.pageTitle}
       >
         Deine Kampagnen
       </Title>
+
+      {actionButton}
+
       <div
-        style={{
-          display: 'flex',
-          gap: '1rem',
-          justifyContent: 'center',
-          marginBottom: '2rem',
-        }}
+        className={`${styles.sections} ${dualView ? styles.sectionsDual : styles.sectionsSingle}`}
       >
-        <Button
-          variant='filled'
-          onClick={() => navigate('/campaign/create')}
-        >
-          Neue Kampagne erstellen
-        </Button>
-        <Button
-          onClick={open}
-          variant='filled'
-        >
-          Einer Kampagne beitreten
-        </Button>
+        {sections.map(section => (
+          <section
+            key={section.key}
+            className={styles.section}
+          >
+            {section.showTitle ? (
+              <Title
+                order={2}
+                className={styles.sectionTitle}
+              >
+                {section.title}
+              </Title>
+            ) : null}
+
+            <CampaignCard
+              campaigns={section.campaigns}
+              isDM={section.isDM}
+              onArchive={id => archiveMutation.mutate(id)}
+              onDelete={section.onDelete}
+            />
+          </section>
+        ))}
       </div>
 
-      {/* Bereich für DM-Kampagnen – nur wenn User DM ist */}
-      {dmCampaigns.length > 0 && (
-        <>
-          <Title order={2}>Hier bist du Dungeon-Master</Title>
-          <CampaignCarousel
-            campaigns={dmCampaigns}
-            isDM={true}
-            onArchive={id => archiveMutation.mutate(id)}
-            onDelete={id => deleteMutation.mutate(id)}
-          />
-        </>
-      )}
-
-      {/* Bereich für Spieler-Kampagnen – nur wenn User Spieler ist */}
-      {playerCampaigns.length > 0 && (
-        <>
-          <Title order={2}>Hier bist du Spieler</Title>
-          <CampaignCarousel
-            campaigns={playerCampaigns}
-            isDM={false}
-            onArchive={id => archiveMutation.mutate(id)}
-          />
-        </>
-      )}
-
-      {/* Popup zum Kampagnenbeitritt */}
       <JoinCampaignModal
         opened={opened}
         onClose={close}
       />
-    </>
+    </Box>
   );
 };

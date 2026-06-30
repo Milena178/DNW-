@@ -2,8 +2,7 @@ import { useParams, useNavigate } from 'react-router';
 import { Tabs } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { CharacterDetailView } from '../characterDetail/CharacterDetailView';
-import { PlayerCampaignDetailTab } from '../campaignDetail/PlayerCampaignDetailTab';
-import { DMCampaignDetailTab } from '../campaignDetail/DMCampaignDetailTab';
+import { CampaignDetailTab } from '../campaignDetail/CampaignDetailTab';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCamapignById } from '../../api/campaigns';
 import styles from './CampaignNavigation.module.css';
@@ -85,10 +84,11 @@ export function CampaignNavigation() {
     if (!data) return null;
     switch (value) {
       case 'overview':
-        return isDM ? (
-          <DMCampaignDetailTab campaign={data} />
-        ) : (
-          <PlayerCampaignDetailTab campaign={data} />
+        return (
+          <CampaignDetailTab
+            campaign={data}
+            isDM={isDM}
+          />
         );
       // DM-SPEZIFISCH
       case 'all-characters':

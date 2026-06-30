@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, Grid, Group, Loader, Stack, Text } from '@mantine/core';
+import { Avatar, Button, Grid, Group, Loader, Stack, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -35,18 +35,9 @@ export function CampaignPlayersSection({
 
   return (
     <>
-      <Box
-        mb='lg'
-        mt='xl'
-      >
+      <div style={{ marginBottom: '2rem', marginTop: '2rem' }}>
         <StyledDividerWithLabel label='Deine Mitspieler' />
-      </Box>
-      <Group
-        justify='flex-end'
-        mb='md'
-      >
-        {actionButton && actionButton}
-      </Group>
+      </div>
 
       {isLoading ? (
         <Group justify='center'>
@@ -79,10 +70,11 @@ export function CampaignPlayersSection({
                     >
                       <Text
                         size='xs'
-                        c='dimmed'
+                        c='var(--mantine-color-greyblue-6)'
                         fw={500}
                         tt='uppercase'
-                        className={styles['meta-label']}
+                        ta='left'
+                        ml='xs'
                       >
                         {player.role === 'dm' ? 'Dungeon Master' : 'Spieler'}
                       </Text>
@@ -90,6 +82,8 @@ export function CampaignPlayersSection({
                         fw={700}
                         size='md'
                         truncate
+                        ta='left'
+                        ml='xs'
                       >
                         {player.name}
                       </Text>
@@ -115,6 +109,13 @@ export function CampaignPlayersSection({
           )}
         </>
       )}
+
+      <Group
+        justify='flex-end'
+        mb='md'
+      >
+        {actionButton && actionButton}
+      </Group>
     </>
   );
 }
