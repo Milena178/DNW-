@@ -2,10 +2,7 @@ import { describe, test, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
 import { app } from '../../index';
 import * as characterQueries from '../../db/queries/characterQueries';
-import type {
-  CharacterSelectType,
-  MyCharacterResponseType,
-} from '@shared/index';
+import type { CharacterSelectType, MyCharacterResponseType } from '@shared/index';
 import type { CharacterBasicStatsSelectType } from '@shared/db/schema/characterBasicStats';
 
 vi.mock('../../db/queries/characterQueries');
