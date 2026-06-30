@@ -4,7 +4,6 @@ import cors from 'cors';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './auth';
 import { httpLogger } from './middlewares/logger';
-import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
 import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
@@ -33,7 +32,6 @@ app.use(express.json());
 app.use(httpLogger);
 app.use('/health-check', healthCheckRouter);
 
-app.use(`${baseApiPath}/test`, testRouter);
 app.use(`${baseApiPath}/character`, characterRouter);
 app.use(`${baseApiPath}/character-create`, characterCreateRouter);
 app.use(`${baseApiPath}/character-ability`, characterAbilityRouter);
