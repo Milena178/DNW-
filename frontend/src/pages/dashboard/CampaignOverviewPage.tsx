@@ -18,7 +18,6 @@ type CampaignSection = {
   showTitle: boolean;
   campaigns: NonNullable<Awaited<ReturnType<typeof fetchAllCampaigns>>>;
   isDM: boolean;
-  onDelete?: (id: number) => void;
 };
 
 export const CampaignOverviewPage = () => {
@@ -92,7 +91,6 @@ export const CampaignOverviewPage = () => {
       showTitle: true,
       campaigns: dmCampaigns,
       isDM: true,
-      onDelete: (id: number) => deleteMutation.mutate(id),
     });
   }
 
@@ -138,7 +136,7 @@ export const CampaignOverviewPage = () => {
               campaigns={section.campaigns}
               isDM={section.isDM}
               onArchive={id => archiveMutation.mutate(id)}
-              onDelete={section.onDelete}
+              onDelete={section.isDM ? id => deleteMutation.mutate(id) : undefined}
             />
           </section>
         ))}
