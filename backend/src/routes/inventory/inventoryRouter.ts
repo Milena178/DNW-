@@ -17,7 +17,7 @@ import {
   characterInventoryUpdateSchema,
   inventoryResponseSchema,
 } from '@shared/index';
-import { openApiErrorResponseSchema } from '../../openAPI/generateOpenApi';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const inventoryRouter = Router();
 export const inventoryRegistry = new OpenAPIRegistry();

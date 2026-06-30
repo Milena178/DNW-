@@ -16,7 +16,7 @@ import {
   mainAbilitiesCharacterRequestSchema,
   mainAbilitiesCharacterResponseSchema,
 } from '@shared/index';
-import { openApiErrorResponseSchema } from '../../openAPI/generateOpenApi';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const characterCreateRouter = Router();
 export const characterCreateRegistry = new OpenAPIRegistry();

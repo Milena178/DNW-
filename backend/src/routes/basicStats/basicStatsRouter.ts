@@ -11,7 +11,7 @@ import {
 } from './basicStatsHandler';
 import { basicStatsUpdateSchema } from '@shared/index';
 import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
-import { openApiErrorResponseSchema } from '../../openAPI/generateOpenApi';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const basicStatsRouter = Router();
 export const basicStatsRegistry = new OpenAPIRegistry();

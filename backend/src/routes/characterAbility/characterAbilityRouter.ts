@@ -12,7 +12,7 @@ import {
   characterAbilityUpdateRequestSchema,
 } from '@shared/index';
 import { characterAbilitiesSelectSchema } from '@shared/db/schema/characterAbilities';
-import { openApiErrorResponseSchema } from '../../openAPI/generateOpenApi';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const characterAbilityRouter = Router();
 export const characterAbilityRegistry = new OpenAPIRegistry();
