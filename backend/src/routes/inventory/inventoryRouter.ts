@@ -13,6 +13,7 @@ import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
 import {
   characterInventoryInsertSchema,
+  characterInventorySelectSchema,
   characterInventoryUpdateSchema,
   inventoryResponseSchema,
 } from '@shared/index';
@@ -66,7 +67,7 @@ inventoryRegistry.registerPath({
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.any(),
+      schema: characterInventorySelectSchema,
       description: 'Inventory item successfully created',
       statusCode: StatusCodes.CREATED,
     },
@@ -110,7 +111,7 @@ inventoryRegistry.registerPath({
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.any(),
+      schema: characterInventorySelectSchema,
       description: 'Inventory item successfully updated/moved',
       statusCode: StatusCodes.OK,
     },
