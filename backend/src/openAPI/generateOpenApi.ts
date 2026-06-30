@@ -4,6 +4,7 @@ import { testRegistry } from '../routes/testRouter';
 import { characterRegistry } from '../routes/character/characterRouter';
 import { campaignRegistry } from '../routes/campaign/campaignRouter';
 import { inventoryRegistry } from '../routes/inventory/inventoryRouter';
+import { basicStatsRegistry } from '../routes/basicStats/basicStatsRouter';
 
 export type OpenAPIDocument = ReturnType<OpenApiGeneratorV3['generateDocument']>;
 
@@ -15,6 +16,7 @@ export function generateOpenAPIDocument(): OpenAPIDocument {
     characterRegistry,
     campaignRegistry,
     inventoryRegistry,
+    basicStatsRegistry,
   ]);
   const generator = new OpenApiGeneratorV3(registry.definitions);
 
