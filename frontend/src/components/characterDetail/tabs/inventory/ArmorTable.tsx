@@ -22,7 +22,7 @@ export const activeArmorSlots = [
 export type ArmorSlot = (typeof activeArmorSlots)[number];
 
 export type ArmorItemType = {
-  id: string;
+  id: number;
   armorSlot: ArmorSlot;
   name: string;
   armor: number;
@@ -45,7 +45,7 @@ export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
   const dummyData: ArmorItemType[] = isActive
     ? [
         {
-          id: '1',
+          id: 1,
           armorSlot: 'schwere Brustplatte',
           name: 'schwere Titan - Plattenbrustplatte',
           armor: 6,
@@ -55,7 +55,7 @@ export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
           space: 6,
         },
         {
-          id: '2',
+          id: 2,
           armorSlot: 'leichter Helm',
           name: 'leichter rauer Lederhelm',
           armor: 1,
@@ -67,7 +67,7 @@ export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
       ]
     : [
         {
-          id: '3',
+          id: 3,
           armorSlot: 'leichte Hosen',
           name: 'leichte raue Lederhose',
           armor: 2,
@@ -77,7 +77,7 @@ export const ArmorTable = ({ isActive, searchQuery = '' }: ArmorTableProps) => {
           space: 3,
         },
         {
-          id: '4',
+          id: 4,
           armorSlot: 'schwere Stiefel',
           name: 'schwere raue - Stiefel',
           armor: 2,

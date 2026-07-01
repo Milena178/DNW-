@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   SegmentedControl,
   Tabs,
@@ -8,6 +8,8 @@ import {
   Box,
   TextInput,
   Title,
+  Center,
+  Loader,
 } from '@mantine/core';
 import {
   Cube,
@@ -17,16 +19,62 @@ import {
   Diamond,
   MagnifyingGlass,
 } from '@phosphor-icons/react';
+import styles from './InventoryTabTemp.module.css';
+import { calculateInventorySpace, type AnyInventoryItemType } from '@shared/index';
+import { fetchInventoryByCharacterId } from '../../../../api/inventory';
 import { GeneralInventoryTable } from './GeneralInventoryTable';
 import { ClothingTable } from './ClothingTable';
 import { ArmorTable } from './ArmorTable';
 import { WeaponTable } from './WeaponTable';
-import styles from './InventoryTabTemp.module.css';
 
-export const InventoryTabTemp = () => {
+type InventoryTabProps = {
+  characterId: number;
+};
+
+export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
   const [inventoryState, setInventoryState] = useState<'active' | 'inactive'>('active');
   const [searchQuery, setSearchQuery] = useState('');
+  const [inventoryData, setInventoryData] = useState<AnyInventoryItemType[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const isActive = inventoryState === 'active';
+
+  const loadInventory = useCallback(async () => {
+    if (!characterId) return;
+    setIsLoading(true);
+    const data = await fetchInventoryByCharacterId(characterId);
+    setInventoryData(data || []);
+    setIsLoading(false);
+  }, [characterId]);
+
+  useEffect(() => {
+    loadInventory();
+  }, [loadInventory]);
+
+  const inventorySpaceInfo = useMemo(() => {
+    return calculateInventorySpace(inventoryData);
+  }, [inventoryData]);
+
+  const currentInventory = useMemo(() => {
+    return inventoryData.filter(item => item.isActive === isActive);
+  }, [inventoryData, isActive]);
+
+  const materialItems = useMemo(() => {
+    return currentInventory.filter(item => item.category === 'material');
+  }, [currentInventory]);
+
+  const allMaterialItems = useMemo(() => {
+    return inventoryData.filter(item => item.category === 'material');
+  }, [inventoryData]);
+
+  if (isLoading) {
+    return (
+      <Center mt='xl'>
+        <Loader color='gold' />
+      </Center>
+    );
+  }
+
+  const currentSpace = isActive ? inventorySpaceInfo.active : inventorySpaceInfo.inactive;
 
   return (
     <Box mt='xl'>
@@ -56,57 +104,43 @@ export const InventoryTabTemp = () => {
         mt='md'
       >
         {/* Toggle zwischen aktiven und inaktiven Inventar */}
-        <Group justify='left'>
-          <SegmentedControl
-            value={inventoryState}
-            onChange={val => setInventoryState(val as 'active' | 'inactive')}
-            data={[
-              { label: 'aktives Inventar', value: 'active' },
-              { label: 'inaktives Inventar', value: 'inactive' },
-            ]}
-            radius='xs'
-            size='sm'
-            classNames={{
-              root: styles.segmentedRoot,
-              indicator: styles.segmentedIndicator,
-              label: styles.segmentedLabel,
-            }}
-          />
-        </Group>
+        <SegmentedControl
+          fullWidth
+          value={inventoryState}
+          onChange={val => setInventoryState(val as 'active' | 'inactive')}
+          data={[
+            { label: 'aktives Inventar', value: 'active' },
+            { label: 'inaktives Inventar', value: 'inactive' },
+          ]}
+          radius='xs'
+          size='sm'
+          classNames={{
+            root: styles.segmentedRoot,
+            indicator: styles.segmentedIndicator,
+            label: styles.segmentedLabel,
+          }}
+        />
 
         {/* Verfügbarer Platz */}
         <Group px='xs'>
-          {isActive ? (
+          <Text
+            size='sm'
+            fw={500}
+          >
+            Verbrauchter Platz:{' '}
             <Text
-              size='sm'
-              fw={500}
+              span
+              fw={700}
+              c={
+                currentSpace.used >= currentSpace.total
+                  ? 'red.5'
+                  : 'var(--mantine-color-gold-4)'
+              }
             >
-              Verfügbarer Platz:{' '}
-              <Text
-                span
-                fw={700}
-                c='var(--mantine-color-gold-4)'
-              >
-                20
-              </Text>{' '}
-              von 30
-            </Text>
-          ) : (
-            <Text
-              size='sm'
-              fw={500}
-            >
-              Verfügbarer Platz:{' '}
-              <Text
-                span
-                fw={700}
-                c='var(--mantine-color-gold-4)'
-              >
-                1046
-              </Text>{' '}
-              von 3700
-            </Text>
-          )}
+              {currentSpace.used}
+            </Text>{' '}
+            von {currentSpace.total}
+          </Text>
         </Group>
 
         {/* Tabs: Kategorien */}
@@ -169,6 +203,10 @@ export const InventoryTabTemp = () => {
             <GeneralInventoryTable
               isActive={isActive}
               searchQuery={searchQuery}
+              inventoryData={materialItems}
+              fullInventory={allMaterialItems}
+              characterId={characterId}
+              onInventoryChanged={loadInventory}
             />
           </Tabs.Panel>
 
