@@ -25,6 +25,7 @@ import {
 } from '../../services/characterCreationService';
 import { db } from '../../db';
 import { createNewAuditLog } from '../../services/auditLogsService';
+import { selectCharactersByPlayerAndCampaignId } from '../../db/queries/characterQueries';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
@@ -119,6 +120,17 @@ export const createCharacter = async (req: Request, res: Response) => {
     if (!player) {
       req.log.error('No User is logged in');
       res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
+      return;
+    }
+
+    const existingCharacter = await selectCharactersByPlayerAndCampaignId(
+      player.id,
+      data.campaignId
+    );
+    if (existingCharacter.length > 0) {
+      res.status(StatusCodes.CONFLICT).json({
+        error: 'Du hast bereits einen Charakter in dieser Kampagne.',
+      });
       return;
     }
 

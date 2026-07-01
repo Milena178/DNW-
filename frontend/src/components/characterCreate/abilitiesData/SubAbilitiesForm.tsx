@@ -1,5 +1,5 @@
 import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex } from '@mantine/core';
-import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
+import { ArrowLeftIcon, ArrowRightIcon, Check, X } from '@phosphor-icons/react';
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import {
@@ -10,6 +10,7 @@ import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 import { useNavigate } from 'react-router';
 import { useSubAbilitiesExtraPoints } from '../../../hooks/useSubAbilitiesExtraPoints';
+import { notifications } from '@mantine/notifications';
 // import { id } from 'zod/v4/locales';
 
 export type AbilityAssignment = {
@@ -142,10 +143,34 @@ export const SubAbilitiesForm = ({
               if (!createResponse.success) {
                 console.error('Character creation failed:', createResponse.message);
                 setShowOverlay(false);
+                notifications.show({
+                  title: 'Fehler',
+                  message:
+                    createResponse.message ??
+                    'Dein Charakter konnte nicht erstellt werden.',
+                  color: 'error.5',
+                  icon: (
+                    <X
+                      size={18}
+                      weight='bold'
+                    />
+                  ),
+                });
                 return;
               }
 
               console.log('Character created successfully:', createResponse.data);
+              notifications.show({
+                title: 'Charakter erstellt',
+                message: 'Dein Charakter wurde erfolgreich erstellt!',
+                color: 'gold.4',
+                icon: (
+                  <Check
+                    size={18}
+                    weight='bold'
+                  />
+                ),
+              });
               navigate(`/campaign/${campaignId}/overview`);
             }}
             size={'input-md'}
