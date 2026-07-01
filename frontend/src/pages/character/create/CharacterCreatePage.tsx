@@ -5,7 +5,7 @@ import {
   HexagonIcon,
   PersonIcon,
 } from '@phosphor-icons/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './CharacterCreatePage.module.css';
 import { GeneralCharacterForm } from '../../../components/characterCreate/generalData/GeneralCharacterForm';
 import { AbilitiesCharacterForm } from '../../../components/characterCreate/abilitiesData/AbilitiesCharacterForm';
@@ -16,8 +16,17 @@ import {
   getInitialCharacterCreateFormData,
   useCharacterCreateForm,
 } from '../../../contexts/CharacterCreateFormContext';
+import { useNavigate, useSearchParams } from 'react-router';
 
 export const CharacterCreatePage = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const campaignId = Number(searchParams.get('campaignId'));
+
+  useEffect(() => {
+    if (!campaignId) navigate('/dashboard');
+  }, [campaignId, navigate]);
+
   const [activeStep, setActiveStep] = useState(0);
 
   const form = useCharacterCreateForm({
@@ -53,7 +62,7 @@ export const CharacterCreatePage = () => {
             label='Fähigkeiten'
             icon={<CaretDoubleUpIcon size={32} />}
           >
-            <AbilitiesCharacterForm />
+            <AbilitiesCharacterForm campaignId={campaignId} />
           </Stepper.Step>
 
           <Stepper.Step

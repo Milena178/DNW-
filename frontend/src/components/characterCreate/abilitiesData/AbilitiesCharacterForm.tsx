@@ -17,7 +17,11 @@ type AbilityAssignment = {
   total: number | null;
 };
 
-export const AbilitiesCharacterForm = () => {
+type AbilitiesCharacterFormProps = {
+  campaignId: number;
+};
+
+export const AbilitiesCharacterForm = ({ campaignId }: AbilitiesCharacterFormProps) => {
   const [formState, setFormState] = useState<'main' | 'sub'>('main');
   const form = useCharacterCreateFormContext();
   const [assignments, setAssignments] = useState<AbilityAssignment[]>([]);
@@ -55,6 +59,7 @@ export const AbilitiesCharacterForm = () => {
             setMainAbilityExtraPoints={setMainAbilityExtraPoints}
             subAbilityExtraPoints={subAbilityExtraPoints}
             setSubAbilityExtraPoints={setSubAbilityExtraPoints}
+            campaignId={campaignId}
           />
         );
     }

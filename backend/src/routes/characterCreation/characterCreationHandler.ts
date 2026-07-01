@@ -14,6 +14,7 @@ import {
   initialRaceStats,
   characterAbilities,
   buildAuditMessage,
+  charactersToCampaigns,
 } from '@shared/index';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import {
@@ -134,6 +135,12 @@ export const createCharacter = async (req: Request, res: Response) => {
         .returning();
       const characterId = createdCharacter[0].id;
 
+      // insert character to campaign
+      await tx.insert(charactersToCampaigns).values({
+        characterId,
+        campaignId: data.campaignId,
+      });
+
       // get initial stats
       const initialStatsResult = await tx
         .select({
@@ -170,17 +177,22 @@ export const createCharacter = async (req: Request, res: Response) => {
 
       await tx.insert(characterBasicStats).values(basicStatsData);
 
-      await createNewAuditLog('CHARACTER_CREATED', {
-        changes: {},
-        entityType: 'CHARACTER',
-        entityId: characterId,
-        characterId,
-        userId: player.id,
-        description: buildAuditMessage('CHARACTER_CREATED', {
-          characterName: characterData.name,
-          userName: player.name,
-        }),
-      });
+      await createNewAuditLog(
+        'CHARACTER_CREATED',
+        {
+          changes: {},
+          entityType: 'CHARACTER',
+          entityId: characterId,
+          characterId,
+          campaignId: data.campaignId,
+          userId: player.id,
+          description: buildAuditMessage('CHARACTER_CREATED', {
+            characterName: characterData.name,
+            userName: player.name,
+          }),
+        },
+        tx
+      );
     });
 
     res.status(StatusCodes.CREATED).json({

@@ -27,6 +27,7 @@ type SubAbilitiesFormProps = {
   setMainAbilityExtraPoints: Dispatch<SetStateAction<Record<string, number>>>;
   subAbilityExtraPoints: Record<string, number>;
   setSubAbilityExtraPoints: Dispatch<SetStateAction<Record<string, number>>>;
+  campaignId: number;
 };
 
 export const SubAbilitiesForm = ({
@@ -36,6 +37,7 @@ export const SubAbilitiesForm = ({
   setMainAbilityExtraPoints,
   subAbilityExtraPoints,
   setSubAbilityExtraPoints,
+  campaignId,
 }: SubAbilitiesFormProps) => {
   const { sub } = useAbilitiesSelection();
   const form = useCharacterCreateFormContext();
@@ -130,6 +132,7 @@ export const SubAbilitiesForm = ({
 
               setShowOverlay(true);
               const createResponse = await createCharacter(
+                campaignId,
                 form.values.generalData,
                 createAbilitiesDataForTable(),
                 mainAbilityExtraPoints,
@@ -143,7 +146,7 @@ export const SubAbilitiesForm = ({
               }
 
               console.log('Character created successfully:', createResponse.data);
-              navigate('/dashboard');
+              navigate(`/campaign/${campaignId}/overview`);
             }}
             size={'input-md'}
             mr={32}

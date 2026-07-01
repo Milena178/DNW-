@@ -24,6 +24,7 @@ import { LeaveCampaignModal } from './LeaveCampaignModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
 import type { CharacterWithPlayerType } from '@shared/index';
 import { getCampaignImage } from '../../utils/campaignImage';
+import { useNavigate } from 'react-router';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -45,6 +46,8 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
     setSelectedCharacter(character);
     open();
   };
+
+  const navigate = useNavigate();
 
   return (
     <div className={styles['overview-wrapper']}>
@@ -138,7 +141,7 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
-          disabled
+          onClick={() => navigate(`/character/create?campaignId=${campaign.id}`)}
         >
           Charakter hinzufügen
         </Button>

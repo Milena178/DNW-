@@ -61,6 +61,7 @@ export const validateGeneralCharacterData = async (
 };
 
 export const createCharacter = async (
+  campaignId: number,
   generalData: CharacterGeneralDataFormType,
   assignments: AbilitiesType,
   mainAbilityExtraPoints: Record<string, number>,
@@ -75,6 +76,7 @@ export const createCharacter = async (
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
+        campaignId,
         generalData,
         assignments,
         mainAbilityExtraPoints,

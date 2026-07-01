@@ -3,6 +3,7 @@ import { charactersSelectSchema } from '../../db/schema/characters';
 import { generalDataValidationRequestSchema } from './formValidation';
 
 export const createCharacterRequestSchema = z.object({
+  campaignId: z.number().int().positive(),
   generalData: generalDataValidationRequestSchema,
   assignments: z.array(
     z.object({
