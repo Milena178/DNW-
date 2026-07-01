@@ -550,7 +550,7 @@ export const campaignRoleEnumSchema = z.enum(['player', 'dm']);
 export type CampaignRoleEnumType = z.infer<typeof campaignRoleEnumSchema>;
 
 export type AdventureRankEnumType =
-   'F'
+  | 'F'
   | 'E'
   | 'D'
   | 'C'
@@ -598,7 +598,7 @@ export const socialStatusRankEnum = pgEnum('socialStatusRank', [
 ]);
 
 export type AuditActionTypeEnumType =
-   'CHARACTER_CREATED'
+  | 'CHARACTER_CREATED'
   | 'CHARACTER_DELETED'
   | 'ABILITY_CHANGED'
   | 'BASIC_STAT_CHANGED';
