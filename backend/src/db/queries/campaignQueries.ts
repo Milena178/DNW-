@@ -3,7 +3,9 @@ import { usersCampaigns } from '@shared/db/schema/usersCampaigns';
 import { db } from '..';
 import { eq, and, inArray } from 'drizzle-orm';
 import { user } from '@shared/db/schema/auth';
-import { characters, charactersToCampaigns } from '@shared/index';
+import { characterAbilities, characters, charactersToCampaigns } from '@shared/index';
+import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
+import { auditLogs } from '@shared/db/schema/auditLogs';
 
 export const selectAllCampaigns = async () => {
   const result = await db
@@ -153,6 +155,16 @@ export const removeUserFromCampaign = async (campaignId: number, userId: string)
     const charIds = userCharsInCampaign.map(c => c.id);
 
     if (charIds.length > 0) {
+      await tx.delete(auditLogs).where(inArray(auditLogs.characterId, charIds));
+      await tx
+        .delete(characterAbilities)
+        .where(inArray(characterAbilities.characterId, charIds));
+      await tx
+        .delete(characterBasicStats)
+        .where(inArray(characterBasicStats.characterId, charIds));
+      await tx
+        .delete(charactersToCampaigns)
+        .where(inArray(charactersToCampaigns.characterId, charIds));
       await tx.delete(characters).where(inArray(characters.id, charIds));
     }
 

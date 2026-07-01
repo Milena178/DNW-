@@ -25,12 +25,14 @@ import { CampaignPlayersSection } from './CampaignPlayersSection';
 import type { CharacterWithPlayerType } from '@shared/index';
 import { getCampaignImage } from '../../utils/campaignImage';
 import { useNavigate } from 'react-router';
+import { useSession } from '../../api/authClient';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
 };
 
 export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
+  const { data: session } = useSession();
   const { data: characters = [], isLoading } = useQuery({
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),
@@ -48,6 +50,8 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   };
 
   const navigate = useNavigate();
+
+  const alreadyHasCharacter = characters.some(c => c.userId === session?.user?.id);
 
   return (
     <div className={styles['overview-wrapper']}>
@@ -141,6 +145,7 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
+          disabled={alreadyHasCharacter || isLoading}
           onClick={() => navigate(`/character/create?campaignId=${campaign.id}`)}
         >
           Charakter hinzufügen
