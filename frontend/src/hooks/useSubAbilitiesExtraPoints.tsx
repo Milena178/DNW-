@@ -1,7 +1,8 @@
 /* eslint-disable check-file/filename-naming-convention */
 import type { Dispatch, SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../contexts/AbilitiesSelectionContext';
-import { Paper, Stack, Text } from '@mantine/core';
+import { Stack, Text } from '@mantine/core';
+import { StyledDivider } from '../components/global/styledDivider/StyledDivider';
 
 export const useSubAbilitiesExtraPoints = (
   mainAbilityExtraPoints: Record<string, number>,
@@ -82,16 +83,13 @@ export const useSubAbilitiesExtraPoints = (
 
   const InfoBox = () => {
     return (
-      <Paper
-        p='md'
-        mb='md'
-        withBorder
-        bg='gray.0'
-      >
+      <>
+        <StyledDivider />
         <Stack
           justify='space-between'
           align='flex-start'
-          gap='xs'
+          gap='sm'
+          my='md'
         >
           <Text size='sm'>
             <strong>Benutzte Punkte für Oberkategorien:</strong>{' '}
@@ -107,7 +105,8 @@ export const useSubAbilitiesExtraPoints = (
               : `${getTotalUsedSubExtraPoints()} / ${init.pointsForSubAbilities}`}
           </Text>
         </Stack>
-      </Paper>
+        <StyledDivider />
+      </>
     );
   };
 

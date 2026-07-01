@@ -352,7 +352,7 @@ export const CharacterAbilitiesTable = ({
 
   return (
     <>
-      <Group mb='xl'>
+      <Group my='xl'>
         <LightbulbFilamentIcon
           size={32}
           weight='duotone'
