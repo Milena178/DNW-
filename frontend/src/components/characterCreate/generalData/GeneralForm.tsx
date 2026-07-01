@@ -70,7 +70,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       {/* <CharacterImageDropzone /> */}
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
+        grow
         gap='xl'
       >
         <TextInput
@@ -104,7 +105,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         key={form.key('generalData.sex')}
         {...form.getInputProps('generalData.sex')}
       >
-        <Group>
+        <Group className={styles['sex-options']}>
           {sexEnumLabels.map(option => (
             <Radio
               key={`Radio-${option.value}`}
@@ -116,7 +117,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       </Radio.Group>
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
+        grow
         gap='xl'
       >
         <NumberInput
@@ -153,7 +155,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       </Group>
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
         gap='xl'
       >
         <Select

@@ -1,101 +1,67 @@
 import { useState } from 'react';
 import {
-  Box,
-  Text,
-  Image,
-  Progress,
-  Tabs,
-  Group,
   ActionIcon,
-  Grid,
+  Container,
+  Divider,
+  Image,
+  Tabs,
+  Text,
   Title,
-  ScrollArea,
+  Tooltip,
 } from '@mantine/core';
 import {
-  CaretLeft,
-  CaretRight,
   ArrowRight,
   BookmarkSimple,
+  CaretLeft,
+  CaretRight,
   ChartBar,
 } from '@phosphor-icons/react';
 import { CharacterAbilitiesTable } from '../characterDetail/CharacterAttributesTable';
-import creature1 from '../../assets/placeholder/Creature1.png';
-import creature2 from '../../assets/placeholder/Creature2.png';
 import { StyledCard } from '../global/styledCard/StyledCard';
+import { StyledDivider } from '../global/styledDivider/StyledDivider';
+import styles from './MyCreatureTabTemp.module.css';
+import { BasicStatPopover } from '../global/statsPopover/BasicStatPopover';
+import { DUMMY_CREATURES, type CreatureResourceKey } from './creatureDummyData';
+import { GeneralTabTemp } from './tabs/GeneralTabTemp';
 
-const DUMMY_CREATURES = [
-  {
-    id: '1',
-    name: 'Feuerkralle',
-    imageUrl: creature1,
-    stats: {
-      floating: { speed: 9, rank: 28, threat: 3 },
-      resources: {
-        health: { current: 1337, max: 1500 },
-        mana: { current: 37, max: 100 },
-        focus: { current: 21, max: 50 },
-        wrath: { current: 9, max: 10 },
-      },
-    },
-  },
-  {
-    id: '2',
-    name: 'Schattenweber',
-    imageUrl: creature2,
-    stats: {
-      floating: { speed: 12, rank: 15, threat: 5 },
-      resources: {
-        health: { current: 850, max: 850 },
-        mana: { current: 120, max: 200 },
-        focus: { current: 40, max: 50 },
-        wrath: { current: 2, max: 10 },
-      },
-    },
-  },
-];
-
-const ResourceBar = ({
-  label,
-  current,
-  max,
-  color = 'gold',
-}: {
+type FloatingStatType = {
+  key: string;
   label: string;
+  value: number;
+  Icon: typeof ArrowRight;
+};
+
+type ResourceType = {
+  key: CreatureResourceKey;
   current: number;
   max: number;
-  color?: string;
-}) => (
-  <Group
-    wrap='nowrap'
-    mb='md'
-  >
-    <Text
-      fw='bold'
-      w={50}
-      ta='left'
-    >
-      {label}
-    </Text>
-    <Progress
-      value={(current / max) * 100}
-      color={color}
-      style={{ flex: 1 }}
-      size='md'
-      radius='xl'
-    />
-    <Text
-      w={40}
-      ta='right'
-      c='dimmed'
-    >
-      {current}
-    </Text>
-  </Group>
-);
+};
+
+type PlaceholderTabType = {
+  value: 'talents' | 'inventory';
+  text: string;
+};
+
+const PLACEHOLDER_TABS: PlaceholderTabType[] = [
+  { value: 'talents', text: 'Noch keine Talente vorhanden.' },
+  { value: 'inventory', text: 'Inventar ist leer.' },
+];
+
+// Mapping von Creature resource keys zu BasicStatPopover statTypes
+const STAT_TYPE_MAP: Record<CreatureResourceKey, 'health' | 'mana' | 'focus' | 'anger'> =
+  {
+    health: 'health',
+    mana: 'mana',
+    focus: 'focus',
+    wrath: 'anger',
+  };
 
 export function MyCreatureTabTemp() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentCreature = DUMMY_CREATURES[currentIndex];
+  const totalCreatures = DUMMY_CREATURES.length;
+  const hasMultipleCreatures = totalCreatures > 1;
+  const creaturePositionLabel = `${currentIndex + 1} von ${totalCreatures}`;
 
   const handleNext = () => {
     setCurrentIndex(prev => (prev + 1) % DUMMY_CREATURES.length);
@@ -105,247 +71,201 @@ export function MyCreatureTabTemp() {
     setCurrentIndex(prev => (prev - 1 + DUMMY_CREATURES.length) % DUMMY_CREATURES.length);
   };
 
+  const floatingStats: FloatingStatType[] = [
+    {
+      key: 'speed',
+      label: `Geschwindigkeit ${currentCreature.stats.floating.speed}`,
+      value: currentCreature.stats.floating.speed,
+      Icon: ArrowRight,
+    },
+    {
+      key: 'rank',
+      label: `Rang ${currentCreature.stats.floating.rank}`,
+      value: currentCreature.stats.floating.rank,
+      Icon: BookmarkSimple,
+    },
+    {
+      key: 'threat',
+      label: `Bedrohung ${currentCreature.stats.floating.threat}`,
+      value: currentCreature.stats.floating.threat,
+      Icon: ChartBar,
+    },
+  ];
+
+  const resources: ResourceType[] = [
+    {
+      key: 'health',
+      current: currentCreature.stats.resources.health.current,
+      max: currentCreature.stats.resources.health.max,
+    },
+    {
+      key: 'mana',
+      current: currentCreature.stats.resources.mana.current,
+      max: currentCreature.stats.resources.mana.max,
+    },
+    {
+      key: 'focus',
+      current: currentCreature.stats.resources.focus.current,
+      max: currentCreature.stats.resources.focus.max,
+    },
+    {
+      key: 'wrath',
+      current: currentCreature.stats.resources.wrath.current,
+      max: currentCreature.stats.resources.wrath.max,
+    },
+  ];
+
   return (
-    <Box p='xl'>
-      {/* --- HEADER: Navigation --- */}
-      <Group
-        justify='space-between'
-        mb='xl'
-        px='xl'
-      >
-        <ActionIcon
-          variant='subtle'
-          color='gold'
-          size='xl'
-          onClick={handlePrev}
-        >
-          <CaretLeft
-            size={32}
-            weight='bold'
-          />
-        </ActionIcon>
-
-        <Title
-          order={2}
-          style={{ fontFamily: 'var(--mantine-font-family-headings)' }}
-        >
-          {currentCreature.name}
-        </Title>
-
-        <ActionIcon
-          variant='subtle'
-          color='gold'
-          size='xl'
-          onClick={handleNext}
-        >
-          <CaretRight
-            size={32}
-            weight='bold'
-          />
-        </ActionIcon>
-      </Group>
-
-      {/* --- MAIN CONTENT --- */}
-      <Grid gap={{ base: 'xl', lg: '3xl' }}>
-        {/* LINKE SPALTE: Bild & Stats */}
-        <Grid.Col
-          span={{ base: 12, sm: 5, md: 4 }}
-          style={{
-            borderRight: '1px solid var(--mantine-color-gray-8)',
-          }}
-          pr={{ sm: 'xl', lg: '2xl' }}
-        >
-          {/* Bild und schwebende Icons */}
-          <Box
-            style={{ position: 'relative' }}
-            mb={70}
-          >
-            <Image
-              src={currentCreature.imageUrl}
-              alt={currentCreature.name}
-              fallbackSrc='https://placehold.co/400x400?text=Kreatur'
-              style={{ border: '1px solid var(--mantine-color-gold-7)' }}
-            />
-
-            <Group
-              justify='center'
-              gap='sm'
-              style={{
-                position: 'absolute',
-                bottom: '-60px',
-                width: '100%',
-                zIndex: 2,
-              }}
+    <>
+      <div className={styles['creature-name-wrapper']}>
+        <div className={styles['creature-name-controls']}>
+          {hasMultipleCreatures ? (
+            <ActionIcon
+              variant='subtle'
+              color='var(--mantine-color-gold-6)'
+              size='lg'
+              onClick={handlePrev}
+              aria-label='Vorherige Kreatur'
             >
-              <StyledCard
-                variant='simple'
-                p='xs'
-                style={{ width: '70px' }}
-              >
-                <Box
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  <ArrowRight
-                    size={20}
-                    weight='bold'
-                    color='var(--mantine-color-gold-6)'
-                  />
-                  <Text
-                    fw='bold'
-                    ta='center'
-                    style={{ color: 'var(--mantine-color-gold-6)' }}
-                  >
-                    {currentCreature.stats.floating.speed}
-                  </Text>
-                </Box>
-              </StyledCard>
+              <CaretLeft
+                size={24}
+                weight='bold'
+              />
+            </ActionIcon>
+          ) : null}
+          <div style={{ width: '100%' }}>
+            <StyledDivider />
 
-              <StyledCard
-                variant='simple'
-                p='xs'
-                style={{ width: '70px' }}
-              >
-                <Box
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  <BookmarkSimple
-                    size={20}
-                    weight='bold'
-                    color='var(--mantine-color-gold-6)'
-                  />
-                  <Text
-                    fw='bold'
-                    ta='center'
-                    style={{ color: 'var(--mantine-color-gold-6)' }}
-                  >
-                    {currentCreature.stats.floating.rank}
-                  </Text>
-                </Box>
-              </StyledCard>
+            <Title
+              order={2}
+              className={styles['creature-name']}
+            >
+              {currentCreature.name}
+            </Title>
+            <Text
+              ta='center'
+              size='sm'
+              c='var(--mantine-color-greyblue-6)'
+              mb='xs'
+            >
+              {creaturePositionLabel}
+            </Text>
+            <StyledDivider />
+          </div>
 
-              <StyledCard
-                variant='simple'
-                p='xs'
-                style={{ width: '70px' }}
-              >
-                <Box
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  <ChartBar
-                    size={20}
-                    weight='bold'
-                    style={{ color: 'var(--mantine-color-gold-6)' }}
-                  />
-                  <Text
-                    fw='bold'
-                    ta='center'
-                    style={{ color: 'var(--mantine-color-gold-6)' }}
-                  >
-                    {currentCreature.stats.floating.threat}
-                  </Text>
-                </Box>
-              </StyledCard>
-            </Group>
-          </Box>
+          {hasMultipleCreatures ? (
+            <ActionIcon
+              variant='subtle'
+              color='var(--mantine-color-gold-6)'
+              size='lg'
+              onClick={handleNext}
+              aria-label='Nächste Kreatur'
+            >
+              <CaretRight
+                size={24}
+                weight='bold'
+              />
+            </ActionIcon>
+          ) : null}
+        </div>
+      </div>
 
-          {/* Ressourcen-Kasten */}
+      <section className={styles['overview-wrapper']}>
+        <div className={styles['left-panel']}>
+          <Container className={styles['image-wrapper']}>
+            <StyledCard>
+              <Image
+                src={currentCreature.imageUrl}
+                alt={currentCreature.name}
+                fit='contain'
+              />
+            </StyledCard>
+
+            <div className={styles['floating-stats']}>
+              {floatingStats.map(({ key, label, value, Icon }) => (
+                <Tooltip
+                  key={key}
+                  label={label}
+                >
+                  <StyledCard
+                    variant='simple'
+                    shadow='xl'
+                    className={styles['floating-card']}
+                  >
+                    <Icon size={30} />
+                    <Text
+                      size='xl'
+                      fw='bold'
+                    >
+                      {value}
+                    </Text>
+                  </StyledCard>
+                </Tooltip>
+              ))}
+            </div>
+          </Container>
+
           <StyledCard variant='simple'>
-            <ResourceBar
-              label='Leben'
-              current={currentCreature.stats.resources.health.current}
-              max={currentCreature.stats.resources.health.max}
-            />
-            <ResourceBar
-              label='Mana'
-              current={currentCreature.stats.resources.mana.current}
-              max={currentCreature.stats.resources.mana.max}
-            />
-            <ResourceBar
-              label='Fokus'
-              current={currentCreature.stats.resources.focus.current}
-              max={currentCreature.stats.resources.focus.max}
-            />
-            <ResourceBar
-              label='Zorn'
-              current={currentCreature.stats.resources.wrath.current}
-              max={currentCreature.stats.resources.wrath.max}
-            />
+            {resources.map(resource => (
+              <BasicStatPopover
+                key={resource.key}
+                statType={STAT_TYPE_MAP[resource.key]}
+                initialValue={resource.current}
+                totalValue={resource.max}
+              />
+            ))}
           </StyledCard>
-        </Grid.Col>
+        </div>
 
-        {/* RECHTE SPALTE: Tabs & Tabelle */}
-        <Grid.Col
-          span={{ base: 12, sm: 7, md: 8 }}
-          pl={{ sm: 'xl', lg: '2xl' }}
-        >
+        <Divider
+          mx='xl'
+          size='sm'
+          h='100%'
+          orientation='vertical'
+          color='var(--mantine-color-navy-9)'
+        />
+
+        <div className={styles['right-panel']}>
           <Tabs
-            className='tabs'
-            defaultValue='abilities'
-            color='gold'
+            variant='default'
+            defaultValue='general'
+            className={styles['stats-tabs']}
           >
-            <Tabs.List
-              grow
-              mb='xl'
-            >
+            <Tabs.List className={styles['stats-tabs-list']}>
+              <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
               <Tabs.Tab value='abilities'>Fähigkeiten</Tabs.Tab>
               <Tabs.Tab value='talents'>Talente</Tabs.Tab>
               <Tabs.Tab value='inventory'>Inventar</Tabs.Tab>
-              <Tabs.Tab value='general'>Allgemeines</Tabs.Tab>
             </Tabs.List>
 
-            <Tabs.Panel value='abilities'>
-              <ScrollArea
-                h='calc(100vh - 250px)'
-                offsetScrollbars
-              >
-                <CharacterAbilitiesTable />
-              </ScrollArea>
-            </Tabs.Panel>
-
-            <Tabs.Panel value='talents'>
-              <Text
-                c='dimmed'
-                ta='center'
-                mt='xl'
-              >
-                Noch keine Talente vorhanden.
-              </Text>
-            </Tabs.Panel>
-
-            <Tabs.Panel value='inventory'>
-              <Text
-                c='dimmed'
-                ta='center'
-                mt='xl'
-              >
-                Inventar ist leer.
-              </Text>
-            </Tabs.Panel>
-
             <Tabs.Panel value='general'>
-              <Text
-                c='dimmed'
-                ta='center'
-                mt='xl'
-              >
-                Allgemeine Infos folgen hier.
-              </Text>
+              <GeneralTabTemp creature={currentCreature} />
             </Tabs.Panel>
+
+            <Tabs.Panel
+              value='abilities'
+              className={styles['creature-abilities-panel']}
+            >
+              <CharacterAbilitiesTable showSearchbar />
+            </Tabs.Panel>
+
+            {PLACEHOLDER_TABS.map(tab => (
+              <Tabs.Panel
+                key={tab.value}
+                value={tab.value}
+              >
+                <Text
+                  c='var(--mantine-color-greyblue-6)'
+                  ta='center'
+                  mt='xl'
+                >
+                  {tab.text}
+                </Text>
+              </Tabs.Panel>
+            ))}
           </Tabs>
-        </Grid.Col>
-      </Grid>
-    </Box>
+        </div>
+      </section>
+    </>
   );
 }

@@ -17,9 +17,11 @@ import { useSession } from '../../../api/authClient';
 
 type BasicStatPopoverProps = {
   totalValue?: number;
-  initialValue: number;
-  characterId: number;
-  statType: 'health' | 'mana' | 'focus' | 'anger';
+  initialValue?: number;
+  characterId?: number;
+  label?: string;
+  currentValue?: number;
+  statType?: 'health' | 'mana' | 'focus' | 'anger';
 };
 
 const statLabels = {
@@ -35,7 +37,7 @@ export const BasicStatPopover = ({
   characterId,
   statType,
 }: BasicStatPopoverProps) => {
-  const [value, setValue] = useState<number>(initialValue);
+  const [value, setValue] = useState<number>(initialValue!);
   const [selectedNumber, setSelectedNumber] = useState(0);
   const params = useParams();
   const { data: currentUser } = useSession();
@@ -44,6 +46,8 @@ export const BasicStatPopover = ({
   const mutation = useMutation({
     mutationKey: ['update', statType, characterId],
     mutationFn: async (data: { type: 'increment' | 'decrement'; amount: number }) => {
+      if (!characterId || !statType) return;
+
       const response = await updateBasicStats(
         characterId,
         statType,
@@ -66,12 +70,14 @@ export const BasicStatPopover = ({
     >
       <Popover.Target>
         <Stack className={styles['basic-stat-target']}>
-          <Text className={styles['stat-label']}>{statLabels[statType]}</Text>
+          <Text className={styles['stat-label']}>
+            {statType ? statLabels[statType] : 'Stat'}
+          </Text>
           <Group className={styles['basic-stat']}>
             {totalValue && (
               <Progress
                 className={styles['stat-progress']}
-                value={(value / totalValue) * 100}
+                value={Math.min(100, (value / totalValue) * 100)}
               />
             )}
             <Text className={styles['stat-score']}>
@@ -81,45 +87,55 @@ export const BasicStatPopover = ({
         </Stack>
       </Popover.Target>
 
-      <Popover.Dropdown>
-        <Group>
-          <NumberInput
-            allowNegative={false}
-            allowLeadingZeros={false}
-            min={0}
-            value={selectedNumber}
-            onChange={e => {
-              const val = e.valueOf();
-              setSelectedNumber(typeof val === 'string' ? 0 : val);
-            }}
-          />
+      <Popover.Dropdown
+        className={styles['popover']}
+        hidden={!characterId}
+      >
+        <NumberInput
+          styles={{
+            input: {
+              backgroundColor: 'var(--mantine-color-gold-4)',
+              borderRadius: 0,
+              color: 'var(--mantine-color-navy-9)',
+            },
+          }}
+          allowNegative={false}
+          allowLeadingZeros={false}
+          min={0}
+          value={selectedNumber}
+          onChange={e => {
+            const val = e.valueOf();
+            setSelectedNumber(typeof val === 'string' ? 0 : val);
+          }}
+        />
 
-          <ActionIcon
-            variant='subtle'
-            color='green'
-            onClick={() => {
-              if (selectedNumber === 0) return;
+        <ActionIcon
+          variant='subtle'
+          color='green'
+          disabled={!characterId}
+          onClick={() => {
+            if (selectedNumber === 0) return;
 
-              setValue(prev => prev + selectedNumber);
-              mutation.mutate({ type: 'increment', amount: selectedNumber });
-            }}
-          >
-            <PlusCircleIcon size='32px' />
-          </ActionIcon>
+            setValue(prev => prev + selectedNumber);
+            mutation.mutate({ type: 'increment', amount: selectedNumber });
+          }}
+        >
+          <PlusCircleIcon size='32px' />
+        </ActionIcon>
 
-          <ActionIcon
-            variant='subtle'
-            color='red'
-            onClick={() => {
-              if (selectedNumber === 0) return;
+        <ActionIcon
+          variant='subtle'
+          color='red'
+          disabled={!characterId}
+          onClick={() => {
+            if (selectedNumber === 0) return;
 
-              setValue(prev => prev - selectedNumber);
-              mutation.mutate({ type: 'decrement', amount: selectedNumber });
-            }}
-          >
-            <MinusCircleIcon size='32px' />
-          </ActionIcon>
-        </Group>
+            setValue(prev => prev - selectedNumber);
+            mutation.mutate({ type: 'decrement', amount: selectedNumber });
+          }}
+        >
+          <MinusCircleIcon size='32px' />
+        </ActionIcon>
       </Popover.Dropdown>
     </Popover>
   );

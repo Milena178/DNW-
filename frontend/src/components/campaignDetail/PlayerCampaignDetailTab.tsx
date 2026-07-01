@@ -63,15 +63,15 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
           <StyledDivider />
         </Grid.Col>
 
-        {/* Description */}
-        {campaign.description && (
-          <Grid.Col span={{ base: 12, md: 6 }}>
-            <Title
-              order={2}
-              className={styles['hero-title']}
-            >
-              {campaign.title}
-            </Title>
+        {/* Titel and Description */}
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <Title
+            order={2}
+            className={styles['hero-title']}
+          >
+            {campaign.title}
+          </Title>
+          {campaign.description && (
             <StyledCard p='xl'>
               <Spoiler
                 maxHeight={230}
@@ -95,8 +95,8 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
                 </Text>
               </Spoiler>
             </StyledCard>
-          </Grid.Col>
-        )}
+          )}
+        </Grid.Col>
       </Grid>
 
       {/* Players Section */}

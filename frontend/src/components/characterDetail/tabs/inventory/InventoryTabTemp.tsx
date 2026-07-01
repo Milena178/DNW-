@@ -77,7 +77,7 @@ export const InventoryTabTemp = ({ characterId }: InventoryTabProps) => {
   const currentSpace = isActive ? inventorySpaceInfo.active : inventorySpaceInfo.inactive;
 
   return (
-    <Box p='md'>
+    <Box mt='xl'>
       {/* --- HEADER --- */}
       <Group
         mb='xl'
