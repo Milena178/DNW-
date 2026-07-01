@@ -7,8 +7,10 @@ import {
   Group,
   ActionIcon,
   Title,
+  Box,
+  Flex,
 } from '@mantine/core';
-import { useState, useMemo, type ReactNode } from 'react';
+import { useState, useMemo, type ReactNode, useEffect } from 'react';
 import styles from './CharacterAttributesTable.module.css';
 import {
   LightbulbFilamentIcon,
@@ -98,6 +100,14 @@ export const CharacterAbilitiesTable = ({
   const [temporaryValues, setTemporaryValues] = useState<Record<string, number>>(() =>
     initTemporaryValues(data ?? [])
   );
+
+  useEffect(() => {
+    if (data) {
+      setStartValues(initStartValues(data));
+      setIncreaseValues(initIncreaseValues(data));
+      setTemporaryValues(initTemporaryValues(data));
+    }
+  }, [data]);
 
   // const handleStartChange = (abilityName: string, newValue: number) => {
   //   setStartValues(prev => ({ ...prev, [abilityName]: newValue }));
@@ -212,6 +222,12 @@ export const CharacterAbilitiesTable = ({
       ? mapSubAbilitiesToGerman(ability.name)
       : mapMainAbilitiesToGerman(ability.name);
 
+    const extraPoints = extraButtons
+      ? isSubAbility
+        ? (extraButtons.subExtraPoints[ability.name] ?? 0)
+        : (extraButtons.mainExtraPoints[ability.name] ?? 0)
+      : 0;
+
     const rows: ReactNode[] = [
       <Table.Tr
         key={ability.name}
@@ -268,13 +284,40 @@ export const CharacterAbilitiesTable = ({
           align='center'
           className={isSubAbility ? '' : styles['parentCell']}
         >
-          <GeneralPopover
-            currentValue={increaseValues[ability.name] ?? 0}
-            onChange={newValue => {
-              if (ability.id === undefined) return;
-              handleIncreaseChange(ability.id, ability.name, newValue);
-            }}
-          />
+          <Flex
+            align='center'
+            w='100%'
+          >
+            <Box style={{ flex: 1 }} />
+            <Box>
+              <GeneralPopover
+                currentValue={increaseValues[ability.name] ?? 0}
+                onChange={newValue => {
+                  if (ability.id === undefined) return;
+                  handleIncreaseChange(ability.id, ability.name, newValue);
+                }}
+              />
+            </Box>
+
+            <Box
+              style={{
+                flex: 1,
+                display: 'flex',
+                justifyContent: 'flex-start',
+                paddingLeft: '8px',
+              }}
+            >
+              {extraPoints > 0 && (
+                <Badge
+                  color='green'
+                  variant='light'
+                  size='sm'
+                >
+                  +{extraPoints}
+                </Badge>
+              )}
+            </Box>
+          </Flex>
         </Table.Td>
 
         <Table.Td

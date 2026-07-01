@@ -1,4 +1,4 @@
-import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex } from '@mantine/core';
+import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex, Box } from '@mantine/core';
 import { ArrowLeftIcon, ArrowRightIcon, Check, X } from '@phosphor-icons/react';
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
@@ -86,7 +86,7 @@ export const SubAbilitiesForm = ({
   };
 
   return (
-    <>
+    <Box pos='relative'>
       <InfoBox />
 
       <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
@@ -185,8 +185,15 @@ export const SubAbilitiesForm = ({
         <Overlay
           color='#000'
           backgroundOpacity={0.45}
+          pos='absolute'
+          zIndex={90}
         >
           <Flex
+            pos='fixed'
+            top={0}
+            left={0}
+            right={0}
+            bottom={0}
             justify='center'
             align='center'
           >
@@ -194,6 +201,6 @@ export const SubAbilitiesForm = ({
           </Flex>
         </Overlay>
       )}
-    </>
+    </Box>
   );
 };
