@@ -106,7 +106,7 @@ export const SubAbilitiesForm = ({
         justify='flex-end'
       >
         <Tooltip
-          label='Back to Main Abilities'
+          label='Zurück zu Fähigkeiten auswürfeln'
           withArrow
         >
           <ActionIcon
@@ -114,14 +114,20 @@ export const SubAbilitiesForm = ({
               changeFormState('main');
             }}
             size={'input-md'}
-            mr={32}
+            //mr={32}
+            styles={{
+              root: {
+                backgroundColor: 'var(--mantine-color-gold-4)',
+                color: 'var(--mantine-color-navy-9)',
+              },
+            }}
           >
             <ArrowLeftIcon size={32} />
           </ActionIcon>
         </Tooltip>
 
         <Tooltip
-          label='Proceed to next step'
+          label='Abschließen'
           withArrow
         >
           <ActionIcon
@@ -174,7 +180,12 @@ export const SubAbilitiesForm = ({
               navigate(`/campaign/${campaignId}/overview`);
             }}
             size={'input-md'}
-            mr={32}
+            styles={{
+              root: {
+                backgroundColor: 'var(--mantine-color-gold-4)',
+                color: 'var(--mantine-color-navy-9)',
+              },
+            }}
           >
             <ArrowRightIcon size={32} />
           </ActionIcon>

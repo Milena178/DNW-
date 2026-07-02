@@ -101,7 +101,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         className={styles['sex-radio']}
         name='sex'
         label='Dein Geschlecht'
-        // required
+        required
         key={form.key('generalData.sex')}
         {...form.getInputProps('generalData.sex')}
       >
@@ -111,6 +111,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
               key={`Radio-${option.value}`}
               value={option.value}
               label={option.label}
+              variant='outline'
+              color='navy.9'
             />
           ))}
         </Group>
@@ -125,6 +127,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
           className={styles['height-input']}
           label='Größe (cm)'
           leftSection={<PencilRulerIcon size={18} />}
+          required
           min={0}
           key={form.key('generalData.height')}
           {...form.getInputProps('generalData.height')}
@@ -210,7 +213,12 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
             }
           }}
           size={'input-md'}
-          mr={32}
+          styles={{
+            root: {
+              backgroundColor: 'var(--mantine-color-gold-4)',
+              color: 'var(--mantine-color-navy-9)',
+            },
+          }}
         >
           <ArrowRightIcon size={32} />
         </ActionIcon>
