@@ -130,7 +130,7 @@ export const CampaignOverviewPage = () => {
         {sections.map(section => (
           <section
             key={section.key}
-            className={styles.section}
+            className={`${styles.section} ${section.campaigns.length === 1 ? styles.singleCampaignSection : ''}`}
           >
             {section.showTitle ? (
               <Title
