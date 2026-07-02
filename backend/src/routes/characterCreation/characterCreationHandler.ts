@@ -14,6 +14,7 @@ import {
   initialRaceStats,
   characterAbilities,
   buildAuditMessage,
+  charactersToCampaigns,
 } from '@shared/index';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import {
@@ -24,6 +25,7 @@ import {
 } from '../../services/characterCreationService';
 import { db } from '../../db';
 import { createNewAuditLog } from '../../services/auditLogsService';
+import { selectCharactersByPlayerAndCampaignId } from '../../db/queries/characterQueries';
 
 export const getAbilitiesForCharacter = async (req: Request, res: Response) => {
   try {
@@ -121,6 +123,17 @@ export const createCharacter = async (req: Request, res: Response) => {
       return;
     }
 
+    const existingCharacter = await selectCharactersByPlayerAndCampaignId(
+      player.id,
+      data.campaignId
+    );
+    if (existingCharacter.length > 0) {
+      res.status(StatusCodes.CONFLICT).json({
+        error: 'Du hast bereits einen Charakter in dieser Kampagne.',
+      });
+      return;
+    }
+
     const { calculatedAgeStrength, characterData } = createCharacterForInsert(
       data.generalData,
       player.id
@@ -133,6 +146,12 @@ export const createCharacter = async (req: Request, res: Response) => {
         .values(characterData)
         .returning();
       const characterId = createdCharacter[0].id;
+
+      // insert character to campaign
+      await tx.insert(charactersToCampaigns).values({
+        characterId,
+        campaignId: data.campaignId,
+      });
 
       // get initial stats
       const initialStatsResult = await tx
@@ -170,17 +189,22 @@ export const createCharacter = async (req: Request, res: Response) => {
 
       await tx.insert(characterBasicStats).values(basicStatsData);
 
-      await createNewAuditLog('CHARACTER_CREATED', {
-        changes: {},
-        entityType: 'CHARACTER',
-        entityId: characterId,
-        characterId,
-        userId: player.id,
-        description: buildAuditMessage('CHARACTER_CREATED', {
-          characterName: characterData.name,
-          userName: player.name,
-        }),
-      });
+      await createNewAuditLog(
+        'CHARACTER_CREATED',
+        {
+          changes: {},
+          entityType: 'CHARACTER',
+          entityId: characterId,
+          characterId,
+          campaignId: data.campaignId,
+          userId: player.id,
+          description: buildAuditMessage('CHARACTER_CREATED', {
+            characterName: characterData.name,
+            userName: player.name,
+          }),
+        },
+        tx
+      );
     });
 
     res.status(StatusCodes.CREATED).json({

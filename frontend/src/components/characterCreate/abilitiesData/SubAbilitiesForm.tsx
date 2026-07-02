@@ -1,5 +1,5 @@
-import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex } from '@mantine/core';
-import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
+import { ActionIcon, Group, Tooltip, Overlay, Loader, Flex, Box } from '@mantine/core';
+import { ArrowLeftIcon, ArrowRightIcon, Check, X } from '@phosphor-icons/react';
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { useAbilitiesSelection } from '../../../contexts/AbilitiesSelectionContext';
 import {
@@ -10,6 +10,7 @@ import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 import { useNavigate } from 'react-router';
 import { useSubAbilitiesExtraPoints } from '../../../hooks/useSubAbilitiesExtraPoints';
+import { notifications } from '@mantine/notifications';
 // import { id } from 'zod/v4/locales';
 
 export type AbilityAssignment = {
@@ -27,6 +28,7 @@ type SubAbilitiesFormProps = {
   setMainAbilityExtraPoints: Dispatch<SetStateAction<Record<string, number>>>;
   subAbilityExtraPoints: Record<string, number>;
   setSubAbilityExtraPoints: Dispatch<SetStateAction<Record<string, number>>>;
+  campaignId: number;
 };
 
 export const SubAbilitiesForm = ({
@@ -36,6 +38,7 @@ export const SubAbilitiesForm = ({
   setMainAbilityExtraPoints,
   subAbilityExtraPoints,
   setSubAbilityExtraPoints,
+  campaignId,
 }: SubAbilitiesFormProps) => {
   const { sub } = useAbilitiesSelection();
   const form = useCharacterCreateFormContext();
@@ -83,7 +86,7 @@ export const SubAbilitiesForm = ({
   };
 
   return (
-    <>
+    <Box pos='relative'>
       <InfoBox />
 
       <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
@@ -103,7 +106,7 @@ export const SubAbilitiesForm = ({
         justify='flex-end'
       >
         <Tooltip
-          label='Back to Main Abilities'
+          label='Zurück zu Fähigkeiten auswürfeln'
           withArrow
         >
           <ActionIcon
@@ -111,14 +114,20 @@ export const SubAbilitiesForm = ({
               changeFormState('main');
             }}
             size={'input-md'}
-            mr={32}
+            //mr={32}
+            styles={{
+              root: {
+                backgroundColor: 'var(--mantine-color-gold-4)',
+                color: 'var(--mantine-color-navy-9)',
+              },
+            }}
           >
             <ArrowLeftIcon size={32} />
           </ActionIcon>
         </Tooltip>
 
         <Tooltip
-          label='Proceed to next step'
+          label='Abschließen'
           withArrow
         >
           <ActionIcon
@@ -130,6 +139,7 @@ export const SubAbilitiesForm = ({
 
               setShowOverlay(true);
               const createResponse = await createCharacter(
+                campaignId,
                 form.values.generalData,
                 createAbilitiesDataForTable(),
                 mainAbilityExtraPoints,
@@ -139,14 +149,43 @@ export const SubAbilitiesForm = ({
               if (!createResponse.success) {
                 console.error('Character creation failed:', createResponse.message);
                 setShowOverlay(false);
+                notifications.show({
+                  title: 'Fehler',
+                  message:
+                    createResponse.message ??
+                    'Dein Charakter konnte nicht erstellt werden.',
+                  color: 'error.5',
+                  icon: (
+                    <X
+                      size={18}
+                      weight='bold'
+                    />
+                  ),
+                });
                 return;
               }
 
               console.log('Character created successfully:', createResponse.data);
-              navigate('/dashboard');
+              notifications.show({
+                title: 'Charakter erstellt',
+                message: 'Dein Charakter wurde erfolgreich erstellt!',
+                color: 'gold.4',
+                icon: (
+                  <Check
+                    size={18}
+                    weight='bold'
+                  />
+                ),
+              });
+              navigate(`/campaign/${campaignId}/overview`);
             }}
             size={'input-md'}
-            mr={32}
+            styles={{
+              root: {
+                backgroundColor: 'var(--mantine-color-gold-4)',
+                color: 'var(--mantine-color-navy-9)',
+              },
+            }}
           >
             <ArrowRightIcon size={32} />
           </ActionIcon>
@@ -157,8 +196,15 @@ export const SubAbilitiesForm = ({
         <Overlay
           color='#000'
           backgroundOpacity={0.45}
+          pos='absolute'
+          zIndex={90}
         >
           <Flex
+            pos='fixed'
+            top={0}
+            left={0}
+            right={0}
+            bottom={0}
             justify='center'
             align='center'
           >
@@ -166,6 +212,6 @@ export const SubAbilitiesForm = ({
           </Flex>
         </Overlay>
       )}
-    </>
+    </Box>
   );
 };

@@ -40,6 +40,7 @@ import { weapons, WeaponsSelectType } from '@shared/db/schema/weapons';
 import { meeleWeapons, MeeleWeaponsInserType } from '@shared/db/schema/meeleWeapons';
 import { rangeWeapons, RangeWeaponsInserType } from '@shared/db/schema/rangeWeapons';
 import { inventoryData } from './seedData/inventoryData';
+import { auditLogs } from '@shared/db/schema/auditLogs';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -504,6 +505,7 @@ const clearDatabase = async () => {
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
   await db.delete(characterBasicStats);
+  await db.delete(auditLogs);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
