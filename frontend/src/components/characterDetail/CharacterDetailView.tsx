@@ -1,8 +1,10 @@
-import { Loader, Alert } from '@mantine/core';
+import { Text, Alert, Group } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
 import { GeneralOverviewTab } from './tabs/GeneralOverviewTab';
+import { useNavigate } from 'react-router';
+import { Button } from '../global/button/Button';
 
 export function CharacterDetailView({
   campaignId,
@@ -24,11 +26,23 @@ export function CharacterDetailView({
     enabled: !!campaignId && !!playerId,
   });
 
+  const navigate = useNavigate();
+
   if (isLoading || !playerId) {
     return (
-      <section className={styles['error-loading-wrapper']}>
-        <Loader />
-      </section>
+      <Group className={styles['create-character']}>
+        <Text c='var(--mantine-color-greyblue-6)'>
+          Du hast noch keinen Charakter in dieser Kampagne. Erstelle einen Charakter, um
+          loszulegen!
+        </Text>
+
+        <Button
+          variant='outline'
+          onClick={() => navigate(`/character/create?campaignId=${campaignId}`)}
+        >
+          Charakter erstellen
+        </Button>
+      </Group>
     );
   }
 
