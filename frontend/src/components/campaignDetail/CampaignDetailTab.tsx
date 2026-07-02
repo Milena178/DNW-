@@ -21,6 +21,8 @@ import { LeaveCampaignModal } from './LeaveCampaignModal';
 import { ManagePlayersModal } from './ManagePlayersModal';
 import styles from './CampaignDetailTab.module.css';
 import { Button } from '../global/button/Button';
+import { useSession } from '../../api/authClient';
+import { useNavigate } from 'react-router';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -28,7 +30,9 @@ type CampaignDetailTabProps = {
 };
 
 export function CampaignDetailTab({ campaign, isDM }: CampaignDetailTabProps) {
-  const { data: characters = [], isLoading: isLoadingCharacters } = useQuery({
+  const { data: session } = useSession();
+
+  const { data: characters = [], isLoading } = useQuery({
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),
   });
@@ -48,6 +52,10 @@ export function CampaignDetailTab({ campaign, isDM }: CampaignDetailTabProps) {
     setSelectedCharacter(character);
     open();
   };
+
+  const navigate = useNavigate();
+
+  const alreadyHasCharacter = characters.some(c => c.userId === session?.user?.id);
 
   const descriptionMaxHeight = imageColumnHeight > 0 ? imageColumnHeight : 420;
 
@@ -137,55 +145,55 @@ export function CampaignDetailTab({ campaign, isDM }: CampaignDetailTabProps) {
 
       <Box
         mt='xl'
-        mb='xl'
+        mb='sm'
       >
         <StyledDividerWithLabel label='Charaktere in der Kampagne' />
       </Box>
 
-      <Box mb='xl'>
-        {isLoadingCharacters ? (
-          <Group justify='center'>
-            <Loader />
-          </Group>
-        ) : (
-          <Grid
-            gap='md'
-            mb='xl'
+      {!isDM ? (
+        <Group
+          justify='flex-end'
+          align='center'
+        >
+          <Button
+            variant='outline'
+            disabled={alreadyHasCharacter || isLoading}
+            onClick={() => navigate(`/character/create?campaignId=${campaign.id}`)}
           >
-            {characters.map(character => (
-              <Grid.Col
-                key={character.id}
-                span={{ base: 12, sm: 6, lg: 4 }}
-              >
-                <CharacterCard
-                  character={character}
-                  onClick={handleCardClick}
-                />
-              </Grid.Col>
-            ))}
-          </Grid>
-        )}
+            Charakter erstellen
+          </Button>
+        </Group>
+      ) : null}
 
-        {!isDM && characters.length === 0 && (
-          // characters.length ersetzen durch Adinas Logig in PlayerCampaignDetailTab
-          <Group
-            justify='flex-end'
-            align='center'
-          >
-            <Button
-              variant='outline'
-              disabled
+      {isLoading ? (
+        <Group justify='center'>
+          <Loader />
+        </Group>
+      ) : (
+        <Grid
+          gap='md'
+          mb='xl'
+        >
+          {characters.map(character => (
+            <Grid.Col
+              key={character.id}
+              span={{ base: 12, sm: 6, lg: 4 }}
             >
-              Charakter erstellen
-            </Button>
-          </Group>
-        )}
-        <CharacterDetailModal
-          character={selectedCharacter}
-          opened={opened}
-          onClose={close}
-        />
-      </Box>
+              <CharacterCard
+                character={character}
+                onClick={handleCardClick}
+              />
+            </Grid.Col>
+          ))}
+        </Grid>
+      )}
+
+      {/* show detail modal */}
+      <CharacterDetailModal
+        character={selectedCharacter}
+        opened={opened}
+        onClose={close}
+      />
       {isDM ? (
         <>
           <InvitePlayerModal

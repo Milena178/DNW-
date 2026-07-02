@@ -1,4 +1,4 @@
-import { Avatar, Button, Grid, Group, Loader, Stack, Text } from '@mantine/core';
+import { Avatar, Box, Button, Grid, Group, Loader, Stack, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -35,9 +35,12 @@ export function CampaignPlayersSection({
 
   return (
     <>
-      <div style={{ marginBottom: '0.5rem', marginTop: '2rem' }}>
+      <Box
+        mt='xl'
+        mb='sm'
+      >
         <StyledDividerWithLabel label='Deine Mitspieler' />
-      </div>
+      </Box>
       <Group
         justify='flex-end'
         mb='md'
