@@ -72,7 +72,10 @@ export const CampaignOverviewPage = () => {
     return (
       <Box className={styles.emptyState}>
         <Title order={2}>Keine Kampagnen gefunden</Title>
-        <Text c='dimmed'>
+        <Text
+          c='var(--mantine-color-gold-6)'
+          mb='md'
+        >
           Erstelle eine neue Kampagne oder tritt einer bestehenden Kampagne bei.
         </Text>
         {actionButton}
@@ -107,7 +110,7 @@ export const CampaignOverviewPage = () => {
     sections.push({
       key: 'player',
       title: 'Hier bist du Spieler',
-      showTitle: dualView,
+      showTitle: true,
       campaigns: playerCampaigns,
       isDM: false,
     });

@@ -31,7 +31,7 @@ export function CharacterDetailView({
   if (isLoading || !playerId) {
     return (
       <Group className={styles['create-character']}>
-        <Text c='var(--mantine-color-greyblue-6)'>
+        <Text c='var(--mantine-color-gold-6)'>
           Du hast noch keinen Charakter in dieser Kampagne. Erstelle einen Charakter, um
           loszulegen!
         </Text>
