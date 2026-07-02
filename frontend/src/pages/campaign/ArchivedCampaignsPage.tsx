@@ -1,6 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { fetchArchivedCampaigns, patchArchiveStatus } from '../../api/campaigns';
-import { Card, Text, Button, Stack, Title, SimpleGrid } from '@mantine/core';
+import {
+  deleteCampaign,
+  fetchArchivedCampaigns,
+  leaveCampaign,
+  patchArchiveStatus,
+} from '../../api/campaigns';
+import { Title, SimpleGrid } from '@mantine/core';
+import { CampaignCard } from '../../components/campaign/CampaignCard';
 
 export const ArchivedCampaignsPage = () => {
   const queryClient = useQueryClient();
@@ -17,6 +23,22 @@ export const ArchivedCampaignsPage = () => {
     },
   });
 
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => deleteCampaign(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['archivedCampaigns'] });
+      queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+    },
+  });
+
+  const leaveMutation = useMutation({
+    mutationFn: (id: number) => leaveCampaign(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['archivedCampaigns'] });
+      queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+    },
+  });
+
   if (isLoading) return <>Lädt...</>;
   if (!data || data.length === 0) return <>Keine archivierten Kampagnen.</>;
 
@@ -24,41 +46,26 @@ export const ArchivedCampaignsPage = () => {
     <>
       <Title
         order={1}
-        mb='md'
+        m='md'
       >
         Archivierte Kampagnen
       </Title>
+
       <SimpleGrid cols={3}>
-        {data.map(campaign => (
-          <Card
-            key={campaign.id}
-            shadow='sm'
-            padding='md'
-          >
-            <Text
-              fw={500}
-              mb='md'
-            >
-              {campaign.title}
-            </Text>
-            <Text
-              c='dimmed'
-              size='sm'
-              mb='md'
-            >
-              {campaign.description ?? 'Keine Beschreibung'}
-            </Text>
-            <Stack gap='xs'>
-              <Button
-                fullWidth
-                onClick={() => restoreMutation.mutate(campaign.id)}
-                loading={restoreMutation.isPending}
-              >
-                Wiederherstellen
-              </Button>
-            </Stack>
-          </Card>
-        ))}
+        {data.map(campaign => {
+          const isDM = campaign.userRole === 'dm' || campaign.userRole === 'player';
+
+          return (
+            <CampaignCard
+              key={campaign.id}
+              campaigns={[campaign]}
+              isDM={isDM}
+              onRestore={isDM ? () => restoreMutation.mutate(campaign.id) : undefined}
+              onDelete={isDM ? () => deleteMutation.mutate(campaign.id) : undefined}
+              onLeave={!isDM ? () => leaveMutation.mutate(campaign.id) : undefined}
+            />
+          );
+        })}
       </SimpleGrid>
     </>
   );

@@ -2,6 +2,7 @@ import { useDisclosure } from '@mantine/hooks';
 import {
   fetchAllCampaigns,
   deleteCampaign,
+  leaveCampaign,
   patchArchiveStatus,
 } from '../../api/campaigns';
 import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal';
@@ -39,6 +40,14 @@ export const CampaignOverviewPage = () => {
     mutationFn: (id: number) => deleteCampaign(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+    },
+  });
+
+  const leaveMutation = useMutation({
+    mutationFn: (id: number) => leaveCampaign(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+      queryClient.invalidateQueries({ queryKey: ['archivedCampaigns'] });
     },
   });
 
@@ -137,6 +146,7 @@ export const CampaignOverviewPage = () => {
               isDM={section.isDM}
               onArchive={id => archiveMutation.mutate(id)}
               onDelete={section.isDM ? id => deleteMutation.mutate(id) : undefined}
+              onLeave={!section.isDM ? id => leaveMutation.mutate(id) : undefined}
             />
           </section>
         ))}

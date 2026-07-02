@@ -15,6 +15,10 @@ type Props = {
   onArchive?: (id: number) => void;
   // eslint-disable-next-line no-unused-vars
   onDelete?: (id: number) => void;
+  // eslint-disable-next-line no-unused-vars
+  onRestore?: (id: number) => void;
+  // eslint-disable-next-line no-unused-vars
+  onLeave?: (id: number) => void;
 };
 
 export function CampaignManageModal({
@@ -24,8 +28,12 @@ export function CampaignManageModal({
   isDM,
   onArchive,
   onDelete,
+  onRestore,
+  onLeave,
 }: Props) {
-  const [confirm, setConfirm] = useState<'archive' | 'delete' | null>(null);
+  const [confirm, setConfirm] = useState<
+    'archive' | 'restore' | 'delete' | 'leave' | null
+  >(null);
 
   if (!campaign) return null;
 
@@ -54,6 +62,38 @@ export function CampaignManageModal({
             variant='filled'
           >
             Ja, archivieren
+          </Button>
+          <Button
+            variant='outline'
+            onClick={() => setConfirm(null)}
+          >
+            Abbrechen
+          </Button>
+        </Stack>
+      </StyledModal>
+    );
+  }
+
+  if (confirm === 'restore') {
+    return (
+      <StyledModal
+        opened={opened}
+        onClose={handleClose}
+        title='Kampagne wiederherstellen'
+        size='md'
+      >
+        <Text mb='md'>
+          Möchtest du <b>{campaign.title}</b> wirklich wiederherstellen?
+        </Text>
+        <Stack>
+          <Button
+            onClick={() => {
+              onRestore?.(campaign.id);
+              handleClose();
+            }}
+            variant='filled'
+          >
+            Ja, wiederherstellen
           </Button>
           <Button
             variant='outline'
@@ -106,6 +146,37 @@ export function CampaignManageModal({
     );
   }
 
+  if (confirm === 'leave') {
+    return (
+      <StyledModal
+        opened={opened}
+        onClose={handleClose}
+        title='Kampagne verlassen'
+      >
+        <Text mb='md'>
+          Möchtest du <b>{campaign.title}</b> wirklich verlassen?
+        </Text>
+        <Stack>
+          <Button
+            onClick={() => {
+              onLeave?.(campaign.id);
+              handleClose();
+            }}
+            variant='filled'
+          >
+            Ja, verlassen
+          </Button>
+          <Button
+            variant='outline'
+            onClick={() => setConfirm(null)}
+          >
+            Abbrechen
+          </Button>
+        </Stack>
+      </StyledModal>
+    );
+  }
+
   return (
     <StyledModal
       opened={opened}
@@ -125,18 +196,37 @@ export function CampaignManageModal({
       />
       <StyledDivider />
       <Stack mt='sm'>
-        <Button
-          variant='filled'
-          onClick={() => setConfirm('archive')}
-        >
-          Archivieren
-        </Button>
-        {isDM && (
+        {campaign.isArchived ? (
+          <Button
+            variant='filled'
+            onClick={() => setConfirm('restore')}
+          >
+            Wiederherstellen
+          </Button>
+        ) : null}
+
+        {!campaign.isArchived ? (
+          <Button
+            variant='filled'
+            onClick={() => setConfirm('archive')}
+          >
+            Archivieren
+          </Button>
+        ) : null}
+
+        {isDM ? (
           <Button
             variant='outline'
             onClick={() => setConfirm('delete')}
           >
             Löschen
+          </Button>
+        ) : (
+          <Button
+            variant='outline'
+            onClick={() => setConfirm('leave')}
+          >
+            Aus Kampagne austreten
           </Button>
         )}
       </Stack>

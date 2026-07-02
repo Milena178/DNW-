@@ -35,9 +35,15 @@ export function CampaignPlayersSection({
 
   return (
     <>
-      <div style={{ marginBottom: '2rem', marginTop: '2rem' }}>
+      <div style={{ marginBottom: '0.5rem', marginTop: '2rem' }}>
         <StyledDividerWithLabel label='Deine Mitspieler' />
       </div>
+      <Group
+        justify='flex-end'
+        mb='md'
+      >
+        {actionButton && actionButton}
+      </Group>
 
       {isLoading ? (
         <Group justify='center'>
@@ -109,13 +115,6 @@ export function CampaignPlayersSection({
           )}
         </>
       )}
-
-      <Group
-        justify='flex-end'
-        mb='md'
-      >
-        {actionButton && actionButton}
-      </Group>
     </>
   );
 }

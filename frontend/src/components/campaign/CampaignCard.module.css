@@ -24,7 +24,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--mantine-spacing-md);
-  align-items: stretch;
+  align-items: center;
   max-height: 450px;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .campaign-cards-grid .campaign-card-wrapper {
-  min-width: 0;
+  min-width: 100%;
   height: 100%;
 }
 

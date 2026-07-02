@@ -17,9 +17,20 @@ type Props = {
   onArchive?: (id: number) => void;
   // eslint-disable-next-line no-unused-vars
   onDelete?: (id: number) => void;
+  // eslint-disable-next-line no-unused-vars
+  onRestore?: (id: number) => void;
+  // eslint-disable-next-line no-unused-vars
+  onLeave?: (id: number) => void;
 };
 
-export function CampaignCard({ campaigns, isDM = false, onArchive, onDelete }: Props) {
+export function CampaignCard({
+  campaigns,
+  isDM = false,
+  onArchive,
+  onDelete,
+  onRestore,
+  onLeave,
+}: Props) {
   const navigate = useNavigate();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedCampaign, setSelectedCampaign] = useState<CampaignSelectType | null>(
@@ -87,6 +98,8 @@ export function CampaignCard({ campaigns, isDM = false, onArchive, onDelete }: P
         isDM={isDM}
         onArchive={onArchive}
         onDelete={onDelete}
+        onRestore={onRestore}
+        onLeave={onLeave}
       />
     </>
   );
