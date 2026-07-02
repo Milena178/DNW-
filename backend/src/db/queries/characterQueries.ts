@@ -30,6 +30,19 @@ export const selectCharacterById = async (id: number) => {
   return result.length !== 1 ? null : result[0];
 };
 
+export const selectCharacterInfo = async (characterId: number) => {
+  const result = await db
+    .select({
+      userId: characters.userId,
+      campaignId: charactersToCampaigns.campaignId,
+    })
+    .from(characters)
+    .leftJoin(charactersToCampaigns, eq(charactersToCampaigns.characterId, characters.id))
+    .where(eq(characters.id, characterId));
+
+  return result[0] ?? null;
+};
+
 export const selectAllCharactersInCampaign = async (campaignId: number) => {
   const result = await db
     .select({

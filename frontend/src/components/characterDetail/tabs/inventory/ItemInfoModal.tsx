@@ -1,15 +1,25 @@
-import { Text, Group, Badge, Stack, Divider, ScrollArea } from '@mantine/core';
+import {
+  Text,
+  Group,
+  Badge,
+  Stack,
+  Divider,
+  ScrollArea,
+  NumberInput,
+} from '@mantine/core';
 import { StyledModal } from '../../../global/styledModal/StyledModal';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../../global/button/Button';
 
 export type ModalDataType = {
-  id: string;
+  id: number;
   name: string;
   itemType: string;
   rarity?: string;
+  rarityColor?: string;
   attributes: Array<{ label: string; value: ReactNode }>;
   description?: string;
+  quantity?: number;
 };
 
 type ItemInfoModalProps = {
@@ -18,9 +28,9 @@ type ItemInfoModalProps = {
   itemData: ModalDataType | null;
   isActive: boolean;
   /* eslint-disable no-unused-vars*/
-  onEquip: (id: string) => void;
-  onUnequip: (id: string) => void;
-  onDrop: (id: string) => void;
+  onEquip: (id: number, amount: number) => void;
+  onUnequip: (id: number, amount: number) => void;
+  onDrop: (id: number, amount: number) => void;
   /* eslint-enable no-unused-vars*/
 };
 
@@ -33,6 +43,14 @@ export const ItemInfoModal = ({
   onUnequip,
   onDrop,
 }: ItemInfoModalProps) => {
+  const [amount, setAmount] = useState<number>(1);
+
+  const itemQuantity = itemData?.quantity ?? 1;
+
+  useEffect(() => {
+    if (itemData) setAmount(itemQuantity);
+  }, [itemData, itemQuantity]);
+
   if (!itemData) return null;
 
   return (
@@ -60,8 +78,8 @@ export const ItemInfoModal = ({
             </Text>
             {itemData.rarity && (
               <Badge
-                variant='light'
-                color='darkblue'
+                autoContrast
+                color={itemData.rarityColor || 'grey'}
               >
                 {itemData.rarity}
               </Badge>
@@ -111,6 +129,26 @@ export const ItemInfoModal = ({
             </>
           )}
 
+          {itemQuantity > 1 && (
+            <>
+              <Divider
+                color='var(--mantine-color-darkblue-9)'
+                mt='sm'
+              />
+              <NumberInput
+                className='textInput'
+                label='Menge auswählen'
+                description='Wie viele Items möchtest du bewegen/wegwerfen?'
+                value={amount}
+                onChange={val => setAmount(Number(val) || 1)}
+                min={1}
+                max={itemQuantity}
+                allowDecimal={false}
+                allowNegative={false}
+              />
+            </>
+          )}
+
           <Divider
             color='var(--mantine-color-darkblue-9)'
             mt='sm'
@@ -125,7 +163,7 @@ export const ItemInfoModal = ({
             <Button
               variant='outline'
               onClick={() => {
-                onDrop(itemData.id);
+                onDrop(itemData.id, amount);
                 onClose();
               }}
             >
@@ -136,7 +174,7 @@ export const ItemInfoModal = ({
               <Button
                 variant='filled'
                 onClick={() => {
-                  onUnequip(itemData.id);
+                  onUnequip(itemData.id, amount);
                   onClose();
                 }}
               >
@@ -146,7 +184,7 @@ export const ItemInfoModal = ({
               <Button
                 variant='filled'
                 onClick={() => {
-                  onEquip(itemData.id);
+                  onEquip(itemData.id, amount);
                   onClose();
                 }}
               >

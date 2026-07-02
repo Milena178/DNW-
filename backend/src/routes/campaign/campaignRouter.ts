@@ -12,7 +12,10 @@ import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
 import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
-import { campaignSelectSchema } from '@shared/db/schema/campaigns';
+import {
+  campaignSelectSchema,
+  campaignWithRoleSchema,
+} from '@shared/db/schema/campaigns';
 import { requireAuth } from '../../middlewares/requireAuth';
 import { userCampaignSelectSchema } from '@shared/index';
 import multer from 'multer';
@@ -26,6 +29,20 @@ import {
 export const campaignRouter = Router();
 export const campaignRegistry = new OpenAPIRegistry();
 
+const openApiErrorResponseWithMessageSchema = z.object({
+  error: z.string(),
+  msg: z.string().optional(),
+});
+
+const campaignPlayersResponseSchema = z.array(
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    role: z.enum(['dm', 'player']),
+    image: z.string().nullable().optional(),
+  })
+);
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -37,12 +54,17 @@ campaignRegistry.registerPath({
   tags: ['Campaign'],
   responses: createApiResponses([
     {
-      schema: z.array(campaignSelectSchema),
+      schema: z.array(campaignWithRoleSchema),
       description: 'A list of all campaigns',
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -55,12 +77,17 @@ campaignRegistry.registerPath({
   tags: ['Campaign'],
   responses: createApiResponses([
     {
-      schema: z.array(campaignSelectSchema),
+      schema: z.array(campaignWithRoleSchema),
       description: 'A list of archived campaigns',
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -71,24 +98,34 @@ campaignRegistry.registerPath({
   method: 'get',
   path: '/:id',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
-      schema: campaignSelectSchema,
+      schema: campaignWithRoleSchema,
       description: 'A single campaign',
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid Request ID',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -99,30 +136,29 @@ campaignRegistry.registerPath({
   method: 'get',
   path: '/:id/players',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
-      schema: z.array(
-        z.object({
-          id: z.string(),
-          name: z.string(),
-          role: z.enum(['dm', 'player']),
-        })
-      ),
+      schema: campaignPlayersResponseSchema,
       description: 'A list of all users/players in the campaign',
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid campaign ID',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -133,6 +169,20 @@ campaignRegistry.registerPath({
   method: 'patch',
   path: '/:id/archive',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z.object({
+            isArchived: z.boolean(),
+          }),
+        },
+      },
+    },
+  },
   responses: createApiResponses([
     {
       schema: campaignSelectSchema,
@@ -140,12 +190,22 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Invalid campaign ID',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Not authenticated',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -176,17 +236,17 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.CREATED,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid Request Body',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -218,27 +278,27 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid data',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'User is already a member of this campaign',
       statusCode: StatusCodes.CONFLICT,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -250,6 +310,9 @@ campaignRegistry.registerPath({
   path: '/:id',
   tags: ['Campaign'],
   request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
     body: {
       content: {
         'multipart/form-data': {
@@ -278,22 +341,27 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
+      description: 'Invalid Request Body or ID',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Forbidden - Only the DM can edit the campaign',
       statusCode: StatusCodes.FORBIDDEN,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -304,6 +372,11 @@ campaignRegistry.registerPath({
   method: 'delete',
   path: '/:id',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
       schema: campaignSelectSchema,
@@ -311,17 +384,17 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid Request ID',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -332,6 +405,11 @@ campaignRegistry.registerPath({
   method: 'delete',
   path: '/:id/leave',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
       schema: z.object({
@@ -343,27 +421,27 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid campaign id',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Forbidden - DM cannot leave their own campaign',
       statusCode: StatusCodes.FORBIDDEN,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'User is not in this campaign',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -374,6 +452,12 @@ campaignRegistry.registerPath({
   method: 'delete',
   path: '/:id/players/:playerId',
   tags: ['Campaign'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+      playerId: z.string(),
+    }),
+  },
   responses: createApiResponses([
     {
       schema: z.object({
@@ -385,27 +469,27 @@ campaignRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string().optional() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Invalid IDs or DM trying to kick themselves',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Not authenticated',
       statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Forbidden - Only the DM can kick players',
       statusCode: StatusCodes.FORBIDDEN,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string().optional() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Player is not in this campaign',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string(), msg: z.string() }),
+      schema: openApiErrorResponseWithMessageSchema,
       description: 'Internal server error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },

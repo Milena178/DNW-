@@ -11,7 +11,7 @@ import checkFile from 'eslint-plugin-check-file';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', 'build/', '.husky/', 'public/', '/tests/'],
+    ignores: ['node_modules/', 'dist/', 'build/', '.husky/', 'public/', '/tests/', '**/dist'],
   },
 
   js.configs.recommended,

@@ -719,25 +719,25 @@ export const mapRarityEnumToGerman = (value: RarityEnumType) => {
 export const mapRarityEnumToColor = (value: RarityEnumType): string => {
   switch (value) {
     case 'common':
-      return 'gray';
+      return 'greyblue.6';
     case 'uncommon':
-      return 'lime.5';
+      return 'green.7';
     case 'rare':
-      return 'teal.6';
+      return 'teal.9';
     case 'scant':
-      return 'blue.6';
+      return 'darkblue.6';
     case 'exquisite':
-      return 'violet.7';
+      return 'navy.8';
     case 'extremely rare':
-      return 'pink.9';
+      return 'grape.7';
     case 'sublime':
-      return 'pink.5';
+      return 'pink.7';
     case 'epic':
-      return 'yellow.5';
+      return 'gold.5';
     case 'legendary':
-      return 'orange.6';
+      return 'orange.7';
     case 'mythical':
-      return 'red.7';
+      return 'red.8';
     default:
       return 'gray';
   }

@@ -8,6 +8,13 @@
       "when": 1782232002742,
       "tag": "0000_little_midnight",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1782411299264,
+      "tag": "0001_magical_garia",
+      "breakpoints": true
     }
   ]
 }

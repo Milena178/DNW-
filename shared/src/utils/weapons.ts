@@ -40,24 +40,31 @@ export const calculateDamageForWeapon = (
   const { weaponType, hitModifier } = weapon;
 
   const { dice, points } = mapRarityToPointsAndDices(rarity);
+  const hitModifierValue = Number(hitModifier);
+  const meleeStrengthValue = Number(weaponStrengthmelee ?? 1);
+  const rangeStrengthValue = Number(weaponStrengthRange ?? 1);
 
   if (weaponType === 'meele') {
-    const baseValue = Math.round(points / (hitModifier / weaponStrengthmelee)) / 2;
+    const baseValue = Math.round(points / (hitModifierValue / meleeStrengthValue)) / 2;
     const dicePart = `${Math.round(baseValue / (dice / 2) + 0.5)}d${dice}`;
     const modifierPart = Math.ceil(baseValue / 2);
 
     return `${dicePart} + ${modifierPart}`;
   }
 
-  return `${hitModifier * 1 * weaponStrengthRange}`;
+  return `${hitModifierValue * rangeStrengthValue}`;
 };
 
 export const calculatePrice = (materialPrice: string, weapon: WeaponsSelectType) => {
   const { craftingModifier, amountMaterial } = weapon;
   const materialPriceInBronze = parseMoney(materialPrice);
+  const craftingModifierValue = Number(craftingModifier);
 
-  return new Money(materialPriceInBronze * amountMaterial * craftingModifier).display()
-    .formatted;
+  const finalPrice = Math.round(
+    materialPriceInBronze * amountMaterial * craftingModifierValue
+  );
+
+  return new Money(finalPrice).display().formatted;
 };
 
 export const calculateAverageDamage = (damage: string) => {

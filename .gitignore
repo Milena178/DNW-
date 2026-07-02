@@ -4,3 +4,6 @@ node_modules/
 .vscode
 package-lock.json
 copilot-instructions.md
+.github
+
+shared/dist

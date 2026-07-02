@@ -162,27 +162,20 @@ export const calculateCharacterBasicStats = (
 ): CharacterBasicStatsInsertType => {
   const { willpower, agility, strength, resistance, initiative } = mainAbilitiesData;
 
-  const calculatedMovement = calculateMovement(
-    initialStats.movement,
-    calculatedAgeStrength,
-    1
+  const calculatedMovement = Math.round(
+    calculateMovement(initialStats.movement, calculatedAgeStrength, 1)
   );
-  const calculatedJumpHeight = calculateJumpHeight(initiative);
-  const calculatedJumpWidth = calculateJumpHeight(calculatedMovement);
-  const calculatedThrowingDistance = calculateJumpHeight(initiative);
-  const calculatedInitiativeBonus = calculateJumpHeight(initiative);
+  const calculatedJumpHeight = Math.round(calculateJumpHeight(initiative));
+  const calculatedJumpWidth = Math.round(calculateJumpHeight(calculatedMovement));
+  const calculatedThrowingDistance = Math.round(calculateJumpHeight(initiative));
+  const calculatedInitiativeBonus = Math.round(calculateJumpHeight(initiative));
 
-  const calculatedHealthTotal = calculateHealthTotal(
-    resistance,
-    strength,
-    agility,
-    willpower,
-    1,
-    null
+  const calculatedHealthTotal = Math.round(
+    calculateHealthTotal(resistance, strength, agility, willpower, 1, null)
   );
-  const calculatedManaTotal = calculateManaTotal(willpower, 1, null);
-  const calculatedFocusTotal = calculateFocusTotal(agility, 1, null);
-  const calculatedAngerTotal = calculateAngerTotal(strength, 1, null);
+  const calculatedManaTotal = Math.round(calculateManaTotal(willpower, 1, null));
+  const calculatedFocusTotal = Math.round(calculateFocusTotal(agility, 1, null));
+  const calculatedAngerTotal = Math.round(calculateAngerTotal(strength, 1, null));
 
   const socialStatusPoints = calculateSocialStatusPoints(initialStats.socialStatus, 'F');
 

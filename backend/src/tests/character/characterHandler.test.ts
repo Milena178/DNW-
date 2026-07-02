@@ -2,6 +2,8 @@ import { describe, test, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
 import { app } from '../../index';
 import * as characterQueries from '../../db/queries/characterQueries';
+import type { CharacterSelectType, MyCharacterResponseType } from '@shared/index';
+import type { CharacterBasicStatsSelectType } from '@shared/db/schema/characterBasicStats';
 
 vi.mock('../../db/queries/characterQueries');
 
@@ -9,7 +11,8 @@ const mockCharacter = {
   id: 1,
   name: 'Aragorn',
   level: 10,
-  player: 'Alice',
+  adventureRank: null,
+  userId: 'user-1',
   sex: 'male' as const,
   age: 35,
   relativeAge: null,
@@ -23,6 +26,51 @@ const mockCharacter = {
   birthDate: '1990-01-01',
   createdAt: new Date(),
   updatedAt: null,
+} satisfies CharacterSelectType;
+
+const mockBasicStats = {
+  id: 1,
+  characterId: 1,
+  toughnessPoints: 0,
+  destinyPoints: 0,
+  socialStatusPoints: 0,
+  socialStatusRank: 'Vogelfreier' as const,
+  movement: 0,
+  jumpHeight: 0,
+  jumpWidth: 0,
+  throwingDistance: 0,
+  initiativeBonus: 0,
+  healthTotal: 0,
+  healthCurrently: 0,
+  healthTemp: null,
+  manaTotal: 0,
+  manaCurrently: 0,
+  manaTemp: null,
+  focusTotal: 0,
+  focusCurrently: 0,
+  focusTemp: null,
+  angerTotal: 0,
+  angerCurrently: 0,
+  angerTemp: null,
+  createdAt: new Date(),
+  updatedAt: null,
+} satisfies CharacterBasicStatsSelectType;
+
+const mockCharacterWithStats = {
+  character: {
+    ...mockCharacter,
+    basicStats: mockBasicStats,
+    playerName: 'Alice',
+    playerImage: null,
+  },
+};
+
+const mockMyCharacterResponse: MyCharacterResponseType = {
+  character: {
+    ...mockCharacter,
+    campaign: 'The Fellowship',
+    campaignId: 1,
+  },
 };
 
 beforeEach(() => {
@@ -42,11 +90,13 @@ describe('Character Endpoints', () => {
 
   // GET BY ID
   test('GET /api/v1/character/:id - should return character', async () => {
-    vi.spyOn(characterQueries, 'selectCharacterById').mockResolvedValue(mockCharacter);
+    vi.spyOn(characterQueries, 'selectCharacterById').mockResolvedValue(
+      mockCharacterWithStats as any
+    );
 
     const res = await request(app).get('/api/v1/character/1');
     expect(res.status).toBe(200);
-    expect(res.body.name).toBe('Aragorn');
+    expect(res.body.character.name).toBe('Aragorn');
   });
 
   test('GET /api/v1/character/:id - should return 404 for unknown id', async () => {
@@ -59,7 +109,7 @@ describe('Character Endpoints', () => {
   // GET BY PLAYER
   test('GET /api/v1/character/player/:player - should return characters for player', async () => {
     vi.spyOn(characterQueries, 'selectAllCharactersByPlayer').mockResolvedValue([
-      mockCharacter,
+      mockMyCharacterResponse,
     ]);
 
     const res = await request(app).get('/api/v1/character/player/Alice');
@@ -70,7 +120,7 @@ describe('Character Endpoints', () => {
   // GET BY CAMPAIGN
   test('GET /api/v1/character/campaign/:campaignId - should return characters in campaign', async () => {
     vi.spyOn(characterQueries, 'selectAllCharactersInCampaign').mockResolvedValue([
-      mockCharacter,
+      mockCharacterWithStats as any,
     ]);
 
     const res = await request(app).get('/api/v1/character/campaign/1');

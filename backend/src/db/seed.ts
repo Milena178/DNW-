@@ -15,6 +15,7 @@ import {
   type CampaignSelectType,
   characterAbilities,
   CharacterInsertType,
+  characterInventory,
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
@@ -38,6 +39,8 @@ import { weaponsData } from './seedData/weapons';
 import { weapons, WeaponsSelectType } from '@shared/db/schema/weapons';
 import { meeleWeapons, MeeleWeaponsInserType } from '@shared/db/schema/meeleWeapons';
 import { rangeWeapons, RangeWeaponsInserType } from '@shared/db/schema/rangeWeapons';
+import { inventoryData } from './seedData/inventoryData';
+import { auditLogs } from '@shared/db/schema/auditLogs';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -393,6 +396,38 @@ const seedRangeWeapons = async (
   console.log(`✓ Inserted ${insertedRangeWeapons.length} range weapons`);
 };
 
+const seedCharacterInventory = async (
+  characters: CharacterSelectType[],
+  insertedMaterials: Awaited<ReturnType<typeof seedMaterials>>
+) => {
+  console.log('🌱 Seeding character inventory...');
+
+  const inventoryDataToInsert = [];
+  for (const item of inventoryData) {
+    const character = characters[item.characterIndex];
+    const material = insertedMaterials.find(m => m.name === item.materialName);
+
+    if (!material) {
+      console.warn(`Material '${item.materialName}' nicht gefunden.`);
+      continue;
+    }
+
+    inventoryDataToInsert.push({
+      characterId: character.id,
+      materialId: material.id,
+      quantity: item.quantity,
+      isActive: item.isActive,
+    });
+  }
+
+  const insertedInventory = await db
+    .insert(characterInventory)
+    .values(inventoryDataToInsert)
+    .returning();
+
+  console.log(`✓ Inserted ${insertedInventory.length} inventory items`);
+};
+
 //Nur für den Playtest
 // const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
 //   console.log('\n🎮 Seeding Playtest Environment...');
@@ -462,6 +497,7 @@ const seedRangeWeapons = async (
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
+  await db.delete(characterInventory);
   await db.delete(meeleWeapons);
   await db.delete(weapons);
   await db.delete(materials);
@@ -469,6 +505,7 @@ const clearDatabase = async () => {
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
   await db.delete(characterBasicStats);
+  await db.delete(auditLogs);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
@@ -507,6 +544,7 @@ const seed = async () => {
     const weapons = await seedWeapons();
     await seedMeeleWeapons(materials, weapons);
     await seedRangeWeapons(materials, weapons);
+    await seedCharacterInventory(charactersData, materials);
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);
