@@ -14,10 +14,6 @@ export const rollD20 = (opts: DiceRollOptionsType): number[] => {
   return rollDice(() => randomInt(1, 21), opts);
 };
 
-export const rollD100 = (opts: DiceRollOptionsType): number[] => {
-  return rollDice(() => randomInt(1, 101), opts);
-};
-
 const rollDice = (roll: () => number, opts: DiceRollOptionsType): number[] => {
   const { advantage, disadvantage } = opts;
   if (advantage || disadvantage) {

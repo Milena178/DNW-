@@ -13,9 +13,11 @@ import z from 'zod';
 import { StatusCodes } from 'http-status-codes';
 import {
   characterInventoryInsertSchema,
+  characterInventorySelectSchema,
   characterInventoryUpdateSchema,
   inventoryResponseSchema,
 } from '@shared/index';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const inventoryRouter = Router();
 export const inventoryRegistry = new OpenAPIRegistry();
@@ -31,12 +33,12 @@ inventoryRegistry.registerPath({
   },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Invalid character ID',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -61,12 +63,12 @@ inventoryRegistry.registerPath({
   },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.any(),
+      schema: characterInventorySelectSchema,
       description: 'Inventory item successfully created',
       statusCode: StatusCodes.CREATED,
     },
@@ -95,22 +97,22 @@ inventoryRegistry.registerPath({
   },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Bad Request',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Inventory item not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.any(),
+      schema: characterInventorySelectSchema,
       description: 'Inventory item successfully updated/moved',
       statusCode: StatusCodes.OK,
     },
@@ -132,17 +134,17 @@ inventoryRegistry.registerPath({
   },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Bad Request',
       statusCode: StatusCodes.BAD_REQUEST,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Inventory item not found or unauthorized',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
