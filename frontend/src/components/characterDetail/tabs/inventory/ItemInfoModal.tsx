@@ -26,11 +26,11 @@ type ItemInfoModalProps = {
   opened: boolean;
   onClose: () => void;
   itemData: ModalDataType | null;
-  isActive: boolean;
+  isActive?: boolean;
   /* eslint-disable no-unused-vars*/
-  onEquip: (id: number, amount: number) => void;
-  onUnequip: (id: number, amount: number) => void;
-  onDrop: (id: number, amount: number) => void;
+  onEquip?: (id: number, amount: number) => void;
+  onUnequip?: (id: number, amount: number) => void;
+  onDrop?: (id: number, amount: number) => void;
   /* eslint-enable no-unused-vars*/
 };
 
@@ -46,6 +46,8 @@ export const ItemInfoModal = ({
   const [amount, setAmount] = useState<number>(1);
 
   const itemQuantity = itemData?.quantity ?? 1;
+
+  const hasActions = Boolean(onEquip || onUnequip || onDrop);
 
   useEffect(() => {
     if (itemData) setAmount(itemQuantity);
@@ -155,43 +157,55 @@ export const ItemInfoModal = ({
           />
 
           {/* Buttons */}
-          <Group
-            justify='space-between'
-            mt='xs'
-            wrap='nowrap'
-          >
-            <Button
-              variant='outline'
-              onClick={() => {
-                onDrop(itemData.id, amount);
-                onClose();
-              }}
-            >
-              Wegwerfen
-            </Button>
+          {hasActions && (
+            <>
+              <Divider
+                color='var(--mantine-color-darkblue-9)'
+                mt='sm'
+              />
+              <Group
+                justify='space-between'
+                mt='xs'
+                wrap='nowrap'
+              >
+                {onDrop && (
+                  <Button
+                    variant='outline'
+                    onClick={() => {
+                      onDrop(itemData.id, amount);
+                      onClose();
+                    }}
+                  >
+                    Wegwerfen
+                  </Button>
+                )}
 
-            {isActive ? (
-              <Button
-                variant='filled'
-                onClick={() => {
-                  onUnequip(itemData.id, amount);
-                  onClose();
-                }}
-              >
-                Ablegen
-              </Button>
-            ) : (
-              <Button
-                variant='filled'
-                onClick={() => {
-                  onEquip(itemData.id, amount);
-                  onClose();
-                }}
-              >
-                Ausrüsten
-              </Button>
-            )}
-          </Group>
+                {isActive
+                  ? onUnequip && (
+                      <Button
+                        variant='filled'
+                        onClick={() => {
+                          onUnequip(itemData.id, amount);
+                          onClose();
+                        }}
+                      >
+                        Ablegen
+                      </Button>
+                    )
+                  : onEquip && (
+                      <Button
+                        variant='filled'
+                        onClick={() => {
+                          onEquip(itemData.id, amount);
+                          onClose();
+                        }}
+                      >
+                        Ausrüsten
+                      </Button>
+                    )}
+              </Group>
+            </>
+          )}
         </Stack>
       </ScrollArea.Autosize>
     </StyledModal>

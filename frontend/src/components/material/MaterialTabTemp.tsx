@@ -28,8 +28,30 @@ import {
 } from '@shared/index';
 import { RarityMagicFilterPopover } from './RarityMagicFilterPopover';
 import { useRarityMagicFilter } from '../../hooks/useRarityMagicFilter';
+import {
+  ItemInfoModal,
+  type ModalDataType,
+} from '../characterDetail/tabs/inventory/ItemInfoModal';
 
 const ALL_CATEGORIES = 'Alle';
+
+function materialToModalData(material: MaterialSelectType | null): ModalDataType | null {
+  if (!material) return null;
+
+  return {
+    id: material.id,
+    name: material.name,
+    itemType: mapMaterialTypeEnumToGerman(material.type),
+    rarity: mapRarityEnumToGerman(material.rarity),
+    rarityColor: mapRarityEnumToColor(material.rarity),
+    attributes: [
+      { label: 'Magisch', value: material.isMagic ? 'Ja' : 'Nein' },
+      { label: 'Preis', value: `${material.price}` },
+      { label: 'Platz', value: material.inventorySpace },
+    ],
+    description: material.description,
+  };
+}
 
 function RarityBadge({ rarity }: { rarity: MaterialSelectType['rarity'] }) {
   return (
@@ -42,7 +64,14 @@ function RarityBadge({ rarity }: { rarity: MaterialSelectType['rarity'] }) {
   );
 }
 
-function MaterialRow({ material }: { material: MaterialSelectType }) {
+function MaterialRow({
+  material,
+  onInfoClick,
+}: {
+  material: MaterialSelectType;
+  // eslint-disable-next-line no-unused-vars
+  onInfoClick: (material: MaterialSelectType) => void;
+}) {
   return (
     <Table.Tr>
       <Table.Td fw={500}>{material.name}</Table.Td>
@@ -65,6 +94,7 @@ function MaterialRow({ material }: { material: MaterialSelectType }) {
           <ActionIcon
             variant='subtle'
             color='gold.4'
+            onClick={() => onInfoClick(material)}
           >
             <Info size={20} />
           </ActionIcon>
@@ -77,6 +107,9 @@ function MaterialRow({ material }: { material: MaterialSelectType }) {
 export function MaterialTabTemp() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(ALL_CATEGORIES);
+  const [selectedMaterial, setSelectedMaterial] = useState<MaterialSelectType | null>(
+    null
+  );
 
   const {
     data: materials,
@@ -176,19 +209,19 @@ export function MaterialTabTemp() {
           onReset={resetRarityMagicFilter}
           activeFilterCount={activeFilterCount}
         />
-        <Tooltip label='Kategorie'>
-          <Select
-            classNames={{
-              input: 'selectInput',
-              dropdown: 'selectDropdown',
-              option: 'selectOption',
-            }}
-            data={categoryOptions}
-            value={selectedCategory}
-            onChange={setSelectedCategory}
-            style={{ width: '250px' }}
-          />
-        </Tooltip>
+
+        <Select
+          aria-label='Kategorie'
+          classNames={{
+            input: 'selectInput',
+            dropdown: 'selectDropdown',
+            option: 'selectOption',
+          }}
+          data={categoryOptions}
+          value={selectedCategory}
+          onChange={setSelectedCategory}
+          style={{ width: '250px' }}
+        />
       </Group>
 
       <Card className='table-wrapper'>
@@ -215,6 +248,7 @@ export function MaterialTabTemp() {
                   <MaterialRow
                     key={material.id}
                     material={material}
+                    onInfoClick={setSelectedMaterial}
                   />
                 ))
               ) : (
@@ -232,6 +266,12 @@ export function MaterialTabTemp() {
           </Table>
         </ScrollArea>
       </Card>
+
+      <ItemInfoModal
+        opened={selectedMaterial !== null}
+        onClose={() => setSelectedMaterial(null)}
+        itemData={materialToModalData(selectedMaterial)}
+      />
     </Box>
   );
 }
