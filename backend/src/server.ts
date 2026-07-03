@@ -14,7 +14,7 @@ import { characterAbilityRouter } from './routes/characterAbility/characterAbili
 import { basicStatsRouter } from './routes/basicStats/basicStatsRouter';
 import userRouter from './routes/user/userRouter';
 import { inventoryRouter } from './routes/inventory/inventoryRouter';
-import materialRouter from './routes/material/materialRouter';
+import { materialRouter } from './routes/material/materialRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
