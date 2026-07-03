@@ -26,6 +26,8 @@ import {
   type MaterialSelectType,
   type MaterialTypeEnumType,
 } from '@shared/index';
+import { RarityMagicFilterPopover } from './RarityMagicFilterPopover';
+import { useRarityMagicFilter } from '../../hooks/useRarityMagicFilter';
 
 const ALL_CATEGORIES = 'Alle';
 
@@ -48,14 +50,21 @@ function MaterialRow({ material }: { material: MaterialSelectType }) {
       <Table.Td>
         <RarityBadge rarity={material.rarity} />
       </Table.Td>
-      <Table.Td>{material.isMagic ? 'Ja' : 'Nein'}</Table.Td>
+      <Table.Td>
+        <Badge
+          variant='light'
+          color={material.isMagic ? 'gold' : 'navy'}
+        >
+          {material.isMagic ? 'Ja' : 'Nein'}
+        </Badge>
+      </Table.Td>
       <Table.Td>{material.price}</Table.Td>
       <Table.Td>{material.inventorySpace}</Table.Td>
       <Table.Td>
         <Tooltip label='Details ansehen'>
           <ActionIcon
             variant='subtle'
-            color='gold'
+            color='gold.4'
           >
             <Info size={20} />
           </ActionIcon>
@@ -78,6 +87,16 @@ export function MaterialTabTemp() {
     queryFn: fetchAllMaterials,
   });
 
+  const {
+    filtered: rarityMagicFiltered,
+    selectedRarities,
+    setSelectedRarities,
+    magicFilter,
+    setMagicFilter,
+    activeFilterCount,
+    reset: resetRarityMagicFilter,
+  } = useRarityMagicFilter(materials);
+
   const categoryOptions = useMemo(() => {
     if (!materials) return [{ value: ALL_CATEGORIES, label: ALL_CATEGORIES }];
 
@@ -93,15 +112,13 @@ export function MaterialTabTemp() {
   }, [materials]);
 
   const filteredMaterials = useMemo(() => {
-    if (!materials) return [];
-
-    return materials.filter(mat => {
+    return rarityMagicFiltered.filter(mat => {
       const matchesSearch = mat.name.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory =
         selectedCategory === ALL_CATEGORIES || mat.type === selectedCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [materials, searchQuery, selectedCategory]);
+  }, [rarityMagicFiltered, searchQuery, selectedCategory]);
 
   if (isLoading) {
     return (
@@ -151,17 +168,27 @@ export function MaterialTabTemp() {
           style={{ flex: 1 }}
         />
 
-        <Select
-          classNames={{
-            input: 'selectInput',
-            dropdown: 'selectDropdown',
-            option: 'selectOption',
-          }}
-          data={categoryOptions}
-          value={selectedCategory}
-          onChange={setSelectedCategory}
-          style={{ width: '250px' }}
+        <RarityMagicFilterPopover
+          selectedRarities={selectedRarities}
+          onRaritiesChange={setSelectedRarities}
+          magicFilter={magicFilter}
+          onMagicFilterChange={setMagicFilter}
+          onReset={resetRarityMagicFilter}
+          activeFilterCount={activeFilterCount}
         />
+        <Tooltip label='Kategorie'>
+          <Select
+            classNames={{
+              input: 'selectInput',
+              dropdown: 'selectDropdown',
+              option: 'selectOption',
+            }}
+            data={categoryOptions}
+            value={selectedCategory}
+            onChange={setSelectedCategory}
+            style={{ width: '250px' }}
+          />
+        </Tooltip>
       </Group>
 
       <Card className='table-wrapper'>
