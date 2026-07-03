@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Box,
   Title,
@@ -12,131 +12,45 @@ import {
   Badge,
   Card,
   Tooltip,
+  Loader,
+  Alert,
+  Center,
 } from '@mantine/core';
 import { MagnifyingGlass, Info } from '@phosphor-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { fetchAllMaterials } from '../../api/material';
+import {
+  mapMaterialTypeEnumToGerman,
+  mapRarityEnumToColor,
+  mapRarityEnumToGerman,
+  type MaterialSelectType,
+  type MaterialTypeEnumType,
+} from '@shared/index';
 
-interface Material {
-  id: string;
-  name: string;
-  category: string;
-  rarity: string;
-  isMagic: boolean;
-  price: number;
-  space: number;
+const ALL_CATEGORIES = 'Alle';
+
+function RarityBadge({ rarity }: { rarity: MaterialSelectType['rarity'] }) {
+  return (
+    <Badge
+      autoContrast
+      color={mapRarityEnumToColor(rarity)}
+    >
+      {mapRarityEnumToGerman(rarity)}
+    </Badge>
+  );
 }
 
-const MOCK_MATERIALS: Material[] = [
-  {
-    id: '1',
-    name: 'Eisenbarren',
-    category: 'Metall',
-    rarity: 'Häufig',
-    isMagic: false,
-    price: 50,
-    space: 1,
-  },
-  {
-    id: '2',
-    name: 'Drachenschuppe',
-    category: 'Monsterteil',
-    rarity: 'Episch',
-    isMagic: true,
-    price: 1500,
-    space: 2,
-  },
-  {
-    id: '3',
-    name: 'Sternenblüte',
-    category: 'Pflanze',
-    rarity: 'Selten',
-    isMagic: true,
-    price: 120,
-    space: 0.5,
-  },
-  {
-    id: '4',
-    name: 'Gegerbtes Leder',
-    category: 'Allgemeines',
-    rarity: 'Häufig',
-    isMagic: false,
-    price: 10,
-    space: 1,
-  },
-  {
-    id: '5',
-    name: 'Mithril-Erz',
-    category: 'Metall',
-    rarity: 'Selten',
-    isMagic: false,
-    price: 800,
-    space: 1.5,
-  },
-  {
-    id: '6',
-    name: 'Phönixfeder',
-    category: 'Material',
-    rarity: 'Legendär',
-    isMagic: true,
-    price: 5000,
-    space: 0.1,
-  },
-  {
-    id: '7',
-    name: 'Kupfererz',
-    category: 'Metall',
-    rarity: 'Häufig',
-    isMagic: false,
-    price: 15,
-    space: 1,
-  },
-  {
-    id: '8',
-    name: 'Goblin-Ohr',
-    category: 'Monsterteil',
-    rarity: 'Gewöhnlich',
-    isMagic: false,
-    price: 5,
-    space: 0.2,
-  },
-];
-
-export function MaterialTabTemp() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>('Alle');
-
-  const filteredMaterials = MOCK_MATERIALS.filter(mat => {
-    const matchesSearch = mat.name.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === 'Alle' || mat.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
-  const categories = [
-    'Alle',
-    ...Array.from(new Set(MOCK_MATERIALS.map(m => m.category))),
-  ];
-
-  const rows = filteredMaterials.map(material => (
-    <Table.Tr key={material.id}>
+function MaterialRow({ material }: { material: MaterialSelectType }) {
+  return (
+    <Table.Tr>
       <Table.Td fw={500}>{material.name}</Table.Td>
-      <Table.Td>{material.category}</Table.Td>
+      <Table.Td>{mapMaterialTypeEnumToGerman(material.type)}</Table.Td>
       <Table.Td>
-        <Badge
-          variant='light'
-          color={
-            material.rarity === 'Legendär'
-              ? 'orange'
-              : material.rarity === 'Episch'
-                ? 'grape'
-                : 'gray'
-          }
-        >
-          {material.rarity}
-        </Badge>
+        <RarityBadge rarity={material.rarity} />
       </Table.Td>
       <Table.Td>{material.isMagic ? 'Ja' : 'Nein'}</Table.Td>
-      <Table.Td>{material.price} Münzen</Table.Td>
-      <Table.Td>{material.space}</Table.Td>
+      <Table.Td>{material.price}</Table.Td>
+      <Table.Td>{material.inventorySpace}</Table.Td>
       <Table.Td>
         <Tooltip label='Details ansehen'>
           <ActionIcon
@@ -148,7 +62,69 @@ export function MaterialTabTemp() {
         </Tooltip>
       </Table.Td>
     </Table.Tr>
-  ));
+  );
+}
+
+export function MaterialTabTemp() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(ALL_CATEGORIES);
+
+  const {
+    data: materials,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ['materials'],
+    queryFn: fetchAllMaterials,
+  });
+
+  const categoryOptions = useMemo(() => {
+    if (!materials) return [{ value: ALL_CATEGORIES, label: ALL_CATEGORIES }];
+
+    const uniqueTypes = Array.from(new Set(materials.map(m => m.type)));
+
+    return [
+      { value: ALL_CATEGORIES, label: ALL_CATEGORIES },
+      ...uniqueTypes.map(type => ({
+        value: type,
+        label: mapMaterialTypeEnumToGerman(type as MaterialTypeEnumType),
+      })),
+    ];
+  }, [materials]);
+
+  const filteredMaterials = useMemo(() => {
+    if (!materials) return [];
+
+    return materials.filter(mat => {
+      const matchesSearch = mat.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesCategory =
+        selectedCategory === ALL_CATEGORIES || mat.type === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [materials, searchQuery, selectedCategory]);
+
+  if (isLoading) {
+    return (
+      <Center p='xl'>
+        <Loader />
+      </Center>
+    );
+  }
+
+  if (error || !materials) {
+    return (
+      <Box p='xl'>
+        <Alert
+          title='Fehler'
+          color='red'
+        >
+          {error instanceof Error
+            ? error.message
+            : 'Materialien konnten nicht geladen werden'}
+        </Alert>
+      </Box>
+    );
+  }
 
   return (
     <Box p='xl'>
@@ -181,7 +157,7 @@ export function MaterialTabTemp() {
             dropdown: 'selectDropdown',
             option: 'selectOption',
           }}
-          data={categories}
+          data={categoryOptions}
           value={selectedCategory}
           onChange={setSelectedCategory}
           style={{ width: '250px' }}
@@ -207,8 +183,13 @@ export function MaterialTabTemp() {
             </Table.Thead>
 
             <Table.Tbody>
-              {rows.length > 0 ? (
-                rows
+              {filteredMaterials.length > 0 ? (
+                filteredMaterials.map(material => (
+                  <MaterialRow
+                    key={material.id}
+                    material={material}
+                  />
+                ))
               ) : (
                 <Table.Tr>
                   <Table.Td
