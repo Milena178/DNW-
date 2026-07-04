@@ -97,7 +97,7 @@ export function CampaignNavigation() {
           <AllCharactersTab
             campaignId={Number(id)}
             onCharacterClick={character => {
-              console.log('Geklickter Charakter:', character);
+              navigate(`/character/detail/${character.id}`);
             }}
           />
         );
@@ -108,6 +108,7 @@ export function CampaignNavigation() {
       case 'character':
         return (
           <CharacterDetailView
+            mode='player'
             campaignId={id}
             playerId={session?.user?.id ?? ''}
           />

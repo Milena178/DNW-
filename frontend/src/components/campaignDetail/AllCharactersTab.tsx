@@ -46,10 +46,6 @@ export function AllCharactersTab({
     );
   }
 
-  if (!characters || characters.length === 0) {
-    return <Text c='dimmed'>Keine Charaktere in dieser Kampagne.</Text>;
-  }
-
   return (
     <Box>
       <Title
@@ -61,19 +57,29 @@ export function AllCharactersTab({
         Alle Charaktere in deiner Kampagne
       </Title>
       <StyledDivider />
-      <SimpleGrid
-        mt='xl'
-        cols={{ base: 1, sm: 2, lg: 3 }}
-        spacing='lg'
-      >
-        {characters.map(character => (
-          <CharacterCard
-            key={character.id}
-            character={character}
-            onClick={onCharacterClick}
-          />
-        ))}
-      </SimpleGrid>
+
+      {!characters || characters.length === 0 ? (
+        <Text
+          c='dimmed'
+          mt='xl'
+        >
+          Keine Charaktere in dieser Kampagne.
+        </Text>
+      ) : (
+        <SimpleGrid
+          mt='xl'
+          cols={{ base: 1, sm: 2, lg: 3 }}
+          spacing='lg'
+        >
+          {characters.map(character => (
+            <CharacterCard
+              key={character.id}
+              character={character}
+              onClick={onCharacterClick}
+            />
+          ))}
+        </SimpleGrid>
+      )}
     </Box>
   );
 }
