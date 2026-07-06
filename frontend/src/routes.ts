@@ -13,6 +13,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { MyCharactersPage } from './pages/character/MyCharactersPage';
 import { ProfilePage } from './pages/auth/ProfilePage';
 import { RulesPage } from './pages/rules/RulesPage';
+import { CharacterDetailPage } from './pages/character/[id]/CharacterDetailPage';
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
             path: 'character',
             children: [
               { path: ':id', Component: CharacterSingleViewPage },
+              { path: 'detail/:characterId', Component: CharacterDetailPage },
               { path: 'create', Component: CharacterCreatePage },
             ],
           },

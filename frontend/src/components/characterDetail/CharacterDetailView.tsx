@@ -1,30 +1,31 @@
 import { Loader, Alert } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
-import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
+import {
+  fetchCharacterByCampaignIdAndPlayerName,
+  fetchCharacterDetailById,
+} from '../../api/character';
 import { GeneralOverviewTab } from './tabs/GeneralOverviewTab';
 
-export function CharacterDetailView({
-  campaignId,
-  playerId,
-}: {
-  campaignId?: string;
-  playerId: string;
-}) {
-  console.log(
-    `🛠️ CharacterDetailView lädt. Kampagne: ${campaignId} | Spieler: "${playerId}"`
-  );
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['character', playerId, campaignId],
-    queryFn: async () => {
-      const data = await fetchCharacterByCampaignIdAndPlayerName(campaignId ?? '');
+type CharacterDetailViewProps =
+  | { mode: 'player'; campaignId?: string; playerId: string }
+  | { mode: 'dm'; characterId: number };
 
-      return data;
-    },
-    enabled: !!campaignId && !!playerId,
+export function CharacterDetailView(props: CharacterDetailViewProps) {
+  const isDmMode = props.mode === 'dm';
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: isDmMode
+      ? ['character', 'detail', props.characterId]
+      : ['character', props.playerId, props.campaignId],
+    queryFn: () =>
+      isDmMode
+        ? fetchCharacterDetailById(props.characterId)
+        : fetchCharacterByCampaignIdAndPlayerName(props.campaignId ?? ''),
+    enabled: isDmMode ? !!props.characterId : !!props.campaignId && !!props.playerId,
   });
 
-  if (isLoading || !playerId) {
+  if (isLoading) {
     return (
       <section className={styles['error-loading-wrapper']}>
         <Loader />
