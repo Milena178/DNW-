@@ -5,7 +5,7 @@ dotenv.config();
 const envSchema = z.object({
   NODE_ENV: z
     .enum(['dev', 'prod', 'test', 'development', 'production'])
-    .transform((val) => {
+    .transform(val => {
       if (val === 'development') return 'dev';
       if (val === 'production') return 'prod';
       return val;
