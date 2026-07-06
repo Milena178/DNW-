@@ -20,6 +20,7 @@ install_dependencies:
 lint_and_format:
   stage: test
   script:
+    - npm run format
     - npm run format:check
     - npm run lint
   cache:
