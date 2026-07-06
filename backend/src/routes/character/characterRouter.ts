@@ -7,6 +7,7 @@ import {
   deleteCharacter,
   updateCharacter,
   getCharactersByPlayerInCampaign,
+  getCharacterDetailById,
 } from './characterHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -243,9 +244,46 @@ characterRegistry.registerPath({
   ]),
 });
 
+characterRegistry.registerPath({
+  method: 'get',
+  path: '/{id}/detail',
+  tags: ['Character'],
+  request: {
+    params: z.object({ id: z.coerce.number() }),
+  },
+  responses: createApiResponses([
+    {
+      schema: characterByCampaignIdAndPlayerNameResponseSchema.element,
+      description: 'Character detail (with abilities)',
+      statusCode: StatusCodes.OK,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Forbidden',
+      statusCode: StatusCodes.FORBIDDEN,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Character not found',
+      statusCode: StatusCodes.NOT_FOUND,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
 characterRouter.get('/all', getAllCharacter);
 characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
 characterRouter.get('/player', requireAuth, getAllCharactersByPlayer);
+characterRouter.get('/:id/detail', requireAuth, getCharacterDetailById);
 characterRouter.patch('/:id', requireAuth, updateCharacter);
 characterRouter.get('/:id', getFullCharacterById);
 characterRouter.delete('/:id', requireAuth, deleteCharacter);

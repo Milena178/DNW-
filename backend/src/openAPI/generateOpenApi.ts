@@ -6,6 +6,7 @@ import { inventoryRegistry } from '../routes/inventory/inventoryRouter';
 import { basicStatsRegistry } from '../routes/basicStats/basicStatsRouter';
 import { characterCreateRegistry } from '../routes/characterCreation/characterCreationRouter';
 import { characterAbilityRegistry } from '../routes/characterAbility/characterAbilityRouter';
+import { materialRegistry } from '../routes/material/materialRouter';
 
 export type OpenAPIDocument = ReturnType<OpenApiGeneratorV3['generateDocument']>;
 
@@ -19,6 +20,7 @@ export function generateOpenAPIDocument(): OpenAPIDocument {
     basicStatsRegistry,
     characterCreateRegistry,
     characterAbilityRegistry,
+    materialRegistry,
   ]);
   const generator = new OpenApiGeneratorV3(registry.definitions);
 

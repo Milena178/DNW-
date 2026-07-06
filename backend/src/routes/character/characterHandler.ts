@@ -7,6 +7,7 @@ import {
   deleteCharacterById,
   updateCharacterById,
   selectCharactersByPlayerAndCampaignId,
+  selectCharacterInfo,
 } from '../../db/queries/characterQueries';
 import { charactersUpdateSchema } from '@shared/db/schema/characters';
 import { StatusCodes } from 'http-status-codes';
@@ -14,6 +15,7 @@ import { selectCharacterAbiltiesForMultipleCharacterIds } from '../../db/queries
 import { createAbilityDataForTables } from '../../services/characterAbilityService';
 import { createNewAuditLog } from '../../services/auditLogsService';
 import { buildAuditMessage } from '@shared/index';
+import { getUserCampaignMembership } from '../../db/queries/campaignQueries';
 
 export const getAllCharacter = async (_req: Request, res: Response) => {
   try {
@@ -196,5 +198,64 @@ export const deleteCharacter = async (req: Request, res: Response) => {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ error: 'Internal Server Error' });
+  }
+};
+
+export const getCharacterDetailById = async (req: Request, res: Response) => {
+  try {
+    const requester = req.user;
+    if (!requester) {
+      res.status(StatusCodes.UNAUTHORIZED).json({ error: 'Unauthorized' });
+      return;
+    }
+
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid character id' });
+      return;
+    }
+
+    const info = await selectCharacterInfo(id);
+    if (!info) {
+      res.status(StatusCodes.NOT_FOUND).json({ error: 'Character not found' });
+      return;
+    }
+
+    const isOwner = info.userId === requester.id;
+    let isDM = false;
+
+    if (!isOwner && info.campaignId != null) {
+      const membership = await getUserCampaignMembership(info.campaignId, requester.id);
+      isDM = membership?.role === 'dm';
+    }
+
+    if (!isOwner && !isDM) {
+      res.status(StatusCodes.FORBIDDEN).json({
+        error: 'Forbidden',
+        msg: 'Du hast keine Berechtigung, diesen Charakter einzusehen.',
+      });
+      return;
+    }
+
+    const data = await selectCharacterById(id);
+    if (!data) {
+      res.status(StatusCodes.NOT_FOUND).json({ error: 'Character not found' });
+      return;
+    }
+
+    const abilitiesRaw = await selectCharacterAbiltiesForMultipleCharacterIds([id]);
+    const abilities = createAbilityDataForTables(
+      abilitiesRaw.filter(a => a.ability.characterId === id).map(a => a.ability)
+    );
+
+    res.json({
+      character: data.character,
+      characterAbilities: abilities,
+    });
+  } catch (err) {
+    req.log.error('Error fetching character detail: ' + (err as Error).message);
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: 'Internal Server Error', msg: (err as Error).message });
   }
 };
