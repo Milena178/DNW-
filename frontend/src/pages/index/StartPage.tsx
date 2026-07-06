@@ -20,6 +20,12 @@ export const StartPage = () => {
   return (
     <div className={classes.container}>
       <div className={classes.group}>
+        <Image
+          src={DiceSword}
+          className={classes.image}
+          alt=''
+        />
+
         <div className={classes.textSection}>
           <Title
             order={2}
@@ -45,10 +51,8 @@ export const StartPage = () => {
 
         <Image
           src={DiceSword}
-          className={classes.image}
+          className={`${classes.image} ${classes.imageMirrored}`}
           alt=''
-          h={750}
-          w='auto'
         />
       </div>
     </div>

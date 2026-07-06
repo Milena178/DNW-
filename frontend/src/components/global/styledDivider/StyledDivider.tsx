@@ -1,5 +1,5 @@
 import { Box, Title } from '@mantine/core';
-import './StyledDivider.module.css';
+import './StyledDivider.css';
 
 export function StyledDivider() {
   return (

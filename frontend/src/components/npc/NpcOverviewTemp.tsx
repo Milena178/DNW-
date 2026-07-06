@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { SimpleGrid, Text, Group, Badge, Box, Image } from '@mantine/core';
+import {
+  SimpleGrid,
+  Text,
+  Group,
+  Badge,
+  Box,
+  Image,
+  UnstyledButton,
+} from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import npc1 from '../../assets/placeholder/Npc1.png';
 import npc2 from '../../assets/placeholder/Npc2.png';
@@ -46,57 +54,63 @@ export function NpcOverview() {
         spacing='xl'
       >
         {DUMMY_NPCS.map(npc => (
-          <StyledCard
+          <UnstyledButton
             key={npc.id}
             onClick={() => handleCardClick(npc)}
-            p='lg'
+            style={{
+              display: 'block',
+              width: '100%',
+              textAlign: 'left',
+            }}
           >
-            <Image
-              src={npc.imageUrl}
-              h={220}
-              alt={npc.name}
-              mb='md'
-              fallbackSrc='https://placehold.co/600x400?text=Bild+folgt'
-              style={{
-                border: '1px solid var(--mantine-color-gold-7)',
-                objectFit: 'cover',
-              }}
-            />
+            <StyledCard p='lg'>
+              <Image
+                src={npc.imageUrl}
+                h={220}
+                alt={npc.name}
+                mb='md'
+                fallbackSrc='https://placehold.co/600x400?text=Bild+folgt'
+                style={{
+                  border: '1px solid var(--mantine-color-gold-7)',
+                  objectFit: 'cover',
+                }}
+              />
 
-            {/* Name des NPCs */}
-            <Text
-              fw={700}
-              size='lg'
-              mb='sm'
-              style={{
-                fontFamily: 'var(--mantine-font-family-headings)',
-                whiteSpace: 'normal',
-                overflowWrap: 'break-word',
-              }}
-            >
-              {npc.name}
-            </Text>
+              {/* Name des NPCs */}
+              <Text
+                fw={700}
+                size='lg'
+                mb='sm'
+                style={{
+                  fontFamily: 'var(--mantine-font-family-headings)',
+                  whiteSpace: 'normal',
+                  overflowWrap: 'break-word',
+                }}
+              >
+                {npc.name}
+              </Text>
 
-            {/* Rasse und Beruf nebeneinander als Pills/Badges */}
-            <Group gap='xs'>
-              <Badge
-                color='gold'
-                variant='outline'
-                radius='xl'
-                size='sm'
-              >
-                {npc.race}
-              </Badge>
-              <Badge
-                color='gray'
-                variant='light'
-                radius='xl'
-                size='sm'
-              >
-                {npc.profession}
-              </Badge>
-            </Group>
-          </StyledCard>
+              {/* Rasse und Beruf nebeneinander als Pills/Badges */}
+              <Group gap='xs'>
+                <Badge
+                  color='gold'
+                  variant='outline'
+                  radius='xl'
+                  size='sm'
+                >
+                  {npc.race}
+                </Badge>
+                <Badge
+                  color='gray'
+                  variant='light'
+                  radius='xl'
+                  size='sm'
+                >
+                  {npc.profession}
+                </Badge>
+              </Group>
+            </StyledCard>
+          </UnstyledButton>
         ))}
       </SimpleGrid>
 

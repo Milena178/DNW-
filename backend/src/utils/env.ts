@@ -3,7 +3,13 @@ import z from 'zod';
 
 dotenv.config();
 const envSchema = z.object({
-  NODE_ENV: z.enum(['dev', 'prod', 'test']),
+  NODE_ENV: z
+    .enum(['dev', 'prod', 'test', 'development', 'production'])
+    .transform(val => {
+      if (val === 'development') return 'dev';
+      if (val === 'production') return 'prod';
+      return val;
+    }),
   HOST: z.string().min(1).default('localhost'),
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL_PROD: z.string().startsWith('postgresql://').min(1),

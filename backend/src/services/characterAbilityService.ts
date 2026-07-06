@@ -22,6 +22,7 @@ export const createAbilityDataForTables = (abilities: CharacterAbilityType[]) =>
           sub.abilityType === 'standard' && sub.parentAbility === mainAbility.abilityName
       )
       .map(sub => ({
+        id: sub.id,
         name: sub.abilityName,
         stats: {
           start: mainAbility.totalValue,
@@ -31,6 +32,7 @@ export const createAbilityDataForTables = (abilities: CharacterAbilityType[]) =>
       }));
 
     responseData.push({
+      id: mainAbility.id,
       name: mainAbility.abilityName,
       stats: {
         start: mainAbility.initialValue,

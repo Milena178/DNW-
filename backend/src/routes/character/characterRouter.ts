@@ -7,6 +7,7 @@ import {
   deleteCharacter,
   updateCharacter,
   getCharactersByPlayerInCampaign,
+  getCharacterDetailById,
 } from './characterHandler';
 import { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import { createApiResponses } from '../../openAPI/openApiResponseBuilder';
@@ -16,9 +17,14 @@ import {
   charactersSelectSchema,
   charactersUpdateSchema,
 } from '@shared/db/schema/characters';
-import { characterBasicStatsSelectSchema } from '@shared/db/schema/characterBasicStats';
-import { characterByCampaignIdAndPlayerNameResponseSchema } from '@shared/index';
+import {
+  characterByCampaignIdAndPlayerNameResponseSchema,
+  charactersWithPlayerSchema,
+  characterWithBasicStatsSchema,
+  myCharactersResponseSchema,
+} from '@shared/index';
 import { requireAuth } from '../../middlewares/requireAuth';
+import { openApiErrorResponseSchema } from '../../openAPI/types';
 
 export const characterRouter = Router();
 export const characterRegistry = new OpenAPIRegistry();
@@ -29,7 +35,7 @@ characterRegistry.registerPath({
   tags: ['Character'],
   responses: createApiResponses([
     {
-      schema: z.object({}),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -45,24 +51,24 @@ characterRegistry.registerPath({
   method: 'get',
   path: '/:id',
   tags: ['Character'],
+  request: {
+    params: z.object({
+      id: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Character not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.object({
-        character: z.object({
-          ...charactersSelectSchema.shape,
-          basicStats: characterBasicStatsSelectSchema,
-        }),
-      }),
+      schema: characterWithBasicStatsSchema,
       description: 'Character data',
       statusCode: StatusCodes.OK,
     },
@@ -73,24 +79,29 @@ characterRegistry.registerPath({
   method: 'get',
   path: '/campaign/:campaignId',
   tags: ['Character'],
+  request: {
+    params: z.object({
+      campaignId: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
+      description: 'Invalid campaign ID',
+      statusCode: StatusCodes.BAD_REQUEST,
+    },
+    {
+      schema: openApiErrorResponseSchema,
       description: 'campaign not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.array(
-        z.object({
-          ...charactersSelectSchema.shape,
-          basicStats: characterBasicStatsSelectSchema,
-        })
-      ),
+      schema: z.array(charactersWithPlayerSchema),
       description: 'Characters in given campaign',
       statusCode: StatusCodes.OK,
     },
@@ -99,28 +110,22 @@ characterRegistry.registerPath({
 
 characterRegistry.registerPath({
   method: 'get',
-  path: '/player/:player',
+  path: '/player',
   tags: ['Character'],
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
-      description: 'Player not found',
-      statusCode: StatusCodes.NOT_FOUND,
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
-      schema: z.array(
-        z.object({
-          id: z.number().nonnegative(),
-          name: z.string().nonempty(),
-          campaign: z.string().nonempty(),
-        })
-      ),
-      description: 'Characters for given player',
+      schema: z.array(myCharactersResponseSchema),
+      description: 'Characters for the authenticated player',
       statusCode: StatusCodes.OK,
     },
   ]),
@@ -130,20 +135,25 @@ characterRegistry.registerPath({
   method: 'get',
   path: '/campaign/:campaignId/for-player',
   tags: ['Character'],
+  request: {
+    params: z.object({
+      campaignId: z.coerce.number(),
+    }),
+  },
   responses: createApiResponses([
     {
-      schema: z.object({ error: z.string() }),
-      description: 'Campaign not found',
-      statusCode: StatusCodes.NOT_FOUND,
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
     {
       schema: characterByCampaignIdAndPlayerNameResponseSchema,
-      description: 'Characters for given player',
+      description: 'Characters for given player in the campaign',
       statusCode: StatusCodes.OK,
     },
   ]),
@@ -177,17 +187,22 @@ characterRegistry.registerPath({
       statusCode: StatusCodes.OK,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Character not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseSchema,
       description: 'Method not allowed',
       statusCode: StatusCodes.METHOD_NOT_ALLOWED,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -203,7 +218,6 @@ characterRegistry.registerPath({
   request: {
     params: z.object({
       id: z.coerce.number(),
-      player: z.string(),
     }),
   },
   responses: createApiResponses([
@@ -213,12 +227,53 @@ characterRegistry.registerPath({
       statusCode: StatusCodes.NO_CONTENT,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
       description: 'Character not found',
       statusCode: StatusCodes.NOT_FOUND,
     },
     {
-      schema: z.object({ error: z.string() }),
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Internal Server Error',
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+    },
+  ]),
+});
+
+characterRegistry.registerPath({
+  method: 'get',
+  path: '/{id}/detail',
+  tags: ['Character'],
+  request: {
+    params: z.object({ id: z.coerce.number() }),
+  },
+  responses: createApiResponses([
+    {
+      schema: characterByCampaignIdAndPlayerNameResponseSchema.element,
+      description: 'Character detail (with abilities)',
+      statusCode: StatusCodes.OK,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Unauthorized',
+      statusCode: StatusCodes.UNAUTHORIZED,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Forbidden',
+      statusCode: StatusCodes.FORBIDDEN,
+    },
+    {
+      schema: openApiErrorResponseSchema,
+      description: 'Character not found',
+      statusCode: StatusCodes.NOT_FOUND,
+    },
+    {
+      schema: openApiErrorResponseSchema,
       description: 'Internal Server Error',
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
     },
@@ -228,6 +283,7 @@ characterRegistry.registerPath({
 characterRouter.get('/all', getAllCharacter);
 characterRouter.get('/campaign/:campaignId', getAllCharactersInCampaign);
 characterRouter.get('/player', requireAuth, getAllCharactersByPlayer);
+characterRouter.get('/:id/detail', requireAuth, getCharacterDetailById);
 characterRouter.patch('/:id', requireAuth, updateCharacter);
 characterRouter.get('/:id', getFullCharacterById);
 characterRouter.delete('/:id', requireAuth, deleteCharacter);

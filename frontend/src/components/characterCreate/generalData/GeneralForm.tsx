@@ -70,7 +70,8 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       {/* <CharacterImageDropzone /> */}
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
+        grow
         gap='xl'
       >
         <TextInput
@@ -104,25 +105,29 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         key={form.key('generalData.sex')}
         {...form.getInputProps('generalData.sex')}
       >
-        <Group>
+        <Group className={styles['sex-options']}>
           {sexEnumLabels.map(option => (
             <Radio
               key={`Radio-${option.value}`}
               value={option.value}
               label={option.label}
+              variant='outline'
+              color='navy.9'
             />
           ))}
         </Group>
       </Radio.Group>
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
+        grow
         gap='xl'
       >
         <NumberInput
           className={styles['height-input']}
           label='Größe (cm)'
           leftSection={<PencilRulerIcon size={18} />}
+          required
           min={0}
           key={form.key('generalData.height')}
           {...form.getInputProps('generalData.height')}
@@ -153,7 +158,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
       </Group>
 
       <Group
-        wrap='wrap'
+        wrap='nowrap'
         gap='xl'
       >
         <Select
@@ -184,6 +189,7 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
         label='Sprachen'
         leftSection={<TranslateIcon size={18} />}
         data={languageEnumLabels}
+        required
         clearable
         placeholder='Wähle deine Sprachen'
         key={form.key('generalData.languages')}
@@ -207,7 +213,12 @@ export const GeneralForm = ({ nextFunc }: GeneralFormProps) => {
             }
           }}
           size={'input-md'}
-          mr={32}
+          styles={{
+            root: {
+              backgroundColor: 'var(--mantine-color-gold-4)',
+              color: 'var(--mantine-color-navy-9)',
+            },
+          }}
         >
           <ArrowRightIcon size={32} />
         </ActionIcon>

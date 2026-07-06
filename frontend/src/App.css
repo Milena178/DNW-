@@ -1,128 +1,6 @@
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.mantine-AppShell-main {
+  background-color: var(--mantine-color-navy-9);
+  overflow: visible;
 }
 
 html,
@@ -148,20 +26,126 @@ body {
   border: none;
   box-shadow: none;
 }
-.mantine-AppShell-main {
-  background-color: var(--mantine-color-navy-9);
-}
 
 .mantine-Modal-inner {
   padding-right: 0 !important;
 }
 
-.mantine-TextInput-input::placeholder {
-  color: var(--mantine-color-gold-4);
+.mantine-TextInput-input::placeholder,
+.mantine-Textarea-input::placeholder,
+.mantine-Select-input::placeholder,
+.mantine-NumberInput-input::placeholder,
+.mantine-MultiSelect-input::placeholder,
+.mantine-MultiSelect-inputField::placeholder {
+  color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
 }
 
-.mantine-Textarea-input::placeholder {
-  color: var(--mantine-color-gold-4);
+[class*='PasswordInput'] input::placeholder {
+  color: var(--mantine-color-gold-4) !important;
   opacity: 0.6;
+}
+
+.mantine-TextInput-section,
+.mantine-PasswordInput-section,
+.mantine-NumberInput-section,
+.mantine-Select-section,
+.mantine-MultiSelect-section {
+  color: var(--mantine-color-gold-4);
+}
+
+.mantine-PasswordInput-visibilityToggle {
+  --ai-bg: transparent !important;
+  --ai-hover: transparent !important;
+  --ai-bd: none !important;
+  --ai-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Radio-radio {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Radio-radio:checked {
+  background-color: var(--mantine-color-gold-4) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Radio-label {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Pill-root,
+.mantine-InputClearButton-root {
+  background-color: var(--mantine-color-gold-4) !important;
+  border: 1px solid var(--mantine-color-navy-9) !important;
+  color: var(--mantine-color-navy-9) !important;
+}
+
+.mantine-NumberInput-control {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-NumberInput-control:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-Stepper-stepIcon {
+  background-color: var(--mantine-color-navy-9) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Stepper-stepIcon[data-completed] {
+  background-color: var(--mantine-color-gold-4) !important;
+  border-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+}
+
+.mantine-Stepper-stepIcon[data-progress] {
+  border-color: var(--mantine-color-gold-3) !important;
+}
+
+.mantine-Stepper-stepLabel {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Stepper-separator {
+  background-color: var(--mantine-color-gold-7) !important;
+}
+
+.mantine-Select-dropdown {
+  background-color: var(--mantine-color-darkblue-9) !important;
+  border: 1px solid var(--mantine-color-gold-4) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-Select-option {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-Select-option:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
+}
+
+.mantine-MultiSelect-dropdown {
+  background-color: var(--mantine-color-darkblue-9) !important;
+  border: 1px solid var(--mantine-color-gold-4) !important;
+  border-radius: 0 !important;
+}
+.mantine-MultiSelect-option {
+  color: var(--mantine-color-gold-4) !important;
+}
+
+.mantine-MultiSelect-option:hover {
+  background-color: var(--mantine-color-gold-4) !important;
+  color: var(--mantine-color-navy-9) !important;
+  border-radius: 0 !important;
 }

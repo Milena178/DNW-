@@ -3,3 +3,8 @@ node_modules/
 .env
 .vscode
 package-lock.json
+copilot-instructions.md
+.github
+
+shared/dist
+.vercel

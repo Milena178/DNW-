@@ -8,10 +8,14 @@ import {
   abilities,
   type AbilitiesSelectType,
   abilityRequirements,
+  calculateAverageDamage,
+  calculateDamageForWeapon,
+  calculatePrice,
   campaigns,
   type CampaignSelectType,
   characterAbilities,
   CharacterInsertType,
+  characterInventory,
   characters,
   type CharacterSelectType,
   charactersToCampaigns,
@@ -29,6 +33,14 @@ import { initialRaceStatsData } from './seedData/initialRaceStats';
 import { usersData } from './seedData/testUsers';
 import { characterBasicStats } from '@shared/db/schema/characterBasicStats';
 import { basicStatsData } from './seedData/characterBasicStats';
+import { materials, MaterialSelectType } from '@shared/db/schema/materials';
+import { materialsData } from './seedData/materials';
+import { weaponsData } from './seedData/weapons';
+import { weapons, WeaponsSelectType } from '@shared/db/schema/weapons';
+import { meeleWeapons, MeeleWeaponsInserType } from '@shared/db/schema/meeleWeapons';
+import { rangeWeapons, RangeWeaponsInserType } from '@shared/db/schema/rangeWeapons';
+import { inventoryData } from './seedData/inventoryData';
+import { auditLogs } from '@shared/db/schema/auditLogs';
 
 const seedUsers = async () => {
   console.log('🌱 Seeding users...');
@@ -279,6 +291,143 @@ const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
   console.log(`✓ Inserted ${insertedCharacterBasicStats.length} character abilities`);
 };
 
+const seedMaterials = async () => {
+  console.log('🌱 Seeding materials...');
+
+  const insertedMaterials = await db.insert(materials).values(materialsData).returning();
+  console.log(`✓ Inserted ${insertedMaterials.length} materials`);
+
+  return insertedMaterials;
+};
+
+const seedWeapons = async () => {
+  console.log('🌱 Seeding weapons...');
+
+  const insertedWeapons = await db.insert(weapons).values(weaponsData).returning();
+  console.log(`✓ Inserted ${insertedWeapons.length} weapons`);
+
+  return insertedWeapons;
+};
+
+const seedMeeleWeapons = async (
+  materials: MaterialSelectType[],
+  weapons: WeaponsSelectType[]
+) => {
+  console.log('🌱 Seeding meele weapons...');
+  const meeleWeaponData: MeeleWeaponsInserType[] = [];
+  const usableMaterial = materials.filter(
+    material => material.type === 'metal' || material.type === 'crystal'
+  );
+
+  for (const weapon of weapons) {
+    if (weapon.weaponType !== 'meele') continue;
+
+    for (const material of usableMaterial) {
+      meeleWeaponData.push({
+        material: material.id,
+        weapon: weapon.id,
+        description: `${weapon.description} aus ${material.name} (${material.description})`,
+        name: `${material.name} - ${weapon.name}`,
+        price: calculatePrice(material.price, weapon),
+        damage: calculateDamageForWeapon(material, weapon),
+        magicalDamage: null,
+        range: weapon.baseRange,
+        rarity: material.rarity,
+        weaponEffects: `Waffenfähigkeit: ${weapon.weaponEffect}, Materialeffekt: ${material.weaponEffectmelee}`,
+        inventorySpace: weapon.inventorySpace,
+        averageDamage: calculateAverageDamage(calculateDamageForWeapon(material, weapon)),
+        craftingChallenge: Math.round(2 * Number(weapon.craftingModifier)),
+        craftingChallengeWithFinese: Math.round(2 * Number(weapon.craftingModifier) - 3),
+      });
+    }
+  }
+
+  const insertedMeeleWeapons = await db
+    .insert(meeleWeapons)
+    .values(meeleWeaponData)
+    .returning();
+  console.log(`✓ Inserted ${insertedMeeleWeapons.length} meele weapons`);
+};
+
+const seedRangeWeapons = async (
+  materials: MaterialSelectType[],
+  weapons: WeaponsSelectType[]
+) => {
+  console.log('🌱 Seeding range weapons...');
+  const rangeWeaponData: RangeWeaponsInserType[] = [];
+  const usableMaterial = materials.filter(
+    material => material.type === 'metal' || material.type === 'wood'
+  );
+
+  for (const weapon of weapons) {
+    if (weapon.weaponType !== 'range') continue;
+
+    for (const material of usableMaterial) {
+      if (
+        (weapon.name.includes('Kanone') && material.type !== 'metal') ||
+        (!weapon.name.includes('Kanone') && material.type === 'metal')
+      ) {
+        continue;
+      }
+
+      rangeWeaponData.push({
+        material: material.id,
+        weapon: weapon.id,
+        description: `${weapon.description} aus ${material.name} (${material.description})`,
+        name: `${material.name} - ${weapon.name}`,
+        price: calculatePrice(material.price, weapon),
+        damage: calculateDamageForWeapon(material, weapon),
+        magicalDamage: null,
+        range: weapon.baseRange,
+        rarity: material.rarity,
+        weaponEffects: `Waffenfähigkeit: ${weapon.weaponEffect}, Materialeffekt: ${material.weaponEffectmelee}`,
+        inventorySpace: weapon.inventorySpace,
+        tpk: '3.5',
+        craftingChallenge: Math.round(2 * Number(weapon.craftingModifier)),
+        craftingChallengeWithFinese: Math.round(2 * Number(weapon.craftingModifier) - 3),
+      });
+    }
+  }
+
+  const insertedRangeWeapons = await db
+    .insert(rangeWeapons)
+    .values(rangeWeaponData)
+    .returning();
+  console.log(`✓ Inserted ${insertedRangeWeapons.length} range weapons`);
+};
+
+const seedCharacterInventory = async (
+  characters: CharacterSelectType[],
+  insertedMaterials: Awaited<ReturnType<typeof seedMaterials>>
+) => {
+  console.log('🌱 Seeding character inventory...');
+
+  const inventoryDataToInsert = [];
+  for (const item of inventoryData) {
+    const character = characters[item.characterIndex];
+    const material = insertedMaterials.find(m => m.name === item.materialName);
+
+    if (!material) {
+      console.warn(`Material '${item.materialName}' nicht gefunden.`);
+      continue;
+    }
+
+    inventoryDataToInsert.push({
+      characterId: character.id,
+      materialId: material.id,
+      quantity: item.quantity,
+      isActive: item.isActive,
+    });
+  }
+
+  const insertedInventory = await db
+    .insert(characterInventory)
+    .values(inventoryDataToInsert)
+    .returning();
+
+  console.log(`✓ Inserted ${insertedInventory.length} inventory items`);
+};
+
 //Nur für den Playtest
 // const seedPlaytestEnvironment = async (abilitiesData: AbilitiesSelectType[]) => {
 //   console.log('\n🎮 Seeding Playtest Environment...');
@@ -348,10 +497,15 @@ const seedCharacterBasicStats = async (characters: CharacterSelectType[]) => {
 
 const clearDatabase = async () => {
   console.log('🗑️  Clearing existing data...');
+  await db.delete(characterInventory);
+  await db.delete(meeleWeapons);
+  await db.delete(weapons);
+  await db.delete(materials);
   await db.delete(usersCampaigns);
   await db.delete(characterAbilities);
   await db.delete(charactersToCampaigns);
   await db.delete(characterBasicStats);
+  await db.delete(auditLogs);
   await db.delete(characters);
   await db.delete(campaigns);
   await db.delete(abilities);
@@ -385,6 +539,12 @@ const seed = async () => {
 
     await seedInitialRaceStats();
     await seedCharacterAbilities(charactersData, abilitiesData);
+
+    const materials = await seedMaterials();
+    const weapons = await seedWeapons();
+    await seedMeeleWeapons(materials, weapons);
+    await seedRangeWeapons(materials, weapons);
+    await seedCharacterInventory(charactersData, materials);
 
     // nur für den Playtest
     // await seedPlaytestEnvironment(abilitiesData);

@@ -135,3 +135,37 @@ export async function fetchMyCharacters(): Promise<MyCharacterResponseType[]> {
     return [];
   }
 }
+
+export async function fetchCharacterDetailById(characterId: number): Promise<{
+  character: CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
+  characterAbilities: AbilitiesType;
+} | null> {
+  try {
+    const response = await fetch(buildUrl(`/character/${characterId}/detail`), {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.msg ?? 'Charakter konnte nicht geladen werden');
+    }
+
+    const data = await response.json();
+    const parsedData =
+      characterByCampaignIdAndPlayerNameResponseSchema.element.safeParse(data);
+
+    if (!parsedData.success) {
+      console.log(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return {
+      character: parsedData.data.character,
+      characterAbilities: parsedData.data.characterAbilities,
+    };
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}

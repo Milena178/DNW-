@@ -5,127 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1776712926508,
-      "tag": "0000_rare_killmonger",
+      "when": 1782232002742,
+      "tag": "0000_little_midnight",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1776714376874,
-      "tag": "0001_mighty_blazing_skull",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1776714444895,
-      "tag": "0002_unknown_chat",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1776776917816,
-      "tag": "0003_plain_cobalt_man",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1776778055211,
-      "tag": "0004_sweet_pet_avengers",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1778152788936,
-      "tag": "0005_illegal_metal_master",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "7",
-      "when": 1778175357364,
-      "tag": "0006_medical_falcon",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "7",
-      "when": 1778178262405,
-      "tag": "0007_productive_jigsaw",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "7",
-      "when": 1778928595979,
-      "tag": "0008_lovely_mentor",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "7",
-      "when": 1778938081755,
-      "tag": "0009_faithful_secret_warriors",
-      "breakpoints": true
-    },
-    {
-      "idx": 10,
-      "version": "7",
-      "when": 1779292784843,
-      "tag": "0010_pale_naoko",
-      "breakpoints": true
-    },
-    {
-      "idx": 11,
-      "version": "7",
-      "when": 1779820676900,
-      "tag": "0011_flat_eddie_brock",
-      "breakpoints": true
-    },
-    {
-      "idx": 12,
-      "version": "7",
-      "when": 1780222756524,
-      "tag": "0012_adorable_skrulls",
-      "breakpoints": true
-    },
-    {
-      "idx": 13,
-      "version": "7",
-      "when": 1780495078202,
-      "tag": "0013_glossy_kylun",
-      "breakpoints": true
-    },
-    {
-      "idx": 14,
-      "version": "7",
-      "when": 1780499723760,
-      "tag": "0014_jazzy_havok",
-      "breakpoints": true
-    },
-    {
-      "idx": 15,
-      "version": "7",
-      "when": 1780584424915,
-      "tag": "0015_elite_khan",
-      "breakpoints": true
-    },
-    {
-      "idx": 16,
-      "version": "7",
-      "when": 1780944480732,
-      "tag": "0016_new_luminals",
-      "breakpoints": true
-    },
-    {
-      "idx": 17,
-      "version": "7",
-      "when": 1780946692465,
-      "tag": "0017_wealthy_jocasta",
+      "when": 1782411299264,
+      "tag": "0001_magical_garia",
       "breakpoints": true
     }
   ]

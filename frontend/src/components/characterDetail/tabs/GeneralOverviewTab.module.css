@@ -1,0 +1,112 @@
+.character-name-wrapper {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.overview-wrapper {
+  display: flex;
+  padding: 2rem 0;
+
+  .left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 33%;
+    height: 100%;
+
+    .character-name {
+      color: var(--mantine-color-gold-5);
+      margin-bottom: 0.5rem;
+    }
+
+    .image-wrapper {
+      position: relative;
+      max-height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 3rem;
+
+      img {
+        height: 450px;
+        width: auto;
+        aspect-ratio: 9 / 16;
+      }
+
+      .floating-stats {
+        position: absolute;
+        bottom: -1.5rem;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        .floating-card {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.25rem;
+          width: 5.5rem;
+          height: 5.5rem;
+          padding: 0;
+          cursor: pointer;
+          color: var(--mantine-color-navy-9);
+          background-color: var(--mantine-color-gold-6);
+          border: none;
+          border-radius: 0;
+
+          > svg {
+            width: 2rem;
+            height: 2rem;
+          }
+        }
+      }
+    }
+  }
+
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 66%;
+
+    .stats-tabs {
+      height: 100%;
+
+      .stats-tabs-list {
+        width: 100%;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        overflow-x: auto;
+        border-bottom: 1px solid var(--mantine-color-gold-4);
+        --tab-border-color: transparent; /* Entfernt die Standardborder der Tabs (weiße Linie) */
+
+        > button {
+          width: calc(100% / 4);
+          border-radius: 0;
+
+          &:hover,
+          &[data-active] {
+            background-color: var(--mantine-color-darkblue-9);
+            border: 1px solid var(--mantine-color-gold-4);
+            border-radius: 0;
+          }
+        }
+      }
+
+      .character-abilities-panel {
+        height: 100vh;
+        overflow-y: scroll;
+        margin-top: 1.5rem;
+        background-color: var(--mantine-color-navy-9);
+      }
+    }
+  }
+}

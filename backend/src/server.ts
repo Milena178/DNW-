@@ -4,7 +4,6 @@ import cors from 'cors';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './auth';
 import { httpLogger } from './middlewares/logger';
-import { testRouter } from './routes/testRouter';
 import { openApiRouter } from './openAPI/openApiRouter';
 import { errorHandler } from './middlewares/errorHandler';
 import { healthCheckRouter } from './routes/healthCheckRouter';
@@ -14,6 +13,8 @@ import { characterCreateRouter } from './routes/characterCreation/characterCreat
 import { characterAbilityRouter } from './routes/characterAbility/characterAbilityRouter';
 import { basicStatsRouter } from './routes/basicStats/basicStatsRouter';
 import userRouter from './routes/user/userRouter';
+import { inventoryRouter } from './routes/inventory/inventoryRouter';
+import { materialRouter } from './routes/material/materialRouter';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -21,7 +22,7 @@ const baseApiPath = '/api/v1';
 
 app.use(
   cors({
-    origin: 'http://localhost:3001',
+    origin: 'https://dnw-sandy.vercel.app',
     credentials: true,
   })
 );
@@ -32,16 +33,18 @@ app.use(express.json());
 app.use(httpLogger);
 app.use('/health-check', healthCheckRouter);
 
-app.use(`${baseApiPath}/test`, testRouter);
 app.use(`${baseApiPath}/character`, characterRouter);
 app.use(`${baseApiPath}/character-create`, characterCreateRouter);
 app.use(`${baseApiPath}/character-ability`, characterAbilityRouter);
 app.use(`${baseApiPath}/campaign`, campaignRouter);
 app.use(`${baseApiPath}/basic-stats`, basicStatsRouter);
 app.use(`${baseApiPath}/user`, userRouter);
+app.use(`${baseApiPath}/inventory`, inventoryRouter);
+app.use(`${baseApiPath}/material`, materialRouter);
 
 app.use('/docs', openApiRouter);
 
 app.use(errorHandler());
 
 export { app, logger };
+export default app;

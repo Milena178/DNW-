@@ -188,7 +188,7 @@ export const MainAbilitiesForm = ({
 
       <div className={styles['button-wrapper']}>
         <Tooltip
-          label='Weiter zu Nebenfähigkeiten'
+          label='Weiter zu Fähigkeiten anpassen'
           withArrow
         >
           <ActionIcon
@@ -196,7 +196,12 @@ export const MainAbilitiesForm = ({
               changeFormState('sub');
             }}
             size={'input-md'}
-            mr={32}
+            styles={{
+              root: {
+                backgroundColor: 'var(--mantine-color-gold-4)',
+                color: 'var(--mantine-color-navy-9)',
+              },
+            }}
           >
             <ArrowRightIcon size={32} />
           </ActionIcon>

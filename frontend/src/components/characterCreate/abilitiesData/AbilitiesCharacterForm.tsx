@@ -1,4 +1,4 @@
-import { Card, Loader, Title } from '@mantine/core';
+import { Loader, Title } from '@mantine/core';
 import { MainAbilitiesForm } from './MainAbilitiesForm';
 import styles from './AbilitiesCharacterForm.module.css';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreate
 import { getInitialAbilitiesForCharacter } from '../../../api/characterCreation';
 import { useQuery } from '@tanstack/react-query';
 import { SubAbilitiesForm } from './SubAbilitiesForm';
+import { StyledCard } from '../../global/styledCard/StyledCard';
 
 type AbilityAssignment = {
   id: string;
@@ -16,7 +17,11 @@ type AbilityAssignment = {
   total: number | null;
 };
 
-export const AbilitiesCharacterForm = () => {
+type AbilitiesCharacterFormProps = {
+  campaignId: number;
+};
+
+export const AbilitiesCharacterForm = ({ campaignId }: AbilitiesCharacterFormProps) => {
   const [formState, setFormState] = useState<'main' | 'sub'>('main');
   const form = useCharacterCreateFormContext();
   const [assignments, setAssignments] = useState<AbilityAssignment[]>([]);
@@ -54,6 +59,7 @@ export const AbilitiesCharacterForm = () => {
             setMainAbilityExtraPoints={setMainAbilityExtraPoints}
             subAbilityExtraPoints={subAbilityExtraPoints}
             setSubAbilityExtraPoints={setSubAbilityExtraPoints}
+            campaignId={campaignId}
           />
         );
     }
@@ -61,7 +67,7 @@ export const AbilitiesCharacterForm = () => {
 
   return (
     <AbilitiesSelectionProvider initialValue={data!}>
-      <Card
+      <StyledCard
         withBorder
         shadow='sm'
         radius='md'
@@ -77,7 +83,7 @@ export const AbilitiesCharacterForm = () => {
         </Title>
 
         {getContent()}
-      </Card>
+      </StyledCard>
     </AbilitiesSelectionProvider>
   );
 };

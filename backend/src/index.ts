@@ -6,5 +6,3 @@ app.listen(env.PORT, () => {
   const { NODE_ENV, HOST, PORT } = env;
   logger.info(`${NODE_ENV} Server is running on http://${HOST}:${PORT}`);
 });
-
-export { app };

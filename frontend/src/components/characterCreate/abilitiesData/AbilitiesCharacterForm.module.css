@@ -15,16 +15,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--mantine-color-gray-0);
+  background: var(--mantine-color-navy-9);
   border-radius: 8px;
   padding: 16px;
   min-height: 56px;
-  border: 1px solid var(--mantine-color-gray-3);
+  border: 1px solid var(--mantine-color-gold-4);
   transition: border 0.2s;
 }
 
 .ability-slot.drag-over {
-  border: 2px solid var(--mantine-color-blue-5);
+  border: 2px solid var(--mantine-color-gold-4);
 }
 
 .rolls-list {
@@ -36,14 +36,13 @@
 }
 
 .roll-chip {
-  background: var(--mantine-color-blue-1);
-  color: var(--mantine-color-blue-9);
+  background: var(--mantine-color-gold-4);
+  color: var(--mantine-color-navy-9);
   border-radius: 8px;
   padding: 10px 18px;
   font-weight: 600;
   font-size: 1.1rem;
   cursor: grab;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   user-select: none;
   transition:
     background 0.2s,
@@ -51,8 +50,8 @@
 }
 
 .roll-chip.dragging {
-  background: var(--mantine-color-blue-5);
-  color: white;
+  background: var(--mantine-color-gold-2);
+  color: var(--mantine-color-navy-8);
 }
 
 .reset-btn {

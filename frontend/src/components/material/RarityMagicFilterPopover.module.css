@@ -1,0 +1,80 @@
+.filter-icon {
+  color: var(--mantine-color-gold-5);
+  border: 1px solid var(--mantine-color-gold-4);
+  background-color: var(--mantine-color-navy-9);
+
+  &:hover {
+    background-color: var(--mantine-color-darkblue-9);
+  }
+}
+
+.dropdown {
+  background-color: var(--mantine-color-navy-9);
+  border: 1px solid var(--mantine-color-gold-4);
+}
+
+.section-label {
+  color: var(--mantine-color-gold-5);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.divider {
+  border-color: var(--mantine-color-gold-4);
+  opacity: 0.4;
+}
+
+.segmented-root {
+  background-color: var(--mantine-color-darkblue-9);
+  border: 1px solid var(--mantine-color-gold-4);
+  --separator-color: transparent;
+}
+
+.segmented-control {
+  &::before {
+    display: none;
+  }
+}
+
+.segmented-label {
+  color: var(--mantine-color-gold-4);
+
+  &:hover:not([data-active]) {
+    color: var(--mantine-color-gold-2);
+  }
+
+  &[data-active] {
+    color: var(--mantine-color-navy-9);
+  }
+}
+
+.segmented-indicator {
+  background-color: var(--mantine-color-gold-6);
+}
+
+.checkbox-label {
+  color: var(--mantine-color-gold-2);
+}
+
+.checkbox-input {
+  background-color: var(--mantine-color-navy-9);
+  border: 1px solid var(--mantine-color-gold-4);
+
+  &:global(:checked) {
+    background-color: var(--mantine-color-navy-9);
+    border-color: var(--mantine-color-gold-6);
+  }
+}
+
+.checkbox-icon {
+  color: var(--mantine-color-gold-5);
+}
+
+.reset-button {
+  color: var(--mantine-color-gold-5);
+
+  &:hover {
+    color: var(--mantine-color-navy-9);
+    background-color: var(--mantine-color-gold-4);
+  }
+}

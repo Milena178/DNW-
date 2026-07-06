@@ -71,7 +71,7 @@ export const mantineTheme: MantineThemeOverride = createTheme({
       '#5c60b7',
       '#5156b4',
       '#42479e',
-      '#3a3f8e',
+      'rgb(58, 63, 142)',
       '#171a3d',
     ],
 
@@ -253,87 +253,176 @@ export const mantineTheme: MantineThemeOverride = createTheme({
   focusRing: 'auto',
 
   components: {
-    // Card: {
-    //   // https://codepen.io/angelagiese/pen/mdMBYaM
-    //   styles: {
-    //     root: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       // Art-Deco-Rahmen------------------------------------------------------
-    //       borderRadius: 0,
-    //       // Unsichtbarer Abstand zwischen den zwei Linien
-    //       border: '15px solid transparent',
-    //       // Äußere Linie
-    //       outline: '1px solid var(--mantine-color-gold-4)',
-    //       outlineOffset: '-10px',
-    //       // Innere Linie (die Ecken-Lücken entstehen durch background-size: 200%)
-    //       background: `
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) top,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) bottom,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) left,
-    //         linear-gradient(var(--mantine-color-gold-4) 0 0) right,
-    //         var(--mantine-color-navy-9)
-    //       `,
-    //       backgroundSize: '200% 1px, 200% 1px, 1px 200%, 1px 200%',
-    //       backgroundOrigin: 'padding-box',
-    //       backgroundRepeat: 'no-repeat',
-    //     },
-    //   },
-    // },
-    // TextInput: {
-    //   styles: {
-    //     input: {
-    //       backgroundColor: 'var(--mantine-color-navy-9)',
-    //       color: 'var(--mantine-color-gold-4)',
-    //       border: '1px solid var(--mantine-color-gold-4)',
-    //       borderRadius: 0,
-    //       '::placeholder': {
-    //         color: 'var(--mantine-color-gold-7)',
-    //         opacity: 0.6,
-    //       },
-    //     },
-    //     label: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       display: 'block',
-    //       textAlign: 'left',
-    //     },
-    //     description: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       textAlign: 'left',
-    //       opacity: 0.75,
-    //     },
-    //     error: {
-    //       color: 'var(--mantine-color-error-5)',
-    //       textAlign: 'left',
-    //     },
-    //   },
-    // },
-    // Textarea: {
-    //   styles: {
-    //     input: {
-    //       backgroundColor: 'var(--mantine-color-navy-9)',
-    //       color: 'var(--mantine-color-gold-4)',
-    //       border: '1px solid var(--mantine-color-gold-4)',
-    //       borderRadius: 0,
-    //       '::placeholder': {
-    //         color: 'var(--mantine-color-gold-7)',
-    //         opacity: 0.6,
-    //       },
-    //     },
-    //     label: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       display: 'block',
-    //       textAlign: 'left',
-    //     },
-    //     description: {
-    //       color: 'var(--mantine-color-gold-4)',
-    //       textAlign: 'left',
-    //       opacity: 0.75,
-    //     },
-    //     error: {
-    //       color: 'var(--mantine-color-error-5)',
-    //       textAlign: 'left',
-    //     },
-    //   },
-    // },
+    TextInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+    Textarea: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+    PasswordInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    NumberInput: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    Select: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
+
+    MultiSelect: {
+      styles: {
+        input: {
+          backgroundColor: 'var(--mantine-color-navy-9)',
+          color: 'var(--mantine-color-gold-4)',
+          border: '1px solid var(--mantine-color-gold-4)',
+          borderRadius: 0,
+          '::placeholder': {
+            color: 'var(--mantine-color-gold-7)',
+            opacity: 0.6,
+          },
+        },
+        label: {
+          color: 'var(--mantine-color-gold-4)',
+          display: 'block',
+          textAlign: 'left',
+        },
+        description: {
+          color: 'var(--mantine-color-gold-4)',
+          textAlign: 'left',
+          opacity: 0.75,
+        },
+        error: {
+          color: 'var(--mantine-color-error-5)',
+          textAlign: 'left',
+        },
+      },
+    },
   },
 });

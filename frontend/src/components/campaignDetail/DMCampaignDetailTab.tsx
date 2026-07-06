@@ -9,10 +9,8 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { UserPlusIcon, UsersThree } from '@phosphor-icons/react';
-import hero from '../../assets/campaign-fallback.jpg';
+import { PencilSimple, UserPlusIcon, UsersThree } from '@phosphor-icons/react';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
@@ -22,10 +20,12 @@ import { CharacterDetailModal } from '../character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
-import { getCampaignImage } from '../../utils/campaignImage';
 import { InvitePlayerModal } from './InvitePlayerModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
 import { ManagePlayersModal } from './ManagePlayersModal';
+import type { CharacterWithPlayerType } from '@shared/index';
+import { getCampaignImage } from '../../utils/campaignImage';
+import { EditCampaignModal } from '../campaign/EditCampaignModal';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
@@ -38,70 +38,70 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
   });
 
   const [opened, { open, close }] = useDisclosure(false);
-  const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
-    null
-  );
+  const [selectedCharacter, setSelectedCharacter] =
+    useState<CharacterWithPlayerType | null>(null);
   const [inviteOpened, { open: openInvite, close: closeInvite }] = useDisclosure(false);
 
   const [manageOpened, { open: openManage, close: closeManage }] = useDisclosure(false);
 
-  const handleCardClick = (character: CharacterSelectType) => {
+  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
+
+  const handleCardClick = (character: CharacterWithPlayerType) => {
     setSelectedCharacter(character);
     open();
   };
 
   return (
     <div className={styles['overview-wrapper']}>
-      {/* Hero Section */}
-      <div className={styles['hero-section']}>
-        <StyledDivider />
+      <Grid align='flex-start'>
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <StyledDivider />
 
-        <Image
-          src={getCampaignImage(campaign.id)}
-          alt={campaign.title}
-          className={styles['hero-image']}
-          fallbackSrc={hero}
-        />
+          <Image
+            src={campaign.image || undefined}
+            alt={campaign.title}
+            className={styles['hero-image']}
+            fallbackSrc={getCampaignImage(campaign.id)}
+          />
+          <StyledDivider />
+        </Grid.Col>
 
-        <StyledDivider />
-        <div className={styles['hero-overlay']}>
-          <Title
-            order={1}
-            className={styles['hero-title']}
-          >
-            {campaign.title}
-          </Title>
-        </div>
-      </div>
-
-      {/* Description */}
-      {campaign.description && (
-        <StyledCard p='xl'>
-          <Text
-            fw={600}
-            size='sm'
-            c='dimmed'
-            mb='xs'
-            tt='uppercase'
-            className={styles['description-label']}
-          >
-            Beschreibung
-          </Text>
-          <Spoiler
-            maxHeight={80}
-            showLabel='Mehr anzeigen'
-            hideLabel='Weniger anzeigen'
-          >
-            <Text
-              size='md'
-              lh={1.7}
-              className={styles['description-text']}
+        {/* Description */}
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <Group justify='center'>
+            <Title
+              order={1}
+              className={styles['hero-title']}
             >
-              {campaign.description}
-            </Text>
-          </Spoiler>
-        </StyledCard>
-      )}
+              {campaign.title}
+            </Title>
+            <Button
+              onClick={openEdit}
+              radius={2}
+              variant='outline'
+            >
+              <PencilSimple size={20} />
+            </Button>
+          </Group>
+          {campaign.description && (
+            <StyledCard p='xl'>
+              <Spoiler
+                maxHeight={230}
+                showLabel='Mehr anzeigen'
+                hideLabel='Weniger anzeigen'
+              >
+                <Text
+                  size='md'
+                  lh={1.7}
+                  className={styles['description-text']}
+                >
+                  {campaign.description}
+                </Text>
+              </Spoiler>
+            </StyledCard>
+          )}
+        </Grid.Col>
+      </Grid>
 
       {/* Players Section */}
       <CampaignPlayersSection
@@ -130,20 +130,23 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
       {/* Characters Section */}
       <Divider
         my='xl'
-        label='Charaktere in der Kampagne'
+        color='var(--mantine-color-greyblue-3)'
+        label={
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Charaktere in der Kampagne{' '}
+          </Text>
+        }
         labelPosition='center'
       />
       <Group
-        justify='space-between'
+        justify='flex-end'
         align='center'
         mb='md'
       >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoadingCharacters ? '...' : `${characters.length} Charaktere`}
-        </Text>
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
@@ -188,6 +191,12 @@ export function DMCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
         opened={manageOpened}
         onClose={closeManage}
         campaignId={campaign.id}
+      />
+
+      <EditCampaignModal
+        opened={editOpened}
+        onClose={closeEdit}
+        campaign={campaign}
       />
     </div>
   );

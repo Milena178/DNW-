@@ -10,9 +10,7 @@ import {
   Title,
 } from '@mantine/core';
 import { SignOutIcon, UserPlusIcon } from '@phosphor-icons/react';
-import hero from '../../assets/campaign-fallback.jpg';
 import type { CampaignSelectType } from '@shared/db/schema/campaigns';
-import type { CharacterSelectType } from '@shared/db/schema/characters';
 import { useQuery } from '@tanstack/react-query';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
@@ -22,84 +20,91 @@ import { CharacterDetailModal } from '../character/CharacterDetailModal';
 import styles from './CampaignDetailTab.module.css';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { StyledDivider } from '../global/styledDivider/StyledDivider';
-import { getCampaignImage } from '../../utils/campaignImage';
 import { LeaveCampaignModal } from './LeaveCampaignModal';
 import { CampaignPlayersSection } from './CampaignPlayersSection';
+import type { CharacterWithPlayerType } from '@shared/index';
+import { getCampaignImage } from '../../utils/campaignImage';
+import { useNavigate } from 'react-router';
+import { useSession } from '../../api/authClient';
 
 type CampaignDetailTabProps = {
   campaign: CampaignSelectType;
 };
 
 export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
+  const { data: session } = useSession();
   const { data: characters = [], isLoading } = useQuery({
     queryKey: ['characters-in-campaign', campaign.id],
     queryFn: () => fetchCharacterByCampaignId(campaign.id),
   });
 
   const [opened, { open, close }] = useDisclosure(false);
-  const [selectedCharacter, setSelectedCharacter] = useState<CharacterSelectType | null>(
-    null
-  );
+  const [selectedCharacter, setSelectedCharacter] =
+    useState<CharacterWithPlayerType | null>(null);
 
   const [leaveOpened, { open: openLeave, close: closeLeave }] = useDisclosure(false);
 
-  const handleCardClick = (character: CharacterSelectType) => {
+  const handleCardClick = (character: CharacterWithPlayerType) => {
     setSelectedCharacter(character);
     open();
   };
 
+  const navigate = useNavigate();
+
+  const alreadyHasCharacter = characters.some(c => c.userId === session?.user?.id);
+
   return (
     <div className={styles['overview-wrapper']}>
       {/* Hero Section */}
-      <div className={styles['hero-section']}>
-        <StyledDivider />
+      <Grid align='flex-start'>
+        <Grid.Col span={{ base: 12, md: 6 }}>
+          <StyledDivider />
 
-        <Image
-          src={getCampaignImage(campaign.id)}
-          alt={campaign.title}
-          className={styles['hero-image']}
-          fallbackSrc={hero}
-        />
+          <Image
+            src={campaign.image || undefined}
+            alt={campaign.title}
+            className={styles['hero-image']}
+            fallbackSrc={getCampaignImage(campaign.id)}
+          />
 
-        <StyledDivider />
-        <div className={styles['hero-overlay']}>
+          <StyledDivider />
+        </Grid.Col>
+
+        {/* Titel and Description */}
+        <Grid.Col span={{ base: 12, md: 6 }}>
           <Title
-            order={1}
+            order={2}
             className={styles['hero-title']}
           >
             {campaign.title}
           </Title>
-        </div>
-      </div>
-
-      {/* Description */}
-      {campaign.description && (
-        <StyledCard p='xl'>
-          <Text
-            fw={600}
-            size='sm'
-            c='dimmed'
-            mb='xs'
-            tt='uppercase'
-            className={styles['description-label']}
-          >
-            Beschreibung
-          </Text>
-          <Spoiler
-            maxHeight={80}
-            showLabel='Mehr anzeigen'
-            hideLabel='Weniger anzeigen'
-          >
-            <Text
-              size='md'
-              lh={1.7}
-              className={styles['description-text']}
-            >
-              {campaign.description}
-            </Text>
-          </Spoiler>
-        </StyledCard>
-      )}
+          {campaign.description && (
+            <StyledCard p='xl'>
+              <Spoiler
+                maxHeight={230}
+                showLabel='Mehr anzeigen'
+                hideLabel='Weniger anzeigen'
+                styles={{
+                  control: {
+                    marginTop: '1rem',
+                    width: '100%',
+                    textAlign: 'right',
+                    color: 'var(--mantine-color-darkblue-3)',
+                  },
+                }}
+              >
+                <Text
+                  size='md'
+                  lh={1.7}
+                  className={styles['description-text']}
+                >
+                  {campaign.description}
+                </Text>
+              </Spoiler>
+            </StyledCard>
+          )}
+        </Grid.Col>
+      </Grid>
 
       {/* Players Section */}
       <CampaignPlayersSection
@@ -118,26 +123,30 @@ export function PlayerCampaignDetailTab({ campaign }: CampaignDetailTabProps) {
 
       <Divider
         my='xl'
-        label='Charaktere in der Kampagne'
+        color='var(--mantine-color-greyblue-3)'
+        label={
+          <Text
+            fw={500}
+            size='md'
+            c='var(--mantine-color-greyblue-3)'
+          >
+            Charaktere in der Kampagne{' '}
+          </Text>
+        }
         labelPosition='center'
       />
 
       {/* Characters Section */}
       <Group
-        justify='space-between'
+        justify='flex-end'
         align='center'
         mb='md'
       >
-        <Text
-          fw={600}
-          size='lg'
-        >
-          {isLoading ? '...' : `${characters.length} Charaktere`}
-        </Text>
         <Button
           leftSection={<UserPlusIcon size={16} />}
           variant='outline'
-          disabled
+          disabled={alreadyHasCharacter || isLoading}
+          onClick={() => navigate(`/character/create?campaignId=${campaign.id}`)}
         >
           Charakter hinzufügen
         </Button>

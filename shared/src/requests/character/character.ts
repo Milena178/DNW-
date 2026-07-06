@@ -6,6 +6,7 @@ import {
 } from '../../db/schema/characterBasicStats';
 
 export type AbilitiesType = Array<{
+  id?: number;
   name: string;
   stats: { start: number; increase?: number; temporary?: number };
   subAbilities?: AbilitiesType;
@@ -13,6 +14,7 @@ export type AbilitiesType = Array<{
 
 const abilitiesSchema = z.array(
   z.object({
+    id: z.number().optional(),
     name: z.string().nonempty(),
     stats: z.object({
       start: z.number().gte(0),
@@ -21,6 +23,7 @@ const abilitiesSchema = z.array(
     }),
     subAbilities: z.array(
       z.object({
+        id: z.number().optional(),
         name: z.string().nonempty(),
         stats: z.object({
           start: z.number().gte(0),
@@ -48,6 +51,7 @@ export type CharacterByCampaignIdAndPlayerNameResponseType = Array<{
 }>;
 
 export const charactersWithPlayerSchema = charactersSelectSchema.extend({
+  basicStats: characterBasicStatsSelectSchema,
   playerName: z.string(),
   playerImage: z.string().nullable().optional(),
 });
@@ -62,3 +66,12 @@ export const myCharactersResponseSchema = z.object({
 });
 
 export type MyCharacterResponseType = z.infer<typeof myCharactersResponseSchema>;
+
+export const characterWithBasicStatsSchema = z.object({
+  character: z.object({
+    ...charactersSelectSchema.shape,
+    basicStats: characterBasicStatsSelectSchema,
+  }),
+});
+
+export type CharacterWithBasicStatsType = z.infer<typeof characterWithBasicStatsSchema>;

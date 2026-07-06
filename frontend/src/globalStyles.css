@@ -54,7 +54,7 @@
   background-color: var(--mantine-color-darkblue-9) !important;
 }
 
-/* --- Styling for text --- */
+/* --- Styling for Text Inputs --- */
 
 .textInput input,
 .textInput textarea,
@@ -77,6 +77,22 @@
 .textInput .mantine-ActionIcon-root:hover {
   background-color: var(--mantine-color-navy-9);
   color: var(--mantine-color-gold-4);
+}
+
+/*Für Number input*/
+.textInput .mantine-NumberInput-control {
+  color: var(--mantine-color-gold-6);
+  border-color: var(--mantine-color-transparent);
+}
+
+.textInput .mantine-NumberInput-control:hover {
+  background-color: var(--mantine-color-navy-9);
+  color: var(--mantine-color-gold-4);
+}
+
+/* Trennlinie */
+.textInput .mantine-NumberInput-controls {
+  border-left: 1px solid var(--mantine-color-gold-4);
 }
 
 /* --- Styling for Select-Field --- */
