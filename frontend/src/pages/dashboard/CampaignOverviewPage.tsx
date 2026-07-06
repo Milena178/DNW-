@@ -9,7 +9,7 @@ import { JoinCampaignModal } from '../../components/dashboard/JoinCampaignModal'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../components/global/button/Button';
 import { useNavigate } from 'react-router';
-import { Box, Text, Title } from '@mantine/core';
+import { Box, Loader, Text, Title } from '@mantine/core';
 import styles from './CampaignOverviewPage.module.css';
 import { CampaignCard } from '../../components/campaign/CampaignCard';
 
@@ -22,7 +22,7 @@ type CampaignSection = {
 };
 
 export const CampaignOverviewPage = () => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['allCampaigns'],
     queryFn: () => fetchAllCampaigns(),
   });
@@ -67,6 +67,14 @@ export const CampaignOverviewPage = () => {
       </Button>
     </div>
   );
+
+  if (isLoading) {
+    return (
+      <Box className={styles.emptyState}>
+        <Loader />
+      </Box>
+    );
+  }
 
   if (!data || data.length === 0) {
     return (
