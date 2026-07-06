@@ -145,12 +145,12 @@ export function CampaignDetailTab({ campaign, isDM }: CampaignDetailTabProps) {
 
       <Box
         mt='xl'
-        mb='sm'
+        mb='xl'
       >
         <StyledDividerWithLabel label='Charaktere in der Kampagne' />
       </Box>
 
-      {!isDM ? (
+      {!isDM && !alreadyHasCharacter ? (
         <Group
           justify='flex-end'
           align='center'
