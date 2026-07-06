@@ -34,6 +34,7 @@ export const CharacterSingleViewPage = () => {
 
   return (
     <CharacterDetailView
+      mode='player'
       campaignId={id}
       playerId={user.id}
     />

@@ -96,6 +96,10 @@ export async function fetchCharacterByCampaignIdAndPlayerName(
       throw new Error('Invalid Response: ' + parsedData.error);
     }
 
+    if (parsedData.data.length === 0) {
+      return null;
+    }
+
     // todo: for now return first hit, later filter for not dead character
     const characterData = parsedData
       .data[0] as CharacterByCampaignIdAndPlayerNameResponseType[number];
@@ -133,5 +137,39 @@ export async function fetchMyCharacters(): Promise<MyCharacterResponseType[]> {
   } catch (err) {
     console.error(err);
     return [];
+  }
+}
+
+export async function fetchCharacterDetailById(characterId: number): Promise<{
+  character: CharacterByCampaignIdAndPlayerNameResponseType[number]['character'];
+  characterAbilities: AbilitiesType;
+} | null> {
+  try {
+    const response = await fetch(buildUrl(`/character/${characterId}/detail`), {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.msg ?? 'Charakter konnte nicht geladen werden');
+    }
+
+    const data = await response.json();
+    const parsedData =
+      characterByCampaignIdAndPlayerNameResponseSchema.element.safeParse(data);
+
+    if (!parsedData.success) {
+      console.log(parsedData.error);
+      throw new Error('Invalid Response: ' + parsedData.error);
+    }
+
+    return {
+      character: parsedData.data.character,
+      characterAbilities: parsedData.data.characterAbilities,
+    };
+  } catch (err) {
+    console.error(err);
+    return null;
   }
 }

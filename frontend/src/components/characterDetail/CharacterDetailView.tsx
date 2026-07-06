@@ -1,34 +1,60 @@
-import { Text, Alert, Group } from '@mantine/core';
+import { Text, Alert, Group, Loader } from '@mantine/core';
 import styles from './CharacterDetailView.module.css';
 import { useQuery } from '@tanstack/react-query';
-import { fetchCharacterByCampaignIdAndPlayerName } from '../../api/character';
+import {
+  fetchCharacterByCampaignIdAndPlayerName,
+  fetchCharacterDetailById,
+} from '../../api/character';
 import { GeneralOverviewTab } from './tabs/GeneralOverviewTab';
 import { useNavigate } from 'react-router';
 import { Button } from '../global/button/Button';
 
-export function CharacterDetailView({
-  campaignId,
-  playerId,
-}: {
-  campaignId?: string;
-  playerId: string;
-}) {
-  console.log(
-    `🛠️ CharacterDetailView lädt. Kampagne: ${campaignId} | Spieler: "${playerId}"`
-  );
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['character', playerId, campaignId],
-    queryFn: async () => {
-      const data = await fetchCharacterByCampaignIdAndPlayerName(campaignId ?? '');
+type CharacterDetailViewProps =
+  | { mode: 'player'; campaignId?: string; playerId: string }
+  | { mode: 'dm'; characterId: number };
 
-      return data;
-    },
-    enabled: !!campaignId && !!playerId,
+export function CharacterDetailView(props: CharacterDetailViewProps) {
+  const isDmMode = props.mode === 'dm';
+  const campaignId = isDmMode ? undefined : props.campaignId;
+  const playerId = isDmMode ? undefined : props.playerId;
+  const characterId = isDmMode ? props.characterId : undefined;
+  const shouldFetch = isDmMode ? !!characterId : !!campaignId && !!playerId;
+
+  const { data, isLoading, isFetching, error } = useQuery({
+    queryKey: isDmMode
+      ? ['character', 'detail', characterId]
+      : ['character', playerId, campaignId],
+    queryFn: () =>
+      isDmMode
+        ? fetchCharacterDetailById(props.characterId)
+        : fetchCharacterByCampaignIdAndPlayerName(campaignId ?? ''),
+    enabled: shouldFetch,
   });
 
   const navigate = useNavigate();
 
-  if (isLoading || !playerId) {
+  if (error) {
+    return (
+      <section className={styles['error-loading-wrapper']}>
+        <Alert
+          title='Error'
+          color='red'
+        >
+          {error instanceof Error ? error.message : 'Failed to load character'}
+        </Alert>
+      </section>
+    );
+  }
+
+  if (isLoading || (isFetching && !data)) {
+    return (
+      <section className={styles['error-loading-wrapper']}>
+        <Loader />
+      </section>
+    );
+  }
+
+  if (!isDmMode && (!data || !data.character)) {
     return (
       <Group className={styles['create-character']}>
         <Text c='var(--mantine-color-gold-6)'>
@@ -38,6 +64,7 @@ export function CharacterDetailView({
 
         <Button
           variant='outline'
+          disabled={!campaignId}
           onClick={() => navigate(`/character/create?campaignId=${campaignId}`)}
         >
           Charakter erstellen
@@ -46,15 +73,10 @@ export function CharacterDetailView({
     );
   }
 
-  if (error || !data) {
+  if (!data || !data.character) {
     return (
       <section className={styles['error-loading-wrapper']}>
-        <Alert
-          title='Error'
-          color='red'
-        >
-          {error instanceof Error ? error.message : 'Failed to load character'}
-        </Alert>
+        <Text c='var(--mantine-color-gold-6)'>Kein Charakter gefunden.</Text>
       </section>
     );
   }

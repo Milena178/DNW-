@@ -10,6 +10,7 @@ import { NpcOverview } from '../npc/NpcOverviewTemp';
 import { MaterialTabTemp } from '../material/MaterialTabTemp';
 import { MyCreatureTabTemp } from '../creatures/MyCreatureTabTemp';
 import { useSession } from '../../api/authClient';
+import { AllCharactersTab } from '../campaignDetail/AllCharactersTab';
 
 type TabsType =
   | 'overview'
@@ -92,7 +93,14 @@ export function CampaignNavigation() {
         );
       // DM-SPEZIFISCH
       case 'all-characters':
-        return <div>Platzhalter: Alle Charaktere der Kampagne</div>; // <AllCharactersTab />
+        return (
+          <AllCharactersTab
+            campaignId={Number(id)}
+            onCharacterClick={character => {
+              navigate(`/character/detail/${character.id}`);
+            }}
+          />
+        );
       case 'all-creatures':
         return <div>Platzhalter: Alle Kreaturen</div>; // <AllCreaturesTab />
 
@@ -100,6 +108,7 @@ export function CampaignNavigation() {
       case 'character':
         return (
           <CharacterDetailView
+            mode='player'
             campaignId={id}
             playerId={session?.user?.id ?? ''}
           />
