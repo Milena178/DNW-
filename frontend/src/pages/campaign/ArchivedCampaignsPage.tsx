@@ -53,7 +53,7 @@ export const ArchivedCampaignsPage = () => {
 
       <SimpleGrid cols={3}>
         {data.map(campaign => {
-          const isDM = campaign.userRole === 'dm' || campaign.userRole === 'player';
+          const isDM = campaign.userRole === 'dm';
 
           return (
             <CampaignCard
