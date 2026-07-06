@@ -22,7 +22,7 @@ const baseApiPath = '/api/v1';
 
 app.use(
   cors({
-    origin: 'http://localhost:3001',
+    origin: 'https://dnw-sandy.vercel.app',
     credentials: true,
   })
 );
@@ -47,3 +47,4 @@ app.use('/docs', openApiRouter);
 app.use(errorHandler());
 
 export { app, logger };
+export default app;
