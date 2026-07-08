@@ -53,16 +53,21 @@ export const ArchivedCampaignsPage = () => {
 
       <SimpleGrid cols={3}>
         {data.map(campaign => {
-          const isDM = campaign.userRole === 'dm';
+          const isPlayer = campaign.userRole === 'player';
+          const canManage = !isPlayer;
 
           return (
             <CampaignCard
               key={campaign.id}
               campaigns={[campaign]}
-              isDM={isDM}
-              onRestore={isDM ? () => restoreMutation.mutate(campaign.id) : undefined}
-              onDelete={isDM ? () => deleteMutation.mutate(campaign.id) : undefined}
-              onLeave={!isDM ? () => leaveMutation.mutate(campaign.id) : undefined}
+              isDM={canManage}
+              onRestore={
+                canManage || isPlayer
+                  ? () => restoreMutation.mutate(campaign.id)
+                  : undefined
+              }
+              onDelete={canManage ? () => deleteMutation.mutate(campaign.id) : undefined}
+              onLeave={isPlayer ? () => leaveMutation.mutate(campaign.id) : undefined}
             />
           );
         })}
