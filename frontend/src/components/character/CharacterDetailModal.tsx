@@ -36,20 +36,21 @@ export const CharacterDetailModal = ({
           >
             <Avatar
               size={120}
+              variant='light'
               radius='xl'
-              color='gray'
+              color='var(--mantine-color-greyblue-8)'
             />
             <Stack gap='xs'>
               <Group gap='xs'>
                 <Badge
-                  variant='light'
-                  color='blue'
+                  variant='outline'
+                  color='var(--mantine-color-gold-6)'
                 >
                   {mapRaceEnumToGerman(character.race)}
                 </Badge>
                 <Badge
-                  variant='light'
-                  color='gray'
+                  variant='outline'
+                  color='var(--mantine-color-gold-8)'
                 >
                   Lv. {character.level}
                 </Badge>
@@ -75,7 +76,7 @@ export const CharacterDetailModal = ({
                 ></Avatar>
                 <Text
                   size='sm'
-                  c='dimmed'
+                  c='var(--mantine-color-greyblue-6)'
                 >
                   gespielt von{' '}
                   <Text
@@ -89,14 +90,14 @@ export const CharacterDetailModal = ({
             </Stack>
           </Group>
 
-          <Divider />
+          <Divider color='var(--mantine-color-gold-8)' />
 
           {/* Beschreibung Placeholder */}
           <Stack gap='xs'>
             <Text
               fw={600}
               size='sm'
-              c='dimmed'
+              c='var(--mantine-color-greyblue-6)'
               tt='uppercase'
             >
               Über diesen Charakter
@@ -104,8 +105,7 @@ export const CharacterDetailModal = ({
             <Text
               size='md'
               lh={1.7}
-              c='dimmed'
-              fs='italic'
+              c='var(--mantine-color-gold-5)'
             >
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
               tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
