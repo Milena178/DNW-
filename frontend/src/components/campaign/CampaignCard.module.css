@@ -45,6 +45,6 @@
 .campaign-cards-grid .campaign-card-wrapper:only-child {
   width: 100%;
   max-width: 450px;
-  align-items: center; 
+  align-items: center;
   justify-self: center;
 }

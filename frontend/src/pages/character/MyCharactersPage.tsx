@@ -1,4 +1,4 @@
-import { Box, Container, Divider, Grid, Group, Loader, Text, Title } from '@mantine/core';
+import { Box, Container, Grid, Group, Loader, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { fetchMyCharacters } from '../../api/character';
 import { MyCharacterCard } from '../../components/character/MyCharactersCard';
