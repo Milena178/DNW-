@@ -23,6 +23,7 @@ export function JoinCampaignModal({ opened, onClose }: Props) {
     mutationFn: (code: string) => joinCampaignByCode(code),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['allCampaigns'] });
+      queryClient.invalidateQueries({ queryKey: ['archivedCampaigns'] });
       handleClose();
       navigate(`/campaign/${joinCode}/overview`);
     },

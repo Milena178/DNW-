@@ -11,6 +11,7 @@ import {
   getUserCampaignMembership,
   selectPlayersByCampaignId,
 } from '../../db/queries/campaignQueries';
+import { updateCampaignArchiveStatus } from '../../db/queries/campaignManageQueries';
 import { StatusCodes } from 'http-status-codes';
 import { validateJoinCampaignData } from '../../services/campaignService';
 
@@ -125,6 +126,9 @@ export const joinCampaign = async (req: Request, res: Response) => {
       parsedCampaignId,
       user.id
     );
+
+    // Rejoining should make the campaign visible in the active dashboard again.
+    await updateCampaignArchiveStatus(parsedCampaignId, false);
 
     res.status(StatusCodes.OK).json({
       success: true,

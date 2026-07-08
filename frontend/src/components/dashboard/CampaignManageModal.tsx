@@ -196,7 +196,7 @@ export function CampaignManageModal({
       />
       <StyledDivider />
       <Stack mt='sm'>
-        {campaign.isArchived ? (
+        {campaign.isArchived && onRestore ? (
           <Button
             variant='filled'
             onClick={() => setConfirm('restore')}
@@ -205,7 +205,7 @@ export function CampaignManageModal({
           </Button>
         ) : null}
 
-        {!campaign.isArchived ? (
+        {!campaign.isArchived && onArchive ? (
           <Button
             variant='filled'
             onClick={() => setConfirm('archive')}
