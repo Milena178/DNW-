@@ -15,6 +15,7 @@ import { basicStatsRouter } from './routes/basicStats/basicStatsRouter';
 import userRouter from './routes/user/userRouter';
 import { inventoryRouter } from './routes/inventory/inventoryRouter';
 import { materialRouter } from './routes/material/materialRouter';
+import { env } from './utils/env';
 
 const app: Application = express();
 const logger = pino({ name: 'start server logger' });
@@ -22,7 +23,7 @@ const baseApiPath = '/api/v1';
 
 app.use(
   cors({
-    origin: 'http://localhost:3001',
+    origin: env.CORS_ORIGIN,
     credentials: true,
   })
 );
@@ -47,3 +48,4 @@ app.use('/docs', openApiRouter);
 app.use(errorHandler());
 
 export { app, logger };
+export default app;
