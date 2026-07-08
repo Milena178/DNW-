@@ -112,10 +112,13 @@ export const getCharactersByPlayerInCampaign = async (req: Request, res: Respons
     const characterIds = charactersWithStats.map(character => character.character.id);
 
     if (characterIds.length === 0) {
-      return charactersWithStats.map(cws => ({
-        ...cws,
-        characterAbilities: [],
-      }));
+      res.json(
+        charactersWithStats.map(cws => ({
+          ...cws,
+          characterAbilities: [],
+        }))
+      );
+      return;
     }
 
     const characterAbilitiesWithNames =

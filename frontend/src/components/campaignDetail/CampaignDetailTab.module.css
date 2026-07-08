@@ -2,6 +2,17 @@
   letter-spacing: 0.05em;
 }
 
+.description-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.description-card {
+  overflow-y: auto;
+}
+
 .description-text {
   white-space: pre-wrap;
   word-break: break-word;
@@ -21,9 +32,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  margin-bottom: 2rem;
 }
 
 .hero-title {
-  text-align: center;
+  text-align: left;
 }

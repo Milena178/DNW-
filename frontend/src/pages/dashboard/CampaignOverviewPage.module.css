@@ -1,0 +1,65 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.pageTitle {
+  margin: 0;
+}
+
+.viewHint {
+  margin-top: -0.75rem;
+}
+
+.actionButton {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.sections {
+  display: grid;
+  gap: 3rem;
+  margin-top: 0.5rem;
+}
+
+.sectionsDual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sectionsSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.section {
+  min-width: 0;
+}
+
+.singleCampaignSection {
+  width: min(100%, 450px);
+  justify-self: center;
+}
+
+.sectionTitle {
+  margin-bottom: 1rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+@media (max-width: 62em) {
+  .sectionsDual,
+  .sectionsSingle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

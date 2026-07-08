@@ -96,6 +96,10 @@ export async function fetchCharacterByCampaignIdAndPlayerName(
       throw new Error('Invalid Response: ' + parsedData.error);
     }
 
+    if (parsedData.data.length === 0) {
+      return null;
+    }
+
     // todo: for now return first hit, later filter for not dead character
     const characterData = parsedData
       .data[0] as CharacterByCampaignIdAndPlayerNameResponseType[number];

@@ -9,6 +9,7 @@ import {
 import { createCharacter } from '../../../api/characterCreation';
 import { useCharacterCreateFormContext } from '../../../contexts/CharacterCreateFormContext';
 import { useNavigate } from 'react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSubAbilitiesExtraPoints } from '../../../hooks/useSubAbilitiesExtraPoints';
 import { notifications } from '@mantine/notifications';
 // import { id } from 'zod/v4/locales';
@@ -51,6 +52,7 @@ export const SubAbilitiesForm = ({
 
   const [showOverlay, setShowOverlay] = useState(false);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const createAbilitiesDataForTable = (): AbilitiesType => {
     const abilities = sub;
@@ -177,6 +179,10 @@ export const SubAbilitiesForm = ({
                   />
                 ),
               });
+              queryClient.invalidateQueries({
+                queryKey: ['characters-in-campaign', campaignId],
+              });
+              queryClient.invalidateQueries({ queryKey: ['character'] });
               navigate(`/campaign/${campaignId}/overview`);
             }}
             size={'input-md'}

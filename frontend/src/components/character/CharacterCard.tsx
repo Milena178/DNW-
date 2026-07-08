@@ -10,6 +10,7 @@ import {
 } from '@mantine/core';
 import { StyledCard } from '../global/styledCard/StyledCard';
 import { mapRaceEnumToGerman, type CharacterWithPlayerType } from '@shared/index';
+import CharacterCardStyles from './CharacterCard.module.css';
 
 interface CharacterCardProps {
   character: CharacterWithPlayerType;
@@ -31,9 +32,10 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
       {/* Header: Avatar + Name + Race */}
       <Group gap='md'>
         <Avatar
-          size={80}
-          radius='xl'
-          color='gray'
+          variant='light'
+          radius='xs'
+          size='xl'
+          color='var(--mantine-color-greyblue-8)'
         />
 
         <Stack
@@ -42,7 +44,7 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
         >
           <Text
             size='xs'
-            c='dimmed'
+            c='var(--mantine-color-greyblue-6)'
             fw={500}
             tt='uppercase'
           >
@@ -61,24 +63,24 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
           >
             <Badge
               size='xs'
-              variant='light'
-              color='gray'
+              variant='outline'
+              color='var(--mantine-color-gold-6)'
             >
               Lv. {character.level}
             </Badge>
             <Badge
               size='xs'
-              variant='light'
-              color='blue'
+              variant='outline'
+              color='var(--mantine-color-gold-8)'
             >
               {mapRaceEnumToGerman(character.race)}
             </Badge>
           </Group>
 
-          <Divider mt='xs' />
+          <Divider className={CharacterCardStyles.divider} />
           <Text
             size='xs'
-            c='dimmed'
+            c='var(--mantine-color-greyblue-6)'
             tt='uppercase'
             fw={500}
           >
