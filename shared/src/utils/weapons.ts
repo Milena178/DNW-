@@ -48,7 +48,8 @@ export const calculateDamageForWeapon = (
 
     const weaponStrengthMeleeValue = Number(weaponStrengthmelee);
 
-    const baseValue = Math.round(points / (hitModifierValue / weaponStrengthMeleeValue)) / 2;
+    const baseValue =
+      Math.round(points / (hitModifierValue / weaponStrengthMeleeValue)) / 2;
     const dicePart = `${Math.round(baseValue / (dice / 2) + 0.5)}d${dice}`;
     const modifierPart = Math.ceil(baseValue / 2);
 
