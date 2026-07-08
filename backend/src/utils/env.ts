@@ -12,8 +12,17 @@ const envSchema = z.object({
     }),
   HOST: z.string().min(1).default('localhost'),
   PORT: z.coerce.number().int().positive().default(3000),
-  DATABASE_URL_PROD: z.string().startsWith('postgresql://').min(1),
+  CORS_ORIGIN: z.url().default('http://localhost:3001'),
+
   DATABASE_URL_DEV: z.string().startsWith('postgresql://').min(1),
+  DATABASE_URL_PROD: z.string().startsWith('postgresql://').min(1),
+
+  SUPABASE_URL: z.url(),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+
+  BETTER_AUTH_SECRET: z.string().min(1),
+  BETTER_AUTH_URL: z.url(),
+
   LOG_LEVEL: z.enum(['trace', 'debug', 'info', 'warn', 'error', 'fatal']).default('info'),
 });
 
