@@ -1,7 +1,8 @@
-import { Container, Divider, Grid, Group, Loader, Text, Title } from '@mantine/core';
+import { Box, Container, Divider, Grid, Group, Loader, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { fetchMyCharacters } from '../../api/character';
 import { MyCharacterCard } from '../../components/character/MyCharactersCard';
+import { StyledDivider } from '../../components/global/styledDivider/StyledDivider';
 
 export const MyCharactersPage = () => {
   const { data: myCharacters = [], isLoading } = useQuery({
@@ -21,12 +22,12 @@ export const MyCharactersPage = () => {
         Meine Charaktere
       </Title>
 
-      <Divider
-        mt='xl'
-        mb='md'
-        color='var(--mantine-color-gold-9)'
-      />
-
+      <Box
+        mt='lg'
+        mb='xl'
+      >
+        <StyledDivider />
+      </Box>
       {isLoading ? (
         <Group
           justify='center'

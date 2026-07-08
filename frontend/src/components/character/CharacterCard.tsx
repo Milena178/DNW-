@@ -63,14 +63,14 @@ export const CharacterCard = ({ character, onClick }: CharacterCardProps) => (
           >
             <Badge
               size='xs'
-              variant='filled'
-              color='var(--mantine-color-darkblue-8)'
+              variant='outline'
+              color='var(--mantine-color-gold-6)'
             >
               Lv. {character.level}
             </Badge>
             <Badge
               size='xs'
-              variant='filled'
+              variant='outline'
               color='var(--mantine-color-gold-8)'
             >
               {mapRaceEnumToGerman(character.race)}
