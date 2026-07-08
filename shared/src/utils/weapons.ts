@@ -38,26 +38,37 @@ export const calculateDamageForWeapon = (
 ) => {
   const { rarity, weaponStrengthmelee, weaponStrengthRange } = material;
   const { weaponType, hitModifier } = weapon;
+  const hitModifierValue = Number(hitModifier);
 
   const { dice, points } = mapRarityToPointsAndDices(rarity);
 
   if (weaponType === 'meele') {
-    const baseValue = Math.round(points / (hitModifier / weaponStrengthmelee)) / 2;
+    if (weaponStrengthmelee == null)
+      throw Error('Invalid weapon strength for meele weapon');
+
+    const weaponStrengthMeleeValue = Number(weaponStrengthmelee);
+
+    const baseValue = Math.round(points / (hitModifierValue / weaponStrengthMeleeValue)) / 2;
     const dicePart = `${Math.round(baseValue / (dice / 2) + 0.5)}d${dice}`;
     const modifierPart = Math.ceil(baseValue / 2);
 
     return `${dicePart} + ${modifierPart}`;
   }
 
-  return `${hitModifier * 1 * weaponStrengthRange}`;
+  if (weaponStrengthRange == null || Number(weaponStrengthRange) <= 0) {
+    throw Error('Invalid weapon strength for ranged weapon');
+  }
+
+  return `${hitModifierValue * Number(weaponStrengthRange)}`;
 };
 
 export const calculatePrice = (materialPrice: string, weapon: WeaponsSelectType) => {
   const { craftingModifier, amountMaterial } = weapon;
   const materialPriceInBronze = parseMoney(materialPrice);
+  const craftingModifierValue = Number(craftingModifier);
 
   const finalPrice = Math.round(
-    materialPriceInBronze * amountMaterial * craftingModifier
+    materialPriceInBronze * amountMaterial * craftingModifierValue
   );
 
   return new Money(finalPrice).display().formatted;
